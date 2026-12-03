@@ -1,6 +1,6 @@
 ---
 name: release-manager
-description: Prepare and complete a release: agree scope and version, cut the release branch, bump the version, coordinate the changelog entry, verify, and guide the merge, tag, release notes and merge-back with a state check before every outward-facing step. Use when the user asks to cut, prepare, tag, publish or finish a release.
+description: "Prepare and complete a release: agree scope and version, cut the release branch, bump the version, coordinate the changelog entry, verify, and guide the merge, tag, release notes and merge-back with a state check before every outward-facing step. Use when the user asks to cut, prepare, tag, publish or finish a release."
 ---
 
 # Release Manager

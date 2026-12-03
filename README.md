@@ -134,7 +134,7 @@ npx @bryanlollers/agent-kit@latest --init --tools claude path/to/new-dir   # new
 npx @bryanlollers/agent-kit@latest --version
 ```
 
-- **Always give a version.** Without one, npx may reuse an older copy from its cache. Use `@latest`, or an exact version (`@1.3.0`) when you want a teammate or a script to install exactly what you did.
+- **Always give a version.** Without one, npx may reuse an older copy from its cache. Use `@latest`, or an exact version (`@1.3.1`) when you want a teammate or a script to install exactly what you did.
 - **It installs into the current folder** unless you name another repository root as the last argument (for example `... --tools claude ../other-repo`). The folder must be the root of a git repository, or use `--init`.
 - **The installed version is recorded** in `.agents/kit-manifest`; that's the version to use for later re-runs of the same kit.
 
@@ -153,7 +153,7 @@ Setup copies the documents, skills and harness to their paths without the `.temp
 - **It never overwrites your changes.** When a file already exists and differs, the kit version is written next to it as `<name>.kit.md` for you or an agent to merge. Identical files are skipped and a `.kit.md` you're merging is left alone. Re-running it is safe. Files are replaced only with `--update`, and only while they are still exactly as the kit installed them.
 - **Project records are yours.** `BACKLOG.md`, `VIOLATIONS.md` and `PROJECT.md` are created once. After the project has written to them, setup always keeps them and writes no `.kit.md` beside them, so a merge can never replace your backlog with the empty template. Check [CHANGELOG.md](CHANGELOG.md) for changes to their templates.
 - **It records what it installed** in `.agents/kit-manifest`: the kit version, the tools, and a hash of each file. Commit it; `--update` and `--check` rely on it.
-- **Skills have one source.** Edit skills only in `.agents/skills/`. The copies in `.claude/skills/`, `.cursor/skills/` and `.github/skills/` mirror it, and every setup run refreshes them: after editing a skill, re-run setup with the installed version from `.agents/kit-manifest` (for example `npx @bryanlollers/agent-kit@1.3.0`). A copy edited in its tool folder is never replaced; setup and `--check` report it so you can move the edit into `.agents/skills/`. (Symlinks would avoid copies, but git on Windows often checks them out as plain text files.)
+- **Skills have one source.** Edit skills only in `.agents/skills/`. The copies in `.claude/skills/`, `.cursor/skills/` and `.github/skills/` mirror it, and every setup run refreshes them: after editing a skill, re-run setup with the installed version from `.agents/kit-manifest` (for example `npx @bryanlollers/agent-kit@1.3.1`). A copy edited in its tool folder is never replaced; setup and `--check` report it so you can move the edit into `.agents/skills/`. (Symlinks would avoid copies, but git on Windows often checks them out as plain text files.)
 - **It never commits.** Review the result with `git status` and `git diff`, then commit it yourself.
 - **What it can't do:** merge into existing files, edit an existing `CLAUDE.md` or `.gemini/settings.json` (it lists these as manual steps), apply tool permission settings, or configure branch protection.
 

@@ -2,6 +2,10 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.3.1
+
+- **Fix:** The release-manager skill's description is quoted, so its front matter parses as YAML. Run `--update` to replace an installed copy you haven't edited.
+
 ## 1.3.0
 
 - **Setup:** The target repository is optional and defaults to the current folder, so `npx @bryanlollers/agent-kit@latest --tools claude` installs into the repository you are in. Naming another repository root still works.
