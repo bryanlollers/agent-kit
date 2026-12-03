@@ -1,3 +1,2 @@
-# Keep LF everywhere: setup.sh, harness.sh and the hooks break under sh with CRLF,
-# and a package published from a CRLF checkout would ship broken scripts.
+# Keep kit templates and executable entry points consistent across platforms.
 * text=auto eol=lf

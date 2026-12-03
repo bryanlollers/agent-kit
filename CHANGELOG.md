@@ -1,6 +1,13 @@
 # Changelog
 
-What changed in each kit version, so an installed project knows what `setup.sh --update` brings. The installed version is in the project's `.agents/kit-manifest`.
+What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
+
+## 1.2.1
+
+- **Setup:** One Node.js installer replaces the shell and PowerShell installers. The npm CLI keeps its options and can upgrade older install manifests. Run `node bin/agent-kit.js` from a source checkout. Setup and `--version` read the version from `package.json`.
+- **Repository:** Removed the duplicate `VERSION` file, version check script, test suite, and test workflow.
+- **Distribution:** Removed the bundled Git and Claude Code guards, the `--hook` setup option, and the agent-behavior eval suite. Setup leaves previously installed hooks and their configuration in place and retires the old hook files from the install manifest.
+- **Harness:** Agents now maintain the existing active-task JSON and Markdown checkpoints directly. New installs contain the recovery guide and checkpoint template. Setup drops both legacy scripts from the install manifest and leaves installed copies in place; `--update` lists any retired script or hook file still present as a manual step. You can remove those copies and the old Claude Code SessionStart command that calls `harness.sh recover`. Keep the existing state and checkpoints.
 
 ## 1.2.0
 

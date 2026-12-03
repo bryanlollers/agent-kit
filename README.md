@@ -22,7 +22,7 @@ Use full mode for work that benefits from specialist review, written handoffs, a
 The kit is installed with npx (Node.js 18 or later, and git). Nothing is added to your project's dependencies, so it works the same in any project, JavaScript or not. In the root of your git repository:
 
 ```sh
-npx @bryanlollers/agent-kit@latest --tools claude --hook .
+npx @bryanlollers/agent-kit@latest --tools claude .
 ```
 
 Add `--dry-run` to preview, `--lite` for [lite mode](#lite-mode), or change `--tools` to the [tool integration](#tool-compatibility) you use ([Installing](#installing)).
@@ -53,20 +53,18 @@ Add `--dry-run` to preview, `--lite` for [lite mode](#lite-mode), or change `--t
 | **Covers** | How agents work (approval gates, scope, reporting), engineering standards per domain, task and violation tracking, session continuity, and hard backstops for git |
 | **Project types** | Web applications in full (domain rules, backend, frontend), with add-ons for libraries and SDKs, command-line tools, data pipelines and mobile apps. Other project types (embedded, games, desktop, infrastructure-as-code, machine learning) get only the shared principles and the process rules |
 | **Not built for** | Prototypes, throwaway scripts and quick experiments, where the process costs more than it protects; several agents working in parallel |
-| **Requires** | git (a project without it isn't supported, and the harness needs at least one commit); Node.js 18 or later with npm, to run the installer through `npx`; a shell for setup and the harness: POSIX `sh` (Linux, macOS, Git Bash) or PowerShell 5.1 or 7 (setup uses PowerShell on Windows); an agent tool that loads `AGENTS.md` and, for full use, skills ([Tool compatibility](#tool-compatibility)) |
+| **Requires** | Git (the harness also needs at least one commit), Node.js 18 or later, npm for `npx`, and an agent tool that loads `AGENTS.md` and, for full use, skills ([Tool compatibility](#tool-compatibility)) |
 
 ### Limitations
 
-- **The rules alone can't enforce anything.** They are written instructions. An agent that skips reading them, misreads them or ignores them is not stopped. The `enforcement/` examples add hard checks for the riskiest actions (commits, pushes, merges, tags, force pushes), but only for the commands and branches they cover, and only once you install them.
+- **The rules alone can't enforce anything.** They are written instructions. An agent that skips reading them, misreads them or ignores them is not stopped.
 - **It doesn't make agents correct.** Rules reduce mistakes but don't prevent them. An agent can still misjudge a change, report something inaccurately, or act on the wrong state; the violation record exists because this happens.
 - **It doesn't replace human review.** A reviewer verdict is a static check by an agent, not proof that the code works, and not acceptance.
-- **Evidence so far is limited.** The [evals](evals/README.md) passed 18 of 18 runs with one agent (Codex), on small single-file scenarios with no enforcement installed. That shows the core rules hold under easy conditions, not on real projects or with other agents.
 - **It only knows what it can detect about your project.** Agents fill PROJECT.md from manifests, configuration, CI, scripts and git history, but they can't detect business rules, approved decisions, unclear module ownership or release policy. Detected entries can be wrong until you confirm them, and agents ask about unknowns only when a task depends on them.
 - **It is slower than working without it.** Approval stops, reviewer verdicts, status reporting and per-task test runs add steps. Full mode scales the process to each task ([task tiers](GLOSSARY.md)), and approving a range of backlog tasks at once keeps stops to a minimum ([Day-to-day usage](#day-to-day-usage)). [Lite mode](#lite-mode) removes most of the remaining overhead, but the approval gates remain.
 - **Per-task checks aren't the whole suite.** The agent runs only the checks that cover each change, so an effect on distant code can still go unnoticed until you take the full-suite run offered at the end of the backlog.
 - **The harness only helps if it is kept up to date.** Agents must write checkpoints at the listed points (task start, domain switch, authorization stop, session end, completion); a session that ends abruptly before a checkpoint loses whatever happened since the last one. Records are local to one working copy and are not shared between machines.
 - **Skills depend on tool support.** Tools discover skills in different places, and some don't support them at all ([Tool compatibility](#tool-compatibility)).
-- **The scripts are tested mainly on Windows so far.** `sh tests/run.sh` covers setup, the harness and the hooks; locally it has run on Git Bash and Windows PowerShell 5.1. `.github/workflows/test.yml` also runs it on Linux, macOS and Windows on every push.
 
 ## How it fits together
 
@@ -121,18 +119,18 @@ The agent records its own confirmed violations in VIOLATIONS.md with what happen
 
 ### What human in the loop can't guarantee
 
-The gates are instructions, not locks. If an agent skips one, nothing in the rules stops it. Install the [enforcement](enforcement/README.md) backstops: tool permissions that ask before commits, pushes, merges and tags; a pre-push hook that blocks direct pushes to protected branches and release tags on the wrong commit; and branch protection on your hosting platform.
+Approval gates rely on the agent following the instructions. Tool permissions and repository protections are managed separately.
 
 ## Getting started
 
 ### Installing
 
-The kit is distributed as an npm package and run with `npx`, without installing it: npx downloads the package to npm's cache and runs its setup (`setup.ps1` on Windows, `setup.sh` elsewhere). Nothing is added to `package.json` or `node_modules`, and the project doesn't need a `package.json` at all. The package has no install scripts, so npm's script blocking (npm v12 and later) doesn't affect it.
+Run Agent Kit with `npx` on Windows, macOS, or Linux. npm downloads the package to its cache and runs the Node.js installer. The target project can be any Git repository. It needs no `package.json` or npm dependencies.
 
 ```sh
-npx @bryanlollers/agent-kit@latest --dry-run --tools claude --hook .   # preview
-npx @bryanlollers/agent-kit@latest --tools claude --hook .             # install
-npx @bryanlollers/agent-kit@latest --init --tools claude --hook path/to/new-dir   # new project: create the folder and repository too
+npx @bryanlollers/agent-kit@latest --dry-run --tools claude .   # preview
+npx @bryanlollers/agent-kit@latest --tools claude .             # install
+npx @bryanlollers/agent-kit@latest --init --tools claude path/to/new-dir   # new project: create the folder and repository too
 npx @bryanlollers/agent-kit@latest --version
 ```
 
@@ -142,11 +140,10 @@ npx @bryanlollers/agent-kit@latest --version
 | Option | Does |
 |---|---|
 | `--tools LIST` | Comma-separated tool integrations to set up ([Tool compatibility](#tool-compatibility)) |
-| `--hook` | Installs the pre-push hook into `.githooks/` and sets `core.hooksPath` |
 | `--lite` | Sets the kit mode to lite ([Lite mode](#lite-mode)) and skips the harness |
 | `--init` | If the target folder doesn't exist or isn't a git repository, creates it and runs `git init`. No commit is made. Without `--init`, setup refuses a folder that isn't a repository |
 | `--branch NAME` | Initial branch for `--init` (default `main`) |
-| `--update` | Upgrades an installed kit ([Upgrading](#upgrading)). Reuses the tools and hook recorded at install unless you pass them |
+| `--update` | Upgrades an installed kit ([Upgrading](#upgrading)). Reuses the tools recorded at install unless you pass them |
 | `--check` | Read-only: the installed and available version, kit files changed since install (not project records, which are meant to change; a missing one is still reported), and skill copies in tool folders that differ from `.agents/skills/` (exit 1 if any do) |
 | `--dry-run` | Shows every action without writing anything |
 
@@ -158,6 +155,8 @@ Setup copies the documents, skills and harness to their paths without the `.temp
 - **Skills have one source.** Edit skills only in `.agents/skills/`. The copies in `.claude/skills/`, `.cursor/skills/` and `.github/skills/` mirror it, and every setup run refreshes them: after editing a skill, re-run setup with the installed version from `.agents/kit-manifest` (for example `npx @bryanlollers/agent-kit@1.2.0 .`). A copy edited in its tool folder is never replaced; setup and `--check` report it so you can move the edit into `.agents/skills/`. (Symlinks would avoid copies, but git on Windows often checks them out as plain text files.)
 - **It never commits.** Review the result with `git status` and `git diff`, then commit it yourself.
 - **What it can't do:** merge into existing files, edit an existing `CLAUDE.md` or `.gemini/settings.json` (it lists these as manual steps), apply tool permission settings, or configure branch protection.
+
+From a checkout of Agent Kit, run `node bin/agent-kit.js [options] <target-repo>` for the same installer.
 
 ### Tool compatibility
 
@@ -184,7 +183,7 @@ npx @bryanlollers/agent-kit@latest --update .             # upgrade
 ```
 
 - Files still exactly as the kit installed them are replaced; files you changed are kept, with the new version beside them as `.kit.md` ([Installing](#installing)). Read [CHANGELOG.md](CHANGELOG.md) for what changed.
-- Lite mode is kept (read from AGENTS.md), and so are the tools and hook recorded at install.
+- Lite mode is kept (read from AGENTS.md), and so are the tools recorded at install.
 - Downgrades are refused.
 - Installed before manifests existed? `--update` still works, but it can't tell kit files from your edits, so every file that differs is kept and gets a `.kit.md`. From then on the manifest exists.
 
@@ -192,14 +191,13 @@ npx @bryanlollers/agent-kit@latest --update .             # upgrade
 
 The kit needs a git repository. If you're starting from an empty folder, or one that doesn't exist yet, `--init` creates both.
 
-1. Run `npx @bryanlollers/agent-kit@latest` with the tools you use and `--hook`, adding `--init` if the folder isn't a git repository yet ([Installing](#installing)).
-2. Review the result and make the commit yourself. In a new repository this is the first commit; the harness refuses to start until one exists, because it records progress against commits.
+1. Run `npx @bryanlollers/agent-kit@latest` with the tools you use, adding `--init` if the folder isn't a git repository yet ([Installing](#installing)).
+2. Review the result and make the commit yourself. In a new repository this is the first commit; the harness needs one because it records progress against commits.
 3. Start a session.
    - **Existing code:** ask the agent to profile the project ([Existing project](#existing-project)).
    - **Empty project:** there's nothing to detect yet. When a task first needs to know the stack or a convention, the agent asks, with a recommendation, and records your answer as `Confirmed`. You can also state your choices up front ("Python 3.13, FastAPI, PostgreSQL, pytest") and the agent records them.
 
    Either way, an incomplete PROJECT.md never blocks work. Review it when convenient: mark correct entries `Confirmed`, fix wrong ones, and add approved decisions.
-4. Install the remaining hard backstops from [enforcement/](enforcement/README.md): tool permission settings and branch protection on your hosting platform (`--hook` covers the pre-push hook).
 
 ### Existing project
 
@@ -297,12 +295,10 @@ The kit's files and where setup puts them in your project. This repository ships
 | `skills/<name>/SKILL.template.md` | `.agents/skills/<name>/SKILL.md` | One skill per domain (domain rules, backend, frontend, docs), a small-task specialist, a reviewer, and a release manager |
 | `skills/<name>/rules/BEST_PRACTICES.template.md` | `.agents/skills/<name>/rules/BEST_PRACTICES.md` | Each skill's engineering standards. Backend and frontend include add-ons for libraries, command-line tools, data pipelines and mobile apps; the reviewer reviews against the owning skill's rules |
 | `templates/PRINCIPLES.template.md` | `.agents/rules/PRINCIPLES.md` | Principles shared by the code skills (domain rules, backend, frontend): conventions and general refactoring and testing rules |
-| `harness/` | `.agents/harness/` | Session continuity: active-task state, checkpoints, recovery, optional script |
-| `enforcement/` | Tool settings, `.githooks/`, your hosting platform | Hard backstops: tool permission settings, a git pre-push hook, branch protection guidance |
-| `bin/agent-kit.js`, `setup.sh`, `setup.ps1` | Run, not copied | The `agent-kit` command runs setup, which installs everything above into the repository without overwriting your files, upgrades it later, and checks it ([Installing](#installing)) |
-| `tests/`, `evals/` | Not copied | `tests/run.sh` tests the kit's scripts; `evals/` checks whether an agent actually follows the rules ([evals/README.md](evals/README.md)) |
+| `harness/` | `.agents/harness/` | Session continuity: active-task state, checkpoints and recovery |
+| `bin/agent-kit.js`, `lib/run-setup.js` | Run, not copied | The `agent-kit` command runs setup, which installs everything above into the repository without overwriting your files, upgrades it later, and checks it ([Installing](#installing)) |
 | `GLOSSARY.md` | Not copied | Definitions of the terms used in these documents; repository documentation only, not in the npm package |
-| `VERSION`, `CHANGELOG.md` | Not copied | The kit's version and what changed in each; the installed version is recorded in `.agents/kit-manifest` |
+| `package.json`, `CHANGELOG.md` | Not copied | The package version and release history. Setup records the installed version in `.agents/kit-manifest`. |
 
 ### Development practices
 

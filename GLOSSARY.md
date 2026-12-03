@@ -28,4 +28,3 @@ Terms used in the Agent Kit documents. Part of this repository's documentation o
 | **`.kit.md` file** | The kit's version of a file you already have, written next to it (for example `AGENTS.kit.md`) for you to merge, then delete |
 | **Skill copies** | Copies of `.agents/skills/` in tool folders such as `.claude/skills/`, for tools that look there. Setup refreshes them; edit only `.agents/skills/` |
 | **Add-on** | Extra standards in a skill's rules for a project type beyond web apps: A1 libraries, A2 command-line tools, A3 data pipelines, A4 mobile apps |
-| **Enforcement, backstop** | Checks that work even if an agent ignores the rules: tool permission settings, the git pre-push hook, branch protection ([enforcement/](enforcement/README.md)) |

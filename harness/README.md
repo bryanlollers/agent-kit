@@ -10,8 +10,8 @@ Records are evidence, not current truth, and **never grant authorization** (AGEN
 
 ## Files
 
-- `README.md`, `templates/checkpoint.md`, `scripts/harness.ps1`: governing.
-- `state/active-task.json` and `checkpoints/<TASK-ID>.md` (one per task, updated in place): working records (AGENTS.md section 8). Git-ignored and local to this working copy; agents create and update them without separate authorization. Create the folders if missing.
+- `README.md`, `templates/checkpoint.md`: governing.
+- `state/active-task.json` and `checkpoints/<TASK-ID>.md` (one per task, updated in place): working records (AGENTS.md section 8). Git-ignored and local to this working copy; agents create and update them without separate authorization. Create the folders if missing. Write the checkpoint from the template first, then update the active-task record to point to it.
 
 ## Active-task state
 
@@ -42,15 +42,15 @@ Don't reload recorded investigations, unrelated files, inactive skills or past c
 
 Update the checkpoint and state at these points only:
 
-- when the task starts (`init`);
+- when the task starts;
 - before switching domains (with the handoff section);
 - before stopping at an authorization boundary;
 - before ending or handing over a session, and when the tool shows context running low;
-- when the task completes (`close`).
+- when the task completes.
 
 Context exhaustion can't be relied on, so the other points are mandatory. Between them, an interruption loses at most the work since the last point; recovery re-establishes it from git (Recovery, step 5). For a long task in one domain, also checkpoint when the next step changes substantially, so a resume doesn't start from a stale step. Keep updates short: replace stale content instead of appending.
 
-A task may skip the harness when all of these hold: it fits in one session, stays in one domain, needs no authorization stop partway through, and changes only a few files. If any of these stops being true (the session may end, the task widens, or it reaches an authorization boundary), start the harness with `init` and write a checkpoint before continuing.
+A task may skip the harness when all of these hold: it fits in one session, stays in one domain, needs no authorization stop partway through, and changes only a few files. If any of these stops being true (the session may end, the task widens, or it reaches an authorization boundary), create the checkpoint and active-task record before continuing.
 
 ## Recovery
 
@@ -61,27 +61,6 @@ A task may skip the harness when all of these hold: it fits in one session, stay
 5. Reconcile: work present in git is done; don't repeat it. Changes git shows that the checkpoint doesn't list may be the user's: preserve them and ask. Recorded work git doesn't show was lost or reverted: re-establish it from source before acting.
 6. Load the domain skill named in the state.
 7. Confirm the next step is within the recorded authorization, then continue. Update the checkpoint at the next trigger.
-
-## Scripts
-
-The scripts are optional; every step can be done by hand. Two equivalent versions read and write the same files, so either can be used on any task:
-
-| Script | Runs on | Run from the repository root |
-|---|---|---|
-| `scripts/harness.sh` | Linux, macOS, and Windows via Git Bash (POSIX shell, no other dependencies) | `sh .agents/harness/scripts/harness.sh recover` |
-| `scripts/harness.ps1` | Windows PowerShell 5.1+, PowerShell 7 (`pwsh`) | `powershell -NoProfile -File .agents/harness/scripts/harness.ps1 recover` |
-
-They write only `state/` and `checkpoints/`, and never commit, push, deploy, or run tests or builds.
-
-| Command | Shell options | PowerShell options | Does |
-|---|---|---|---|
-| `init` | `--task-id --domain --stage --next-step [--title] [--verification] [--replace]` | `-TaskId -Domain -Stage -NextStep [-Title] [-Verification] [-Replace]` | Writes the state; creates the checkpoint from the template if missing; refuses while another task is active unless replace is given |
-| `update` | `[--domain] [--stage] [--verification] [--next-step]` | `[-Domain] [-Stage] [-Verification] [-NextStep]` | Updates the state and checkpoint header with the current revision; the checkpoint body is edited by hand |
-| `close` | | | Clears the active task; keeps its checkpoint |
-| `recover` | | | Read-only; prints Recovery steps 2-5 |
-| `validate` | | | Read-only; checks the state, checkpoint, backlog entry, branch and revision; exits 1 on problems |
-
-The scripts report; reconciliation (step 5) and authorization (step 7) stay with the agent.
 
 ## Record rules
 

@@ -1,6 +1,6 @@
 {
   "name": "@bryanlollers/agent-kit",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Rules, workflow, domain skills and a session harness for AI coding agents, installed into a git repository.",
   "keywords": [
     "agents",
@@ -27,22 +27,14 @@
     "bin/",
     "lib/",
     "LICENSE",
-    "setup.sh",
-    "setup.ps1",
-    "VERSION",
     "CHANGELOG.md",
     "README.md",
     "templates/",
     "skills/",
-    "harness/",
-    "enforcement/"
+    "harness/"
   ],
   "engines": {
     "node": ">=18"
-  },
-  "scripts": {
-    "test": "sh tests/run.sh",
-    "prepack": "node scripts/check-version.js"
   },
   "publishConfig": {
     "access": "public"

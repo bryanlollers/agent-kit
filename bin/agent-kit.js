@@ -4,20 +4,17 @@
 // The package has no install scripts: nothing runs until this command is run.
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const { kitDir, runSetup } = require('../lib/run-setup');
+const { runSetup, version } = require('../lib/run-setup');
 
 const args = process.argv.slice(2);
 
-if (args.length === 1 && (args[0] === '--version' || args[0] === '-v')) {
-  process.stdout.write(fs.readFileSync(path.join(kitDir, 'VERSION'), 'utf8').trim() + '\n');
-  process.exit(0);
+try {
+  if (args.length === 1 && (args[0] === '--version' || args[0] === '-v')) {
+    console.log(version);
+  } else {
+    process.exitCode = runSetup(args);
+  }
+} catch (error) {
+  console.error(`agent-kit: ${error.message}`);
+  process.exitCode = 2;
 }
-
-const result = runSetup(args);
-if (result.error) {
-  process.stderr.write(`agent-kit: could not run ${result.command}: ${result.error.message}\n`);
-  process.exit(2);
-}
-process.exit(result.status === null ? 1 : result.status);

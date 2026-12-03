@@ -30,7 +30,7 @@
 
 ## Modified files
 
-<Files changed by this task and not yet committed, one per line as "- `repo/relative/path` - change". The recover script reads this format.>
+<Files changed by this task and not yet committed, one per line as "- `repo/relative/path` - change".>
 
 ## Findings and risks
 
