@@ -12,6 +12,14 @@
     "skills"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bryanlollers/agent-kit.git"
+  },
+  "homepage": "https://github.com/bryanlollers/agent-kit#readme",
+  "bugs": {
+    "url": "https://github.com/bryanlollers/agent-kit/issues"
+  },
   "bin": {
     "agent-kit": "bin/agent-kit.js"
   },

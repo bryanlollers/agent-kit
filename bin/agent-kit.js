@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// The agent-kit command, installed with the package (npm install --save-dev @bryanlollers/agent-kit,
-// then npx agent-kit ...). Runs the kit's setup with the given arguments (lib/run-setup.js).
+// The agent-kit command, run with npx without installing the package:
+// npx @bryanlollers/agent-kit@latest <options> <repo>. Runs the kit's setup with the given arguments (lib/run-setup.js).
 // The package has no install scripts: nothing runs until this command is run.
 'use strict';
 

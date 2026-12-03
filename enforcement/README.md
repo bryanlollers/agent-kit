@@ -22,7 +22,7 @@ Prefix rules match how a command starts, so a command written differently (extra
 
 ## Tool hooks (Claude Code)
 
-The same settings file registers two hooks. Merge its `hooks` block along with `permissions`; `npx agent-kit --tools claude` copies the guard script to `.claude/hooks/`.
+The same settings file registers two hooks. Merge its `hooks` block along with `permissions`; `npx @bryanlollers/agent-kit@latest --tools claude` copies the guard script to `.claude/hooks/`.
 
 - **PreToolUse: `claude-git-guard.sh`.** Reads every Bash command in full, finds each `git` and `gh` call (after `;`, `&&`, `|`, inside `sh -c "..."`), skips git's global options such as `-C` and `-c`, and then decides. Force pushes in any form, `--no-verify`, `commit -n` and forced `git clean` are blocked. Commits, pushes, merges, tags, rebases, resets, restores, stashes, branch deletes, discarding checkouts and switches, `gh pr merge` and `gh release` ask you first. It errs toward stopping: text in a command that looks like git can trigger a prompt. It can't see git aliases or scripts that call git internally. POSIX `sh`, `sed` and `awk`; no `jq`.
 - **SessionStart: harness recovery.** On startup, resume, `/clear` and after context compaction, runs `harness.sh recover` and puts its report into the agent's context. Resuming an interrupted task then starts from the recorded state without anyone asking. It prints nothing extra when no task is active, and does nothing in lite mode (no harness installed). It only reports; reconciliation and authorization stay with the agent (harness README, Recovery).
