@@ -1,12 +1,16 @@
 # Domain Rules Best Practices
 
-Engineering standards for the project's authoritative business rules: formulas, calculations, thresholds, catalogs, reference data and rule versions. Read with [SKILL.md](../SKILL.md). Rules and authorization: AGENTS.md. Process: WORKFLOW.md. Persistence of snapshots and versions follows the backend-specialist rules; checks are run as the reviewer rules section 4 describe.
+Engineering standards for the project's authoritative business rules: formulas, calculations, thresholds, catalogs, reference data and rule versions.
 
-All sections apply.
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Any domain rules task | [1. Shared principles](#1-shared-principles), [2. Rule-code conventions](#2-rule-code-conventions), [3. Rules and definitions](#3-rules-and-definitions), [4. Determinism](#4-determinism), [5. Snapshots and rule versions](#5-snapshots-and-rule-versions), [6. Refactoring](#6-refactoring), [7. Testing](#7-testing) |
 
 ## 1. Shared principles
 
-[.agents/rules/PRINCIPLES.md](../../../rules/PRINCIPLES.md) applies in full: principles, dependencies and conventions, and the general refactoring and testing rules. The sections below add what is specific to business rules.
+The shared principles for code apply in full: principles, dependencies and conventions, refactoring and testing. The sections below add what is specific to business rules.
 
 ## 2. Rule-code conventions
 
@@ -30,8 +34,8 @@ Where results must be reproducible, computation is deterministic: explicit input
 
 ## 6. Refactoring
 
-Observable behavior here (shared principles section 3) is exact: inputs, evaluation order, random draw order and count, rounding, caps, outputs, identifiers and boundary behavior. Compare outputs for fixed inputs before and after.
+Observable behavior here is exact: inputs, evaluation order, random draw order and count, rounding, caps, outputs, identifiers and boundary behavior. Compare outputs for fixed inputs before and after.
 
 ## 7. Testing
 
-In addition to shared principles section 4: unit tests for every rule and calculation, using golden fixtures where outputs are complex. Golden fixtures are the record of approved behavior: never rewrite them to make a change pass. Rule code has no external boundaries, so nothing inside it is mocked. Cover each rule version still executable.
+In addition to the shared testing principles: unit tests for every rule and calculation, using golden fixtures where outputs are complex. Golden fixtures are the record of approved behavior: never rewrite them to make a change pass. Rule code has no external boundaries, so nothing inside it is mocked. Cover each rule version still executable.

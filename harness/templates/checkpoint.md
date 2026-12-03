@@ -1,10 +1,10 @@
-# Checkpoint: <TASK-ID> - <short title>
+# Checkpoint: <backlog ID or task slug> - <short title>
 
 > This record grants no authorization. Verify it against the repository before acting (`.agents/harness/README.md`, Recovery).
 
 - **Updated:** <ISO-8601 UTC>
 - **Branch / revision:** <branch> @ <short SHA>
-- **Domain / stage:** <skill> / <WORKFLOW.md section 2 stage>
+- **Domain / stage:** <skill> / <WORKFLOW.md section 1 stage>
 
 ## Objective and approved scope
 
@@ -16,7 +16,7 @@
 
 ## Decisions
 
-| Decision | Evidence (WORKFLOW.md section 3) | Source |
+| Decision | Evidence (reviewer rules section 6) | Source |
 |---|---|---|
 | <decision> | <Confirmed / Observed / Inferred> | <path:lines, commit, or user instruction> |
 
@@ -38,11 +38,11 @@
 
 ## Verification
 
-<Status (WORKFLOW.md section 7), what ran and its result, and any restriction (e.g. full suite awaiting authorization).>
+<Status (reviewer rules section 10), what ran and its result, and any restriction (e.g. checks against real services awaiting authorization).>
 
 ## Handoff
 
-<Only when switching domains. Use the WORKFLOW.md section 8 note for the outgoing domain: rules handoff note or API contract note. Add affected consumers, unresolved findings and required follow-up. Otherwise "None".>
+<Record the outgoing handoff and receiving skill, what was passed, the prerequisite they must satisfy, and where work resumes. Include affected consumers, verification status and unresolved findings where relevant. Write "None" if there is no handoff.>
 
 ## Remaining work
 

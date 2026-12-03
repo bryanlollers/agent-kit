@@ -1,12 +1,20 @@
 # Frontend Best Practices
 
-Engineering standards for client code: screens, components, client state, styling and client build configuration. Read with [SKILL.md](../SKILL.md). Rules and authorization: AGENTS.md. Process: WORKFLOW.md. Server contracts follow the backend-specialist rules; checks are run as the reviewer rules section 4 describe.
+Engineering standards for client code: screens, components, client state, styling and client build configuration.
 
-Sections 1-2 and 7-8 always apply. Sections 3-6 apply where the project has that part of the client. The add-on A4 applies to mobile apps. A UI component library published for other projects also follows the backend-specialist rules A1 (public API, versioning, deprecation).
+A UI component library published for other projects treats its public API as a contract: define it explicitly, version it semantically and deprecate before removing.
+
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Any frontend task | [1. Shared principles](#1-shared-principles), [2. Client conventions](#2-client-conventions), [7. Refactoring](#7-refactoring), [8. Testing](#8-testing) |
+| The affected client areas | [3. Client structure](#3-client-structure), [4. State and effects](#4-state-and-effects), [5. Routing, build and UI](#5-routing-build-and-ui), [6. API contracts and security](#6-api-contracts-and-security) |
+| Mobile apps | [A4. Mobile apps](#a4-mobile-apps) |
 
 ## 1. Shared principles
 
-[.agents/rules/PRINCIPLES.md](../../../rules/PRINCIPLES.md) applies in full: principles, dependencies and conventions, and the general refactoring and testing rules. The sections below add what is specific to client code.
+The shared principles for code apply in full: principles, dependencies and conventions, refactoring and testing. The sections below add what is specific to client code.
 
 ## 2. Client conventions
 
@@ -36,6 +44,7 @@ Entry (bootstrap only); `app` (routing, shell, route guards, lazy chunks); `feat
 - Reuse existing design tokens and component styles. Statically discoverable utility classes, explicit variant maps, minimal `!important`.
 - Accessibility: semantic elements, buttons for actions and links for navigation, labels and fieldsets, keyboard and focus support, dialog focus management, state never shown by color alone.
 - No overlapping or clipped text, horizontal overflow, or unrequested redesigns.
+- Add no UI elements or functions (buttons, controls, panels, messages, interactions) that the task or an approved backlog item doesn't name. A fix that seems to need new UI is a scope expansion.
 
 ## 6. API contracts and security
 
@@ -46,19 +55,19 @@ Entry (bootstrap only); `app` (routing, shell, route guards, lazy chunks); `feat
 
 ## 7. Refactoring
 
-Observable behavior here (shared principles section 3): rendered output, interactions, requests, state transitions, accessibility and layout. Moving state or effects can change timing, identity or request order; check them.
+Observable behavior here: rendered output, interactions, requests, state transitions, accessibility and layout. Moving state or effects can change timing, identity or request order; check them.
 
 ## 8. Testing
 
-In addition to shared principles section 4: test the way a user meets the UI (rendered output, interactions, the requests made), with the network as the mocked boundary. Cover loading, empty, error, success and locked states, duplicate submits, stale responses, and countdowns the UI shows.
+In addition to the shared testing principles: test the way a user meets the UI (rendered output, interactions, the requests made), with the network as the mocked boundary. Cover loading, empty, error, success and locked states, duplicate submits, stale responses, and countdowns the UI shows.
 
 ---
 
-# Add-ons by project type
+## Add-ons by project type
 
-## A4. Mobile apps
+### A4. Mobile apps
 
-Apps installed on phones and tablets, released through app stores. The server side is in the backend-specialist rules A4.
+Apps installed on phones and tablets, released through app stores.
 
 - **Old versions stay in use:** users don't all update. Handle the server's minimum-supported-version signal and prompt for updates.
 - **Offline and poor networks:** assume requests fail, stall or arrive out of order. Cache what users need, queue writes for retry with idempotency keys, show clear offline and retry states, and never lose user input.
@@ -67,5 +76,5 @@ Apps installed on phones and tablets, released through app stores. The server si
 - **Secure storage:** store tokens and secrets in the platform's secure storage (Keychain, Keystore), never in plain preferences or files; never embed server secrets in the app, since the binary can be inspected.
 - **Performance and battery:** keep work off the main thread, avoid unnecessary background activity and polling, and size images for the device.
 - **Platform conventions and accessibility:** follow each platform's navigation, gesture and design guidelines; support dynamic text sizes, screen readers and sufficient contrast (section 5).
-- **Store releases are slow and permanent:** a shipped version can't be recalled. Use feature flags and staged rollouts for risky changes; a release follows the release-manager skill, and store submission needs explicit authorization (AGENTS.md section 3).
+- **Store releases are slow and permanent:** a shipped version can't be recalled. Use feature flags and staged rollouts for risky changes; a release follows the release-manager skill, and store submission needs explicit authorization.
 - **Tests:** unit tests for logic, UI tests on the oldest and newest supported operating system versions and on small and large screens, and tests for offline, slow network and process-death recovery.

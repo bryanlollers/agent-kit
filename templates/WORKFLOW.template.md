@@ -1,98 +1,45 @@
 # Workflow
 
-Task lifecycle and shared classifications. Rules: [AGENTS.md](./AGENTS.md). Standards: each skill's `rules/BEST_PRACTICES.md` (section 8). These scales are the only ones used in reports, reviews, backlogs and [VIOLATIONS.md](./VIOLATIONS.md).
+Task lifecycle and shared classifications. Rules: [AGENTS.md](../../AGENTS.md). Evidence, severity, finding format and status terms: the reviewer rules, sections 6-10.
 
-## 1. Lifecycle
+## 1. Task Lifecycle
 
-| Task | Stages |
+Every task moves through five stages, each with one responsibility: DEFINE -> PLAN -> BUILD -> VERIFY -> REVIEW. These stages apply to the task as a whole, including work that passes between specialists. Each specialist follows the procedure in its SKILL.md for its assigned work. Each stage's output is sized by tier (section 3).
+
+| Stages | Task |
 |---|---|
-| Analysis / audit | Understand -> Analyze -> Report (no implementation) |
-| Bug fix | Understand -> Analyze -> Design -> Implement -> Review -> Verify -> Report |
-| Feature, refactor (behavior unchanged), remediation (phased, in a backlog), revamp (AGENTS.md section 7) | Full lifecycle |
-| Documentation | Understand -> Analyze -> Write -> Review -> Report |
+| **DEFINE** | Write the spec before any change: the outcome, acceptance criteria that tests can check, scope and non-goals, constraints, and the owners and consumers it touches, traced from the actual source (callers, data flow, error paths, concurrency). Before removing anything, establish what it does, what depends on it, and whether it is approved, defective or obsolete. Resolve ambiguity from the repository, or take the most conservative reading and record it in the spec. The spec goes in the backlog entry.
+| **PLAN** | Choose the simplest correct approach: framework-native -> existing mechanism -> targeted change -> extended abstraction -> new abstraction (only for a concrete need with clear ownership). Fix the root cause; name affected contracts, breaking changes, and which data is persistent, server-owned, local, derived or historical. Break work into small steps, source before consumers, and split large tasks (section 2). For behavior changes, choose and record tests that prove the acceptance criteria and existing checks for affected areas and consumers. Match coverage to the tier (section 3) and the testing principles. Select task checks even when the full suite will run later. Note risks and authorizations; wait only for a required approval.
+| **BUILD** | One step at a time: write the test that proves it and see it fail, make the smallest change that passes, then the next step. Keep every step passing. Update consumers with their source; remove superseded code in scope; preserve unrelated behavior, UI, contracts and user changes. For async flows consider duplicates, ordering, stale responses, retries and invalidation. New findings: own defect -> fix; wrong assumption -> back to DEFINE or PLAN; unrelated -> record; needed out-of-scope change -> ask.
+| **VERIFY** | Run the task tests and covering checks. Reproduce failures, isolate the root cause, fix and rerun. Code defects and wrong test expectations stay with the owning skill. Send shared test setup, CI and environment failures to **devops-specialist**. When a step can't pass, undo that step and return to PLAN. Apply the stop conditions in AGENTS.md section 2. Record other unresolved failures as `Blocked` in BACKLOG.md and continue independent authorized work.
+| **REVIEW** | Review the full diff against the spec's acceptance criteria, ownership, contracts, types, state sync, security, data integrity, removed code and the owning skill's rules; send defects back to BUILD and VERIFY. Then the last skill on the work, `reviewer` or `small-task-specialist`, writes the report with the terms below.
 
-Small tasks may combine stages but not skip their duties; what counts as small is defined by the `small-task-specialist` skill (section 8, Task tiers). Go back a stage when evidence invalidates a decision. Proceed through routine stages; stop only at authorization boundaries or unresolved material risk. Task type never implies authorization.
+An analysis or audit runs DEFINE then REVIEW, recording findings in the backlog instead of implementing. For documentation, keep planning brief and combine it with DEFINE where practical. After writing, verify the applicable links, paths, examples, commands and factual claims before setting the task to `Test-verified`. Review the result from the reader's perspective. Go back a stage when evidence invalidates a decision. Proceed through every stage, and from one authorized task to the next, without waiting; stop only for the listed stop conditions. Task type never implies authorization.
 
-## 2. Stages
+## 2. Backlog intake
 
-- **Understand:** outcome, task type, scope, constraints, completion criteria; read the applicable docs and skill; resolve material ambiguity.
-- **Analyze:** read the actual source; find the owner of the affected rule or data; trace callers, consumers, data flow, error paths and concurrency across layers. Before removing anything, establish what it does, what depends on it, and whether it is approved, defective or obsolete.
-- **Design:** the simplest correct option, preferring framework-native -> existing mechanism -> targeted change -> extended abstraction -> new abstraction (only for a concrete need with clear ownership). Fix the root cause; name affected contracts and intentional breaking changes; state which data is persistent, server-owned, local, derived or a historical record, and how it refreshes.
-- **Plan:** files, order (source before consumers), risks, authorizations, verification. Share the approach before substantial changes; large remediations use a phased backlog with stable IDs.
-- **Implement:** dependency order; update consumers with their source; remove superseded code in scope; preserve unrelated behavior, UI, contracts and user changes. For async flows consider duplicates, ordering, stale responses, retries and invalidation. New findings: own defect -> fix; wrong assumption or design -> back to Analyze/Design; unrelated -> record; needed change out of scope -> ask; blocker -> stop and report.
-- **Review:** the full diff against requirements, ownership, contracts, types, state sync, security, data integrity and removed code. Fix introduced defects before claiming completion.
-- **Verify:** after each task (AGENTS.md section 9): run the tests and checks covering the change against the current source, fix failures the change caused, and rerun. Show that a new regression test fails without the fix where practical. When the authorized backlog is complete, offer a full-suite run (AGENTS.md section 9) and run it only if the user accepts.
-- **Report:** AGENTS.md section 11 and the terms below.
+Add work to BACKLOG.md yourself; never wait to be told.
 
-## 3. Evidence
+- A task the user gives that concerns this project (code, tests, documentation, configuration or releases) goes in before work starts as `TASK-NNN`. The request authorizes it.
+- Every finding from a review or audit the user asks for goes in as `REVIEW-NNN`, `Pending`. Recording a finding doesn't authorize fixing it.
+- Questions, explanations and unrelated requests are not added.
 
-Confirmed (sufficient evidence); Observed (seen in source; impact uncertain); Inferred (reasoned, not confirmed); Potential risk (plausible failure path needing investigation); Unverified (insufficient evidence).
+**Split large tasks.** A task that spans domains, can't be implemented and tested in one session, or has parts verifiable on their own is split before starting. Each part gets its own ID, one domain where possible, its own task tests, the backlog IDs of its prerequisites, and names the task it was split from. Parts of a user task are authorized by the request; parts of a `REVIEW` finding still need authorization. Splitting never widens scope. Work on prerequisites before dependent steps. A specialist can hand off dependent work and resume when the result is ready for verification. Record both the handoff and the return point in the backlog.
 
-Never present inference as confirmation, or source reading as runtime proof.
+## 3. Task tiers
 
-## 4. Severity
+Every task that changes files gets a tier, stated with its reason in its start line. Take the steps its tier lists and no more; approval gates and stage duties apply to every tier.
 
-Critical (credible severe breach, irreversible data loss, systemic integrity failure); High (material correctness, security, authorization, architectural or business-rule violation); Medium (bounded issue with demonstrated impact); Low (minor concrete violation); Observation (improvement or open concern; not a violation).
-
-Severity reflects impact and exposure, not size or style. State evidence separately.
-
-## 5. Finding format
-
-```text
-ID:                   <PREFIX>-NNN (e.g. TASK-NNN backlog, REVIEW-NNN review)
-Severity / Evidence:  section 4 / section 3
-Location:             path:lines - symbol
-Rule:                 document and section, or approved behavior
-Evidence:             what the source shows
-Impact:               concrete consequence
-Recommendation:       corrective outcome and owner (section 8)
-Status:               section 6
-```
-
-IDs are stable. Merge findings only on a shared root cause and fix, keeping merged IDs as references.
-
-## 6. Task and finding status
-
-`Pending`; `In progress`; `Blocked`; `Statically remediated`; `Test-verified`; `Deferred (user-approved)`; `Invalidated`
-
-User acceptance is recorded alongside the status (e.g. `Test-verified - <date>; Accepted by user <date>`).
-
-## 7. Reporting status
-
-- Verification: Passed; Failed; Blocked; Not executed; Deferred; N/A
-- Completion: Analysis complete; Implementation complete; Review complete; Functionally verified; Awaiting approval; Blocked; Accepted (by user only)
-
-Implemented, verified and accepted are three different states. A task is reported Implementation complete only after its covering checks pass, or with the reason they couldn't run; a full-suite run still awaiting authorization doesn't block it.
-
-## 8. Domain skills
-
-| Skill | Owns |
-|---|---|
-| `domain-rules-specialist` | Business rules, formulas, constants and reference data definitions |
-| `backend-specialist` | Server code: endpoints, validation, use cases, persistence, migrations, jobs, configuration |
-| `frontend-specialist` | Client code: screens, components, client state, styling, client build configuration |
-| `docs-specialist` | User and developer documentation, README, changelog |
-| `release-manager` | Version fields and the release branch; coordinates the release steps (outside the domain order) |
-| `small-task-specialist` | Nothing of its own: small, low-risk changes that meet every criterion in its SKILL.md, under the owning skill's rules; hands off when a criterion fails |
-| `reviewer` | Nothing (read-only): analysis, independent review, authorized full-suite runs (Verification Mode) |
-
-Use only the skills for layers the project has. The session agent works one domain at a time with the owning skill; no orchestrator. Specialists use Refactor Mode for refactors. Skills supplement this workflow and grant no permissions.
-
-Cross-domain tasks go in order, each finished first: **domain-rules -> backend -> frontend -> docs -> reviewer**.
-
-- domain-rules writes a **rules handoff note**: changed definitions, persisted snapshot fields, rule versions, values the API must expose, docs to update.
-- backend writes an **API contract note**: method and path, request and response fields with types, status and error codes, idempotency.
-
-Notes go in the task's harness checkpoint (`.agents/harness/README.md`); the next domain starts from the note, not guesses.
-
-### Task tiers
-
-Every task that changes files gets a tier, stated in its start line with the reason. The tier sets who reviews it; every other duty and every approval gate apply to all tiers.
-
-| Tier | When (every condition holds) | Done by | Review before Implementation complete |
+| Step | Small | Medium | Full |
 |---|---|---|---|
-| Small | Every criterion in `small-task-specialist` SKILL.md (one layer, at most 3 files and about 50 changed lines excluding tests, no contract or risk-area change) | `small-task-specialist`, under the owning skill's rules | The agent's own full diff review (section 2) |
-| Medium | One domain; no change to a public API, schema, migration, configuration format or other contract; nothing about authentication, authorization, security, money, data integrity, concurrency or business rules; any size | The owning skill | The agent's own full diff review, once the covering tests and checks have run and passed. If they couldn't run, the reviewer gives a verdict |
-| Full | Anything else: cross-domain work, a contract change, a risk area, or the user asks for a reviewer | The owning skills in domain order | Reviewer verdict |
+| When | Every criterion in `small-task-specialist` SKILL.md | One domain; no contract change (API, schema, migration, configuration format); no risk area (auth, security, money, data integrity, concurrency, business rules); any size | Anything else, or the user asks for a reviewer |
+| Done by | `small-task-specialist` | The owning skill | The owning skills in dependency order |
+| Review | Own full diff review | Own full diff review after task tests pass; reviewer verdict if they couldn't run | Reviewer verdict |
+| Backlog entry (BACKLOG.md) | One line | Short entry | Full entry |
+| Stages (section 1) | DEFINE to BUILD in one pass | All; PLAN in a few lines | All |
+| Harness checkpoint | Only if the session ends mid-task | Only if the task spans sessions | Yes |
+| Task tests | The covering tests, plus one regression test for a fix where practical | Tests that prove it, plus regression tests for the areas it affects | Tests that prove it, plus regression tests for every consumer it reaches |
+| Full suite and build | Not for Small tasks alone | When the authorized tasks are done | When the authorized tasks are done |
+| Report | Two or three lines | Short | Full |
 
-When in doubt, use the higher tier. If a condition stops holding during the work, move up a tier, say so, and apply that tier's review; never move down mid-task. In lite mode the agent's own diff review is enough for every tier (AGENTS.md section 13).
+When in doubt, use the higher tier. If a condition stops holding, move up a tier, say so, and take that tier's steps from then on; never move down mid-task. In lite mode the agent's own diff review is enough for every tier.

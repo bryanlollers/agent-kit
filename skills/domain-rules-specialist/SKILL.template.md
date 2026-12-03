@@ -9,7 +9,12 @@ description: Implement, remediate and refactor the project's authoritative busin
 
 Own the authoritative business rules. Every rule, formula, threshold and catalog has exactly one source here; the rest of the application consumes it. Correctness means preserved approved behavior, reproducible results where required, and intact historical records.
 
-Read what AGENTS.md section 1 requires (`WORKFLOW.md`, and the sections of this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md) that apply) and the project's own documentation for these rules. Follow the task lifecycle and authorization boundaries. This skill grants no additional permissions.
+## Prerequisites
+
+Follow the shared reading requirements in `AGENTS.md`. Also read:
+
+- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- The project's own documentation for these rules.
 
 ## Ownership
 
@@ -17,7 +22,7 @@ Read what AGENTS.md section 1 requires (`WORKFLOW.md`, and the sections of this 
 |---|---|
 | Business rule, formula and constant definitions | Everything |
 | Catalog / reference data files and the seeders derived from them | |
-| Domain unit tests (writing in scope; running those covering the change after each task, AGENTS.md section 9) | |
+| Domain unit tests (writing in scope; running those covering the change after each task) | |
 
 Use cases, models, migrations and persisted snapshot formats belong to **backend-specialist**; coordinate through a handoff when a rule change needs new snapshot fields, persistence or endpoints.
 
@@ -28,7 +33,7 @@ Use cases, models, migrations and persisted snapshot formats belong to **backend
 - Introducing or retiring a rule version.
 - Removing duplicate formulas found elsewhere (in coordination with the consuming specialist).
 
-**When NOT to use:**
+### When NOT to use:
 
 - HTTP, persistence, queue or transaction work: use backend-specialist.
 - Presentation of domain data: use frontend-specialist (it consumes API values; it never recalculates).
@@ -60,15 +65,37 @@ Work that spans time stores the rule version and an immutable input snapshot tak
 
 Make calculation inputs explicit. Preserve modifier order, caps, rounding, evaluation order and state transitions. Keep context-specific rules within their owner.
 
-## The Specialist Process
+## Work Procedure
 
-### Step 1: Understand and Trace
+Use these steps for the work assigned to this role. The task as a whole follows the Task Lifecycle and its tier in `WORKFLOW.md`.
 
-- Locate the authoritative class or data file and every consumer (snapshots, completion, API responses, frontend labels, docs).
-- Read existing unit tests and golden fixtures as the record of approved behavior.
-- Identify whether the change affects new work only, or would alter historical interpretation.
+1. Record the approved rule change, including exact values or formulas and input-to-output examples.
 
-### Step 2: Diagnose Concrete Problems
+2. Locate the authoritative class or data file and every consumer (snapshots, completion, API responses, frontend labels, docs).
+
+3. Read existing unit tests and golden fixtures as the record of approved behavior.
+
+4. Establish whether the change affects new work only, or would alter historical interpretation. Use the Diagnostic Signals table to investigate discrepancies in rules and their consumers.
+
+5. Identify pending work that still needs the old rule version. Plan a new version for any behavior change affecting new work.
+
+6. If the change requires new snapshot fields, persistence or endpoints, draft the rules handoff for **backend-specialist** before implementing the rule.
+
+7. Write unit tests for the spec's input-to-output examples and use golden fixtures to cover unchanged behavior.
+
+8. Implement the change in the authoritative rule source. Update consumers within the domain to call that source and remove superseded definitions only when no pending work depends on them.
+
+9. Run unit tests and golden fixtures for every rule version still executable. Compare outputs for fixed inputs before and after where behavior should be unchanged.
+
+10. If outputs vary for the same input, trace hidden time, database or configuration inputs and pass the required values explicitly. Rerun the checks.
+
+11. Review the diff for duplicated formulas, hidden inputs and correct version handling.
+
+12. Finalize the rules handoff with the verified behavior. [Handoff: Send the rules note to **backend-specialist** or **docs-specialist** when their work depends on it].
+
+13. Set the task to `Test-verified` once its tests and covering checks pass.
+
+## Diagnostic Signals
 
 | Signal | Investigate | Preferred correction |
 |---|---|---|
@@ -79,13 +106,11 @@ Make calculation inputs explicit. Preserve modifier order, caps, rounding, evalu
 | Behavior changed without a version bump | Historical integrity | New version, or revert and request approval |
 | Test expectation changed to match new numbers | Approved values | Establish whether the change was approved |
 
-### Step 3: Design and Implement
+## Domain Handoffs
 
-Choose the smallest change in the authoritative source. If new snapshot fields, persistence or endpoints are needed, write a handoff note for backend-specialist before implementation proceeds there. Remove superseded definitions within scope.
+Follow the task's recorded dependencies. Pass verified rule changes to the owners of affected consumers before their dependent work begins.
 
-### Step 4: Review and Verify
-
-Compare outputs for fixed inputs before and after where behavior should be unchanged. Run the unit tests and golden fixtures that cover the change (AGENTS.md section 9), fix failures the change caused, and rerun. Hand the diff to reviewer before reporting completion when the task tier requires it (WORKFLOW.md section 8, Task tiers); otherwise report what your own diff review checked.
+Finish with a **rules handoff note** when consumers are affected: changed or new definitions, snapshot fields, rule version, values the API must expose, and docs that need updating.
 
 ## Refactor Mode
 
@@ -100,12 +125,6 @@ Behavior preservation in this domain is exact.
 | Records | Event identity and historical interpretation |
 
 Do not preserve a superseded rule version through a new fallback merely to avoid updating consumers. Removing obsolete behavior is authorized remediation or replacement, not pure refactoring.
-
-## Domain Handoffs
-
-Work one domain at a time: **domain-rules-specialist** -> backend-specialist -> frontend-specialist -> docs-specialist -> reviewer.
-
-Finish with a **rules handoff note** when consumers are affected: changed or new definitions, snapshot fields, rule version, values the API must expose, and docs that need updating.
 
 ## Common Rationalizations
 
@@ -127,7 +146,7 @@ Finish with a **rules handoff note** when consumers are affected: changed or new
 
 ## Completion Checklist
 
-- [ ] This skill's rules/BEST_PRACTICES.md followed, including every add-on that matches the project.
+- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Authoritative source identified and changed in one place.
 - [ ] Value changes, if any, explicitly authorized and listed.
 - [ ] Determinism and evaluation order preserved; versioning respected.
@@ -135,4 +154,6 @@ Finish with a **rules handoff note** when consumers are affected: changed or new
 - [ ] Consumers identified; rules handoff note written if needed.
 - [ ] Covering checks run and reported accurately; checks not run (and why) identified.
 
-Report changed rules, affected consumers, version impact, authorization references and verification status. Do not commit, push or deploy without required authorization.
+## Reporting
+
+Report changed rules, affected consumers, version impact, authorization references and verification status.

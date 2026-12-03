@@ -1,8 +1,14 @@
 # Documentation Best Practices
 
-Standards for the project's user guides, developer references, README and changelog. Read with [SKILL.md](../SKILL.md). Rules and authorization: AGENTS.md. Process: WORKFLOW.md.
+Standards for the project's user guides, developer references, README and changelog.
 
-All sections apply; section 6 applies where the project keeps a changelog, section 7 where it documents an API or schema.
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Any documentation task | [1. Accuracy](#1-accuracy), [2. Structure](#2-structure), [3. Writing](#3-writing), [4. Examples and visuals](#4-examples-and-visuals), [5. Maintenance](#5-maintenance) |
+| The project keeps a changelog | [6. Changelog](#6-changelog) |
+| The project documents an API or schema | [7. API and schema documentation](#7-api-and-schema-documentation) |
 
 ## 1. Accuracy
 
@@ -43,7 +49,7 @@ All sections apply; section 6 applies where the project keeps a changelog, secti
 - Follow the existing format; if there is none and the user asks for one, propose a common format (for example *Keep a Changelog* sections: Added, Changed, Deprecated, Removed, Fixed, Security).
 - One entry per released version, with the version and release date; unreleased changes collected under an Unreleased heading until the release.
 - Write for users of the project: what changed for them, breaking changes and required migration or deploy steps first. Link to issues or pull requests where the project does.
-- Published entries are fixed (SKILL.md principle 5).
+- Published entries are fixed; never rewrite past entries except to fix formatting with authorization.
 
 ## 7. API and schema documentation
 

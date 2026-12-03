@@ -2,6 +2,31 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.4.0
+
+### Upgrade notes
+
+- `WORKFLOW.md` now installs at `.agents/rules/WORKFLOW.md`, beside `PRINCIPLES.md`. Setup flags the old root file for manual removal. Carry over any project-specific rules before deleting it.
+- Full and Lite installs add `/BACKLOG.md` and `/VIOLATIONS.md` to `.gitignore`. Setup reports already tracked copies as a manual step. Full mode continues to ignore harness working records.
+
+### Workflow and approval
+
+- The shared **Task Lifecycle** is DEFINE, PLAN, BUILD, VERIFY and REVIEW. Each skill has a flat, numbered **Work Procedure** for its own work. Cross-domain tasks follow recorded dependencies and use `[Handoff: ...]` markers to identify what passes to another specialist.
+- The backlog records authorized project tasks and review findings separately. Large tasks are split into verifiable parts with stable IDs and explicit dependencies. A recorded finding requires authorization before remediation.
+- Small, Medium and Full tiers set the review, tests, checkpoints and report. Per-task checks run first. Once every authorized task is `Test-verified`, a batch with Medium or Full work also runs the full suite, production build and other project checks before its entries are removed.
+- `AGENTS.md` keeps the shared approval gates and verification rules in seven shorter sections. Release Manager separates approval-gated publishing actions, checks the exact commit before tagging and confirms merge-back before deployment.
+
+### Skills and reading
+
+- The new **DevOps specialist** owns build and delivery infrastructure, shared test setup, dependency upgrades and project profiling. Domain specialists continue to own their task tests. `PROJECT.md` records the profiled commit so later tasks can refresh only information whose sources changed.
+- Shared reading requirements live in `AGENTS.md`. Agents read the applicable sections, reuse unchanged guidance within a session and widen the read when the work changes. All Best Practices files have a **Read when** navigation table.
+- Reviewer rules are the shared reference for evidence, severity, finding format and status terms. Reviewer or Small Task writes the final report according to the task and review requirements.
+
+### Recovery and documentation
+
+- Harness recovery inspects staged, unstaged and untracked work and supports resuming tasks that have a checkpoint but no backlog entry. Checkpoints record the handoff recipient and return point, and explain what to reconstruct if uncommitted edits are lost.
+- The README groups installation, Full and Lite modes, task flow, tool compatibility and upgrades. The glossary reflects the current lifecycle, procedures, handoffs and reading guidance.
+
 ## 1.3.1
 
 - **Fix:** The release-manager skill's description is quoted, so its front matter parses as YAML. Run `--update` to replace an installed copy you haven't edited.
@@ -19,11 +44,11 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 
 ## 1.2.0
 
-- **Skills:** `small-task-specialist` for small, low-risk changes (at most 3 files and about 50 changed lines, one layer, no contract or risk-area change). It combines stages in one pass, uses its own diff review instead of a reviewer verdict, and hands off to the owning specialist when any criterion fails. AGENTS.md §10, WORKFLOW.md §1 and §8 and the reviewer skill refer to it.
+- **Skills:** `small-task-specialist` for small, low-risk changes (at most 3 files and about 50 changed lines, one layer, no contract or risk-area change). It combines stages in one pass, uses its own diff review instead of a reviewer verdict, and hands off to the owning specialist when any criterion fails. AGENTS.md section 10, WORKFLOW.md sections 1 and 8 and the reviewer skill refer to it.
 - **Fix:** `--update` no longer offers to replace project records. A `BACKLOG.md`, `VIOLATIONS.md` or `PROJECT.md` the project has written to is kept, and setup no longer writes an empty `BACKLOG.kit.md` (or the others) beside it as a conflict to merge, which could replace the backlog with the empty template. Records still exactly as installed are updated as before. `--check` no longer lists edited project records as modified (a missing one is still reported).
 - **Faster full mode:**
-  - **Task tiers** (WORKFLOW.md §8, AGENTS.md §10): every task that changes files is Small, Medium or Full. Small (small-task-specialist) and Medium (one domain, no contract or risk-area change, any size) use the agent's own diff review instead of a reviewer verdict; a Medium task needs its covering tests to have passed first. Full tasks (cross-domain, contract or risk-area changes, or on request) keep the reviewer verdict. The reviewer skill, the specialist skills' hand-off steps and README follow.
-  - **Session-level reading** (AGENTS.md §1): a document read in full earlier in the session isn't re-read for the next task unless it changed, the conversation was compacted, or new sections are needed.
+  - **Task tiers** (WORKFLOW.md section 8, AGENTS.md section 10): every task that changes files is Small, Medium or Full. Small (small-task-specialist) and Medium (one domain, no contract or risk-area change, any size) use the agent's own diff review instead of a reviewer verdict; a Medium task needs its covering tests to have passed first. Full tasks (cross-domain, contract or risk-area changes, or on request) keep the reviewer verdict. The reviewer skill, the specialist skills' hand-off steps and README follow.
+  - **Session-level reading** (AGENTS.md section 1): a document read in full earlier in the session isn't re-read for the next task unless it changed, the conversation was compacted, or new sections are needed.
   - **Fewer checkpoints** (harness README): only at task start, domain switch, authorization stop, session end or low context, and completion, plus when the next step changes substantially in a long task.
   - README: an example of approving a backlog range at once ("Start REVIEW-001 to REVIEW-005").
 - **npm package:** the kit is distributed as `@bryanlollers/agent-kit`: run with npx, without installing it: `npx @bryanlollers/agent-kit@latest <options> <repo>`. Nothing is added to the project's `package.json` or `node_modules`. The `agent-kit` command takes setup's options and runs `setup.ps1` on Windows and `setup.sh` elsewhere. The package has no install scripts, so npm v12's default blocking of dependency install scripts doesn't affect it,. It carries only what setup installs (no tests, evals or CI). `scripts/check-version.js` stops `npm pack` and `npm publish` when `package.json` and `VERSION` disagree; `tests/run.sh` gains an `npm` suite. MIT license.
@@ -33,12 +58,12 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 - **Enforcement:** `enforcement/hooks/claude-git-guard.sh`, a Claude Code PreToolUse hook that catches approval-gate git and gh commands however they're written (`git -C`, `commit -n`, `+refspec` force pushes, chained or `sh -c` commands). More permission rules in `claude-code.settings.example.json`.
 - **Harness:** a Claude Code SessionStart hook runs `harness.sh recover` on startup, resume and after compaction.
 - **Setup:** `VERSION`, an install manifest (`.agents/kit-manifest`), `--update` to upgrade an installed kit without touching files you changed, and `--check` to report the installed version, local changes and drifted skill copies. Skill copies in tool folders now mirror `.agents/skills/` and are refreshed on every run.
-- **Testing after each task (default):** in full mode too, the agent now runs the tests and checks covering a change after each task without asking, and fixes failures it caused before reporting the task complete. The full suite, builds against real services, anything touching real data and deployments still need authorization. Replaces the backlog-wide deferred run (AGENTS.md §9, WORKFLOW.md §2 and §7, specialist skills, reviewer Verification Mode, README). When the backlog is complete, the agent offers a full-suite run (all tests plus the build) and runs it only if you accept.
+- **Testing after each task (default):** in full mode too, the agent now runs the tests and checks covering a change after each task without asking, and fixes failures it caused before reporting the task complete. The full suite, builds against real services, anything touching real data and deployments still need authorization. Replaces the backlog-wide deferred run (AGENTS.md section 9, WORKFLOW.md sections 2 and 7, specialist skills, reviewer Verification Mode, README). When the backlog is complete, the agent offers a full-suite run (all tests plus the build) and runs it only if you accept.
 - **Standards per skill:** `BEST_PRACTICES.md` is gone; each skill has its own `rules/BEST_PRACTICES.md`, and the principles shared by the code skills (principles, conventions, general refactoring and testing) live once in `.agents/rules/PRINCIPLES.md`. Backend, frontend and domain-rules carry the former sections and add-ons for their layers; docs-specialist, reviewer and release-manager have new standards (documentation, review and verification, versioning and releases). Setup installs and mirrors `rules/`, `--check` covers it, and an existing `BEST_PRACTICES.md` is kept and flagged for you to retire. The reading-load note below describes the previous step, where BEST_PRACTICES.md was read by section.
-- **Reading load:** AGENTS.md is the only document read on every task. WORKFLOW.md is read for tasks that change files, record findings, review or report status. BEST_PRACTICES.md is read by section (§1–§2, §13–§16, the touched layers and matching add-ons). AGENTS.md is reworded more tightly with the same rules and section numbers; the project-profile procedure (§1a) moved to PROJECT.md's new last section. A question now costs about half as much reading; a backend or frontend change about 35–45% less.
+- **Reading load:** AGENTS.md is the only document read on every task. WORKFLOW.md is read for tasks that change files, record findings, review or report status. BEST_PRACTICES.md is read by section (sections 1–2, 13–16, the touched layers and matching add-ons). AGENTS.md is reworded more tightly with the same rules and section numbers; the project-profile procedure (section 1a) moved to PROJECT.md's new last section. A question now costs about half as much reading; a backend or frontend change about 35–45% less.
 - **Layout:** the governing-document templates moved from the kit root to `templates/`. Installed paths are unchanged.
 - **`setup.ps1`:** a PowerShell version of setup for Windows without Git Bash (Windows PowerShell 5.1 and PowerShell 7). Same flags, output and manifest as `setup.sh`; the tests run the setup suite against both and check that they produce identical files.
-- **VIOLATIONS.md:** scoped to the agent's own confirmed breaches of the rules (code defects are BACKLOG findings); severity uses WORKFLOW.md §4 instead of a separate scale; records gain an Agent field (tool and model).
+- **VIOLATIONS.md:** scoped to the agent's own confirmed breaches of the rules (code defects are BACKLOG findings); severity uses WORKFLOW.md section 4 instead of a separate scale; records gain an Agent field (tool and model).
 - **Fixes:** `setup.sh` and `harness.sh` refuse an option given without its value instead of misparsing it.
 - **Kit development (not installed):** `tests/run.sh` for setup, both harness scripts, the pre-push hook and the git guard; `evals/` with six rule-following scenarios and a runner for any agent CLI; a CI workflow running both plus shellcheck on Linux, macOS and Windows.
 

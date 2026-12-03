@@ -4,107 +4,79 @@ Rules for every agent, subagent and skill working on this project, in any tool o
 
 **Kit mode: full**
 
-Mode is `full` or `lite`; in `lite`, section 13 relaxes process rules but every approval gate stays. Only the user changes the mode.
+Mode is `full` or `lite`; `lite` relaxes process rules (section 7) but keeps every approval gate. Only the user changes the mode.
 
 ## 1. Required reading
 
-This file always applies. Read the rest only when the task needs it, before that work starts:
+This file always applies. Before work, select the sections the task needs.
 
 | Document | Read when | What to read |
 |---|---|---|
-| [WORKFLOW.md](./WORKFLOW.md) | The task changes files, records findings, works on the backlog, reviews, or reports task status. Not for questions and explanations | All |
-| [PROJECT.md](./PROJECT.md) | The task touches code, commands, module ownership, branches or releases (section 1a) | All |
-| `.agents/skills/<skill>/SKILL.md` | Changing files in that skill's domain, reviewing, or releasing (WORKFLOW.md section 8) | The owning skill |
-| [.agents/rules/PRINCIPLES.md](.agents/rules/PRINCIPLES.md) | Writing, changing or reviewing code, tests, migrations or configuration; the principles shared by every code skill | All |
-| `.agents/skills/<skill>/rules/BEST_PRACTICES.md` | Writing, changing or reviewing anything in that skill's domain; the engineering standards live here, one file per skill | Its sections that apply, plus every add-on that matches the project |
-| [.agents/harness/README.md](.agents/harness/README.md) | Starting, checkpointing, resuming or handing over a task | All |
+| [.agents/rules/WORKFLOW.md](.agents/rules/WORKFLOW.md) | The task changes files, records findings, works on the backlog, reviews or reports. Not for questions and explanations | Lifecycle and tiers for task work. Backlog intake when adding, splitting or updating entries. |
+| [PROJECT.md](./PROJECT.md) | The task touches code, commands, module ownership, branches or releases | Relevant facts, commands, ownership, conventions, approved decisions and constraints. Follow its maintenance instructions for initial profiling and refreshes. The profile never blocks work. |
+| [.agents/rules/PRINCIPLES.md](.agents/rules/PRINCIPLES.md) | Writing, changing or reviewing code, tests, migrations or configuration | Shared principles and the sections for the work, such as testing for changed behavior or refactoring for a structural change. |
+| [.agents/harness/README.md](.agents/harness/README.md) | Starting, checkpointing, resuming or handing over a full-mode task | Files and state needed for the current operation. Read the checkpoint or recovery instructions when performing that operation. |
+| Reviewer rules | Applying a severity or evidence label, writing a finding, updating task status or reporting checks | Use sections 6-10 for the terms or format needed. |
 | The project's own documentation | It describes the area the task touches | What applies |
 
-Read what applies in full; never substitute a summary or checkpoint. When unsure whether something applies, read it. Within one session, a document already read in full need not be re-read for the next task unless it changed since (check with git), the conversation was compacted or summarized since, or the task needs sections not yet read; name it in the start line as "already read this session". If a needed governing document is missing, stop the affected work and report it (PROJECT.md excepted, section 1a).
-
-Start each task with one line: the documents (and rules sections) read, and anything skipped with the reason, e.g. "Read: WORKFLOW.md, backend-specialist SKILL.md and rules sections 1-5 and 9-10. Skipped: PROJECT.md (no commands or ownership involved)".
-
-## 1a. Project profile
-
-PROJECT.md holds this project's facts and never blocks work. If it is missing or incomplete, detect what the task needs from the repository and continue; maintain it as its "How agents maintain this file" section says. Never overwrite `Confirmed` entries or approved decisions; report disagreements. A detected command still runs only when the task authorizes it (section 9).
+Use headings to find applicable sections, then read each in full with its prerequisites and exceptions. Follow the active skill's reading list. Widen the read if scope, risk, ownership or verification changes, or applicability is uncertain. Reuse unchanged sections still available in this session. A summary or checkpoint cannot replace a rule. If a required governing file is missing, stop affected work and report it. PROJECT.md is the exception. Start each task with one line naming the skill and what was read, reused or skipped, with reasons for skips.
 
 ## 2. Priority and authorization
 
 Order: user instructions -> this file -> PROJECT.md and the project's established architecture and conventions -> the owning skill's `rules/BEST_PRACTICES.md` -> general principles. Skills and WORKFLOW.md grant no permissions.
 
-Authorization must name the action or scope. Silence, tool access, earlier unrelated approvals, agent plans and harness records are not authorization; an approved plan covers only the restricted actions it lists. Non-compliant existing code is not a precedent.
+Authorization must name the action or scope. Silence, tool access, passing checks, unrelated approvals, agent plans and harness records grant no permission. An approved plan covers only the restricted actions it names. Existing code sets no precedent for breaking rules.
 
-On a conflict, missing authorization, or a serious security or data-integrity risk: stop that work, explain, ask, and continue only independent authorized work.
+Continue authorized work without waiting. In these cases, stop the affected work, explain why, and continue independent authorized work:
+
+- an action in section 3 needs authorization;
+- a failure is Critical (reviewer rules section 7), or can be fixed only by changing approved behavior or weakening a test;
+- you find a Critical security or data-integrity risk;
+- the rules conflict, or the working tree holds changes that may be the user's.
+
+Resolve other decisions conservatively, preserving approved behavior. Record the decision and its evidence label (reviewer rules section 6), then continue.
 
 ## 3. Needs explicit authorization
 
-- Commits, pushes, merges, tags, releases (each time, unless a standing instruction says otherwise)
-- Changes to approved product behavior, business rules or user-facing outcomes
+- Commits, pushes, merges, tags and releases, each time unless a standing instruction says otherwise. Wait for the user to name these actions. Do not request, offer or suggest them as routine task steps. An explicitly requested release follows its approval-gated procedure.
+- Changes to approved product behavior, business rules or end-user outcomes
 - Architecture restructuring, module-ownership changes, scope expansion
-- Migrations on a real database, seeding, data resets, destructive data operations
-- Tests, builds or deployments when the task restricts verification
+- Migrations on a real database, seeding, data resets, destructive data operations; builds or checks against real services; deployments
 - Discarding, reverting, stashing, resetting or overwriting user changes
 - Force pushes, history rewrites, branch or tag deletion
-- Editing governing files (section 8); complete replacement needs separate approval
+- Creating, editing, renaming, moving or deleting governing files or agent configuration. This includes `AGENTS.md`, `VIOLATIONS.md` and `.agents/**`, except working records in `.agents/harness/state/` and `.agents/harness/checkpoints/`. Complete replacement needs separate approval.
 
-Giving a command is not running it.
+**Authorized governing-file edits.** Read the whole file, edit only the approved scope, check for conflicts and show the diff. Leave governing files alone during unrelated work and bring implementation into compliance with the rules.
 
-## 4. Single source of truth
+Before an authorized push, merge, tag, release or deployment, confirm the remote state matches the action. Permission to show a command does not authorize running it.
 
-Every rule, formula, constant, data definition and contract has one owner in the codebase; consumers derive from it (stored reference data from its definition, API responses from the domain calculation, the client from API responses). Never duplicate rules, including in client code; never merge independent domains because their code looks alike; ask when ownership is unclear.
+## 4. Scope and integrity
 
-## 5. Product integrity
+- Record project tasks and findings using WORKFLOW.md section 2. The request authorizes the user's task. Fixing a recorded finding requires authorization.
+- Implement only the requested or approved scope. Inspect related code, record unrelated findings and preserve uncommitted user changes.
+- Preserve approved behavior and fix root causes (PRINCIPLES.md section 1).
+- Use one authoritative source for each rule and contract (PRINCIPLES.md section 1).
+- Follow the replacement rules in PRINCIPLES.md section 3. With production users, ask before removing anything they may depend on.
 
-Never change approved behavior, business rules or user-facing outcomes to simplify code, work around a limit, or pass tests.
+## 5. Testing and verification
 
-## 6. No compatibility layers by default
+- **Per task:** after BUILD, run its task tests and the checks covering the change (type-check, lint and format-check, filtered to the affected area) without asking; fix failures the change caused and rerun. Passing makes it `Test-verified`.
+- **Full suite:** when every authorized task is `Test-verified` and at least one is Medium or Full tier, run the full test suite, production build and other whole-project checks (PROJECT.md section 3) without asking. On a failure, return the causing task to `In progress`, fix it, rerun its task tests, then the full suite.
+- **Complete:** when the full suite passes, or when the authorized tasks are all Small and `Test-verified`, the tasks are complete: remove their entries from BACKLOG.md.
+- Honor any verification limits or deferrals the user sets. Run checks against the current source in isolated test environments, never real data. Change a test expectation only for an approved behavior change or a demonstrated test defect. Never weaken assertions, skip tests, remove coverage or alter approved behavior to pass, and never report unexecuted verification as passed.
 
-Prefer the correct design over compatibility with obsolete data or code: no legacy adapters, fallbacks, identifier mappings or compatibility layers unless asked; remove what you replace; convert retired stored values with a one-time migration, not runtime translation. Destructive operations still need section 3 approval. With production users, ask before removing anything they may depend on. Historical records (audit logs, receipts, snapshots of past results) are not legacy code and must stay readable.
+## 6. Delegation and reporting
 
-## 7. Scope
+- Work through the owning skill, one at a time, without an orchestrator. Follow the tier's ownership and review rules (WORKFLOW.md section 3). Subagents follow the same rules. The primary agent reviews their work, rejects non-compliant results and delegates only authorized actions.
+- The last skill on the work writes the report: `reviewer` when it gives a verdict or runs the full suite, otherwise `small-task-specialist`.
+- Record your own confirmed violations in [VIOLATIONS.md](./VIOLATIONS.md).
 
-- Implement only what was asked; inspect related code freely.
-- Add no UI elements or functions (buttons, controls, panels, messages, interactions) that the task or an approved backlog item doesn't name; ask if a fix seems to need new UI.
-- Record unrelated findings; don't fix them. Preserve uncommitted user changes.
-- Fix root causes: no hardcoded exceptions, needless fallbacks, suppressed errors, disabled validation, duplicated logic or temporary workarounds.
-- An approved revamp builds the target in the authoritative source, removes what it supersedes, then fixes consumers; it covers no unrelated restructuring or destructive operations.
+## 7. Lite mode
 
-## 8. Governing files
-
-Protected: `AGENTS.md`, `WORKFLOW.md`, `VIOLATIONS.md`, `.agents/**` (including every skill's `rules/`) and agent configuration files, except the working records in `.agents/harness/state/` and `.agents/harness/checkpoints/`. Don't create, edit, rename, move or delete them without authorization, or reword, shorten or sync them during unrelated work. When an edit is authorized: read the whole file, change only what was approved, check for conflicts, show the diff. Change the implementation to fit the rules, never the rules to fit the implementation.
-
-## 9. Testing and verification
-
-- After each task is implemented and reviewed, run the tests and checks that cover the change (the project's test, type-check, lint and format-check commands, filtered to the affected area) without asking. Fix failures the change caused and rerun before reporting the task complete or starting the next one. Write and update tests in scope.
-- Still needs authorization: the full suite, builds or checks against real services, anything touching real data, and deployments. If the user restricts or defers verification for a task, follow that instead (section 3).
-- When every authorized backlog task is complete, offer the user a full verification run before acceptance: the full test suite, plus the production build and other whole-project checks the project has (PROJECT.md section 3). Ask once, with a recommendation; run it only if the user says so, and report it under WORKFLOW.md section 7. If declined, report verification as covering checks only.
-- Run checks against the current source in isolated test environments; never against real data.
-- Before changing a test expectation, establish whether the code or the test is wrong; change tests only for approved behavior changes or demonstrated test defects.
-- Never weaken assertions, skip tests, remove coverage, or alter approved behavior to pass. Never report unexecuted verification as passed.
-
-## 10. Delegation
-
-One skill at a time by the session agent, no orchestrator (WORKFLOW.md section 8). Subagents follow the same rules; the primary agent reviews and rejects non-compliant work. Never delegate a prohibited operation.
-
-Task tiers (WORKFLOW.md section 8): Small tasks (every criterion in `small-task-specialist` SKILL.md) are done with that skill under the owning skill's rules; Medium tasks (one domain, no contract or risk-area change) with the owning skill. For both, the agent's own full diff review (WORKFLOW.md section 2) replaces the reviewer verdict; a Medium task needs its covering tests to have run and passed first, or else a reviewer verdict. Full tasks get a reviewer verdict. Covering tests still run (section 9) and every section 3 gate still applies. When a condition stops holding, move up a tier; when in doubt, use the higher one.
-
-## 11. Reporting
-
-Keep reports short, use WORKFLOW.md section 7 terms, and keep implemented, verified and accepted separate. Include when relevant: sources changed, code removed, affected consumers, breaking changes, decisions, open risks, verification status and needed deploy steps. Before any outward-facing action (push, merge, tag, release, deploy), confirm the remote state matches what the action assumes. Record your own confirmed violations in [VIOLATIONS.md](./VIOLATIONS.md).
-
-## 12. No rationalizations
-
-"Existing code does it", "it works / tests pass", "the workaround is easier", "another agent approved it" and "there's a technical reason" are neither justification nor authorization. If the rules are ambiguous, ask.
-
-## 13. Lite mode
-
-Only when the kit mode above is `lite`. Everything not listed here applies unchanged, including every section 3 approval gate, sections 4, 7, 8, never weakening tests, user-only acceptance and section 11.
+In `lite` mode, only the changes below apply. All other rules still apply.
 
 | Rule | In lite mode |
 |---|---|
-| Harness (section 1) | Not used; report progress in the conversation, and for work that may span sessions record the next step in the backlog entry |
-| Skills (sections 1, 10) | Optional; one agent may work across domains in one pass, still changing sources before consumers. The `rules/BEST_PRACTICES.md` of every domain touched still applies |
-| Backlog | Optional for single tasks |
-| Reviewer verdict (WORKFLOW.md section 8) | Not required; the agent reviews its own full diff (WORKFLOW.md section 2) and reports what it checked. Use the reviewer when asked or for high-risk changes (security, data integrity, migrations) |
-
-Suggest full mode when the project grows to several domains or contributors or tasks regularly span sessions; don't switch without the user.
+| Harness | Not used; report progress in the conversation, and for work that may span sessions record the next step in the backlog entry |
+| Skills | Optional; one agent may work across domains in one pass, still changing sources before consumers, under the rules of every domain touched |
+| Reviewer verdict | Not required; the agent reviews its own full diff and writes the report. Use the reviewer when asked or for high-risk changes (security, data integrity, migrations) |

@@ -1,12 +1,18 @@
 # Backend Best Practices
 
-Engineering standards for server code: routes, validation, use cases, persistence, jobs and configuration. Read with [SKILL.md](../SKILL.md). Rules and authorization: AGENTS.md. Process: WORKFLOW.md. Business rules themselves follow the domain-rules-specialist rules; checks are run as the reviewer rules section 4 describe.
+Engineering standards for server code: routes, validation, use cases, persistence, jobs and configuration.
 
-Sections 1-2 and 9-10 always apply. Sections 3-8 apply where the project has that layer. The add-ons (A1-A4) apply to the project types they name, alongside the numbered sections; use every one that matches.
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Any backend task | [1. Shared principles](#1-shared-principles), [2. Server conventions](#2-server-conventions), [9. Refactoring](#9-refactoring), [10. Testing](#10-testing) |
+| The affected server layers | [3. Server layers](#3-server-layers), [4. Authorization and security](#4-authorization-and-security), [5. Persistence](#5-persistence), [6. Queues and scheduling](#6-queues-and-scheduling), [7. API](#7-api), [8. Containers and configuration](#8-containers-and-configuration) |
+| Each matching project type, alongside the numbered sections | [A1. Libraries and SDKs](#a1-libraries-and-sdks), [A2. Command-line tools](#a2-command-line-tools), [A3. Data pipelines and batch jobs](#a3-data-pipelines-and-batch-jobs), [A4. Backends for mobile apps](#a4-backends-for-mobile-apps) |
 
 ## 1. Shared principles
 
-[.agents/rules/PRINCIPLES.md](../../../rules/PRINCIPLES.md) applies in full: principles, dependencies and conventions, and the general refactoring and testing rules. The sections below add what is specific to server code.
+The shared principles for code apply in full: principles, dependencies and conventions, refactoring and testing. The sections below add what is specific to server code.
 
 ## 2. Server conventions
 
@@ -51,7 +57,7 @@ No repositories that only wrap the ORM, and no generic "manager" classes. Non-tr
 - runs in a transaction and chunks large tables;
 - states what it converts and whether it can be undone;
 - records any user-visible loss;
-- needs explicit authorization before it runs against a real database (AGENTS.md section 3).
+- needs explicit authorization before it runs against a real database.
 
 **Queries.** Avoid N+1 queries, select needed columns, paginate with stable ordering, and use database-specific features only when they clearly help.
 
@@ -74,7 +80,7 @@ No repositories that only wrap the ORM, and no generic "manager" classes. Non-tr
 
 ## 7. API
 
-Resource-oriented, versioned paths with correct verbs and status codes (`409` for state conflicts, `422` for validation). Timestamps in UTC ISO-8601; expose server time where the client shows countdowns. Every contract change goes to frontend-specialist in an API contract note (WORKFLOW.md section 8), and is documented where the project documents its API.
+Resource-oriented, versioned paths with correct verbs and status codes (`409` for state conflicts, `422` for validation). Timestamps in UTC ISO-8601; expose server time where the client shows countdowns. Every contract change goes to frontend-specialist in an API contract note, and is documented where the project documents its API.
 
 ## 8. Containers and configuration
 
@@ -82,23 +88,23 @@ Keep health checks, readiness dependencies, named data volumes, loopback-only po
 
 ## 9. Refactoring
 
-Observable behavior here (shared principles section 3): inputs, outputs, errors, side effects, ordering, and transaction and lock boundaries. Moving a query can change loading, lock timing or visibility; check them.
+Observable behavior here: inputs, outputs, errors, side effects, ordering, and transaction and lock boundaries. Moving a query can change loading, lock timing or visibility; check them.
 
 ## 10. Testing
 
-In addition to shared principles section 4: integration or feature tests for contracts, authentication, ownership, validation, persistence, idempotency and background jobs, including concurrent and repeated requests.
+In addition to the shared testing principles: integration or feature tests for contracts, authentication, ownership, validation, persistence, idempotency and background jobs, including concurrent and repeated requests.
 
 ---
 
-# Add-ons by project type
+## Add-ons by project type
 
-## A1. Libraries and SDKs
+### A1. Libraries and SDKs
 
 Code that other projects depend on. The public API is a contract with users you can't see.
 
 - **Define the public surface explicitly:** export only what users need; mark everything else internal using the language's mechanism (module exports, visibility modifiers, a leading underscore, an `internal` package). Anything public is a commitment.
-- **Semantic versioning:** a breaking change to the public API (removed or renamed symbols, changed signatures, types, defaults, error types or documented behavior) needs a major version. New features are minor; fixes are patch. Changing the public API, or releasing a breaking change, is an approved-behavior change (AGENTS.md section 3).
-- **Deprecate before removing:** mark the old API deprecated with a pointer to the replacement and keep it for at least one minor release, unless the user approves an immediate break. This is the exception to "no compatibility layers" (AGENTS.md section 6): published APIs have users who can't migrate instantly.
+- **Semantic versioning:** a breaking change to the public API (removed or renamed symbols, changed signatures, types, defaults, error types or documented behavior) needs a major version. New features are minor; fixes are patch. Changing the public API, or releasing a breaking change, is an approved-behavior change.
+- **Deprecate before removing:** mark the old API deprecated with a pointer to the replacement and keep it for at least one minor release, unless the user approves an immediate break. This is the exception to "no compatibility layers": published APIs have users who can't migrate instantly.
 - **Minimal, permissive dependencies:** every dependency becomes your users' dependency. Prefer none; use broad version ranges for runtime dependencies; keep development-only tools out of the runtime requirements.
 - **No global side effects:** importing the library must not change global state, read configuration files, open connections or write output. Users configure behavior explicitly.
 - **Errors users can handle:** throw or return documented error types, never exit the process, never print to standard output or error unless that is the library's purpose; leave logging to the caller.
@@ -106,7 +112,7 @@ Code that other projects depend on. The public API is a contract with users you 
 - **Documented API:** every public symbol has a docstring or comment with parameters, return value, errors and an example where useful; changes to the public API update the docs and the changelog in the same change.
 - **Tests at the boundary:** test through the public API as a user would; tests that import internals are allowed but must not be the only coverage.
 
-## A2. Command-line tools
+### A2. Command-line tools
 
 Programs people run in terminals and scripts.
 
@@ -120,24 +126,23 @@ Programs people run in terminals and scripts.
 - **Fast startup:** avoid heavy work at start-up; load what a command needs when it runs.
 - **Tests:** run the tool as a user would (arguments in, exit code and output out), including error paths and non-interactive use.
 
-## A3. Data pipelines and batch jobs
+### A3. Data pipelines and batch jobs
 
 Jobs that extract, transform and load data, on a schedule or on demand.
 
 - **Idempotent runs:** re-running a job for the same input or time window produces the same result without duplicates. Write with upserts or replace whole partitions; never append blindly.
-- **Explicit run parameters:** each run takes its window or input set as parameters (e.g. a date), so any period can be backfilled or re-run. Never read "now" inside transformation logic; pass it in (domain-rules-specialist rules section 4).
+- **Explicit run parameters:** each run takes its window or input set as parameters (e.g. a date), so any period can be backfilled or re-run. Never read "now" inside transformation logic; pass it in.
+
 - **Validate at the edges:** check input schemas, row counts, nulls and value ranges before processing, and outputs before publishing. Fail loudly on contract violations instead of passing bad data downstream.
 - **Atomic publishing:** write to a staging location, validate, then swap or commit, so consumers never see partial output.
-- **Schema evolution:** schema changes are versioned and backward compatible for downstream consumers, or coordinated with them as an approved breaking change (AGENTS.md section 3).
+- **Schema evolution:** schema changes are versioned and backward compatible for downstream consumers, or coordinated with them as an approved breaking change.
 - **Lineage and reproducibility:** record each run's inputs, code version, parameters and output location. Pin dependency and tool versions so a past run can be reproduced.
 - **Bounded resources:** process in chunks or partitions; don't load unbounded data into memory; set timeouts and retries with backoff on external sources.
 - **Data protection:** handle personal and sensitive data according to the project's rules; never copy production data into development or test environments without explicit approval; mask or synthesize test data.
 - **Observability:** log run start, end, row counts and durations; alert on failures and on unusual volumes.
 - **Tests:** small, fixed fixture datasets with known expected output; tests for empty input, late or duplicate records, and schema drift.
 
-## A4. Backends for mobile apps
-
-The app side is in the frontend-specialist rules A4.
+### A4. Backends for mobile apps
 
 - **Old app versions stay in use:** users don't all update. APIs the app calls stay compatible with every app version still supported; changing them is coordinated as an approved breaking change. Provide a minimum-supported-version check so the app can force an update.
 - **Unreliable clients:** expect retries, duplicates and out-of-order requests from apps on poor networks; mutating endpoints accept idempotency keys (section 5).

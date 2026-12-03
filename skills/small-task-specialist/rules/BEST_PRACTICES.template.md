@@ -1,21 +1,24 @@
 # Small Task Best Practices
 
-Standards for small, low-risk changes. Read with [SKILL.md](../SKILL.md). Rules and authorization: AGENTS.md. Process: WORKFLOW.md.
+Standards for small, low-risk changes.
 
-These rules add to the owning skill's `rules/BEST_PRACTICES.md` (WORKFLOW.md section 8) and `.agents/rules/PRINCIPLES.md`; they never replace them. All sections apply.
+Apply these rules alongside the owning skill's rules and the shared principles.
+
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Any Small task | [1. Qualifying](#1-qualifying), [2. Changing](#2-changing), [3. Self-review](#3-self-review), [4. Escalation](#4-escalation) |
 
 ## 1. Qualifying
 
-- Decide from the source, not from the request's wording. "Quick fix" or "just one line" doesn't make a task small.
-- Count files and changed lines without tests. The limits are at most 3 files and about 50 lines.
-- A task in a risk area (authentication, authorization, security, money, data integrity, concurrency, business rules) or one that changes a contract is never small, whatever its size.
-- When in doubt, it is not small.
+Apply every criterion in the Small Task skill's eligibility table to the actual source. A request described as a quick fix still needs to meet every criterion.
 
 ## 2. Changing
 
 - Fix the root cause, not the symptom; confirm the cause before editing.
 - Match the surrounding code's style, naming and patterns; introduce nothing new.
-- Search for every caller or use of what changes, including tests, docs and user-facing text, and update them in the same change.
+- Search for every caller or use of what changes, including tests, docs and end-user text, and update them in the same change.
 - Add or adjust one focused regression test for a bug fix where practical, and show it fails without the fix.
 - Never weaken, skip or delete a test to make a change pass.
 

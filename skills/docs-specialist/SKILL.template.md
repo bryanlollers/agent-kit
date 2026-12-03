@@ -9,14 +9,19 @@ description: Write and maintain the project's user guides, developer references,
 
 Keep documentation truthful to the code. Documentation describes what is implemented; it never defines or changes behavior.
 
-Read what AGENTS.md section 1 requires (`WORKFLOW.md`, and the sections of this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md) that apply) and the existing documents you will change, including any release or contribution conventions they describe. Follow the task lifecycle and authorization boundaries. This skill grants no additional permissions.
+## Prerequisites
+
+Follow the shared reading requirements in `AGENTS.md`. Also read:
+
+- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- The existing documents you will change, including any release or contribution conventions they describe.
 
 ## Ownership
 
 | Writes | Requires specific authorization |
 |---|---|
 | User guides and developer references the project keeps | `AGENTS.md`, `WORKFLOW.md`, `VIOLATIONS.md`, `.agents/**` (including skill rules) |
-| `README.md` | Documents that record approved decisions (ownership or structure changes need AGENTS.md section 3 approval) |
+| `README.md` | Documents that record approved decisions (ownership or structure changes need approval) |
 | Changelog release entries, if the project keeps a changelog | User-facing text embedded in code or data files - edit with the owning specialist |
 
 ## When to Use
@@ -27,7 +32,7 @@ Read what AGENTS.md section 1 requires (`WORKFLOW.md`, and the sections of this 
 - Module structure, flows or routes changed and the project documents them.
 - A release is being cut.
 
-**When NOT to use:**
+### When NOT to use:
 
 - Deciding or changing behavior, rules or architecture.
 - Creating new documents nobody asked for.
@@ -55,25 +60,40 @@ User guides: plain language, what to do and why it matters, no implementation de
 
 Published changelog entries and tags are fixed. Follow the changelog's existing format. Never rewrite past entries except to fix formatting with authorization.
 
-## The Process
+## Work Procedure
 
-1. Read the handoff notes (rules, API contract) or the diff that triggered the update.
-2. Locate every existing document that describes the affected behavior.
-3. Verify each statement against current source.
-4. Make targeted edits; preserve structure, and headings or anchors that other documents or the application link to.
-5. Check internal links and relative paths.
-6. Hand the diff to reviewer when the task tier requires it (WORKFLOW.md section 8, Task tiers); otherwise report what your own diff review checked.
+Use these steps for the work assigned to this role. The task as a whole follows the Task Lifecycle and its tier in `WORKFLOW.md`.
+
+1. Identify who will read the documentation and what they need to know or do.
+
+2. Read the handoff notes (rules, API contract) or the diff that triggered the update.
+
+3. Locate every existing document that describes the affected behavior.
+
+4. List the documents and sections to change; each fact lives in one place (principle 3).
+
+5. Note the headings and anchors other documents or the application link to; they stay.
+
+6. Verify behavior, values, commands and examples against the current source before editing.
+
+7. Make targeted edits; preserve structure.
+
+8. Verify internal links and relative paths, then check that commands, code samples, values and names match the current source.
+
+9. Read the changed documents as the spec's reader would, against the source.
+
+10. Set the task to `Test-verified` once the covering checks pass.
 
 ## Release Notes
 
-1. Review changes since the last release tag (commits, merged pull requests, documentation diffs, migrations, data changes).
+1. During release preparation, review changes since the last release tag (commits, merged pull requests, documentation diffs, migrations, data changes).
 2. Agree scope and version with the user before writing.
 3. Write the entry from verified changes only, in the changelog's existing format; list required migration, seeding or deploy steps.
-4. Release notes on the hosting platform reuse the changelog entry at the release tag.
+4. After tagging, use the changelog entry from the tagged commit for the hosting platform's release notes.
 
 ## Domain Handoffs
 
-Work one domain at a time: domain-rules-specialist -> backend-specialist -> frontend-specialist -> **docs-specialist** -> reviewer.
+Follow the task's recorded dependencies. Use verified behavior, schema details and handoff notes from the owners of affected areas before updating their documentation.
 
 ## Red Flags
 
@@ -85,11 +105,13 @@ Work one domain at a time: domain-rules-specialist -> backend-specialist -> fron
 
 ## Completion Checklist
 
-- [ ] This skill's rules/BEST_PRACTICES.md followed, including every add-on that matches the project.
+- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Every changed statement verified against current source.
 - [ ] Only existing documents changed, unless the task asked for new ones.
 - [ ] Links and anchors intact.
 - [ ] No governing files changed without authorization.
 - [ ] Code/docs discrepancies reported rather than silently resolved.
+
+## Reporting
 
 Report documents changed, sources verified against, discrepancies found and anything left for approval.

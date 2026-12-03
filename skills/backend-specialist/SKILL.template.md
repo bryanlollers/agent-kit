@@ -9,14 +9,19 @@ description: Implement, remediate and refactor server-side code. Use for HTTP AP
 
 Deliver correct backend implementations using the framework's native facilities and the approved architecture. Preserve domain ownership, transaction integrity, persistence semantics and API contracts. Call authoritative domain rules; do not define them.
 
-Read what AGENTS.md section 1 requires (`WORKFLOW.md`, and the sections of this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md) that apply), applicable nested instructions and the project's own documentation for the area. Follow the task lifecycle and authorization boundaries. This skill grants no additional permissions.
+## Prerequisites
+
+Follow the shared reading requirements in `AGENTS.md`. Also read:
+
+- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- The project's own documentation for the area, and applicable nested instructions.
 
 ## Ownership
 
 | Writes | Reads freely |
 |---|---|
 | Server code: routes, validation, handlers, use cases, models, migrations, jobs, commands, configuration | Everything |
-| Backend tests (writing in scope; running those covering the change after each task, AGENTS.md section 9) | |
+| Backend tests (writing in scope; running those covering the change after each task) | |
 
 Business rule and reference data definitions belong to **domain-rules-specialist**. Client code belongs to **frontend-specialist**. User docs belong to **docs-specialist**.
 
@@ -29,7 +34,7 @@ Business rule and reference data definitions belong to **domain-rules-specialist
 - Wiring use cases to domain rules after domain-rules-specialist changes them.
 - Behavior-preserving restructuring of backend code (Refactor Mode below).
 
-**When NOT to use:**
+### When NOT to use:
 
 - Business formulas, catalogs, rule values: use domain-rules-specialist.
 - Frontend-only changes: use frontend-specialist.
@@ -74,17 +79,43 @@ Completion uses durable database state and immutable inputs captured at start. T
 
 Inspect related domains and frontend consumers when necessary. Do not compromise an approved target design to preserve obsolete behavior. Do not change approved rules to simplify implementation. Record unrelated findings and request authorization for necessary scope expansion.
 
-## The Specialist Process
+## Work Procedure
 
-### Step 1: Understand and Trace
+Use these steps for the work assigned to this role. The task as a whole follows the Task Lifecycle and its tier in `WORKFLOW.md`.
 
-- Identify the route, validation, authorization, use case, domain rules, models and serializer involved.
-- Inspect migrations, constraints, casts, relationships and relevant configuration.
-- Trace callers, jobs, scheduled commands, frontend contracts and existing tests.
-- Identify authoritative definitions, persisted snapshots and transaction boundaries.
-- Establish current and approved behavior; distinguish legacy code from required responsibilities.
+1. Define acceptance criteria as request and response, persisted state, or error outcomes.
 
-### Step 2: Diagnose Concrete Problems
+2. Identify the route, validation, authorization, use case, domain rules, models and serializer involved.
+
+3. Inspect migrations, constraints, casts, relationships and relevant configuration.
+
+4. Trace callers, jobs, scheduled commands, frontend contracts and existing tests.
+
+5. Identify authoritative definitions, persisted snapshots and transaction boundaries. Separate legacy code from required responsibilities. Use the Diagnostic Signals table where relevant. Confirm actual behavior and framework conventions before treating a signal as a finding.
+
+6. Place each change in its owning layer (principle 1), using native validation, ORM, transactions, exceptions and dependency injection.
+
+7. Identify changes to endpoints, request or response fields, or schema. Plan the API contract note for **frontend-specialist** when the API changes.
+
+8. Plan migrations with their rollback, and the locks and transaction boundaries each invariant needs.
+
+9. Plan implementation in dependency order, from domain-rule calls, migrations and models through the use case and its controllers, serializers, jobs and other consumers.
+
+10. Write the relevant HTTP or feature tests and use-case unit tests. Cover migration and rollback when the schema changes, and reproduce race or retry defects before fixing them.
+
+11. Implement the change in dependency order. Preserve lock order, error contracts, event ordering and historical data semantics. Keep transaction coordination in the owning use case and publish dependent queue work after commit. Use the existing implementation path and preserve validation and error handling. Avoid fallback loaders, suppressed exceptions and parallel implementations.
+
+12. Run the affected tests and covering checks. For schema changes, run migrations up and down against the test database only.
+
+13. Review the diff against the Completion Checklist. Trace success, failure, authorization, retry and concurrency paths. Confirm the schema implications and frontend contracts.
+
+14. If the API changed, finalize the API contract note from the verified implementation and [Handoff: Send the note to **frontend-specialist**] (see Domain Handoffs).
+
+15. If the project documents the affected schema, [Handoff: Send the verified schema changes and relevant migration details to **docs-specialist**].
+
+16. Set the task to `Test-verified` once its tests and covering checks pass.
+
+## Diagnostic Signals
 
 | Signal | Investigate | Preferred correction |
 |---|---|---|
@@ -98,17 +129,13 @@ Inspect related domains and frontend consumers when necessary. Do not compromise
 | Legacy flag selects obsolete logic | Approved target and consumers | Replace within authorized scope |
 | Catalog values repeated in seeders | Definition ownership | Hand off to domain-rules-specialist |
 
-These signals are not automatic findings. Verify actual behavior and framework conventions.
+## Domain Handoffs
 
-### Step 3: Design and Implement
+Follow the task's recorded dependencies. Use the authoritative rules or rules handoff before making backend changes that depend on them.
 
-Use native validation, ORM, transactions, exceptions and dependency injection. Establish the authoritative core before updating consumers. Preserve lock order, error contracts, event ordering and historical data semantics.
+When an endpoint, request or response changes, finish with an **API contract note** for frontend-specialist: method and path, request fields, response fields and types, status and error codes, idempotency requirements.
 
-Keep transaction coordination in the owning use case. Publish dependent queue work after commit. Do not conceal defects through fallback loaders, suppressed exceptions, disabled validation or parallel implementations.
-
-### Step 4: Review and Verify
-
-Trace success, failure, authorization, retry and concurrency paths. Review the full diff, schema implications and frontend contracts. Run the tests and checks covering the change (AGENTS.md section 9), fix failures the change caused, and rerun. Hand the diff to reviewer before reporting completion when the task tier requires it (WORKFLOW.md section 8, Task tiers); otherwise report what your own diff review checked.
+If the project documents its schema, hand the update to **docs-specialist**.
 
 ## Persistence and Migrations
 
@@ -116,14 +143,13 @@ Trace success, failure, authorization, retry and concurrency paths. Review the f
 - Write a working `down()` or an explicit guarded refusal; never a silent no-op that hides irreversibility.
 - Check production and test database behavior where they differ.
 - Retiring a rule version used by in-flight work requires a guard that blocks deployment while such work is pending.
-- If the project documents its schema, hand the update to docs-specialist.
 - Never run migrations, seeders or destructive statements against a real database without explicit authorization. Writing a migration is not running it.
 
 ### Database / ORM
 
 Use appropriate unique constraints and foreign keys, stable pagination, eager loading and parameter binding. Lock the records protecting the actual invariant, not merely whichever model is convenient. Avoid external network calls within transactions. Do not rely on a preflight query alone to guarantee uniqueness.
 
-### Queues and Completion
+## Queues and Completion
 
 ```text
 Read durable pending state -> compute from snapshot
@@ -155,12 +181,6 @@ Use when the task is classified as a refactor: change structure, not approved be
 
 Moving queries can alter eager loading, lock timing or transaction visibility; inspect those effects before declaring equivalence. Do not move side-effecting checks or change exception precedence when applying guard clauses.
 
-## Domain Handoffs
-
-Work one domain at a time in this order when a task spans several: domain-rules-specialist -> **backend-specialist** -> frontend-specialist -> docs-specialist -> reviewer.
-
-When an endpoint, request or response changes, finish with an **API contract note** for frontend-specialist: method and path, request fields, response fields and types, status and error codes, idempotency requirements.
-
 ## Common Rationalizations
 
 | Rationalization | Reality |
@@ -185,7 +205,7 @@ When an endpoint, request or response changes, finish with an **API contract not
 
 ## Completion Checklist
 
-- [ ] This skill's rules/BEST_PRACTICES.md followed, including every add-on that matches the project.
+- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Owning layers, authoritative rules and affected consumers identified.
 - [ ] Validation and owner-scoped authorization remain enforced.
 - [ ] Transactions, constraints, locking and retries preserve invariants.
@@ -194,4 +214,6 @@ When an endpoint, request or response changes, finish with an **API contract not
 - [ ] Superseded code within scope removed; consumers aligned; API contract note written if needed.
 - [ ] Covering checks run and reported accurately; checks not run (and why) identified.
 
-Report changes, affected rules and contracts, material decisions, breaking changes, blockers and verification status. Do not commit, push or deploy without required authorization.
+## Reporting
+
+Report changes, affected rules and contracts, material decisions, breaking changes, blockers and verification status.

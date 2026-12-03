@@ -9,7 +9,12 @@ description: Implement, remediate and refactor client-side code. Use for screens
 
 Deliver correct, maintainable frontend changes that preserve the established feature architecture and visual language. The frontend presents authoritative server state; it does not independently define business rules.
 
-Read what AGENTS.md section 1 requires (`WORKFLOW.md`, and the sections of this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md) that apply), applicable nested instructions and the project's own documentation for the area. Follow the task lifecycle and authorization boundaries. This skill grants no additional permissions.
+## Prerequisites
+
+Follow the shared reading requirements in `AGENTS.md`. Also read:
+
+- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- The project's own documentation for the area, and applicable nested instructions.
 
 ## Ownership
 
@@ -28,7 +33,7 @@ Server entry routes belong to **backend-specialist**; request a matching route c
 - Resolving responsive layout, accessibility or interaction problems.
 - Behavior-preserving restructuring of frontend code (Refactor Mode below).
 
-**When NOT to use:**
+### When NOT to use:
 
 - Server rule or persistence changes: use backend-specialist or domain-rules-specialist.
 - Independent compliance audits or review of your own work: use reviewer.
@@ -62,17 +67,35 @@ Reuse established components, design tokens and layouts. Preserve semantic field
 
 Trace the server endpoint, validation, authorization and response contract before changing consumers. Do not suppress type errors or invent fallback data to conceal mismatches. Inspect backend dependencies freely; modify them only through backend-specialist.
 
-## The Specialist Process
+## Work Procedure
 
-### Step 1: Understand and Trace
+Use these steps for the work assigned to this role. The task as a whole follows the Task Lifecycle and its tier in `WORKFLOW.md`.
 
-- Identify the requested behavior and affected route, feature and component.
-- Inspect neighboring components, hooks, API functions, types and shared UI.
-- Trace requests to the actual server route and response contract.
-- Identify state ownership, entity identity, mutation lifecycle and invalidation.
-- Establish existing styling, accessibility and responsive behavior.
+1. Define acceptance criteria for the requested interactions and applicable loading, empty, error and success states.
 
-### Step 2: Diagnose Concrete Problems
+2. Identify the affected route, feature and component; inspect neighboring components, hooks, API functions, types and shared UI.
+
+3. Trace requests to the actual server route and response contract.
+
+4. Identify state ownership, entity identity, mutation lifecycle and invalidation.
+
+5. Establish existing styling, accessibility and responsive behavior. Use the Diagnostic Signals table to investigate symptoms. Confirm the cause before changing the feature.
+
+6. For contract changes, use the API contract note from **backend-specialist** before starting dependent work.
+
+7. For structural changes, list the static and dynamic imports, asset paths, lazy routes and server or bundler integration affected.
+
+8. Write component and interaction tests for the applicable states in the spec.
+
+9. Implement the change using the existing framework mechanisms, HTTP client and hooks. Work in dependency order from types and API functions through hooks and state, components and routes. Update affected imports and consumers together, keep asynchronous failures explicit, and prevent duplicate submissions where needed. Use the existing state-management and styling architecture.
+
+10. Run the affected tests, type check and format check using the project's commands. Follow the shared rules for production builds. Builds and checks against real services require authorization.
+
+11. Review affected interactions through the diff. Where applicable, check responsive layout, keyboard access, loading and failure paths, request races and direct navigation. Use runtime checks to confirm visual and functional behavior where available.
+
+12. Set the task to `Test-verified` once its tests and covering checks pass.
+
+## Diagnostic Signals
 
 | Signal | Investigate | Preferred correction |
 |---|---|---|
@@ -85,17 +108,9 @@ Trace the server endpoint, validation, authorization and response contract befor
 | Overlapping text or clipped controls | Sizing, wrapping, grid and flex constraints | Correct layout while preserving structure |
 | Countdown reaches zero | Server completion state | Refetch and show processing until confirmed |
 
-Signals require investigation; they are not automatic violations.
+## Domain Handoffs
 
-### Step 3: Design and Implement
-
-Choose the smallest correct change using existing framework and project mechanisms. Reuse the established HTTP client and hooks. Update affected types, imports, routes and consumers together. Keep asynchronous failures explicit and prevent duplicate submissions where needed.
-
-For structural changes, trace static and dynamic imports, asset paths, lazy routes and server/bundler integration. Remove superseded code within scope. Do not introduce a second state-management or styling architecture.
-
-### Step 4: Review and Verify
-
-Inspect the complete diff and trace affected user interactions. Check responsive layout, keyboard access, loading and failure paths, request races and direct navigation where applicable. Run the tests, type check and format check covering the change with the project's commands (AGENTS.md section 9), fix failures the change caused, and rerun; a production build or anything against real services needs authorization. Static inspection is not proof of visual or functional correctness. Hand the diff to reviewer before reporting completion when the task tier requires it (WORKFLOW.md section 8, Task tiers); otherwise report what your own diff review checked.
+Follow the task's recorded dependencies. Start contract-dependent work only after receiving the API contract note from **backend-specialist**. Use the verified response fields from that note.
 
 ## Technology-Specific Guidance
 
@@ -120,7 +135,7 @@ Use typed API contracts, narrowing and explicit state variants where useful. Avo
 
 Use existing component styles; truncation is appropriate only where the full value remains accessible when needed. Keep utility classes statically discoverable. Preserve fieldsets and other meaningful markup.
 
-### API and Routing
+## API and Routing
 
 Keep endpoint definitions in their owning features. Preserve session and CSRF integration. Keep client routes aligned with server entry routes, preserve lazy loading and browser history. Never hardcode generated asset filenames.
 
@@ -142,10 +157,6 @@ Use when the task is classified as a refactor: change structure, not approved be
 | Types | Clarify contracts without unsafe assertions or error suppression |
 | Routing | Preserve direct navigation, redirects, history and lazy loading |
 | Markup / styles | Preserve visual layout, semantic structure and accessibility |
-
-## Domain Handoffs
-
-Work one domain at a time: domain-rules-specialist -> backend-specialist -> **frontend-specialist** -> docs-specialist -> reviewer. Start contract-dependent work only after backend-specialist's API contract note; never guess response fields.
 
 ## Common Rationalizations
 
@@ -170,7 +181,7 @@ Work one domain at a time: domain-rules-specialist -> backend-specialist -> **fr
 
 ## Completion Checklist
 
-- [ ] This skill's rules/BEST_PRACTICES.md followed, including every add-on that matches the project.
+- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Feature ownership and backend contract inspected.
 - [ ] State, effects and asynchronous behavior are correct by source review.
 - [ ] Existing UI structure and interaction states preserved; no unrequested UI.
@@ -179,4 +190,6 @@ Work one domain at a time: domain-rules-specialist -> backend-specialist -> **fr
 - [ ] Diff reviewed; covering checks run and reported accurately.
 - [ ] Visual or functional checks not performed are explicitly identified.
 
-Report changes, affected contracts, material decisions, limitations and verification status. Do not commit, push or deploy without required authorization.
+## Reporting
+
+Report changes, affected contracts, material decisions, limitations and verification status.

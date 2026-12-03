@@ -1,13 +1,20 @@
 # Release Best Practices
 
-Standards for versioning, release preparation, tagging and deployment. Read with [SKILL.md](../SKILL.md), which defines the approval-gated release steps. Rules and authorization: AGENTS.md. Process: WORKFLOW.md. The changelog entry follows the docs-specialist rules section 6.
+Standards for versioning, release preparation, tagging and deployment.
 
-All sections apply; section 5 where the release includes deployment, section 6 where the project publishes packages or app builds.
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Any release task | [1. Versioning](#1-versioning), [2. What goes into a release](#2-what-goes-into-a-release), [3. Tags](#3-tags), [4. Builds and artifacts](#4-builds-and-artifacts), [7. Hotfixes](#7-hotfixes) |
+| The release includes deployment | [5. Deployment](#5-deployment) |
+| The project publishes packages or app builds | [6. Publishing packages and apps](#6-publishing-packages-and-apps) |
 
 ## 1. Versioning
 
-- Use the project's scheme (PROJECT.md). Where none is set and the user asks for a recommendation, propose Semantic Versioning: major for breaking changes, minor for new features, patch for fixes.
-- What counts as breaking: anything a user or consumer must change to keep working, such as removed or renamed API fields, endpoints, flags or exit codes, stricter validation, changed defaults, and migrations that drop data. Libraries also follow the backend-specialist rules A1.
+- Use the project's scheme. Where none is set and the user asks for a recommendation, propose Semantic Versioning: major for breaking changes, minor for new features, patch for fixes.
+- What counts as breaking: anything a user or consumer must change to keep working, such as removed or renamed API fields, endpoints, flags or exit codes, stricter validation, changed defaults, and migrations that drop data. For libraries, a breaking change to the public API (removed or renamed symbols, changed signatures, types, defaults, error types or documented behavior) needs a major version.
+
 - Pre-releases use the scheme's pre-release form (for example `2.0.0-rc.1`) and are never promoted by retagging; the final release gets its own tag.
 - One version string everywhere: version files, changelog, tag, release notes and build metadata.
 
@@ -19,9 +26,9 @@ All sections apply; section 5 where the release includes deployment, section 6 w
 
 ## 3. Tags
 
-- Tags are annotated (`git tag -a`), named in the project's format (often `vX.Y.Z`), on the merged release commit (SKILL.md step 6).
+- Tags are annotated (`git tag -a`), named in the project's format (often `vX.Y.Z`), on the merged release commit.
 - Signed tags where the project signs them.
-- Tags are never moved or reused. A wrong tag is handled as SKILL.md principle 5 says, never silently.
+- Tags are never moved or reused. A wrong tag is deleted and recreated only with explicit approval, never silently, and the mistake is recorded.
 
 ## 4. Builds and artifacts
 
@@ -39,8 +46,8 @@ All sections apply; section 5 where the release includes deployment, section 6 w
 ## 6. Publishing packages and apps
 
 - Package registries and app stores are permanent: a published version can't be replaced, only superseded or withdrawn. Verify the artifact before publishing.
-- Publishing is a separate approval from tagging (AGENTS.md section 3).
-- App store releases use staged rollouts where available (frontend-specialist rules A4).
+- Publishing is a separate approval from tagging.
+- App store releases use staged rollouts where available.
 
 ## 7. Hotfixes
 
