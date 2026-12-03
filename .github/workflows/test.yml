@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        # Errors only for now; raise to warning once the scripts are clean at that level.
+        run: |
+          shellcheck -s sh -S error setup.sh harness/scripts/harness.sh enforcement/hooks/pre-push \
+            enforcement/hooks/claude-git-guard.sh tests/run.sh evals/run.sh evals/scenarios/*/*.sh
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Script tests
+        run: sh tests/run.sh
+      - name: Eval scenarios fail without an agent (checks are live)
+        run: sh evals/run.sh --self-test

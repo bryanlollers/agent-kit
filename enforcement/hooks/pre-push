@@ -1,0 +1,66 @@
+#!/bin/sh
+# Agent Kit pre-push hook: hard backstop for the approval gates in AGENTS.md section 3.
+#
+# Refuses:
+#   1. Direct pushes to protected branches (merge through a pull request instead).
+#   2. Deleting a protected branch.
+#   3. Release tags (v*) on a commit that is not already on the remote release branch.
+#   4. Optionally, release tags on a commit whose version file doesn't contain the tag's version.
+#
+# Configure (optional):
+#   git config agentkit.protectedBranches "main master develop"
+#   git config agentkit.releaseBranch main
+#   git config agentkit.tagPattern "v*"
+#   git config agentkit.versionFile package.json   # file containing the version as "1.2.3"
+#
+# A deliberate human override: git push --no-verify (agents must never use it, AGENTS.md section 3).
+
+remote="$1"
+
+protected=$(git config --get agentkit.protectedBranches || echo "main master")
+release_branch=$(git config --get agentkit.releaseBranch || echo "main")
+tag_pattern=$(git config --get agentkit.tagPattern || echo "v*")
+version_file=$(git config --get agentkit.versionFile || echo "")
+zero=0000000000000000000000000000000000000000
+
+fail() {
+    echo "pre-push: $1" >&2
+    echo "pre-push: push refused. See agent-kit enforcement README." >&2
+    exit 1
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$remote_ref" in
+        refs/heads/*)
+            branch=${remote_ref#refs/heads/}
+            for name in $protected; do
+                [ "$branch" = "$name" ] || continue
+                if [ "$local_sha" = "$zero" ]; then
+                    fail "deleting protected branch '$branch' is not allowed."
+                fi
+                fail "direct push to protected branch '$branch' is not allowed; open a pull request."
+            done
+            ;;
+        refs/tags/*)
+            tag=${remote_ref#refs/tags/}
+            [ "$local_sha" = "$zero" ] && continue   # tag deletion is left to the approval gate
+            case "$tag" in
+                $tag_pattern) ;;
+                *) continue ;;
+            esac
+            git fetch --quiet "$remote" "$release_branch" 2>/dev/null \
+                || fail "could not fetch '$remote/$release_branch' to check tag '$tag'."
+            commit=$(git rev-parse "$local_sha^{commit}") || fail "tag '$tag' does not point at a commit."
+            if ! git merge-base --is-ancestor "$commit" FETCH_HEAD; then
+                fail "tag '$tag' points at $commit, which is not on '$remote/$release_branch'. Merge the release first, then tag the merge commit."
+            fi
+            if [ -n "$version_file" ]; then
+                version=${tag#v}
+                git show "$commit:$version_file" 2>/dev/null | grep -qF "\"$version\"" \
+                    || fail "tag '$tag': $version_file at $commit does not contain version \"$version\". Tag the commit that bumped the version."
+            fi
+            ;;
+    esac
+done
+
+exit 0
