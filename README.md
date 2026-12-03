@@ -22,7 +22,7 @@ Use full mode for work that benefits from specialist review, written handoffs, a
 The kit is installed with npx (Node.js 18 or later, and git). Nothing is added to your project's dependencies, so it works the same in any project, JavaScript or not. In the root of your git repository:
 
 ```sh
-npx @bryanlollers/agent-kit@latest --tools claude .
+npx @bryanlollers/agent-kit@latest --tools claude
 ```
 
 Add `--dry-run` to preview, `--lite` for [lite mode](#lite-mode), or change `--tools` to the [tool integration](#tool-compatibility) you use ([Installing](#installing)).
@@ -128,13 +128,14 @@ Approval gates rely on the agent following the instructions. Tool permissions an
 Run Agent Kit with `npx` on Windows, macOS, or Linux. npm downloads the package to its cache and runs the Node.js installer. The target project can be any Git repository. It needs no `package.json` or npm dependencies.
 
 ```sh
-npx @bryanlollers/agent-kit@latest --dry-run --tools claude .   # preview
-npx @bryanlollers/agent-kit@latest --tools claude .             # install
+npx @bryanlollers/agent-kit@latest --dry-run --tools claude   # preview
+npx @bryanlollers/agent-kit@latest --tools claude             # install
 npx @bryanlollers/agent-kit@latest --init --tools claude path/to/new-dir   # new project: create the folder and repository too
 npx @bryanlollers/agent-kit@latest --version
 ```
 
-- **Always give a version.** Without one, npx may reuse an older copy from its cache. Use `@latest`, or an exact version (`@1.2.0`) when you want a teammate or a script to install exactly what you did.
+- **Always give a version.** Without one, npx may reuse an older copy from its cache. Use `@latest`, or an exact version (`@1.3.0`) when you want a teammate or a script to install exactly what you did.
+- **It installs into the current folder** unless you name another repository root as the last argument (for example `... --tools claude ../other-repo`). The folder must be the root of a git repository, or use `--init`.
 - **The installed version is recorded** in `.agents/kit-manifest`; that's the version to use for later re-runs of the same kit.
 
 | Option | Does |
@@ -152,11 +153,11 @@ Setup copies the documents, skills and harness to their paths without the `.temp
 - **It never overwrites your changes.** When a file already exists and differs, the kit version is written next to it as `<name>.kit.md` for you or an agent to merge. Identical files are skipped and a `.kit.md` you're merging is left alone. Re-running it is safe. Files are replaced only with `--update`, and only while they are still exactly as the kit installed them.
 - **Project records are yours.** `BACKLOG.md`, `VIOLATIONS.md` and `PROJECT.md` are created once. After the project has written to them, setup always keeps them and writes no `.kit.md` beside them, so a merge can never replace your backlog with the empty template. Check [CHANGELOG.md](CHANGELOG.md) for changes to their templates.
 - **It records what it installed** in `.agents/kit-manifest`: the kit version, the tools, and a hash of each file. Commit it; `--update` and `--check` rely on it.
-- **Skills have one source.** Edit skills only in `.agents/skills/`. The copies in `.claude/skills/`, `.cursor/skills/` and `.github/skills/` mirror it, and every setup run refreshes them: after editing a skill, re-run setup with the installed version from `.agents/kit-manifest` (for example `npx @bryanlollers/agent-kit@1.2.0 .`). A copy edited in its tool folder is never replaced; setup and `--check` report it so you can move the edit into `.agents/skills/`. (Symlinks would avoid copies, but git on Windows often checks them out as plain text files.)
+- **Skills have one source.** Edit skills only in `.agents/skills/`. The copies in `.claude/skills/`, `.cursor/skills/` and `.github/skills/` mirror it, and every setup run refreshes them: after editing a skill, re-run setup with the installed version from `.agents/kit-manifest` (for example `npx @bryanlollers/agent-kit@1.3.0`). A copy edited in its tool folder is never replaced; setup and `--check` report it so you can move the edit into `.agents/skills/`. (Symlinks would avoid copies, but git on Windows often checks them out as plain text files.)
 - **It never commits.** Review the result with `git status` and `git diff`, then commit it yourself.
 - **What it can't do:** merge into existing files, edit an existing `CLAUDE.md` or `.gemini/settings.json` (it lists these as manual steps), apply tool permission settings, or configure branch protection.
 
-From a checkout of Agent Kit, run `node bin/agent-kit.js [options] <target-repo>` for the same installer.
+From a checkout of Agent Kit, run `node bin/agent-kit.js [options] [target-repo]` for the same installer.
 
 ### Tool compatibility
 
@@ -177,9 +178,9 @@ Setup prints manual steps when an existing bridge file needs changes. For Claude
 Run the newest kit with `--update`:
 
 ```sh
-npx @bryanlollers/agent-kit@latest --check .              # installed vs available version, local changes, skill drift
-npx @bryanlollers/agent-kit@latest --update --dry-run .   # preview
-npx @bryanlollers/agent-kit@latest --update .             # upgrade
+npx @bryanlollers/agent-kit@latest --check                # installed vs available version, local changes, skill drift
+npx @bryanlollers/agent-kit@latest --update --dry-run     # preview
+npx @bryanlollers/agent-kit@latest --update               # upgrade
 ```
 
 - Files still exactly as the kit installed them are replaced; files you changed are kept, with the new version beside them as `.kit.md` ([Installing](#installing)). Read [CHANGELOG.md](CHANGELOG.md) for what changed.
@@ -283,22 +284,19 @@ The add-ons A1–A4 in the skills' `rules/BEST_PRACTICES.md` add rules for proje
 
 ### What's in the kit
 
-The kit's files and where setup puts them in your project. This repository ships reference files with a `.template.md` suffix so agents do not auto-load them here. Setup installs the active files in your target repository.
+What setup installs in your project. Sources live in `templates/`, `skills/` and `harness/`; documents and skills carry a `.template.md` suffix so agents don't load them in this repository.
 
-| File | Installed as | What it's for |
-|---|---|---|
-| `templates/AGENTS.template.md` | `AGENTS.md` | The rules: priority, what needs approval, scope, reporting |
-| `templates/WORKFLOW.template.md` | `WORKFLOW.md` | The process: task stages, evidence and severity scales, status terms, domain order |
-| `templates/PROJECT.template.md` | `PROJECT.md` | Your project's facts: stack, commands, module ownership, conventions, approved decisions. Agents detect and fill it; you confirm entries when convenient |
-| `templates/BACKLOG.template.md` | `BACKLOG.md` | Working register of tasks and review findings |
-| `templates/VIOLATIONS.template.md` | `VIOLATIONS.md` | Where agents log their own confirmed rule violations |
-| `skills/<name>/SKILL.template.md` | `.agents/skills/<name>/SKILL.md` | One skill per domain (domain rules, backend, frontend, docs), a small-task specialist, a reviewer, and a release manager |
-| `skills/<name>/rules/BEST_PRACTICES.template.md` | `.agents/skills/<name>/rules/BEST_PRACTICES.md` | Each skill's engineering standards. Backend and frontend include add-ons for libraries, command-line tools, data pipelines and mobile apps; the reviewer reviews against the owning skill's rules |
-| `templates/PRINCIPLES.template.md` | `.agents/rules/PRINCIPLES.md` | Principles shared by the code skills (domain rules, backend, frontend): conventions and general refactoring and testing rules |
-| `harness/` | `.agents/harness/` | Session continuity: active-task state, checkpoints and recovery |
-| `bin/agent-kit.js`, `lib/run-setup.js` | Run, not copied | The `agent-kit` command runs setup, which installs everything above into the repository without overwriting your files, upgrades it later, and checks it ([Installing](#installing)) |
-| `GLOSSARY.md` | Not copied | Definitions of the terms used in these documents; repository documentation only, not in the npm package |
-| `package.json`, `CHANGELOG.md` | Not copied | The package version and release history. Setup records the installed version in `.agents/kit-manifest`. |
+| Installed as | For |
+|---|---|
+| `AGENTS.md` | Rules: priority, approvals, scope, reporting |
+| `WORKFLOW.md` | Process: stages, evidence and severity, status terms |
+| `PROJECT.md` | Project facts the agent detects: stack, commands, conventions |
+| `BACKLOG.md`, `VIOLATIONS.md` | Tasks and findings; the agent's own rule breaches |
+| `.agents/skills/<name>/` | Domain, small-task, reviewer and release skills, each with its `rules/` |
+| `.agents/rules/PRINCIPLES.md` | Principles shared by the code skills |
+| `.agents/harness/` | Checkpoints and recovery across sessions |
+
+Not installed: the `agent-kit` command (`bin/`, `lib/`), `GLOSSARY.md`, `CHANGELOG.md` and `package.json`.
 
 ### Development practices
 

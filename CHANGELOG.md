@@ -2,6 +2,10 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.3.0
+
+- **Setup:** The target repository is optional and defaults to the current folder, so `npx @bryanlollers/agent-kit@latest --tools claude` installs into the repository you are in. Naming another repository root still works.
+
 ## 1.2.1
 
 - **Setup:** One Node.js installer replaces the shell and PowerShell installers. The npm CLI keeps its options and can upgrade older install manifests. Run `node bin/agent-kit.js` from a source checkout. Setup and `--version` read the version from `package.json`.
