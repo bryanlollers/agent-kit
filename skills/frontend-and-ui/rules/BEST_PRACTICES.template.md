@@ -1,0 +1,98 @@
+# Frontend and UI Best Practices
+
+Engineering standards for client code: screens, components, client state, styling and client build configuration.
+
+A UI component library published for other projects treats its public API as a contract: define it explicitly, version it semantically and deprecate before removing.
+
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Any frontend task | [1. Client design](#1-client-design), [2. Client conventions](#2-client-conventions), [7. Refactoring](#7-refactoring), [8. Testing](#8-testing) |
+| Scaffolding or changing features, routes or navigation | [3. Client structure](#3-client-structure) |
+| The affected client areas | [4. State and effects](#4-state-and-effects), [5. Routing, build and UI](#5-routing-build-and-ui), [6. API contracts and security](#6-api-contracts-and-security) |
+| Changing layout, styling or interface states | [9. Interface and design](#9-interface-and-design) |
+| Mobile apps | [A4. Mobile apps](#a4-mobile-apps) |
+
+<a id="1-shared-principles"></a>
+
+## 1. Client design
+
+- Keep feature responsibilities separate. Use descriptive names, focused components and hooks, guard clauses and comments that explain constraints. Extract reusable behavior when its purpose and consumers are clear.
+- Use one authoritative source for each value or contract. Fix defects at the affected state, event or contract boundary. Preserve error handling instead of hiding mismatches with exceptions or fallback values.
+
+## 2. Client conventions
+
+No new state-management, styling or data-fetching libraries without approval. Focused components; no behavior-switching boolean props; rendering has no side effects.
+
+Use existing dependencies and framework APIs first. Explain the need for any new package and preserve the lockfile without unrelated upgrades. Follow project formatting and lint rules. Use named constants and closed types for component variants and states. Avoid needless casts, inheritance and deprecated APIs.
+
+## 3. Client structure
+
+Follow the project's directory conventions. In a new project, use the frontend stack's conventions, including route directories where they own feature code. Where the stack leaves structure open, use a bootstrap entry, `app` for routing and shell, `features/<domain>` for feature code, and `shared` for domain-independent code.
+
+- When the user leaves feature boundaries unspecified, infer them from the distinct responsibilities in the request and existing frontend code. Give each feature its own directory for its UI and logic, even when it contains a single file. Inventory, Shipping and Profit Reporting each own a directory even in a single-screen app where they share data.
+- Keep tabs, filters and related views of the same workflow within its feature. Keep small features flat inside their own directories. No barrel files.
+- Features may import shared code. Shared code must stay independent of features, and features must stay independent of the app shell. Cross-feature imports are explicit and acyclic.
+- All HTTP goes through one shared client (errors, idempotency keys, cancellation); endpoints live in the owning feature.
+
+## 4. State and effects
+
+- Focused components; reusable behavior in hooks or helpers; stable list keys.
+- **State:** local interaction state in the component; server data through the project's data-fetching mechanism; derive values during render; store IDs, not entity objects.
+- **Effects** only for syncing with external systems (requests, timers, subscriptions, browser APIs), with full dependencies, cleanup, and abort or ignore of stale responses. User actions go in event handlers.
+- Handle loading, empty, error, success and locked states. Prevent duplicate submits. Refresh affected data after mutations.
+- **Time:** countdowns come from server timestamps corrected by server time; show "processing" until the server confirms. Client timers never decide completion.
+- Memoize only for measurable benefit.
+
+## 5. Routing, build and UI
+
+- Where client routes depend on server entry routes, keep them in sync. Remove retired paths entirely and migrate stored links to their replacements. Keep lazy chunks lazy.
+- Use the bundler integration only: no hardcoded asset names, no editing build output.
+- Reuse existing design tokens and component styles. Statically discoverable utility classes, explicit variant maps, minimal `!important`.
+- Accessibility: semantic elements, buttons for actions and links for navigation, labels and fieldsets, keyboard and focus support, dialog focus management, state never shown by color alone.
+- No overlapping or clipped text, horizontal overflow, or unrequested redesigns.
+- Add no UI elements or functions (buttons, controls, panels, messages, interactions) that the task or an approved backlog item doesn't name. A fix that seems to need new UI is a scope expansion.
+
+## 6. API contracts and security
+
+- Use strict types for API contracts and domain shapes. Keep them aligned with verified server responses. No guessed fields, `any`-style escapes, unsafe assertions or suppressions to silence errors.
+- Never copy server formulas, eligibility or pricing into the client; display the values the API returns. Presentation-only calculations are fine.
+- Client guards and disabled controls are for usability, not security; the server stays authoritative.
+- Keep the project's session and CSRF handling; never store secrets or tokens where scripts or other sites can read them unless the project's auth design says so.
+
+## 7. Refactoring
+
+Observable behavior here: rendered output, interactions, requests, state transitions, accessibility and layout. Moving state or effects can change timing, identity or request order; check them.
+
+Separate behavior changes from refactors and obtain approval for changed behavior. For an approved replacement, update the owning feature and its consumers, remove obsolete routes and code, and preserve access to historical records. Add transitional adapters only when requested or required by the applicable project-type add-on.
+
+## 8. Testing
+
+Test rendered output, user interactions and requests, using the network as the mocked boundary. Use deterministic fixtures and a controlled clock. Cover loading, empty, error, success and locked states, duplicate submits, stale responses, and the behavior before, at and after countdown boundaries. Where practical, show a regression test failing before the fix.
+
+---
+
+## 9. Interface and design
+
+- Use the project's design system, tokens and existing components before adding new styles or components. Keep spacing, type, color and motion consistent with them.
+- Lay out for the supported screen sizes and input methods. Check the smallest and largest supported widths.
+- Give every data-driven view its loading, empty, error and partial states.
+- Keep interface text consistent in tone and terms, and route it through the project's localization layer where one exists.
+- Meet the project's accessibility level: semantic elements, labels, focus order, keyboard use and sufficient contrast.
+
+## Add-ons by project type
+
+### A4. Mobile apps
+
+Apps installed on phones and tablets, released through app stores.
+
+- **Old versions stay in use:** users don't all update. Handle the server's minimum-supported-version signal and prompt for updates.
+- **Offline and poor networks:** assume requests fail, stall or arrive out of order. Cache what users need, queue writes for retry with idempotency keys, show clear offline and retry states, and never lose user input.
+- **Lifecycle:** the operating system can pause or kill the app at any time. Save state before backgrounding, restore it on return, and don't rely on in-memory state surviving.
+- **Permissions:** request each permission only when its feature is used, explain why, and handle refusal gracefully.
+- **Secure storage:** store tokens and secrets in the platform's secure storage (Keychain, Keystore), never in plain preferences or files; never embed server secrets in the app, since the binary can be inspected.
+- **Performance and battery:** keep work off the main thread, avoid unnecessary background activity and polling, and size images for the device.
+- **Platform conventions and accessibility:** follow each platform's navigation, gesture and design guidelines; support dynamic text sizes, screen readers and sufficient contrast (section 5).
+- **Store releases are slow and permanent.** Use feature flags and staged rollouts for risky changes because a shipped version can't be recalled.
+- **Tests:** unit tests for logic, UI tests on the oldest and newest supported operating system versions and on small and large screens, and tests for offline, slow network and process-death recovery.

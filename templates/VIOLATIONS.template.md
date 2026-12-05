@@ -1,14 +1,14 @@
 # Governance Violation Record
 
-A record of the agent's own confirmed breaches of the rules it works under: AGENTS.md, WORKFLOW.md, the skills and their `rules/`, `.agents/rules/PRINCIPLES.md`, and approved decisions in PROJECT.md. "Confirmed" means reviewer rules section 6 Confirmed evidence.
+A record of the agent's own confirmed breaches of the rules it works under: AGENTS.md, WORKFLOW.md, the skills and their `rules/`, and approved decisions in PROJECT.md. "Confirmed" means WORKFLOW.md section 4 Confirmed evidence.
 
 Not violations: defects found in the code, whoever wrote them and whenever. Those are findings and go in BACKLOG.md. Actions the user authorized beforehand aren't violations either; an exception the user approves afterwards is recorded with status Accepted Exception.
 
-Entries must be preserved throughout development, including after their resolution.
+Append a record for each confirmed violation of your own without waiting for approval. Edit or remove existing content only at the user's explicit request, including changes to an existing record's status or correction.
 
 ## Severity
 
-reviewer rules section 7, Critical to Low. Observation isn't used here: a confirmed breach is always a violation.
+WORKFLOW.md section 4, Critical to Low. Observation isn't used here: a confirmed breach is always a violation.
 
 ## Status Definitions
 
@@ -26,7 +26,7 @@ reviewer rules section 7, Critical to Low. Observation isn't used here: a confir
 
 - **Date:** <date>
 - **Agent:** <tool and model, e.g. Claude Code, Opus 5.5>
-- **Severity:** <reviewer rules section 7>
+- **Severity:** <WORKFLOW.md section 4>
 - **Rule:** <document and section>
 - **What happened:** <facts>
 - **Impact:** <consequence>

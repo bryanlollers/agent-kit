@@ -1,0 +1,174 @@
+---
+name: frontend-and-ui
+description: Implement, correct and refactor code that runs in the client and the interface it presents, such as screens, components, forms, hooks, client state, routing, layout, styling, responsiveness, accessibility and interface states. Use when the change runs in the client.
+---
+
+# Frontend and UI
+
+## Overview
+
+Deliver correct, maintainable client code and a consistent, accessible interface that preserve the established feature architecture and visual language. The client presents authoritative server state; it does not define business rules.
+
+## Prerequisites
+
+Follow the shared reading requirements in `AGENTS.md`. Also read:
+
+- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- The project's own documentation for the area, and applicable nested instructions.
+
+## When to Use
+
+- Code that runs in the client.
+- Screens, components, forms, hooks, client state and routing.
+- Layout, styling, responsiveness, design tokens and visual consistency.
+- Accessibility, interface text, and loading, empty and error states.
+- Adding, correcting or refactoring client behavior or its interface.
+- Aligning the client with a verified service contract.
+- A failure with a recorded cause in client code.
+
+**When NOT to use:**
+
+- Code that also runs outside the client, such as shared validation, types or utilities.
+
+## Load Conditions
+
+This skill can load in these stages when its When to Use conditions are met:
+
+**BUILD**
+
+- Implements the change.
+- Adds the tests the tier requires, written first when they are new.
+
+**VERIFY**
+
+- Runs its task checks.
+- Corrects failures within scope.
+
+**REVIEW**
+
+- Reviews its own diff when the tier doesn't call for a separate verdict.
+
+## The Five Principles
+
+### 1. Respect Feature Ownership
+
+Use the client structure in Frontend Best Practices. Keep bootstrap and shell responsibilities distinct from feature behavior and domain-independent infrastructure and UI.
+
+Keep shared modules independent of features. Avoid cyclic cross-feature imports. Keep small features flat; extract only meaningful responsibilities. Inspect actual paths before creating files.
+
+### 2. Derive, Do Not Duplicate
+
+Keep local interaction state local. Use the existing server-data hooks and the shared HTTP client. Calculate derived values during rendering. Store stable resource identifiers when the underlying objects can change.
+
+Do not reproduce server eligibility, scoring, pricing or progression formulas as competing client rules. Presentation-only calculations are permitted.
+
+### 3. Use Effects for Synchronization
+
+Effects synchronize with external systems, not ordinary derived values or user-triggered mutations. Declare dependencies, clean up resources and prevent stale asynchronous responses from updating the wrong entity.
+
+Do not remove legitimate effects merely to reduce their number. Do not use remounts, reloads or state resets to conceal synchronization defects.
+
+### 4. Preserve UI Integrity
+
+Reuse established components, design tokens and layouts. Preserve semantic fieldsets, legends, labels, dialogs and keyboard interaction. Correct layout defects without redesigning unrelated UI. Handle loading, empty, error, success and locked states. Add no controls or messages the task does not name.
+
+### 5. Respect Contracts and Scope
+
+Before changing a service consumer, trace its validation, authorization and response contract. Do not suppress type errors or invent fallback data to conceal mismatches. Inspect backend dependencies as needed to verify the client contract.
+
+## Diagnostic Signals
+
+| Signal | Investigate | Preferred correction |
+|---|---|---|
+| Effect copies props into state | Competing state ownership | Derive during render when appropriate |
+| Mutation runs from an effect | Interaction lifecycle | Invoke from the corresponding event handler |
+| Old response replaces new data | Request identity and lifetime | Use existing cancellation or stale-response protection |
+| UI remains stale after mutation | Missing invalidation | Refresh affected authoritative data |
+| Type assertion hides mismatch | Actual API contract | Correct the contract or consumer within scope |
+| Shared code imports a feature | Dependency direction | Keep domain behavior in its owner |
+| One file or directory owns several distinct features | Feature responsibilities and directory ownership | Give each feature's UI and logic its own directory |
+| Overlapping text or clipped controls | Sizing, wrapping, grid and flex constraints | Correct layout while preserving structure |
+| Countdown reaches zero | Server completion state | Refetch and show processing until confirmed |
+
+## Technology-Specific Guidance
+
+### Components and Types (React-style example)
+
+```tsx
+// Avoid redundant state when the value is purely derived.
+const visibleItems = items.filter(item => item.name.includes(query));
+```
+
+Use typed API contracts, narrowing and explicit state variants where useful. Avoid `any`, unsafe assertions and suppressed dependency warnings. Use stable list keys and memoization only when justified.
+
+### Styling
+
+```tsx
+// Illustrative: allow a flex child to shrink and truncate.
+<div className="flex min-w-0 items-center gap-2">
+  <span className="min-w-0 flex-1 truncate">{name}</span>
+  <span className="shrink-0">{label}</span>
+</div>
+```
+
+Use existing component styles; truncation is appropriate only where the full value remains accessible when needed. Keep utility classes statically discoverable. Preserve fieldsets and other meaningful markup.
+
+## API and Routing
+
+Keep endpoint definitions in their owning features. Preserve session and CSRF integration. Align client routes with server entry routes where they depend on them. Preserve lazy loading and browser history. Never hardcode generated asset filenames.
+
+## Refactor Mode
+
+Use when the task is classified as a refactor: change structure, not approved behavior. If a correction changes behavior, classify and authorize it separately; never hide it inside a refactor.
+
+- Establish the behavioral contract first: rendered output, interactions, requests, state transitions, accessibility and layout.
+- Understand before removing. An apparently unused component or export is a candidate for investigation; check dynamic imports and lazy routes.
+- Consolidate responsibilities, not similar markup. Extract a component only for a shared visual and interaction contract.
+
+| Area | Refactoring standard |
+|---|---|
+| Components | Extract coherent presentation or interaction responsibilities |
+| Hooks | Reuse meaningful behavior without changing lifecycle semantics |
+| State | Remove redundant derived state only after checking synchronization and identity |
+| Effects | Preserve legitimate synchronization, dependencies and cleanup |
+| API integration | Reuse shared transport and feature-owned endpoints |
+| Types | Clarify contracts without unsafe assertions or error suppression |
+| Routing | Preserve direct navigation, redirects, history and lazy loading |
+| Markup / styles | Preserve visual layout, semantic structure and accessibility |
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The backend already validates it | The UI still needs accurate interaction states; server validation remains authoritative |
+| A reload fixes stale data | Correct invalidation and synchronization |
+| A cast makes the build pass | Establish the actual response contract |
+| Removing the fieldset makes layout easier | Fix the layout without losing semantics |
+| A new state library would simplify this | Use established mechanisms unless a new architecture is approved |
+| A small extra button would help | Add only UI the task names |
+| It is shorter, so it is better | Evaluate clarity and behavioral equivalence |
+
+## Red Flags
+
+- Effects with missing dependencies or no cleanup.
+- Mutations triggered by rendering or unintended effect reruns.
+- Duplicated server-owned rules or stale resource identity.
+- Unrequested controls, visual redesign, missing labels or inaccessible controls.
+- Type suppression, invented response fields or silent error handling.
+- Unapproved dependencies or parallel API clients.
+
+## Completion Checklist
+
+- [ ] This skill's rules followed, including every add-on that matches the project.
+- [ ] Frontend diff matches the planned feature directories and ownership.
+- [ ] Affected service contracts inspected where applicable.
+- [ ] State, effects and asynchronous behavior are correct by source review.
+- [ ] Existing UI structure and interaction states preserved; no unrequested UI.
+- [ ] Affected consumers, imports and routes updated (server route change requested if needed).
+- [ ] No competing business rules or unauthorized architecture introduced.
+- [ ] Diff reviewed; covering checks run and reported accurately.
+- [ ] Visual or functional checks not performed are explicitly identified.
+
+## Reporting
+
+For the final report, record changes, affected contracts, material decisions, limitations and verification status.
