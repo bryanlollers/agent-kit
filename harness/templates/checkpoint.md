@@ -4,7 +4,8 @@
 
 - **Updated:** <ISO-8601 UTC>
 - **Branch / revision:** <branch> @ <short SHA>
-- **Domain / stage:** <skill> / <WORKFLOW.md section 1 stage>
+- **Current stage:** <WORKFLOW.md section 1 stage>
+- **Entry UUID:** <backlog entry UUID, or None for a slug-based task>
 
 ## Objective and approved scope
 
@@ -16,7 +17,7 @@
 
 ## Decisions
 
-| Decision | Evidence (reviewer rules section 6) | Source |
+| Decision | Evidence (WORKFLOW.md section 4) | Source |
 |---|---|---|
 | <decision> | <Confirmed / Observed / Inferred> | <path:lines, commit, or user instruction> |
 
@@ -38,11 +39,7 @@
 
 ## Verification
 
-<Status (reviewer rules section 10), what ran and its result, and any restriction (e.g. checks against real services awaiting authorization).>
-
-## Handoff
-
-<Record the outgoing handoff and receiving skill, what was passed, the prerequisite they must satisfy, and where work resumes. Include affected consumers, verification status and unresolved findings where relevant. Write "None" if there is no handoff.>
+<Status (WORKFLOW.md section 4), what ran and its result, and any restriction (e.g. checks against real services awaiting authorization).>
 
 ## Remaining work
 
@@ -50,4 +47,4 @@
 
 ## Next step
 
-<One concrete action the next session takes first.>
+<One concrete action to resume. Include the applicable skill if needed and any prerequisite or evidence needed for that action.>

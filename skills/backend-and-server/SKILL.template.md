@@ -1,0 +1,185 @@
+---
+name: backend-and-server
+description: Implement, correct and refactor server-side and other non-client application code, such as APIs, middleware, validation, authorization, sessions, caching, persistence, migrations, transactions, jobs, queues, business rules, libraries, command-line tools and scripts. Use when the change runs outside the client.
+---
+
+# Backend and Server
+
+## Overview
+
+Deliver correct server-side implementations using the framework's native facilities and the approved architecture. Preserve transaction integrity, persistence semantics and API contracts, and keep each business rule in one authoritative place.
+
+## Prerequisites
+
+Follow the shared reading requirements in `AGENTS.md`. Also read:
+
+- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- The project's own documentation for the area, and applicable nested instructions.
+
+## When to Use
+
+- Server-side or other non-client application code for one feature or layer.
+- Code shared by the client and the server, such as validation, types or utilities.
+- APIs, middleware, validation, authorization logic, sessions and caching.
+- Persistence, migrations, transactions, jobs, queues and scheduling.
+- Libraries, CLIs, scripts and data pipelines.
+- Defining or calling business rules and reference data outside the client.
+- Adding, correcting or refactoring that code's behavior.
+- A failure with a recorded cause in that code.
+
+**When NOT to use:**
+
+- The test itself is the deliverable.
+- A performance target, regression or slowness to measure.
+- Finding or reducing a security risk.
+
+## Load Conditions
+
+This skill can load in these stages when its When to Use conditions are met:
+
+**BUILD**
+
+- Implements the change.
+- Adds the tests the tier requires, written first when they are new.
+
+**VERIFY**
+
+- Runs its task checks.
+- Corrects failures within scope.
+
+**REVIEW**
+
+- Reviews its own diff when the tier doesn't call for a separate verdict.
+
+## The Five Principles
+
+### 1. Keep Responsibilities in Their Owning Layer
+
+| Layer | Responsibility |
+|---|---|
+| Routes / middleware | HTTP entry and cross-cutting HTTP concerns |
+| Input validation | Validation and normalization |
+| Authorization | Owner-scoped resource loading; policies where approved |
+| Controllers | HTTP coordination |
+| Use cases | Orchestration and transaction ownership |
+| Domain modules | Business rules, catalogs and rule versions |
+| Models / ORM | Persistence, relationships and model-owned behavior |
+| Serializers | Response transformation |
+| Jobs / commands | Invocation of application workflows |
+
+Use only the layers required by the operation. Do not add repositories that merely wrap the ORM or generic managers that erase domain ownership.
+
+### 2. Enforce One Authoritative Source
+
+Identify the owner of every rule before editing it. Consumers derive their representations from that owner. Preserve legitimate historical records; do not recalculate them using current rules when that changes approved behavior.
+
+Do not consolidate independent responsibilities simply because their code looks similar. Replace obsolete implementations according to the project's replacement policy, not by adding compatibility branches.
+
+### 3. Protect Persistent State
+
+Use database constraints, transactions and locking where invariants require them. Recheck mutable conditions under the appropriate locks. Keep lock order consistent: aggregate root first, then dependent rows. Ensure retries and duplicate requests cannot grant value or spend resources twice.
+
+Server-side authorization and domain validation remain authoritative regardless of client behavior.
+
+### 4. Keep Long-Running Completion Correct
+
+Completion uses durable database state and immutable inputs captured at start. The queue transports work; it does not decide whether something is complete. Jobs and recovery invoke the same completion workflow. Any lazy on-request completion calls the owner's completion method before checks that depend on it.
+
+### 5. Correct the Root Cause Within Scope
+
+Inspect related domains and frontend consumers when necessary. Do not compromise an approved target design to preserve obsolete behavior. Do not change approved rules to simplify implementation. Record unrelated findings and request authorization for necessary scope expansion.
+
+## Diagnostic Signals
+
+| Signal | Investigate | Preferred correction |
+|---|---|---|
+| Controller performs a complex workflow | Layer ownership | Delegate to the owning use case |
+| Serializer computes domain values | Authoritative formula | Consume prepared authoritative data |
+| Repeated queries in a loop | Relationship loading | Eager load or use a focused query |
+| Balance checked before transaction only | Concurrent mutations | Recheck under appropriate lock |
+| State-dependent check without completing due work | Lazy completion | Call the owner's completion method first |
+| Job duplicates application logic | Workflow ownership | Invoke the existing use case |
+| Retry grants value again | Idempotency and terminal state | Enforce atomic state transition |
+| Legacy flag selects obsolete logic | Approved target and consumers | Replace within authorized scope |
+| Catalog values repeated in seeders | Definition ownership | Derive seed data from the authoritative catalog |
+
+## Persistence and Migrations
+
+- Schema changes only through migrations, with correct types, nullability, defaults, foreign keys, unique constraints and indexes matching actual query patterns.
+- Write a working `down()` or an explicit guarded refusal; never a silent no-op that hides irreversibility.
+- Check production and test database behavior where they differ.
+- Retiring a rule version used by in-flight work requires a guard that blocks deployment while such work is pending.
+- Never run migrations, seeders or destructive statements against a real database without explicit authorization. Writing a migration is not running it.
+
+### Database / ORM
+
+Use appropriate unique constraints and foreign keys, stable pagination, eager loading and parameter binding. Lock the records protecting the actual invariant, not merely whichever model is convenient. Avoid external network calls within transactions. Do not rely on a preflight query alone to guarantee uniqueness.
+
+## Queues and Completion
+
+```text
+Read durable pending state -> compute from snapshot
+-> acquire required locks -> recheck eligibility and status
+-> atomically persist results and terminal state
+-> commit -> publish dependent work when required
+```
+
+Illustrative sequence: follow the approved workflow and actual lock order. Duplicate delivery must be safe. Preserve durable recovery paths for lost or failed queue messages.
+
+## Refactor Mode
+
+Use when the task is classified as a refactor: change structure, not approved behavior. If a correction changes behavior, classify and authorize it separately; never hide it inside a refactor.
+
+- Establish the behavioral contract first: inputs, outputs, errors, side effects, ordering, state transitions and persistence.
+- Understand before removing (Chesterton's Fence). An apparently unused method is a candidate for investigation, not proof of dead code; check dynamic and indirect consumers.
+- Consolidate responsibilities, not similar syntax. No generic helpers, managers or repositories for superficial duplication.
+- Prefer clarity over cleverness; do not compress readable code to reduce line count.
+
+| Area | Refactoring standard |
+|---|---|
+| Controllers | Delegate existing workflows to owning use cases without changing HTTP contracts |
+| Validation | Reuse equivalent validation and normalization while preserving error behavior |
+| Use cases | Preserve transaction boundaries, lock order and workflow sequencing |
+| Models | Keep relationships, casts, scopes and model-owned behavior coherent |
+| Queries | Preserve filters, joins, null semantics, ordering, pagination and result cardinality |
+| Serializers | Preserve response fields, types and conditional serialization |
+| Jobs | Preserve retry, idempotency, after-commit and failure semantics |
+
+Moving queries can alter eager loading, lock timing or transaction visibility; inspect those effects before declaring equivalence. Do not move side-effecting checks or change exception precedence when applying guard clauses.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The UI prevents invalid requests | Enforce authorization and invariants on the server |
+| A transaction alone prevents every race | Verify locking, constraints and rechecks |
+| The old logic is needed to avoid breakage | Follow approved replacement policy and update consumers |
+| Similar code should share a manager | Verify shared responsibility and domain ownership first |
+| The queue runs only once | Design retryable workflows for duplicate delivery |
+| The test passes after changing the expected value | Establish whether approved behavior actually changed |
+| This bug fix can be hidden in the refactor | Classify and authorize behavioral changes separately |
+
+## Red Flags
+
+- Unscoped ownership queries or mass assignment of untrusted input.
+- Independent formulas in controllers, serializers or consumers.
+- Balance or value changes outside the required transaction.
+- Jobs that can complete the same work twice.
+- Hidden serializer queries, N+1 patterns or unstable pagination.
+- Obsolete compatibility branches, unauthorized schema resets or weakened validation.
+- Migrations executed without authorization.
+
+## Completion Checklist
+
+- [ ] This skill's rules followed, including every add-on that matches the project.
+- [ ] Owning layers, authoritative rules and affected consumers identified.
+- [ ] Validation and owner-scoped authorization remain enforced.
+- [ ] Transactions, constraints, locking and retries preserve invariants.
+- [ ] Approved rules and historical record semantics preserved.
+- [ ] Migrations reviewed for every database driver and rollback; none executed without authorization.
+- [ ] Superseded code within scope removed; consumers aligned; API contract note written if needed.
+- [ ] Covering checks run and reported accurately; checks not run (and why) identified.
+
+## Reporting
+
+For the final report, record changes, affected rules and contracts, material decisions, breaking changes, blockers and verification status.

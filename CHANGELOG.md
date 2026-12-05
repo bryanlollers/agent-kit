@@ -2,6 +2,34 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.4.1
+
+- Renamed Frontend Specialist to **Frontend and UI**, which now also covers layout, styling, responsiveness, design tokens and interface states, and Backend Specialist to **Backend and Server**, which now also covers middleware, sessions and caching. Setup flags the old skill files and tool copies for cleanup.
+- Added **Question and Answer** for answering questions about the project from its source, with references and without changing files.
+- Renamed Docs Specialist to **Docs and Comments**, which now also covers doc comments, docstrings and code comments when the writing is the deliverable. Setup flags the old skill files and tool copies for cleanup.
+- Renamed Release Manager to **Repository and Release**, which now also covers branches, commits, pull requests, merges, conflicts, deployments and rollbacks. Setup flags the old skill files and tool copies for cleanup.
+- Renamed DevOps Specialist to **DevOps and Configuration**, which now also covers application configuration, environment variable definitions and feature flags. Setup flags the old skill files and tool copies for cleanup.
+- Added **Performance and Optimization** for measured performance targets and regressions, and **Security and Hardening** for security audits, vulnerability fixes and hardening.
+- Consolidated intake, readiness, classification and closure guidance under **How to use this backlog**. Setup refreshes the previous standard guidance in place and preserves customized sections for manual review.
+- Removed Lite mode. Setup always installs the harness, and existing Lite installations adopt the standard workflow on update. Remove `--lite` from setup commands.
+- Removed Domain Rules Specialist. **Backend Specialist** now owns authoritative business rules, reference data and rule versions. Setup flags the old skill files and tool copies for cleanup.
+- Added **Debugging and Diagnostics** for reproducing symptoms, isolating causes and recording evidence before a correction.
+- Added **Planning and Task Breakdown** for source-grounded implementation plans, dependency order and verification planning.
+- Engineering and testing standards from `PRINCIPLES.md` now live in the applicable skills' Best Practices. Setup flags the old file for manual cleanup.
+- Renamed the Backlog Manager skill to **Backlog Management**. Setup flags the old skill files and tool copies for cleanup.
+- Renamed the Reviewer skill to **Code Review and Quality** and added **Test Driven** for acceptance and regression tests. Setup flags old Reviewer skill files and tool copies for cleanup.
+- Small-tier work uses the applicable domain skill and the shared eligibility criteria in WORKFLOW.md. Setup flags retired Small Task Specialist files and tool copies for manual cleanup.
+- A single task record carries the lifecycle stage, next action and session claim as the agent uses different skills. Existing active entries can adopt the new fields when updated. The checkpoint records how to resume the task, including the next skill when needed.
+- The **Frontend Specialist** gives each distinct feature its own directory by default, even for a single file or a shared screen. The directory layout follows the project's or frontend stack's conventions. The specialist identifies feature boundaries from the requested responsibilities and existing frontend code, then checks them in the final diff.
+- Use **Backlog Management** for dedicated intake, task splitting, dependencies and backlog maintenance. Readiness checks are read-only. The agent starts ready work using the applicable skill when the request authorizes it.
+- Added **Incremental Implementation** for building and verifying slices under one backlog ID before reviewing the integrated task.
+- Best Practices guides focus on standards for work within their area. The workflow resolves overlapping skills by the next action, and the task record carries the evidence needed to resume.
+- Backlog entries keep their existing IDs and gain a task class and a full-suite decision finalized during review. Compatible ready entries can share one run against the same source. For older entries, add the fields when reviewing or updating them for closure.
+- A verification blocker pauses the affected task until the blocker is resolved. Use **Backlog Management** to record suite-wide blockers while preserving individual task statuses. The verification owner reruns the suite after the blocker is resolved.
+- Setup archives an unversioned `BACKLOG.md` as `BACKLOG.OLD.md` and installs a fresh backlog with schema and package versions. Use **Backlog Management** to recover outstanding entries into the new backlog for user review before intake.
+- Each backlog entry has a UUID. Checkpoints use that UUID so reused task numbers across backlogs resolve to distinct records.
+- Setup and `agent-kit --update` replace kit-managed governing files with packaged copies. Use `--dry-run` to preview replacements.
+
 ## 1.4.0
 
 ### Upgrade notes

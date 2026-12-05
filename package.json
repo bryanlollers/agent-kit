@@ -1,7 +1,7 @@
 {
   "name": "@bryanlollers/agent-kit",
-  "version": "1.4.0",
-  "description": "Rules, workflow, domain skills and a session harness for AI coding agents, installed into a git repository.",
+  "version": "1.4.1",
+  "description": "Rules, workflow, task skills and a session harness for AI coding agents, installed into a git repository.",
   "keywords": [
     "agents",
     "ai",
