@@ -36,7 +36,7 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | Intake, readiness and closure | [Backlog Management](skills/backlog-management/SKILL.template.md) |
 | Planning and verified slices | [Planning and Task Breakdown](skills/planning-and-task-breakdown/SKILL.template.md), [Incremental Implementation](skills/incremental-implementation/SKILL.template.md) |
 | Failure investigation and tests as deliverables | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.template.md), [Test Driven](skills/test-driven/SKILL.template.md) |
-| Application code and business rules | [Backend and Server](skills/backend-and-server/SKILL.template.md), [Frontend and UI](skills/frontend-and-ui/SKILL.template.md) |
+| Application code and business rules | [Backend Engineering](skills/backend-engineering/SKILL.template.md), [Frontend UI Engineering](skills/frontend-ui-engineering/SKILL.template.md) |
 | Performance and security | [Performance and Optimization](skills/performance-and-optimization/SKILL.template.md), [Security and Hardening](skills/security-and-hardening/SKILL.template.md) |
 | Setup, configuration and documentation | [DevOps and Configuration](skills/devops-and-configuration/SKILL.template.md), [Docs and Comments](skills/docs-and-comments/SKILL.template.md) |
 | Separate review and shared verification | [Code Review and Quality](skills/code-review-and-quality/SKILL.template.md) |
@@ -68,7 +68,7 @@ The harness records how to resume a task and checks the saved context against Gi
 
 The agent records requested work as `TASK-NNN` and review findings as `REVIEW-NNN`. Each task record carries its scope, authorization, stage, next action and verification evidence. Small, Medium and Full tiers determine review depth, task checks and checkpoint detail. Changing skills keeps the same task ID. Split work into separate entries when the outcomes need separate acceptance or tracking.
 
-For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work and name the skills for each step. **Backend and Server** and **Frontend and UI** implement the two pieces with their tests, and **Incremental Implementation** accepts each slice before dependent work starts. The agent loads up to three skills for a step and carries the recorded evidence forward.
+For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work and name the skills for each step. **Backend Engineering** and **Frontend UI Engineering** implement the two pieces with their tests, and **Incremental Implementation** accepts each slice before dependent work starts. The agent loads up to three skills for a step and carries the recorded evidence forward.
 
 Passing task checks records `Test-verified`. Review confirms whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied. The final report includes completed work and any outstanding checks or blockers.
 
@@ -122,10 +122,10 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Project type | Rules |
 |---|---|
-| Libraries and SDKs | [Backend A1](skills/backend-and-server/rules/BEST_PRACTICES.template.md#a1-libraries-and-sdks) |
-| Command-line tools | [Backend A2](skills/backend-and-server/rules/BEST_PRACTICES.template.md#a2-command-line-tools) |
-| Data pipelines and batch jobs | [Backend A3](skills/backend-and-server/rules/BEST_PRACTICES.template.md#a3-data-pipelines-and-batch-jobs) |
-| Mobile apps | [Frontend A4](skills/frontend-and-ui/rules/BEST_PRACTICES.template.md#a4-mobile-apps) and [Backend A4](skills/backend-and-server/rules/BEST_PRACTICES.template.md#a4-backends-for-mobile-apps) |
+| Libraries and SDKs | [Backend A1](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a1-libraries-and-sdks) |
+| Command-line tools | [Backend A2](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a2-command-line-tools) |
+| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a3-data-pipelines-and-batch-jobs) |
+| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/rules/BEST_PRACTICES.template.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a4-backends-for-mobile-apps) |
 
 Each matching add-on applies alongside the numbered rules. For other project types, start with the shared workflow and applicable skill standards.
 
