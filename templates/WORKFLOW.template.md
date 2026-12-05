@@ -15,7 +15,7 @@ After intake, unless the request is READ-ONLY or OPERATIONS, profile or re-detec
 | Stage | Required work |
 |---|---|
 | **DEFINE** | Before changing anything, record the outcome, testable acceptance criteria, scope, non-goals, constraints, owners and consumers in the backlog. Trace callers, data flow, errors and concurrency in source. Before removal, identify what the item does, who depends on it and whether it is approved, defective or obsolete. Resolve ambiguity from source or record the conservative interpretation. |
-| **PLAN** | Record the approach, affected contracts, dependency order, risks, approvals and task checks. Select checks for the acceptance criteria and consumers even if a suite will run later. Size the plan to the tier. |
+| **PLAN** | Record the approach, affected contracts, dependency order, risks, approvals and task checks. When the task creates new code, record the files and directories it adds and the feature that owns each. Select checks for the acceptance criteria and consumers even if a suite will run later. Size the plan to the tier. |
 | **BUILD** | Implement the scoped change with the applicable skill and update its consumers. Preserve unrelated behavior and user work. Fix in-scope defects, return to DEFINE or PLAN for invalid assumptions, and record unrelated findings. Seek approval for necessary scope expansion. |
 | **VERIFY** | Run task and covering checks. When the change has visible runtime behavior and PROJECT.md records a run command, run the application locally in an isolated environment and observe the change. Diagnose failures, make authorized corrections and rerun affected checks. Return to PLAN if the approach is invalidated. Set `Test-verified` when task checks pass. Follow the blocker rules below. |
 | **REVIEW** | Compare the full diff with the spec and applicable rules. Return to BUILD and VERIFY for authorized corrections. Record the outcome and full-suite decision. |
@@ -127,6 +127,7 @@ Check the actual source before editing.
 - If source or the request doesn't establish Contracts or Risk areas, apply the Full value. For any other criterion, apply the next tier up.
 - A change with no runtime effect, such as formatting, comments or wording, takes the Small value for Scope, Size and Verification.
 - A single file counts as one layer of one feature unless PROJECT.md records otherwise.
+- Building a new application, or the first code in an empty repository, is at least Medium, however simple the request.
 - Recheck the criteria when the work changes. Move up for the rest of the task and say why.
 
 Use the skill that matches the work and apply its engineering rules. Identify the root cause and consumers, keep the diff focused, run the covering checks and self-review the full diff. In the report, state why the change qualifies, what was checked and anything still outstanding. Split tasks only when they meet the intake criteria in section 2.
@@ -143,6 +144,7 @@ Use the skill that matches the work and apply its engineering rules. Identify th
 | Medium | Add a loading spinner to the checkout page while the order submits. | Client layer only; no API change |
 | Medium | Refactor the order repository to use the query builder. | One layer, many files, same results for callers |
 | Medium | Add a date-formatting library to the reports feature. | A new dependency used only inside that feature |
+| Medium | Build a simple contacts list app in this empty folder. | A new application; one client layer, so not Full |
 | Full | Round `total()` to two decimals. | Changes money behavior |
 | Full | Add a `discount` field to the order API response. | Changes a public API contract |
 | Full | Add a `status` column to the orders table. | Needs a migration rollback |

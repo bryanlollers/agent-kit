@@ -1,9 +1,9 @@
 ---
-name: backend-and-server
+name: backend-engineering
 description: Implement, correct and refactor server-side and other non-client application code, such as APIs, middleware, validation, authorization, sessions, caching, persistence, migrations, transactions, jobs, queues, business rules, libraries, command-line tools and scripts. Use when the change runs outside the client.
 ---
 
-# Backend and Server
+# Backend Engineering
 
 ## Overview
 
@@ -22,6 +22,7 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - Code shared by the client and the server, such as validation, types or utilities.
 - APIs, middleware, validation, authorization logic, sessions and caching.
 - Persistence, migrations, transactions, jobs, queues and scheduling.
+- Database schema, policies, functions or migrations, including hosted backends such as Supabase or Firebase.
 - Libraries, CLIs, scripts and data pipelines.
 - Defining or calling business rules and reference data outside the client.
 - Adding, correcting or refactoring that code's behavior.
@@ -125,6 +126,17 @@ Read durable pending state -> compute from snapshot
 ```
 
 Illustrative sequence: follow the approved workflow and actual lock order. Duplicate delivery must be safe. Preserve durable recovery paths for lost or failed queue messages.
+
+## Technology-Specific Guidance
+
+- Follow the project's existing layout first. Map each layer in the table above to the framework's own facility, such as its request validation, policy or guard, serializer or response DTO, and queue workers. Don't carry names over from another framework.
+- Where the framework leaves structure open, give each feature its own directory or package for its handlers, validation, service, response shapes, jobs and tests.
+- Give each feature one service with one public method per workflow. Controllers, jobs and commands call it; a method that only forwards to the ORM doesn't belong in it.
+- Validate input with a dedicated request or DTO type that rejects unknown fields, and pass only validated data to services.
+- Build responses from explicit fields; never return raw ORM entities.
+- Queue jobs after the transaction commits, pass IDs and give each job a stable identity so duplicate delivery is safe.
+- When a hosted backend such as Supabase or Firebase is the server, its database carries the layers: row-level security policies or security rules are the authorization layer, constraints and checks validate, and database functions or edge functions run workflows. Every table or collection clients can reach has policies. Privileged keys, such as Supabase's `service_role` key, stay in server-side code and never reach the client.
+- Treat the framework's migrate, reset, wipe, push and seed commands as running migrations, seeders or destructive statements under the authorization rule in Persistence and Migrations.
 
 ## Refactor Mode
 

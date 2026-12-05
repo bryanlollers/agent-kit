@@ -35,12 +35,14 @@ Resolve other decisions conservatively, preserving approved behavior. Record the
 - Commits, pushes, pull requests, merges, tags and releases, each time unless a standing instruction covers them. Wait for the user to name these actions and keep them out of routine task steps.
 - Changes to approved product behavior, business rules or end-user outcomes
 - Architecture restructuring, module-ownership changes, scope expansion
-- Migrations on a real database, seeding, data resets, destructive data operations, corrections to live data; builds or checks against real services; deployments, rollbacks, restarts, scaling and other live environment actions
+- Migrations, seeding, data resets and destructive data operations on a real database; corrections to live data; builds or checks against real services; deployments, rollbacks, restarts, scaling and other live environment actions
 - Reading, recording or changing secret values
 - Discarding, reverting, stashing, resetting or overwriting user changes
 - Force pushes, history rewrites, branch or tag deletion
 - Creating, editing, renaming, moving or deleting governing files or agent configuration, including `AGENTS.md` and `.agents/**`. The harness working records in `.agents/harness/state/` and `.agents/harness/checkpoints/` are exempt. Setup may replace kit-managed files. Complete replacement outside setup needs separate approval.
 - Editing or removing existing content in `VIOLATIONS.md`. Append confirmed violation records as required by section 6.
+
+**Real database.** Any database whose data someone may need: production, staging, shared and hosted databases, including a linked Supabase or Firebase project, and any local database holding data that the project's migrations, seeders, factories or tests did not create. A database is disposable only when it runs locally or in CI, holds only such generated data, and its connection settings are confirmed to point at it. Treat a database as real until that is confirmed.
 
 **Authorized governing-file edits.** Read the whole file, edit within the approved scope, check for conflicts and show the diff. During unrelated work, apply the governing rules to the implementation.
 

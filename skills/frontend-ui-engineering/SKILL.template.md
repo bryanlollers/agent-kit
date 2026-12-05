@@ -1,9 +1,9 @@
 ---
-name: frontend-and-ui
+name: frontend-ui-engineering
 description: Implement, correct and refactor code that runs in the client and the interface it presents, such as screens, components, forms, hooks, client state, routing, layout, styling, responsiveness, accessibility and interface states. Use when the change runs in the client.
 ---
 
-# Frontend and UI
+# Frontend UI Engineering
 
 ## Overview
 
@@ -29,6 +29,7 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 **When NOT to use:**
 
 - Code that also runs outside the client, such as shared validation, types or utilities.
+- Database schema, policies, functions or migrations, including hosted backends such as Supabase or Firebase.
 
 ## Load Conditions
 
@@ -54,7 +55,9 @@ This skill can load in these stages when its When to Use conditions are met:
 
 Use the client structure in Frontend Best Practices. Keep bootstrap and shell responsibilities distinct from feature behavior and domain-independent infrastructure and UI.
 
-Keep shared modules independent of features. Avoid cyclic cross-feature imports. Keep small features flat; extract only meaningful responsibilities. Inspect actual paths before creating files.
+Before creating client files in a new project, list the features the request implies and the directory each one owns. Compare the list with the planned layout and add any missing feature directory before writing code. A request described as simple or small still gets one directory per feature.
+
+Keep shared modules independent of features. Avoid cyclic cross-feature imports. Keep small features flat inside their own directories; extract only meaningful responsibilities. Inspect actual paths before creating files.
 
 ### 2. Derive, Do Not Duplicate
 
@@ -100,6 +103,51 @@ const visibleItems = items.filter(item => item.name.includes(query));
 ```
 
 Use typed API contracts, narrowing and explicit state variants where useful. Avoid `any`, unsafe assertions and suppressed dependency warnings. Use stable list keys and memoization only when justified.
+
+### Component Patterns (React-style example)
+
+```tsx
+// Avoid: configuration props that pass content and toggle sections.
+<Card title="Acme" subtitle="Customer" showFooter footerAction="edit" icon="building" />
+
+// Prefer: parts that callers combine.
+<Card>
+  <Card.Header>
+    <BuildingIcon />
+    <Card.Title>Acme</Card.Title>
+  </Card.Header>
+  <Card.Body>{summary}</Card.Body>
+  <Card.Footer>
+    <Button onClick={onEdit}>Edit</Button>
+  </Card.Footer>
+</Card>
+```
+
+Keep shared state between parts inside the parent component. Callers choose which parts appear and in what order, so new uses need no new props.
+
+### File Structure (illustrative)
+
+```text
+src/components/
+  ContactList/
+    ContactList.tsx   # component implementation
+    ContactList.test.tsx
+    contactsApi.ts
+    contactTypes.ts
+    ContactForm/
+      ContactForm.tsx
+      ContactForm.test.tsx
+      useContactForm.ts
+      contactFormSchema.ts
+  contactsApi.ts
+  contactTypes.ts
+```
+
+A single-file component stays flat beside its test and styles. `ContactForm` has private parts, so it gets a directory. Deleting a component removes everything that belongs to it.
+
+### Layout
+
+Start from the screen's main task. A contact list is a sortable table with search and a link to each record, not a grid of cards; a record view puts its fields and recent activity first. Add summary metrics only when the request names them and the API supplies them.
 
 ### Styling
 

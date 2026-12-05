@@ -5,6 +5,7 @@ Terms used in the Agent Kit documents. Part of this repository's documentation o
 | Term | Meaning |
 |---|---|
 | **Approval gate** `◆` | A point where the agent stops that work until you name the action, such as "commit it" (AGENTS.md section 3). For commits, pushes, merges, tags and releases the agent never asks; it acts only when you say so. Silence or a general "go ahead" isn't approval |
+| **Real database, disposable database** | A real database holds data someone may need: production, staging, shared and hosted databases such as a linked Supabase project, and local databases with data the project didn't generate. Migrations, seeding, resets and destructive operations on it need your approval. A disposable database runs locally or in CI, holds only generated data, and has its connection confirmed; the agent may reset it without asking (AGENTS.md section 3). |
 | **Decision point** `◇` | A point where the agent needs your judgment, such as conflicting rules or a Critical risk. The agent continues independent authorized work. |
 | **Governing files** | `AGENTS.md`, `.agents/**` and agent configuration. Setup replaces kit-managed governing templates with packaged copies. Agent edits require explicit approval, except for harness working records in `.agents/harness/state/` and `.agents/harness/checkpoints/`. |
 | **Project records** | `BACKLOG.md`, `VIOLATIONS.md` and `PROJECT.md`. Setup creates missing records and keeps local edits on update. It archives an unversioned backlog as `BACKLOG.OLD.md`. |
@@ -17,7 +18,7 @@ Terms used in the Agent Kit documents. Part of this repository's documentation o
 | **Applicable skill** | The instructions the agent uses for the current task action, such as reviewing a diff, updating an API or reconciling the backlog. |
 | **Dependency order** | Satisfy recorded prerequisites before dependent work. Use the skills the plan names for each step and keep the evidence needed to resume. |
 | **Skill change** | Use the applicable skill for the next task or process step. Keep any needed evidence, prerequisites and return point in the existing task record. |
-| **Task tier** | Small, Medium or Full. The tier sets review depth, task checks, checkpoints and report detail. State the tier and its reason when the task starts (WORKFLOW.md section 3). |
+| **Task tier** | Small, Medium or Full. The tier sets review depth, task checks, checkpoints and report detail. State the tier and its reason when the task starts (WORKFLOW.md section 3). Building a new application, or the first code in an empty repository, is at least Medium. |
 | **Task Lifecycle** | The stages a task as a whole passes through: DEFINE, PLAN, BUILD, VERIFY and REVIEW (WORKFLOW.md section 1). The tier and task type determine how the stages apply. |
 | **Incremental Implementation** | The skill for implementing, verifying and accepting one slice at a time under an existing task ID. |
 | **Implementation slice** | A planned part of an existing task, tracked under the same backlog ID. Each slice has its own acceptance criteria, tests and covering checks. |

@@ -2,6 +2,18 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.4.2
+
+- Renamed Frontend and UI to **Frontend UI Engineering**. Setup flags the old skill files and tool copies for cleanup.
+- Renamed Backend and Server to **Backend Engineering**, which adds framework-neutral guidance on mapping layers to the framework's own facilities, per-feature directories, feature services, validated input, explicit responses, job queuing after commit and migration commands. Setup flags the old skill files and tool copies for cleanup.
+- **Frontend UI Engineering** lists the features a request implies and the directory each one owns before creating client files in a new project, so a simple request still gets one directory per feature. A starter template's single entry or root component file holds no feature code.
+- **Frontend UI Engineering** adds standards and examples for composing components from parts instead of configuration props, colocating a component's styles, tests, hooks and types beside it, and deriving layouts from users' tasks instead of generic templates.
+- The PLAN stage records the files and directories new code adds and the feature that owns each.
+- Building a new application, or the first code in an empty repository, is at least the Medium tier.
+- **Backend Engineering** now covers database schema, policies, functions and migrations on hosted backends such as Supabase or Firebase, where row-level security is the authorization layer and privileged keys stay server-side. **Frontend UI Engineering** hands that work to it.
+- AGENTS.md defines a real database. A local or CI database holding only generated data, with its connection confirmed, is disposable. Migrations, seeding, data resets and destructive data operations need explicit authorization only on a real database.
+- Run `npx @bryanlollers/agent-kit@latest --update` to install the updated templates.
+
 ## 1.4.1
 
 - Renamed Frontend Specialist to **Frontend and UI**, which now also covers layout, styling, responsiveness, design tokens and interface states, and Backend Specialist to **Backend and Server**, which now also covers middleware, sessions and caching. Setup flags the old skill files and tool copies for cleanup.

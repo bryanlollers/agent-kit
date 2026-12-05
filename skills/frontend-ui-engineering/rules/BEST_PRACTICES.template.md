@@ -1,4 +1,4 @@
-# Frontend and UI Best Practices
+# Frontend UI Engineering Best Practices
 
 Engineering standards for client code: screens, components, client state, styling and client build configuration.
 
@@ -9,7 +9,7 @@ A UI component library published for other projects treats its public API as a c
 | Read when | Sections |
 |---|---|
 | Any frontend task | [1. Client design](#1-client-design), [2. Client conventions](#2-client-conventions), [7. Refactoring](#7-refactoring), [8. Testing](#8-testing) |
-| Scaffolding or changing features, routes or navigation | [3. Client structure](#3-client-structure) |
+| Scaffolding or changing features, components, routes or navigation | [3. Client structure](#3-client-structure) |
 | The affected client areas | [4. State and effects](#4-state-and-effects), [5. Routing, build and UI](#5-routing-build-and-ui), [6. API contracts and security](#6-api-contracts-and-security) |
 | Changing layout, styling or interface states | [9. Interface and design](#9-interface-and-design) |
 | Mobile apps | [A4. Mobile apps](#a4-mobile-apps) |
@@ -25,14 +25,17 @@ A UI component library published for other projects treats its public API as a c
 
 No new state-management, styling or data-fetching libraries without approval. Focused components; no behavior-switching boolean props; rendering has no side effects.
 
+Prefer composition over configuration. Let callers pass content and parts as children or named slots, and build variants from small parts that work together. When a component grows props that only pass content, toggle sections or pick one of several layouts, split it into parts that callers combine.
+
 Use existing dependencies and framework APIs first. Explain the need for any new package and preserve the lockfile without unrelated upgrades. Follow project formatting and lint rules. Use named constants and closed types for component variants and states. Avoid needless casts, inheritance and deprecated APIs.
 
 ## 3. Client structure
 
-Follow the project's directory conventions. In a new project, use the frontend stack's conventions, including route directories where they own feature code. Where the stack leaves structure open, use a bootstrap entry, `app` for routing and shell, `features/<domain>` for feature code, and `shared` for domain-independent code.
+Follow the project's directory conventions. In a new project, use the frontend stack's conventions, including route directories where they own feature code. Where the stack leaves structure open, use a bootstrap entry, `app` for routing and shell, `features/<domain>` for feature code, and `shared` for domain-independent code. A starter template's single entry or root component file is a bootstrap point, not a feature convention; keep feature code out of it.
 
 - When the user leaves feature boundaries unspecified, infer them from the distinct responsibilities in the request and existing frontend code. Give each feature its own directory for its UI and logic, even when it contains a single file. Inventory, Shipping and Profit Reporting each own a directory even in a single-screen app where they share data.
 - Keep tabs, filters and related views of the same workflow within its feature. Keep small features flat inside their own directories. No barrel files.
+- Colocate everything that belongs to one component beside it: its styles, tests, stories, private hooks, helpers and types, named after the component. Give a component its own directory once it has private parts of its own. Move code to `shared` only when a second feature uses it.
 - Features may import shared code. Shared code must stay independent of features, and features must stay independent of the app shell. Cross-feature imports are explicit and acyclic.
 - All HTTP goes through one shared client (errors, idempotency keys, cancellation); endpoints live in the owning feature.
 
@@ -77,6 +80,7 @@ Test rendered output, user interactions and requests, using the network as the m
 
 - Use the project's design system, tokens and existing components before adding new styles or components. Keep spacing, type, color and motion consistent with them.
 - Lay out for the supported screen sizes and input methods. Check the smallest and largest supported widths.
+- Derive each layout from the users' tasks and data, not from a generic template. A CRM needs dense, scannable lists and a fast path from list to record. Avoid default layouts and decoration nobody asked for: marketing hero sections in an application, rows of metric cards with invented numbers, uniform card grids for data that belongs in a table, decorative gradients, glass effects, emoji used as icons, and placeholder copy.
 - Give every data-driven view its loading, empty, error and partial states.
 - Keep interface text consistent in tone and terms, and route it through the project's localization layer where one exists.
 - Meet the project's accessibility level: semantic elements, labels, focus order, keyboard use and sufficient contrast.
