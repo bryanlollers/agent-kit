@@ -124,8 +124,9 @@ npx @bryanlollers/agent-kit@latest --update
 | `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
 | `PROJECT.md` | Stack, commands, conventions, ownership, and approved decisions |
 | `BACKLOG.md`, `VIOLATIONS.md` | Outstanding tasks and findings, and the agent's confirmed rule breaches. Both stay local by default |
-| `.agents/skills/skill-master/references/TASK_LIFECYCLE.md` | Shared lifecycle and definition of done; routing, evidence and intake live in the owning skills' references |
-| `.agents/skills/<name>/` | Skill selection and reference navigation in `SKILL.md`, work procedure in `references/WORKFLOW.md`, and standards in `references/BEST_PRACTICES.md` |
+| `.agents/skills/skill-master/SKILL.md` | Core execution gates, routing table, orchestration procedure and checklist |
+| `.agents/skills/skill-master/references/TASK_LIFECYCLE.md` | Shared lifecycle and definition of done |
+| `.agents/skills/<specialist>/` | Skill selection and reference navigation in `SKILL.md`, work procedure in `references/WORKFLOW.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/harness/` | Checkpoints and [session recovery](harness/README.md) |
 
 ### Standards add-ons
