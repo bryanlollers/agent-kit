@@ -1,6 +1,6 @@
 ---
 name: devops-and-configuration
-description: Build and maintain the project setup and configuration, such as CI pipelines, containers, environments, infrastructure as code, toolchains, dependencies, application configuration, feature flags and the PROJECT.md profile. Use when the change is to setup or configuration rather than application behavior.
+description: Change project setup or shared configuration used to build, run, test or operate the project, including CI, containers, environments, infrastructure as code, toolchains, dependencies and feature flags.
 ---
 
 # DevOps and Configuration
@@ -18,43 +18,23 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## When to Use
 
-- Setup and configuration that the project or its application reads.
-- CI, build scripts, shared test setup, containers, environments and infrastructure as code.
-- Toolchains, dependencies, package scripts and lockfiles.
-- Config files, ignore and attribute files, environment variable definitions, feature flags, and build, lint and format settings.
-- Logging, metrics, tracing and alerting setup.
-- Secret names and references, never secret values.
-- Adding, upgrading or correcting that setup or configuration.
-- A failed or flaky check with a recorded cause in setup, configuration or CI.
-- PROJECT.md unprofiled or out of date with the repository.
+- The action changes project setup or shared configuration used to build, run, test or operate the project.
+- The change affects toolchains, dependencies, package scripts, lockfiles, containers, CI, infrastructure as code, shared test setup or environment configuration.
+- The change affects shared observability setup, feature flags or secret references.
+- A failure has a supported cause in project setup or CI.
 
-**When NOT to use:**
+## When Not to Use
 
-- Log, metric or trace calls inside application code.
-- Finding or reducing a security risk.
-- A performance target, regression or slowness to measure.
+- The action establishes requirements or tooling needs without applying setup changes.
+- The change affects framework settings that one feature's code depends on, such as authentication, session or CORS settings for sign-in.
+- The change adds logging, metrics or tracing calls inside application code.
+- The action assesses a security risk or measures performance.
 
-## Load Conditions
+## Work Procedure
 
-This skill can load in these stages when its When to Use conditions are met:
-
-**DEFINE**
-
-- Profiles PROJECT.md after intake.
-- Re-detects changed PROJECT.md entries.
-
-**BUILD**
-
-- Changes setup, configuration, toolchains or dependencies.
-
-**VERIFY**
-
-- Runs the affected pipeline steps and checks.
-- Corrects failures once recorded evidence localizes them to setup, configuration or CI.
-
-**REVIEW**
-
-- Reviews its own diff when the tier doesn't call for a separate verdict.
+1. Change setup, configuration, toolchains or dependencies.
+2. Run the affected pipeline steps and checks.
+3. Correct failures once recorded evidence localizes them to setup, configuration or CI.
 
 ## Diagnostic Signals
 

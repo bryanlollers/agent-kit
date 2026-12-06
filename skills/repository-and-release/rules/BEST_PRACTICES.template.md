@@ -17,6 +17,7 @@ Standards for repository history, versioning, release preparation, tagging, depl
 - Use the project's scheme. Where none is set and the user asks for a recommendation, propose Semantic Versioning: major for breaking changes, minor for new features, patch for fixes.
 - What counts as breaking: anything a user or consumer must change to keep working, such as removed or renamed API fields, endpoints, flags or exit codes, stricter validation, changed defaults, and migrations that drop data. For libraries, a breaking change to the public API (removed or renamed symbols, changed signatures, types, defaults, error types or documented behavior) needs a major version.
 
+- A breaking change never ships under a minor or patch version.
 - Pre-releases use the scheme's pre-release form (for example `2.0.0-rc.1`) and are never promoted by retagging; the final release gets its own tag.
 - One version string everywhere: version files, changelog, tag, release notes and build metadata.
 
@@ -61,11 +62,13 @@ Standards for repository history, versioning, release preparation, tagging, depl
 
 - Name branches in the project's convention and base them on an up-to-date remote branch.
 - Each commit holds one logical change with a message in the project's format. Keep generated files, local configuration and secrets out.
+- Where the project has no message format, use a type prefix such as `feat`, `fix`, `refactor`, `test`, `docs` or `chore`, a short summary, and a body explaining why.
+- Before committing, read the staged diff and check staged files and content for secrets, keys and environment files.
 - Never commit to the release or default branch directly unless the project's workflow does so.
 
 ## 9. Pull requests and merges
 
-- A pull request describes what changed, why, how it was verified and anything the reviewer must check.
+- A pull request describes what changed, why, how it was verified and anything the reviewer must check, including what was intentionally left untouched and any remaining concerns.
 - Use the project's merge method. Keep history rewrites, force pushes and branch deletion behind explicit approval.
 - Resolve conflicts from both sides' intent, then rerun the affected checks before continuing the merge.
 

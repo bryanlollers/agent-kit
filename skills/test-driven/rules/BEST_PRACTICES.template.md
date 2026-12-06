@@ -14,6 +14,7 @@ Standards for writing and running focused acceptance and regression tests.
 ## 1. Acceptance cases
 
 - State the input, starting state, action and observable outcome. Cover the relevant success, error and boundary cases.
+- Keep each test readable on its own: set up its data inside the test, even if that repeats setup elsewhere. Share helpers only for setup that carries no meaning for the case.
 - For a timed or threshold-based rule, check just before, exactly at and just after the boundary.
 - Use approved requirements and contracts as the source of expected behavior. Change an existing expectation only for an approved behavior change or a demonstrated test defect.
 
@@ -21,6 +22,7 @@ Standards for writing and running focused acceptance and regression tests.
 
 - Choose unit tests for isolated behavior, integration tests for interactions, and end-to-end tests for critical flows that depend on the complete path.
 - Exercise normal entry points. Mock external boundaries and preserve the internal behavior the case is meant to prove.
+- Prefer real collaborators, then in-memory fakes, then stubs; use mocks that assert calls only when the call itself is the outcome.
 
 ## 3. Determinism
 

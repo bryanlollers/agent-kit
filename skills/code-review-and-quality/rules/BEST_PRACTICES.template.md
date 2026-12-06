@@ -31,7 +31,10 @@ Review in this order, and don't let later items crowd out earlier ones:
 3. **Contracts and consumers:** every caller, response, type, route and document affected is updated.
 4. **Scope:** nothing unrequested; no behavior change hidden in a refactor; superseded code removed.
 5. **Design:** ownership, single source of truth, no parallel implementations or speculative abstractions.
-6. **Readability and conventions:** naming, structure, the project's style.
+6. **Performance:** unbounded queries or loops, N+1 access, missing pagination, work repeated per request.
+7. **Readability and conventions:** naming, structure, the project's style.
+
+Check the size of the change. Around 100 changed lines reviews well, around 300 is acceptable, and around 1,000 should be split; record an oversized change as a finding when it hides defects or mixes outcomes.
 
 Match depth to risk: migrations, authorization, money, concurrency and deletions get a full trace; a text change gets a read. State what was examined.
 
@@ -40,6 +43,7 @@ Match depth to risk: migrations, authorization, money, concurrency and deletions
 - One finding per root cause, with location, the rule broken, evidence and a concrete correction (section 8).
 - Severity follows impact (section 7). Style preferences the project's conventions don't require are Observations at most, or left out.
 - Separate introduced defects from pre-existing issues, and confirmed problems from inferred risks.
+- Zero findings is a valid result. Never invent or inflate a finding to show the review was thorough.
 - Say what is good only where it informs a decision (for example, a risky area that was handled correctly).
 
 ## 4. Verification
@@ -58,6 +62,7 @@ Run task checks and required whole-project checks under AGENTS.md section 5. Use
 - A changed expectation needs a reason: an approved behavior change or a demonstrated test defect.
 - Look for weakened assertions, removed or skipped tests, broadened mocks, sleeps instead of controlled time, and tests that would pass without the fix.
 - New behavior has tests at the level the owning skill's rules ask for (unit, integration, UI).
+- Probe coverage of a new condition when the task allows working-tree changes: invert it, run the covering tests, then restore the file and confirm it matches. Tests that stay green show a missing case. In a read-only review, recommend the probe in the finding instead.
 - Check that each material acceptance criterion has observable coverage at an appropriate boundary. Treat gaps as findings when they leave a concrete behavior or failure path unverified.
 
 ## 6. Evidence

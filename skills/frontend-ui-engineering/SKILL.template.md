@@ -1,6 +1,6 @@
 ---
 name: frontend-ui-engineering
-description: Implement, correct and refactor code that runs in the client and the interface it presents, such as screens, components, forms, hooks, client state, routing, layout, styling, responsiveness, accessibility and interface states. Use when the change runs in the client.
+description: Implement, correct and refactor application code that runs only in the client or the interface it presents, including screens, components, forms, client state, routing, layout, styling, accessibility and interface states.
 ---
 
 # Frontend UI Engineering
@@ -18,36 +18,21 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## When to Use
 
-- Code that runs in the client.
-- Screens, components, forms, hooks, client state and routing.
-- Layout, styling, responsiveness, design tokens and visual consistency.
-- Accessibility, interface text, and loading, empty and error states.
-- Adding, correcting or refactoring client behavior or its interface.
-- Aligning the client with a verified service contract.
-- A failure with a recorded cause in client code.
+- The action changes application code that runs only in the client or the interface it presents.
+- The change affects screens, components, forms, client state or routing, layout, styling, accessibility, interface text or interface states.
+- The client needs to consume a verified service contract, or a failure has a supported cause in client application code.
 
-**When NOT to use:**
+## When Not to Use
 
-- Code that also runs outside the client, such as shared validation, types or utilities.
-- Database schema, policies, functions or migrations, including hosted backends such as Supabase or Firebase.
+- The action changes application code that runs outside the client. This includes code shared by the client and server.
+- The action delivers a maintained test or fixture as a standalone result.
 
-## Load Conditions
+## Work Procedure
 
-This skill can load in these stages when its When to Use conditions are met:
-
-**BUILD**
-
-- Implements the change.
-- Adds the tests the tier requires, written first when they are new.
-
-**VERIFY**
-
-- Runs its task checks.
-- Corrects failures within scope.
-
-**REVIEW**
-
-- Reviews its own diff when the tier doesn't call for a separate verdict.
+1. Trace the affected interaction and its state owner. If it consumes a service, check the authoritative contract and covering evidence before wiring the screen. Match client types and the applicable loading, success and error states to the request, response and error cases. Resolve missing or conflicting evidence using WORKFLOW.md section 1.
+2. Write any new tests the tier requires, then implement the change.
+3. Run the covering checks. For a changed browser flow, use **Browser Verification** under the VERIFY duties and verification limits in WORKFLOW.md section 1.
+4. Resolve failures under WORKFLOW.md section 1 and record the states observed, checks run and any remaining verification gap.
 
 ## The Five Principles
 
@@ -165,6 +150,12 @@ Use existing component styles; truncation is appropriate only where the full val
 
 Keep endpoint definitions in their owning features. Preserve session and CSRF integration. Align client routes with server entry routes where they depend on them. Preserve lazy loading and browser history. Never hardcode generated asset filenames.
 
+## Browser Verification
+
+Use the project's available browser tools and isolated local environment. Open the affected route with representative test data, perform the changed interaction, and compare the resulting screen and state with the acceptance criteria. Inspect the request and response when the flow calls a service, and the browser console when an error or warning is relevant.
+
+For accessibility-sensitive changes, complete the interaction with a keyboard and check tab order, visible focus and where focus moves after the action. Record the route, starting state, action and observed results, including any relevant network or console evidence. If a required browser check cannot run, record its actual status and reason under WORKFLOW.md section 1.
+
 ## Refactor Mode
 
 Use when the task is classified as a refactor: change structure, not approved behavior. If a correction changes behavior, classify and authorize it separately; never hide it inside a refactor.
@@ -209,13 +200,13 @@ Use when the task is classified as a refactor: change structure, not approved be
 
 - [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Frontend diff matches the planned feature directories and ownership.
-- [ ] Affected service contracts inspected where applicable.
+- [ ] Client types and interaction states match affected service contracts where applicable.
 - [ ] State, effects and asynchronous behavior are correct by source review.
 - [ ] Existing UI structure and interaction states preserved; no unrequested UI.
 - [ ] Affected consumers, imports and routes updated (server route change requested if needed).
 - [ ] No competing business rules or unauthorized architecture introduced.
 - [ ] Diff reviewed; covering checks run and reported accurately.
-- [ ] Visual or functional checks not performed are explicitly identified.
+- [ ] Applicable browser observations and unrun checks are recorded.
 
 ## Reporting
 

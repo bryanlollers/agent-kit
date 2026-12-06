@@ -18,39 +18,25 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## When to Use
 
-- Branches, commits, pull requests, merges and merge conflicts.
-- Tags, versions, releases and hotfixes, from preparation to merge-back.
-- Verifying a release candidate.
-- Deployments and rollbacks.
-- Restarts, scaling and other live environment actions, after approval.
+- The action operates on repository state, cuts a release or changes a live environment.
+- The work prepares or performs a branch, commit, push, pull request, merge, conflict resolution, tag or version change.
+- The work verifies a release candidate or prepares or performs a deployment, rollback, restart or scaling action. Apply AGENTS.md section 3 to restricted actions.
 
-**When NOT to use:**
+## When Not to Use
 
-- Setup and configuration that the project or its application reads.
+- The action changes project setup or shared configuration used to build, run, test or operate the project.
+- The action delivers or verifies documentation or code comments.
 
-## Load Conditions
+## Work Procedure
 
-This skill can load in these stages when its When to Use conditions are met:
-
-**DEFINE**
-
-- Agrees the branch, target and approvals for a repository operation.
-- Agrees the release scope and version.
-
-**BUILD**
-
-- Creates branches and resolves merge conflicts.
-- Cuts the release branch and bumps the version.
-
-**VERIFY**
-
-- Verifies the release candidate.
-- Verifies the merged result.
-
-**REVIEW**
-
-- Prepares each commit, push, pull request, merge, tag, release, deployment, rollback, restart or scaling action for approval.
-- Carries it out once approved.
+1. Agree the branch, target and approvals for a repository operation.
+2. Agree the release scope and version.
+3. Create branches and resolves merge conflicts.
+4. Cut the release branch and bumps the version.
+5. Verify the release candidate.
+6. Verify the merged result.
+7. Prepare each commit, push, pull request, merge, tag, release, deployment, rollback, restart or scaling action for approval.
+8. Carry it out once approved.
 
 ## The Five Principles
 

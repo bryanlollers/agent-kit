@@ -15,33 +15,24 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 
 ## When to Use
 
-- A performance target, regression or slowness to measure.
-- Profiling, benchmarking, optimizing or adding performance budgets.
-- Behavior and contracts stay the same.
+- The task's primary goal is to measure or improve a performance target.
+- The work needs a baseline for reported slowness, a regression investigation, an optimization or a benchmark or budget to guard a metric.
+- The optimization can be evaluated against the same workload and existing behavior.
 
-## Load Conditions
+## When Not to Use
 
-This skill can load in these stages when its When to Use conditions are met:
+- The task calls for a behavior change and performance is only a routine acceptance check.
+- The task needs to diagnose a functional failure independent of performance.
 
-**DEFINE**
+## Work Procedure
 
-- Measures the baseline.
-- Records the target and the measuring method.
-
-**BUILD**
-
-- Makes the optimization.
-- Adds the benchmark or budget check that guards it.
-
-**VERIFY**
-
-- Measures against the baseline with the same method.
-- Runs the task checks.
-
-**REVIEW**
-
-- Reviews its own diff when the tier doesn't call for a separate verdict.
-- Reports the baseline and bottleneck for an analysis.
+1. Measure the baseline.
+2. Record the target and the measuring method.
+3. Make the optimization.
+4. Add the benchmark or budget check that guards it.
+5. Measure against the baseline with the same method.
+6. Run the task checks.
+7. Report the baseline and bottleneck for an analysis.
 
 ## The Four Principles
 
@@ -60,6 +51,23 @@ An optimization preserves outputs, contracts and error handling. Existing task c
 ### 4. Optimize the Measured Bottleneck
 
 Change the path the profile shows is costly. Leave code the measurement doesn't implicate.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| This is obviously the slow part | Profiles routinely contradict intuition; measure |
+| One run is enough | Variance hides or invents gains; repeat the runs |
+| A small behavior change is fine for the speedup | Behavior changes need their own approval |
+| Cache it and move on | A cache without an invalidation rule serves stale data |
+
+## Red Flags
+
+- An optimization with no recorded baseline.
+- Before and after measured differently.
+- Changes to code the profile doesn't implicate.
+- Task checks changed to make an optimization pass.
+- A gain with no benchmark or budget guarding it.
 
 ## Completion Checklist
 

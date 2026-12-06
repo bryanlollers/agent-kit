@@ -10,6 +10,7 @@ Standards for the project's user guides, developer references, README, changelog
 | The project keeps a changelog | [6. Changelog](#6-changelog) |
 | The project documents an API or schema | [7. API and schema documentation](#7-api-and-schema-documentation) |
 | Writing doc comments or code comments | [8. Code comments](#8-code-comments) |
+| Recording an architecture or design decision | [9. Decision records](#9-decision-records) |
 
 ## 1. Accuracy
 
@@ -45,6 +46,7 @@ Standards for the project's user guides, developer references, README, changelog
 - Docs change in the same task as the behavior they describe, never later "when there's time".
 - Remove documentation for removed features instead of marking it obsolete, unless users of older versions still need it; then label the version it applies to.
 - Keep the README focused on what the project is, how to install and run it, and where to find more.
+- To judge whether a document is stale, compare the last commit that changed it with the last commit that changed the code it describes. Report the result as current, stale or can't tell; never call a document current without that evidence.
 
 ## 6. Changelog
 
@@ -66,3 +68,10 @@ Standards for the project's user guides, developer references, README, changelog
 - Keep type annotations in doc comments consistent with the code. Where the build checks them, the change also needs the code's checks to pass.
 - Update or remove comments that no longer match the code. A wrong comment is worse than none.
 - Never leave commented-out code or comments that hold secrets, personal data or task chatter.
+
+## 9. Decision records
+
+- Follow the project's existing decision record convention for location, numbering and headings.
+- Where none exists and the user asks for one, use: title, status, date, context, decision, alternatives considered with the reason each was rejected, and consequences.
+- Status moves from proposed to accepted, then to superseded or deprecated. Never delete or rewrite an accepted record; a new record supersedes it and links back.
+- Point code comments at the record when the code follows a non-obvious decision.

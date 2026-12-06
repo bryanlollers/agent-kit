@@ -18,27 +18,19 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## When to Use
 
-- Documentation and code comments, when the writing itself is the deliverable.
-- Guides, references, the README, changelog and release notes.
-- Doc comments such as JSDoc and docstrings, and comments explaining existing code.
-- Documentation or comments that no longer match a verified change.
+- The action delivers or verifies documentation or code comments.
+- The work writes or updates guides, references, README content, changelog entries, release notes, doc comments or docstrings.
+- A verified change leaves existing documentation or comments inaccurate.
 
-**When NOT to use:**
+## When Not to Use
 
-- Tags, versions, releases and hotfixes, from preparation to merge-back.
+- The action operates on repository state, cuts a release or changes a live environment.
+- The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 
-## Load Conditions
+## Work Procedure
 
-This skill can load in these stages when its When to Use conditions are met:
-
-**BUILD**
-
-- Writes documentation or comments when the writing is the task.
-
-**REVIEW**
-
-- Checks documentation and comments against the verified change.
-- Reviews its own diff when the tier doesn't call for a separate verdict.
+1. Write documentation or comments when the writing is the task.
+2. Check documentation and comments against the verified change.
 
 ## The Five Principles
 
@@ -68,6 +60,15 @@ Published changelog entries and tags are fixed. Follow the changelog's existing 
 2. Agree scope and version with the user before writing.
 3. Write the entry from verified changes only, in the changelog's existing format; list required migration, seeding or deploy steps.
 4. After tagging, use the changelog entry from the tagged commit for the hosting platform's release notes.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| I remember how this works | Memory drifts from code; verify against source |
+| A new page is cleaner than editing the old one | Two pages on one fact diverge |
+| The comment explains what the code does | Comments explain why; the code already says what |
+| Small changelog fixes to old entries are harmless | Published history is fixed |
 
 ## Red Flags
 

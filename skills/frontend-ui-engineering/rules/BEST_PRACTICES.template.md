@@ -12,6 +12,7 @@ A UI component library published for other projects treats its public API as a c
 | Scaffolding or changing features, components, routes or navigation | [3. Client structure](#3-client-structure) |
 | The affected client areas | [4. State and effects](#4-state-and-effects), [5. Routing, build and UI](#5-routing-build-and-ui), [6. API contracts and security](#6-api-contracts-and-security) |
 | Changing layout, styling or interface states | [9. Interface and design](#9-interface-and-design) |
+| Creating the client in a new project | [10. New-project defaults](#10-new-project-defaults) |
 | Mobile apps | [A4. Mobile apps](#a4-mobile-apps) |
 
 <a id="1-shared-principles"></a>
@@ -23,7 +24,7 @@ A UI component library published for other projects treats its public API as a c
 
 ## 2. Client conventions
 
-No new state-management, styling or data-fetching libraries without approval. Focused components; no behavior-switching boolean props; rendering has no side effects.
+No new state-management, styling or data-fetching libraries without approval, except the new-project defaults in section 10. Focused components; no behavior-switching boolean props; rendering has no side effects.
 
 Prefer composition over configuration. Let callers pass content and parts as children or named slots, and build variants from small parts that work together. When a component grows props that only pass content, toggle sections or pick one of several layouts, split it into parts that callers combine.
 
@@ -83,7 +84,28 @@ Test rendered output, user interactions and requests, using the network as the m
 - Derive each layout from the users' tasks and data, not from a generic template. A CRM needs dense, scannable lists and a fast path from list to record. Avoid default layouts and decoration nobody asked for: marketing hero sections in an application, rows of metric cards with invented numbers, uniform card grids for data that belongs in a table, decorative gradients, glass effects, emoji used as icons, and placeholder copy.
 - Give every data-driven view its loading, empty, error and partial states.
 - Keep interface text consistent in tone and terms, and route it through the project's localization layer where one exists.
-- Meet the project's accessibility level: semantic elements, labels, focus order, keyboard use and sufficient contrast.
+- Meet the project's accessibility level: semantic elements, labels, focus order, keyboard use and sufficient contrast. Where the project sets none, use WCAG 2.2 AA: contrast at least 4.5:1 for text and 3:1 for large text and interface controls, and pointer targets at least 24 by 24 CSS pixels or spaced apart.
+- Check new screens with a keyboard-only pass: every action reachable, focus visible and in reading order, dialogs trapping and returning focus. Report anything not checked as untested, never as accessible.
+- Fix accessibility with native elements first; add ARIA only where no native element fits.
+
+## 10. New-project defaults
+
+Use these when the request and the stack's own conventions leave a choice open. Record each default used as an assumption the user can change. They count as approved for a new project; any library beyond them needs approval under section 2.
+
+| Concern | Default |
+|---|---|
+| Language and build | TypeScript in strict mode, with the stack's standard build tool, such as Vite for React |
+| Structure | The layout in section 3: bootstrap entry, `app` shell, `features/<domain>`, `shared` |
+| Routing | The stack's standard router, such as React Router, with one route module per feature |
+| Server data | Calls through the shared HTTP client in section 3. For lists, caching or refetching, the stack's standard data-fetching library, such as TanStack Query |
+| Client state | Component state first; a global store only for state several features share |
+| Forms | Controlled forms that show the server's validation errors per field |
+| Styling | The project's design system if one exists; otherwise CSS modules or the stack's standard utility CSS, with design tokens for color, spacing and type |
+| Authentication | The server's session or token design. For a same-site SPA, cookie sessions with CSRF handled by the shared client; no tokens in browser storage |
+| States | Loading, empty, error and success states for every data view (section 4) |
+| Accessibility | WCAG 2.2 AA (section 9) |
+| Tests | The stack's standard unit and component test runner, such as Vitest with Testing Library, with the network mocked at the HTTP boundary |
+| Checks | Formatter, linter and type check wired into the project's commands and CI |
 
 ## Add-ons by project type
 

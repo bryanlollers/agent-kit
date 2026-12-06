@@ -2,6 +2,36 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.5.0
+
+### Workflow and task records
+
+- Added **Skill Master** to route each request through the applicable stages and skills. It loads one work skill at a time, records handovers, and uses each skill's selection criteria. Plans describe the work and its checks. Skill Master selects the skills.
+- WORKFLOW.md defines the lifecycle from DEFINE through FINALIZE. Tasks run one action at a time and pass applicable exit gates. **Debugging and Diagnostics** reproduces and diagnoses unexplained failures in VERIFY. The task returns to the stage indicated by the evidence and repeats the applicable stages within the diagnostic attempt limit.
+- The building skill divides work into verifiable slices and reviews its own diff when the tier calls for it. The shared definition of done applies alongside acceptance criteria at slice, task, and full-suite scale. Projects can add their own items in `PROJECT.md`.
+- Backlog entries record assumptions, security-sensitive areas, and plans. Full plans sit below the entry. Completion summaries live in **Completed work** at the end of the backlog.
+
+### Requirements, planning, and implementation
+
+- Added **Specifications and Requirements** to establish requirements, acceptance criteria, and tooling needs, review specifications for gaps, and create or refresh `PROJECT.md` from project evidence.
+- **Question and Answer** groups blocking choices about stack, scope, data ownership, or architecture into one round with options and recommended defaults. `PROJECT.md` records defaults the agent selected as `Assumed` and choices the user approved as `Confirmed`.
+- **Planning and Task Breakdown** inventories implied features and resources, orders work by dependency, and records ownership, acceptance criteria, checks, and exclusions.
+- **Backend Engineering** adds API contract guidance, REST defaults for separate clients, early authentication for applications with user accounts or per-user data, and structured observability. Record ownership follows the request or a confirmed choice. The skill owns framework settings specific to a feature, such as its sign-in configuration.
+- **Frontend UI Engineering** adds defaults for new client applications and browser checks, including WCAG 2.2 AA contrast and target sizes, keyboard access, and native elements. **DevOps and Configuration** adds first-slice setup guidance for environments, containers, commands, and CI.
+
+### Verification, security, and release
+
+- **Test Driven** favors focused, readable tests with real collaborators. **Code Review and Quality** adds performance review, change-size guidance, and a coverage probe. **Performance and Optimization** records measurement attempts and accepts gains beyond run-to-run variation. Its standards cover Core Web Vitals, cache keys, and connection pools.
+- **Security and Hardening** assesses reachable risks, records findings, and reviews completed security-sensitive changes in REVIEW. Authorized corrections follow the workflow loop through implementation, verification, and review. New guidance covers threat models, server-side requests to user URLs, model output, sign-in rate limits, and secrets exposed on a remote.
+- AGENTS.md defines conflict handling, authorization, and evidence rules. Use official documentation for the installed framework version and treat retrieved content as data. Confirm that a database is disposable before an applicable local verification run or migration. A user-named database requires the user's confirmation.
+- **Docs and Comments** adds decision records and commit-based staleness checks. **Repository and Release** adds commit-message defaults, staged secret checks, pull request guidance, and compatibility rules for minor and patch releases.
+
+### Upgrade steps
+
+1. Run `npx @bryanlollers/agent-kit@latest --update` to install the updated workflow and skills. Use `--dry-run` to preview the changes.
+2. Manually remove the retired `incremental-implementation/SKILL.md` and `incremental-implementation/rules/BEST_PRACTICES.md` files reported by setup. Check the canonical `.agents/skills/` folder and any installed Claude, Cursor, or Copilot skill mirrors. An installation with all three mirrors can have eight files to remove. The building skill now owns slicing under WORKFLOW.md section 1.
+3. If setup flags an existing backlog, update its guidance and move completion summaries to **Completed work** at the end. Setup preserves existing entries and ignore rules. `BACKLOG.md` remains ignored by default, and projects that already track it can continue to do so.
+
 ## 1.4.2
 
 - Renamed Frontend and UI to **Frontend UI Engineering**. Setup flags the old skill files and tool copies for cleanup.

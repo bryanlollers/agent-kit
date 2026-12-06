@@ -15,9 +15,12 @@ Standards for reproducing failures and isolating their causes.
 - Compare observed behavior with an approved requirement or current contract. Record the exact source, relevant environment, command, inputs and observable failure.
 - Use isolated environments and synthetic data. Capture only the output needed to diagnose the issue and redact sensitive values.
 - For intermittent symptoms, record the conditions and frequency of each run. A passing retry is evidence of variability, not resolution.
+- When a failure won't reproduce, check the usual sources in turn: timing and ordering, environment and versions, leftover state or data, and unseeded randomness.
 
 ## 2. Isolation
 
+- Localize by layer first: client, network, server, database or configuration. Then shrink the reproduction to the smallest input that still fails.
+- For a regression with a known good revision, bisect the history, such as with `git bisect`, testing each midpoint with the same reproduction.
 - Trace the earliest boundary where actual state or output diverges. Check the source loaded by the process and the data, configuration and timing that influenced the run.
 - Use focused comparisons and change one condition at a time where practical. Distinguish a defective expectation, a setup failure and an application defect before proposing a correction.
 - Allow one initial diagnostic run and at most two retries per failure. Count retries that vary a condition, including for intermittent failures. Record the attempt count in the task record so a skill or session change does not reset it.

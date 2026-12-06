@@ -19,27 +19,20 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## When to Use
 
-- Judging existing changes, designs or evidence.
-- Review verdicts, code audits, proposal reviews and follow-ups.
-- Shared whole-project verification.
-- Output is findings and verdicts, not fixes.
+- The action needs an engineering review verdict or a shared whole-project verification run.
+- The user requests a quality audit, proposal review, diff review or follow-up on prior findings.
+- The task's review duties require a separate verdict or the evidence for shared checks needs updating.
 
-**When NOT to use:**
+## When Not to Use
 
-- Audits whose goal is finding security risks.
+- The task's primary goal is to find or reduce a security risk.
+- The action implements a fix or performs the building skill's own diff review.
 
-## Load Conditions
+## Work Procedure
 
-This skill can load in these stages when its When to Use conditions are met:
-
-**DEFINE**
-
-- Records the audit's scope, lenses and the evidence to collect.
-
-**REVIEW**
-
-- Gives the review verdict.
-- Runs shared whole-project verification.
+1. Record the audit's scope, lenses and the evidence to collect.
+2. Give the review verdict.
+3. Run shared whole-project verification.
 
 ## The Five Principles
 

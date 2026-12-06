@@ -8,6 +8,8 @@ Engineering standards for server code: routes, validation, use cases, persistenc
 |---|---|
 | Any backend task | [1. Server design](#1-server-design), [2. Server conventions](#2-server-conventions), [9. Refactoring](#9-refactoring), [10. Testing](#10-testing) |
 | The affected server layers | [3. Server layers](#3-server-layers), [4. Authorization and security](#4-authorization-and-security), [5. Persistence](#5-persistence), [6. Queues and scheduling](#6-queues-and-scheduling), [7. API](#7-api), [8. Containers and configuration](#8-containers-and-configuration), [11. Caching and sessions](#11-caching-and-sessions) |
+| Creating the server in a new project | [12. New-project defaults](#12-new-project-defaults) |
+| Adding endpoints, jobs or calls to external services | [13. Observability](#13-observability) |
 | Each matching project type, alongside the numbered sections | [A1. Libraries and SDKs](#a1-libraries-and-sdks), [A2. Command-line tools](#a2-command-line-tools), [A3. Data pipelines and batch jobs](#a3-data-pipelines-and-batch-jobs), [A4. Backends for mobile apps](#a4-backends-for-mobile-apps) |
 
 <a id="1-shared-principles"></a>
@@ -44,8 +46,9 @@ No repositories that only wrap the ORM, and no generic "manager" classes. Non-tr
 
 ## 4. Authorization and security
 
+- An application with user accounts or per-user data, has authentication from its first build: sign-in, sign-out and current-user endpoints built on the framework's authentication facility, with registration or invited accounts as the request describes. Every other route sits behind it.
 - Every authenticated route sits behind the authentication layer.
-- Load resources through their owner (user, account, tenant) so foreign IDs return 404. Add explicit policies when authorization depends on more than ownership.
+- Where records have an owner (user, account, tenant), load them through it so foreign IDs return 404. Add explicit policies when authorization depends on more than ownership.
 - Enforce business eligibility on the server; client guards and disabled buttons are not security.
 - No mass assignment of untrusted input; bound parameters for raw SQL.
 - Keep session regeneration on login, invalidation on logout, and rate limits on auth and password endpoints.
@@ -85,6 +88,8 @@ No repositories that only wrap the ORM, and no generic "manager" classes. Non-tr
 
 ## 7. API
 
+When a separate client, such as a single-page app or mobile app, consumes the server, the server is a REST API: JSON requests and responses, including errors, under a versioned prefix such as `/api/v1`, with no server-rendered pages. Use the framework's API routing, resource controllers and response resources, such as Laravel's `routes/api.php`, `Route::apiResource` and API Resources.
+
 Use resource-oriented, versioned paths with correct verbs and status codes (`409` for state conflicts, `422` for validation). Use UTC ISO-8601 timestamps and expose server time where the client shows countdowns. Keep maintained API documentation aligned with the verified contract.
 
 ## 8. Containers and configuration
@@ -108,6 +113,32 @@ Use integration or feature tests for contracts, authentication, ownership, valid
 - Cache only with a recorded key, lifetime and invalidation rule. Never cache responses that vary by user without the user in the key.
 - Keep session state in the framework's session facility. Expire and rotate sessions on sign-in, sign-out and privilege changes.
 - Make cached and session data safe to lose: a miss or expiry falls back to the source of truth.
+
+## 12. New-project defaults
+
+Use these when the request and the stack's own conventions leave a choice open. Record each default used as an assumption the user can change.
+
+| Concern | Default |
+|---|---|
+| API shape | REST resources under `/api/v1`, JSON only, as in section 7 |
+| Authentication | Built in the first slice with the framework's facility, as in section 4. For a browser client on the same site, cookie sessions with CSRF protection, such as Laravel Sanctum's SPA mode; for mobile or third-party clients, revocable tokens |
+| Accounts | Sign-in, sign-out and current user. Self-registration only when the request describes public sign-up; otherwise seeded or invited accounts |
+| Data ownership | As the request or the user's answer sets it: per user, per team or account, or shared across the application. Never assume one; when the request leaves it open, it is a choice to ask the user |
+| Lists | Paginated from the first version, with stable ordering |
+| Errors | The framework's JSON error format, used for every error |
+| Time | UTC storage and ISO-8601 output |
+| Schema and data | Migrations for every table; seeders or factories for development data, kept apart from production |
+| Configuration | Environment values read through configuration, with a committed example environment file without secrets |
+| Containers | The database in a container with a named volume and health check, as in section 8 |
+| Tests | A feature test per endpoint covering success, validation failure and unauthenticated access |
+
+## 13. Observability
+
+- Instrument as you build. Each new endpoint, job or external call answers: did it happen, how often does it fail, and where did the time go.
+- Log structured events with a stable event name and fields, through the framework's logger. Never log secrets, tokens or personal data.
+- Give each request a correlation ID at the entry point and carry it into logs, jobs and outgoing calls.
+- Track rate, errors and duration for each endpoint and external dependency. Keep metric labels low-cardinality: no user IDs, raw URLs or free text.
+- Log levels have meanings: error needs action, warning needs a look, info records normal events.
 
 ## Add-ons by project type
 

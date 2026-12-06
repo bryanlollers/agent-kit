@@ -15,26 +15,38 @@ Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the ba
 
 ## When to Use
 
-- Intake of every request, before any other skill loads. Status, readiness and other questions record no entry.
-- Closing a task once its closure evidence is recorded.
-- Triage, readiness, priorities, splits, dependencies or archive recovery.
-- Evidence that changes an entry's status.
+- The action registers, manages or closes a backlog entry, or answers a question about recorded task status or readiness.
+- The work changes files or records findings and needs intake, or an existing task needs triage, dependency updates, a split or archive recovery.
+- Recorded evidence changes an entry's status or satisfies the applicable closure criteria.
 
-## Load Conditions
+## When Not to Use
 
-This skill can load in these stages when its When to Use conditions are met:
+- The action answers a factual project question from existing evidence.
+- The action establishes requirements or profiles the project after any required intake.
 
-**DEFINE**
+## Work Procedure
 
-- Matches or records the entry for a task that changes files or records findings.
-- Sets the tier and class when the task changes files.
-- Claims the entry.
+1. Match or register the task under WORKFLOW.md section 2. Complete its provisional intake when clarification is needed.
+2. Set the tier and class when the task changes files.
+3. Claim the entry.
+4. Answer status and readiness questions from the recorded entries.
+5. Close the entry once every stage has passed, from recorded evidence.
+6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
 
-**REVIEW**
+## Common Rationalizations
 
-- Updates blocker status from recorded evidence.
-- Updates closure status from recorded evidence.
-- Answers status and readiness questions from the recorded entries.
+| Rationalization | Reality |
+|---|---|
+| It's a tiny task, no entry needed | Recorded work is what lets it be resumed and closed |
+| Close it now, checks can follow | Closure follows recorded evidence |
+| Renumber to keep things tidy | IDs and UUIDs are references other records depend on |
+
+## Red Flags
+
+- Work started with no matching entry.
+- Status ahead of the recorded evidence.
+- Reused or changed IDs or UUIDs.
+- Unrelated entries edited during intake.
 
 ## Completion Checklist
 
