@@ -68,13 +68,13 @@ The harness records how to resume a task and checks the saved context against Gi
 
 ### Task flow
 
-Follow the task lifecycle in WORKFLOW.md section 1, from DEFINE through FINALIZE.
+Follow the task lifecycle in TASK_LIFECYCLE.md section 1, from DEFINE through FINALIZE.
 
 The agent records requested work as `TASK-NNN` and review findings as `REVIEW-NNN`. Each task record carries its scope, authorization, stage, next action and verification evidence. The task scope and evidence determine planning, checks, review and checkpoints. Changing skills keeps the same task ID. Split work into separate entries when the outcomes need separate acceptance or tracking.
 
 For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Skill Master** then routes each piece: **Backend Engineering** and **Frontend UI Engineering** implement them in turn with their tests, slicing work that is too large to verify in one step, and each slice passes its checks before dependent work starts. The agent loads one skill at a time and carries the recorded evidence forward.
 
-Passing task checks records `Test-verified`. Code Review and Quality decides whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied and they meet the definition of done in WORKFLOW.md section 1. The final report includes completed work and any outstanding checks or blockers.
+Passing task checks records `Test-verified`. Code Review and Quality decides whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied and they meet the definition of done in TASK_LIFECYCLE.md section 1. The final report includes completed work and any outstanding checks or blockers.
 
 ### Approvals
 
@@ -103,7 +103,7 @@ npx @bryanlollers/agent-kit@latest --update
 - `--check` reports the installed version, local changes, and skill-copy drift.
 - Setup and `--update` replace kit-managed `AGENTS.md`, rules, skills, configured tool mirrors, and harness instructions with the packaged versions, including when those files have local edits. Setup refuses to overwrite a newer installed kit. Use `--dry-run` to preview replacements.
 - Setup archives an unversioned backlog as `BACKLOG.OLD.md` and creates a fresh `BACKLOG.md` with its schema and package versions. Use **Backlog Management** to log recoverable entries in **Recovered backlog entries for review**, then approve the entries you want to carry forward. If an existing archive contains different work, setup keeps both files and reports the collision.
-- Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and WORKFLOW.md if older backlog instructions conflict. Tool selections carry forward on update.
+- Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and TASK_LIFECYCLE.md if older backlog instructions conflict. Tool selections carry forward on update.
 - Setup ignores `BACKLOG.md` by default. To share the backlog through Git, remove its ignore rule and stage the file. Setup and updates respect that choice once Git tracks the file.
 - Backlog guidance lives under **How to use this backlog**. Setup can refresh the previous standard section while preserving task entries. If setup flags customized guidance, merge the relevant changes from the [backlog template](templates/BACKLOG.template.md).
 - For an existing backlog, add **Completed work** at the end and move completion summaries there. Setup preserves existing entries and reports when the section needs to be added.
@@ -120,21 +120,25 @@ npx @bryanlollers/agent-kit@latest --update
 | `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
 | `PROJECT.md` | Stack, commands, conventions, ownership, and approved decisions |
 | `BACKLOG.md`, `VIOLATIONS.md` | Outstanding tasks and findings, and the agent's confirmed rule breaches. Both stay local by default |
-| `.agents/rules/WORKFLOW.md` | Lifecycle, skill selection, definition of done, backlog intake and evidence terms |
-| `.agents/skills/<name>/` | When to Use and the Work Procedure in `SKILL.md`, and engineering standards in `rules/BEST_PRACTICES.md` |
+| `.agents/skills/skill-master/references/TASK_LIFECYCLE.md` | Shared lifecycle and definition of done; routing, evidence and intake live in the owning skills' references |
+| `.agents/skills/<name>/` | When to Use and the Work Procedure in `references/WORKFLOW.md`, and engineering standards in `references/BEST_PRACTICES.md` |
 | `.agents/harness/` | Checkpoints and [session recovery](harness/README.md) |
 
 ### Standards add-ons
 
 | Project type | Rules |
 |---|---|
-| Libraries and SDKs | [Backend A1](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a1-libraries-and-sdks) |
-| Command-line tools | [Backend A2](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a2-command-line-tools) |
-| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a3-data-pipelines-and-batch-jobs) |
-| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/rules/BEST_PRACTICES.template.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/rules/BEST_PRACTICES.template.md#a4-backends-for-mobile-apps) |
+| Libraries and SDKs | [Backend A1](skills/backend-engineering/references/BEST_PRACTICES.template.md#a1-libraries-and-sdks) |
+| Command-line tools | [Backend A2](skills/backend-engineering/references/BEST_PRACTICES.template.md#a2-command-line-tools) |
+| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/references/BEST_PRACTICES.template.md#a3-data-pipelines-and-batch-jobs) |
+| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/references/BEST_PRACTICES.template.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/references/BEST_PRACTICES.template.md#a4-backends-for-mobile-apps) |
 
 Each matching add-on applies alongside the numbered rules. For other project types, start with the shared workflow and applicable skill standards.
 
 Run `npx @bryanlollers/agent-kit@latest --help` for the full option list, including `--branch NAME` with `--init`. From a checkout of this repository, use `node bin/agent-kit.js [options] [target-repo]`.
 
 [Glossary](GLOSSARY.md) | [Changelog](CHANGELOG.md) | [MIT License](LICENSE)
+
+### 1.5.2 Markdown migration (unreleased)
+
+The source templates now use per-skill `references/` directories and Skill Master owns the shared lifecycle. Installer and upgrade support have not yet been updated; the current setup command is not compatible with the new template layout.

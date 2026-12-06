@@ -11,7 +11,7 @@ Add and correct maintained tests when the test itself is the deliverable. Keep t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md), the approved acceptance criteria, affected contracts, existing tests and project test commands.
+Follow the shared reading requirements in `AGENTS.md`. Read this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md), the approved acceptance criteria, affected contracts, existing tests and project test commands.
 
 ## When to Use
 
@@ -25,54 +25,11 @@ Follow the shared reading requirements in `AGENTS.md`. Read this skill's [rules/
 - The tests are part of implementing a production behavior change in the same action.
 - The change is to shared test infrastructure, runners or CI.
 
-## Work Procedure
+## Reference navigation
 
-1. Write or corrects the maintained test that is the deliverable.
-2. Record the result for the kind of test.
-3. Rerun affected checks.
+Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
 
-## Test Cycle
-
-```text
-Write the test -> run it and watch it fail for the expected reason
--> make or confirm the behavior it covers -> run it and watch it pass
--> rerun the affected checks
-```
-
-A test that has never failed has not shown it can catch the defect. For coverage of working behavior, confirm the test fails when the asserted outcome is deliberately broken, then restore it.
-
-| Avoid | Prefer |
-|---|---|
-| Asserting that a mock was called | Asserting the stored record, response or output |
-| One test covering several behaviors | One behavior per test, named after it |
-| Shared fixtures that tests modify | Fresh data built inside each test |
-| `sleep` or real time in tests | A controlled clock |
-
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| The test passes, so it works | A test that never failed may not exercise the behavior |
-| Update the expected value so the test passes | First establish whether approved behavior changed |
-| Mocking everything is faster | Mocks hide the integration the test should prove |
-| It's only a prototype | Untested prototypes become the production baseline |
-| This test is flaky, skip it | A flaky test is a defect in the test or the code; record it |
-
-## Red Flags
-
-- A new test that passed on its first run without a failing run.
-- Assertions on calls or internal state instead of observable results.
-- Tests that depend on execution order, shared state or the wall clock.
-- Skipped or deleted tests without a recorded reason.
-- Production code changed by a task whose deliverable is the test.
-
-## Completion Checklist
-
-- [ ] Assertions follow approved behavior and exercise an observable result.
-- [ ] The chosen boundary covers the acceptance criteria and affected interactions.
-- [ ] Existing coverage is preserved and fixtures use isolated test data.
-- [ ] Baseline and post-change results, or their limitations, are recorded.
-
-## Reporting
-
-Record the cases covered, the commands and results, and any remaining gap. Distinguish a reproduced defect, a passing regression check and a check that could not run.
+- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
+- [REPORTING](references/REPORTING.md): Reporting.
+- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
+- [TEST CYCLE](references/TEST_CYCLE.md): Test Cycle.

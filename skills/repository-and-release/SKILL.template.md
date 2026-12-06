@@ -13,7 +13,7 @@ Keep the repository history clean and get the right commit released under the ri
 
 Follow the shared reading requirements in `AGENTS.md`. Also read:
 
-- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
 - The changelog, for its existing format.
 
 ## When to Use
@@ -27,88 +27,12 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The action changes project setup or shared configuration used to build, run, test or operate the project.
 - The action delivers or verifies documentation or code comments.
 
-## Work Procedure
+## Reference navigation
 
-1. Agree the branch, target and approvals for a repository operation.
-2. Agree the release scope and version.
-3. Create branches and resolves merge conflicts.
-4. Cut the release branch and bumps the version.
-5. Verify the release candidate using its recorded full-suite decision. If the decision is missing or stale, record the gap for routing before running candidate checks.
-6. Verify the merged result.
-7. Prepare each commit, push, pull request, merge, tag, release, deployment, rollback, restart or scaling action for approval.
-8. Carry it out once approved.
+Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
 
-## The Five Principles
-
-### 1. Check State Before Every Outward Step
-
-Before each push, merge, tag or release, fetch and confirm the remote state matches what the step assumes. If it doesn't, stop and report; never proceed on what you were told happened.
-
-### 2. Order Matters
-
-Release into the release branch first, tag the commit that resulted, then merge back into the development branch. Never merge a release into the development branch before it has reached the release branch, unless the user directs it.
-
-### 3. One Version, Everywhere
-
-The version is bumped in every file that carries it, in one commit, and the changelog entry, tag and release notes all use the same version.
-
-### 4. Notes Describe What Shipped
-
-The changelog entry is written from verified changes since the last release tag. Behavior or business-rule changes in the release are listed so the user can confirm they're meant to ship.
-
-### 5. Published History Is Fixed
-
-Published tags and changelog entries stay fixed. Deleting and recreating a wrong tag requires explicit approval. Append a violation record if the wrong tag resulted from your own confirmed breach.
-
-## State Checks
-
-| Before | Confirm |
-|---|---|
-| Creating a branch | Base branch matches its remote; clean working tree |
-| Committing | Only the intended changes are included; no secrets or generated files |
-| Creating the release branch | Development branch matches its remote; clean working tree |
-| Pushing | Branch and target are what the user approved |
-| Tagging | Release pull request merged; target branch contains the release commit; version files show the new version |
-| Creating release notes | Remote tag points at the intended commit |
-| Merging back | The remote development branch still needs the release changes and the local development branch has no unexpected commits |
-| Resolving conflicts | Both sides' intent is known; the result passes the affected checks |
-| Rolling back | The target version and its migration reversibility are recorded |
-
-Report any unexpected local commits before pushing a branch: a push publishes all of them.
-
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| The user said it's merged | Fetch and check; act on the remote state |
-| I'll tag now and fix it later | Published tags are fixed; moving one needs approval and a violation record |
-| Merging back first saves a step | Releases reach the release branch first, unless the user directs otherwise |
-| The commit approval covers the push | Each user-facing step is a separate approval |
-| The tests passed on the feature branch | Verify the release branch as it will ship |
-| Take ours to finish the merge | Resolve each conflict from both sides' intent |
-
-## Red Flags
-
-- A tag on a commit whose version files don't show the tag's version.
-- A release branch merged into the development branch before the release target.
-- Version bumped in one file but not another.
-- Changelog lists changes that aren't in the release, or misses migrations.
-- Any push, merge, tag or release done without a fresh state check.
-- A commit that mixes unrelated changes or includes generated files or secrets.
-- A conflict resolved by discarding one side without checking its intent.
-
-## Completion Checklist
-
-- [ ] This skill's rules followed, including every add-on that matches the project.
-- [ ] Scope and version agreed with the user.
-- [ ] Version bumped in every version file; changelog entry matches.
-- [ ] Build and tests verified on the release branch, or reported as not executed.
-- [ ] Each commit, push, merge, tag, release and deploy separately approved.
-- [ ] Tag confirmed on the remote at the merged release commit.
-- [ ] Release target merged back into the development branch.
-- [ ] Deploy steps reported; deploy run only if asked.
-- [ ] Rollback target and migration reversibility recorded before any deploy or rollback.
-
-## Reporting
-
-Report the version, the commits and tag, each step's status, verification status, and anything left for the user.
+- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
+- [REPORTING](references/REPORTING.md): Reporting.
+- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
+- [THE FIVE PRINCIPLES](references/THE_FIVE_PRINCIPLES.md): The Five Principles.
+- [STATE CHECKS](references/STATE_CHECKS.md): State Checks.

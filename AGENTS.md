@@ -11,64 +11,22 @@ These instructions apply to the Agent Kit source repository. The rules installed
 
 ## Skill routing in this repository
 
-Treat the lifecycle in `templates/WORKFLOW.template.md` section 1 and the routing table below as the baseline when editing kit content or proposing solutions or changes. If a proposal conflicts with the flow, adjust the proposal and any affected guidance at its source. The flow takes precedence over conflicting kit content unless the user explicitly asks to change the flow itself. Follow existing authorization and approval rules.
-
-Use the applicable rows when working in this repository and check each skill's selection criteria before using it. Follow WORKFLOW's backtracking rules when a finding or new evidence sends the task to an earlier stage.
-
-This table copies the **Quick Reference** from `skills/skill-master/SKILL.template.md`. Keep the copy in sync when the source table changes.
-
-| Stage | Skill | Summary |
-|---|---|---|
-| DEFINE | **backlog-management** | Registers or matches required task records before clarification, with provisional intake when choices remain open. |
-| DEFINE | **question-and-answer** | Answers standalone questions from project sources or resolves blocking choices before dependent work. |
-| DEFINE | **specifications-and-requirements** | Establishes requirements and tooling, and creates or refreshes the project profile. |
-| PLAN | **planning-and-task-breakdown** | Breaks the outcome into ordered, verifiable steps with dependencies, ownership and checks. |
-| BUILD | **devops-and-configuration** | Sets up toolchains, environments, containers, CI and shared configuration as needed. |
-| BUILD | **backend-engineering** | Implements first-party API handlers, business rules, persistence, jobs and other non-client application code. |
-| BUILD | **frontend-ui-engineering** | Implements client behavior, screens and components, including accessibility and interface states. |
-| BUILD | **api-and-integration** | Implements shared API contracts and third-party integrations as the last applicable BUILD skill within a slice. |
-| VERIFY | **test-driven** | Adds or corrects maintained tests when they are the deliverable and records their results. |
-| VERIFY | **debugging-and-diagnostics** | Reproduces unexpected behavior or failed checks, isolates the cause and records diagnostic evidence. |
-| VERIFY | **performance-and-optimization** | Measures a baseline, investigates bottlenecks and checks changes against the performance target. |
-| REVIEW | **code-review-and-quality** | Reviews file changes, evaluates verification evidence, and records a verdict. |
-| REVIEW | **security-and-hardening** | Assesses reachable security risks and records findings from the audit or finished diff. |
-| FINALIZE | **documentation-and-comments** | Writes or checks documentation and comments against the behavior they describe. |
-| FINALIZE | **repository-and-release** | Checks current state and carries out authorized repository, release or deployment actions. |
-| FINALIZE | **backlog-management** | Closes eligible backlog entries using recorded verification and review evidence. |
+Use `skills/skill-master/references/TASK_LIFECYCLE.template.md` and `SKILL_ROUTING.template.md` in the same directory as the lifecycle and routing baseline. Confirm each skill's selection criteria and preserve authorization and backtracking rules.
 
 ## Template conventions
 
-- Keep the shared Task Lifecycle in `templates/WORKFLOW.template.md`. It tracks the task as a whole. Each skill's **Work Procedure** describes the actions the agent uses it for.
-- Use a consistent skill layout: Overview, Prerequisites, When to Use, When Not to Use, Ownership, principles where present, Work Procedure, and relevant supporting sections. Put selection triggers and exclusions in their respective sections. Keep diagnostic tables near the procedure. End with Completion Checklist and Reporting.
+- Keep the shared lifecycle in Skill Master's references; each skill owns its execution workflow.
+- Keep SKILL.md as the entry point: overview, prerequisites, selection criteria, ownership and reference navigation. Put procedures and checklists in references/WORKFLOW.md; extract supporting sections into topic references.
 - Write each Work Procedure as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
 - Keep skill procedures and Best Practices within their own scope. Put selection triggers in **When to Use** and record dependencies as prerequisites. Record the scope and next step before starting an authorized task.
 - Keep Best Practices files easy to scan. Use a short scope statement, a **Navigation** table with **Read when** and **Sections** columns, then numbered rules. Write domain standards from the perspective of someone working in that area. Put project-type add-ons under their own heading and preserve existing section numbers and anchors.
 ## Content placement
 
-The installed rules separate policy, task and skill content. Place each rule in exactly one file, using the first row that fits:
-
-| Layer | File | Holds | Belongs here when |
-|---|---|---|---|
-| Policy | `templates/AGENTS.template.md` | Authorization and approval gates, priority order, stop conditions, verification limits, reporting honesty, violation records | It limits what any agent may do, whatever the task or skill |
-| Task | `templates/WORKFLOW.template.md` | Lifecycle stages, skill selection rules, verification and closure, blockers, backlog intake, identity, readiness, classes, evidence and status terms | It governs the task as a whole, or more than one skill relies on it |
-| Skill | `skills/<name>/SKILL.template.md` | When to Use, When Not to Use, the Work Procedure and the skill's checklists | Only that skill performs it, or it describes how that skill does its part |
-| Skill standards | `skills/<name>/rules/BEST_PRACTICES.template.md` | Engineering standards for that kind of work and project-type add-ons | It is a quality standard for work done with that skill |
-
-Supporting files hold no rules of their own:
-
-- `templates/BACKLOG.template.md`: the register's sections and entry formats.
-- `harness/README.md` and `harness/templates/checkpoint.md`: checkpoint and recovery mechanics.
-- `templates/PROJECT.template.md`: project facts and how to record them.
-- `templates/VIOLATIONS.template.md`: the violation record format.
-
-When placing or moving content:
-
-- Refer to a rule by file and section; never restate it elsewhere. A skill applies a WORKFLOW or AGENTS rule by naming it, such as "the closure rules in WORKFLOW.md section 1".
-- References point to the same or a more general layer: skills may cite WORKFLOW and AGENTS, and WORKFLOW may cite AGENTS. AGENTS and WORKFLOW never describe a skill's steps.
-- Put skill boundaries in the skills. Keep other skill names out of skill files except in Skill Master's routing guidance, where names identify which skill handles each action. Open **When to Use** with one bullet stating the deciding condition, answerable from evidence. When two skills overlap, split them on one shared condition: one skill states it in **When to Use**, and the other lists the opposite in **When Not to Use** in the same words.
-- A rule that a second skill starts to rely on moves from the skill to WORKFLOW.
-- When moving a rule, keep its exceptions and approval gates, update every reference to it, and leave no paraphrase behind.
-- After a move, search for a distinctive phrase of the rule. It should appear in one file only.
+- Universal authorization and policy: `templates/AGENTS.template.md`.
+- Shared lifecycle, routing, transitions and evidence: Skill Master's references.
+- Backlog intake and identity: Backlog Management's references.
+- Skill execution and standards: each skill's `references/WORKFLOW.template.md` and `references/BEST_PRACTICES.template.md`; topic guidance belongs in additional references.
+- Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Supporting project, backlog, violation and harness records retain their existing roles.
 
 ## Markdown and release documentation
 

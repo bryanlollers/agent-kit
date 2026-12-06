@@ -11,7 +11,7 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `WORKFLOW.md` section 2, section 3 for read-only or operations requests, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). For blockers, deferrals, full-suite status and closure, read **Verification and closure** and **Blocked or deferred checks** in `WORKFLOW.md` section 1. Use WORKFLOW.md section 4 for evidence and status terms.
+Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `TASK_LIFECYCLE.md` section 2, section 3 for read-only or operations requests, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). For blockers, deferrals, full-suite status and closure, read **Verification and closure** and **Blocked or deferred checks** in `TASK_LIFECYCLE.md` section 1. Use EVIDENCE_AND_STATUS.md section 4 for evidence and status terms.
 
 ## When to Use
 
@@ -24,39 +24,12 @@ Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the ba
 - The action answers a factual project question from existing evidence.
 - The action establishes requirements or profiles the project after any required intake.
 
-## Work Procedure
+## Reference navigation
 
-1. Match or register the task under WORKFLOW.md section 2. Complete its provisional intake when clarification is needed.
-2. Record the task class and applicable duties.
-3. Claim the entry.
-4. Answer status and readiness questions from the recorded entries.
-5. Close the entry once every stage has passed, from recorded evidence.
-6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
+Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
 
-## Common Rationalizations
+- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
+- [REPORTING](references/REPORTING.md): Reporting.
+- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
 
-| Rationalization | Reality |
-|---|---|
-| It's a tiny task, no entry needed | Recorded work is what lets it be resumed and closed |
-| Close it now, checks can follow | Closure follows recorded evidence |
-| Renumber to keep things tidy | IDs and UUIDs are references other records depend on |
-
-## Red Flags
-
-- Work started with no matching entry.
-- Status ahead of the recorded evidence.
-- Reused or changed IDs or UUIDs.
-- Unrelated entries edited during intake.
-
-## Completion Checklist
-
-- [ ] Entries follow the existing format and preserve their IDs and UUIDs.
-- [ ] Scope, session claims, priorities and dependencies reflect the request and available evidence.
-- [ ] Status and completion records match actual verification and approvals.
-- [ ] Any full-suite blocker has a recorded check and return point.
-- [ ] Existing metadata and unrelated entries are preserved.
-- [ ] Recovered entries cite their source and stay in review until approved for intake.
-
-## Reporting
-
-Report the IDs changed, the reasons for any split or status change, and the next actionable work or unresolved blockers.
+- [Backlog Intake](references/BACKLOG_INTAKE.md): required intake, identity, readiness, classes and closure records.

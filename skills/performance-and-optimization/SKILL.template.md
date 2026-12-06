@@ -11,7 +11,7 @@ Make the system measurably faster or lighter without changing what it does. Ever
 
 ## Prerequisites
 
-Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle and evidence terms in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the reported symptom or target, the affected entry points and any existing benchmarks, budgets or profiles.
+Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle and evidence terms in `TASK_LIFECYCLE.md`, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Use the reported symptom or target, the affected entry points and any existing benchmarks, budgets or profiles.
 
 ## When to Use
 
@@ -24,59 +24,11 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 - The task calls for a behavior change and performance is only a routine acceptance check.
 - The task needs to diagnose a functional failure independent of performance.
 
-## Work Procedure
+## Reference navigation
 
-1. Measure the baseline.
-2. Record the target and the measuring method.
-3. Make the optimization.
-4. Add the benchmark or budget check that guards it.
-5. Measure against the baseline with the same method.
-6. Run the task checks.
-7. Report the baseline and bottleneck for an analysis.
+Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
 
-## The Four Principles
-
-### 1. Measure Before Changing
-
-No optimization starts without a baseline measured on the current source. A change justified only by reasoning is a hypothesis.
-
-### 2. One Method, Both Sides
-
-Measure before and after with the same inputs, environment, warm-up and run count. Results from different methods are not comparable.
-
-### 3. Behavior Stays the Same
-
-An optimization preserves outputs, contracts and error handling. Existing task checks must pass unchanged.
-
-### 4. Optimize the Measured Bottleneck
-
-Change the path the profile shows is costly. Leave code the measurement doesn't implicate.
-
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| This is obviously the slow part | Profiles routinely contradict intuition; measure |
-| One run is enough | Variance hides or invents gains; repeat the runs |
-| A small behavior change is fine for the speedup | Behavior changes need their own approval |
-| Cache it and move on | A cache without an invalidation rule serves stale data |
-
-## Red Flags
-
-- An optimization with no recorded baseline.
-- Before and after measured differently.
-- Changes to code the profile doesn't implicate.
-- Task checks changed to make an optimization pass.
-- A gain with no benchmark or budget guarding it.
-
-## Completion Checklist
-
-- [ ] Baseline, target and measuring method recorded before any change.
-- [ ] The change addresses a bottleneck shown by the profile.
-- [ ] Behavior and contracts unchanged; task checks pass.
-- [ ] Before and after measured with the same method.
-- [ ] A benchmark, budget or load check guards the gain.
-
-## Reporting
-
-Report the target, the baseline and final measurements with their method, the bottleneck addressed, any trade-offs and anything left above target.
+- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
+- [REPORTING](references/REPORTING.md): Reporting.
+- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
+- [THE FOUR PRINCIPLES](references/THE_FOUR_PRINCIPLES.md): The Four Principles.

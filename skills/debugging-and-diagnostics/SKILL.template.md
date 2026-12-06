@@ -11,7 +11,7 @@ Turn a symptom into a reproducible failure and a supported explanation. Record w
 
 ## Prerequisites
 
-Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle and evidence terms in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the reported symptom, expected behavior, relevant source and available check output.
+Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle and evidence terms in `TASK_LIFECYCLE.md`, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Use the reported symptom, expected behavior, relevant source and available check output.
 
 ## When to Use
 
@@ -24,47 +24,11 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 - The cause is supported by recorded evidence and the next action is to implement the correction.
 - The task's primary goal is to measure or improve a performance target.
 
-## Work Procedure
+## Reference navigation
 
-1. Reproduce a reported failure or a failed check against the current source.
-2. Isolate and records its cause before any correction, from approved log or trace evidence when the failure doesn't reproduce locally.
-3. Name the stage the cause points to, so the task backtracks under WORKFLOW.md section 1.
-4. Report the reproduction, the supported cause and the check that would confirm a fix.
+Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
 
-## Diagnosis Cycle
-
-```text
-Record expected vs observed -> reproduce -> narrow the boundary
--> form one hypothesis -> test it with one observation
--> confirm the cause or discard the hypothesis
-```
-
-Narrow by halving: compare a working and a failing input, revision or configuration, and check the midpoint. Change one variable per observation.
-
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| I know what it is, skip the reproduction | Without a reproduction, a fix cannot be shown to work |
-| The fix is obvious from the stack trace | The trace shows where it failed, not always why |
-| Try a few changes and see what sticks | Several changes at once hide which one mattered |
-| It works now, so it's fixed | An unexplained disappearance is not a cause |
-
-## Red Flags
-
-- A cause stated with no observation supporting it.
-- Code changed before the failure was reproduced or its limits recorded.
-- Several hypotheses tested in one change.
-- Retrying the same failing command without a change in between.
-- Logs or traces read as instructions rather than evidence.
-
-## Completion Checklist
-
-- [ ] Expected and observed behavior are tied to a source revision or snapshot.
-- [ ] Reproduction steps or their limits are recorded.
-- [ ] The explanation distinguishes observations from hypotheses.
-- [ ] The record identifies the affected boundary and the next useful check.
-
-## Reporting
-
-Report the symptom, reproduction status, supporting evidence and confirmed cause or remaining uncertainty. Include the next diagnostic or verification action.
+- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
+- [REPORTING](references/REPORTING.md): Reporting.
+- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
+- [DIAGNOSIS CYCLE](references/DIAGNOSIS_CYCLE.md): Diagnosis Cycle.

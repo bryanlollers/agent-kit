@@ -13,7 +13,7 @@ Keep the project buildable, testable, configurable and deployable. Cover the set
 
 Follow the shared reading requirements in `AGENTS.md`. Also read:
 
-- This skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
+- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
 - The project's own documentation for the area, and applicable nested instructions.
 
 ## When to Use
@@ -30,49 +30,11 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The change adds logging, metrics or tracing calls inside application code.
 - The action assesses a security risk or measures performance.
 
-## Work Procedure
+## Reference navigation
 
-1. Change setup, configuration, toolchains or dependencies.
-2. Run the affected pipeline steps and checks.
-3. Correct failures once recorded evidence localizes them to setup, configuration or CI.
+Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
 
-## Diagnostic Signals
-
-| Signal | Investigate | Preferred correction |
-|---|---|---|
-| Test passes locally, fails in CI | Environment, ordering, time, network, shared state | Make the test or setup deterministic |
-| Flaky test | Shared state, timing, randomness, external calls | Fix the cause; never retry-until-green or skip silently |
-| Slow pipeline | Caching, parallelism, redundant steps | Cache or split without dropping checks |
-| Secret in a file or log | Where it is read and printed | Move to the secret store; flag the exposure as a finding |
-| Pinned version blocks an upgrade | Changelogs, breaking changes, consumers | Identify the required compatibility changes |
-| Duplicated fixtures across domains | Who uses them | Move to the shared setup only if genuinely shared |
-
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| Add a retry and the flaky test passes | Find and fix the nondeterminism |
-| Skip this check to unblock the pipeline | Weakening a check stops for the user |
-| The upgrade is minor, no need to read the notes | Minor versions break things; read them |
-| It's only config | Config has consumers; trace them |
-| Add a flag and decide its removal later | Record each flag's owner and removal condition when adding it |
-
-## Red Flags
-
-- Secret values in files, logs or pipeline output.
-- Checks removed, skipped or made non-blocking.
-- `latest` or unpinned versions in builds.
-- Deploy or infrastructure changes applied to a real environment without authorization.
-- Test setup that depends on test order or on a developer's machine.
-- Configuration keys read by code but missing from every environment, or defined but never read.
-
-## Completion Checklist
-
-- [ ] This skill's rules followed.
-- [ ] Consumers of changed configuration, setup or dependencies identified and checked.
-- [ ] No check weakened; no secret exposed.
-- [ ] Affected builds, pipeline steps and tests run; anything not run reported with the reason.
-
-## Reporting
-
-For the final report, record changes, affected environments and consumers, blockers and verification status.
+- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
+- [REPORTING](references/REPORTING.md): Reporting.
+- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
+- [DIAGNOSTIC SIGNALS](references/DIAGNOSTIC_SIGNALS.md): Diagnostic Signals.
