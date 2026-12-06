@@ -92,6 +92,8 @@ The request authorizes the work it names. Remediating a recorded finding, changi
 
 Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and `references/` in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
 
+If an existing Claude or Gemini entry point is incompatible, setup reports what to change and stops before writing. Correct the existing file and retry. Setup preserves its other settings.
+
 ## Upgrading
 
 ```sh
@@ -100,15 +102,17 @@ npx @bryanlollers/agent-kit@latest --update --dry-run
 npx @bryanlollers/agent-kit@latest --update
 ```
 
-- `--check` reports the installed version, local changes, and skill-copy drift.
-- Setup and `--update` replace kit-managed `AGENTS.md`, rules, skills, configured tool mirrors, and harness instructions with the packaged versions, including when those files have local edits. Setup refuses to overwrite a newer installed kit. Use `--dry-run` to preview replacements.
+- `--check` reports the installed version and returns a nonzero status when required files are missing, kit-managed instructions differ from their installed hashes, mirrors drift, or a selected tool bridge needs attention. It also flags unexpected instruction entry points in kit skill directories. Retired paths and unrelated custom skills are excluded from that check.
+- Setup and `--update` replace manifest-managed instructions, including local edits. Before writing, setup validates the package inventory, the manifest, and the planned destinations. Setup refuses to downgrade a newer install. Use `--dry-run` to preview replacements and ownership conflicts.
+- Setup preserves a differing, unmanaged `AGENTS.md` or other governing file and stops. Move the file aside or explicitly approve each replacement with `--replace-unmanaged PATH`, using the repository-relative path shown. Identical files can be recorded as managed without rewriting them, including on retry after an interrupted install.
+- If the manifest is invalid, restore a known-good copy from Git or a backup and retry. The installer preserves the existing files and mirrors while ownership is uncertain.
 - Setup archives an unversioned backlog as `BACKLOG.OLD.md` and creates a fresh `BACKLOG.md` with its schema and package versions. Use **Backlog Management** to log recoverable entries in **Recovered backlog entries for review**, then approve the entries you want to carry forward. If an existing archive contains different work, setup keeps both files and reports the collision.
-- Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and TASK_LIFECYCLE.md if older backlog instructions conflict. Tool selections carry forward on update.
+- Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and TASK_LIFECYCLE.md if older backlog instructions conflict. Omitting `--tools` keeps the saved selection on reinstall or upgrade. An explicit selection controls which mirrors setup refreshes. Existing files for deselected tools remain on disk.
 - Setup ignores `BACKLOG.md` by default. To share the backlog through Git, remove its ignore rule and stage the file. Setup and updates respect that choice once Git tracks the file.
 - Setup refreshes recognized stock backlog guidance and entry examples while preserving task entries. If setup flags customized guidance or examples, merge the relevant changes from the [backlog template](templates/BACKLOG.template.md).
 - For an existing backlog, add **Completed work** at the end and move completion summaries there. Setup preserves existing entries and reports when the section needs to be added.
 - Existing Lite installations upgrade to the same workflow and harness as other installations. Remove `--lite` from setup commands.
-- When upgrading an older install, review the retired paths listed by setup. Migrate any project-specific guidance before removing `.agents/rules/WORKFLOW.md`, old `rules/BEST_PRACTICES.md` files in the canonical skills or tool mirrors, and other retired files. The shared lifecycle and skill standards now live in the owning skills' `references/` directories.
+- When upgrading an older install, review the retired paths and stale-reference warnings. Migrate any project-specific guidance and update references in preserved project records before removing `.agents/rules/WORKFLOW.md`, old `rules/BEST_PRACTICES.md` files, or other retired files. Setup reports replacement locations where available and preserves your edits.
 - Keep `.agents/kit-manifest` in version control. Use a pinned package version for repeatable installs. See [CHANGELOG.md](CHANGELOG.md) for version changes.
 
 ## Reference
