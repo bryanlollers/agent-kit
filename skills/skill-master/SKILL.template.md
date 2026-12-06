@@ -9,6 +9,10 @@ description: Route each request to the skills that do the work, in order, and ha
 
 Route each request by outcome, current stage and evidence.
 
+Applicable skills govern project work. Before performing a governed action, confirm which skill owns it, activate that skill, and load its workflow and applicable references. Carry out the workflow, including its prerequisites and mandatory steps.
+
+Scale the depth of execution to the task. Size, familiarity, confidence, convenience and perceived overhead never authorize skipping a skill or mandatory step. Apply exceptions only under the governing policies and authorization rules.
+
 ## Prerequisites
 
 Use the request, current stage, evidence, matching backlog entry and PROJECT.md where available. Every reference below is relative to this skill.

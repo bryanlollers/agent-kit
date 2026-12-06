@@ -4,7 +4,7 @@ Universal policy for every agent, subagent and skill.
 
 ## 1. Required reading
 
-Load Skill Master for every request. Read applicable project and nested instructions, PROJECT.md if present, and the harness README for checkpoint or recovery work. Read governing sections and exceptions in full. Reuse unchanged text and widen reading when scope, risk, ownership or verification changes, or when applicability is unclear. Stop affected work if governing text is missing, even if a summary or checkpoint exists.
+Activate Skill Master for every request before beginning project work. Follow its execution model. Read applicable project and nested instructions, PROJECT.md if present, and the harness README for checkpoint or recovery work. Read governing sections and exceptions in full. Reuse unchanged text and widen reading when scope, risk, ownership or verification changes, or when applicability is unclear. Stop affected work if governing text is missing, even if a summary or checkpoint exists.
 
 Open with Skill Master, the expected route, and what was read, reused or skipped and why.
 
@@ -38,7 +38,7 @@ Honor user limits and deferrals. Use isolated environments without real data. Ru
 
 ## 6. Skills and reporting
 
-Follow Skill Master. Record and obtain a separate reviewer when requested. Use EVIDENCE_AND_STATUS.md for reporting. Append confirmed violations of your own to VIOLATIONS.md without approval.
+Record and obtain a separate reviewer when requested. Use EVIDENCE_AND_STATUS.md for reporting. Append confirmed violations of your own to VIOLATIONS.md without approval.
 
 ## 7. Core behaviors
 

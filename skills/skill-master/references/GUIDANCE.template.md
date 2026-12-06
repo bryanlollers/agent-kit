@@ -2,9 +2,14 @@
 
 ## Common Rationalizations
 
-| Rationalization | Reality |
+| Rationalization | Corrective action |
 |---|---|
-| The task is obvious, no skill needed | The skill carries the standards the work is checked against |
+| The change is obvious, only two lines, or faster than the workflow | Keep the action and its records proportional. Apply the Skill Master execution model. |
+| I can implement now and load the skill afterward | Start with the applicable preceding requirements and route the implementation through its owning skill. |
+| I'll gather context first | Discover instructions and select the skill first. Route any project investigation before starting it. |
+| I know the work or already understand the workflow | Load the governing workflow and applicable references under AGENTS.md section 1. Carry out the procedure. |
+| The tests passed, so review is unnecessary | Route engineering review under TASK_LIFECYCLE.md section 1. Use the test results as review evidence. |
+| The user didn't ask for a skill | Select the skill from the action and its activation criteria. |
 | One skill can cover the whole feature | Check the next action against the selection criteria when the work changes |
 | We used this route last time | Recheck the current outcome, stage and evidence |
 
