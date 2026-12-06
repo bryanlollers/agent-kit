@@ -11,7 +11,7 @@ Make the system measurably faster or lighter without changing what it does. Ever
 
 ## Prerequisites
 
-Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle, tiers and evidence terms in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the reported symptom or target, the affected entry points and any existing benchmarks, budgets or profiles.
+Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle and evidence terms in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the reported symptom or target, the affected entry points and any existing benchmarks, budgets or profiles.
 
 ## When to Use
 

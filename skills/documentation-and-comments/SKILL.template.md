@@ -1,9 +1,9 @@
 ---
-name: docs-and-comments
+name: documentation-and-comments
 description: Write and check documentation and code comments so they match the implemented system, including user guides, developer references, the README, changelog, release notes, doc comments and docstrings. Use when the writing itself is the deliverable or documentation needs checking against the code.
 ---
 
-# Docs and Comments
+# Documentation and Comments
 
 ## Overview
 

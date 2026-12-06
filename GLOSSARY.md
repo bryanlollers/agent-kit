@@ -20,17 +20,15 @@ Terms used in the Agent Kit documents. Part of this repository's documentation o
 | **Applicable skill** | The instructions the agent uses for the current task action, such as reviewing a diff, updating an API or reconciling the backlog. |
 | **Dependency order** | Satisfy recorded prerequisites before dependent work. Skill Master routes each step to its skill; keep the evidence needed to resume. |
 | **Skill change** | Use the applicable skill for the next task or process step. Keep any needed evidence, prerequisites and return point in the existing task record. |
-| **Task tier** | Small, Medium or Full. The tier sets review depth, task checks, checkpoints and report detail. State the tier and its reason when the task starts (WORKFLOW.md section 3). Building a new application, or the first code in an empty repository, is at least Medium. |
-| **Task Lifecycle** | The stages a task as a whole passes through: DEFINE, PLAN, BUILD, VERIFY and REVIEW (WORKFLOW.md section 1). The tier and task type determine how the stages apply. The lifecycle loops: a failure found in VERIFY is diagnosed, and the task backtracks to BUILD, PLAN or DEFINE before coming down again. |
+| **Task Lifecycle** | The stages a task as a whole passes through: DEFINE, PLAN, BUILD, VERIFY, REVIEW and FINALIZE (WORKFLOW.md section 1). The scope and evidence determine which actions apply. The lifecycle loops: a failure found in VERIFY is diagnosed, and the task backtracks to BUILD, PLAN or DEFINE before coming down again. |
 | **Implementation slice** | A part of an existing task, tracked under the same backlog ID. The skill doing the work slices it when it is too large to verify as one step. Each slice has its own acceptance criteria, tests and covering checks, and passes them before the next starts (WORKFLOW.md section 1). |
-| **Review verdict** | The read-only conclusion from Code Review and Quality. Required for Full tasks and for Medium tasks whose task tests could not run. A verdict does not grant approval or establish functional verification. |
-| **Own diff review** | The agent reads its full diff against the task and applicable rules. Used for Small tasks and Medium tasks whose task tests passed. |
+| **Review verdict** | The read-only conclusion from Code Review and Quality. Required for file changes under REVIEW in WORKFLOW.md section 1. A verdict does not grant approval or establish functional verification. |
 | **Covering tests** | Existing tests that exercise the changed area and affected consumers. Run them with any task-specific tests and applicable type, lint or format checks. |
-| **Task tests** | Tests selected for the task and its tier. They cover affected behavior and may include new or updated tests that prove the acceptance criteria. |
+| **Task tests** | Tests selected for the task?s scope and acceptance criteria. They cover affected behavior and may include new or updated tests that prove the acceptance criteria. |
 | **Test Driven** | The skill for work where the test itself is the deliverable: coverage for working behavior, regression tests ahead of a fix, and fixes to local tests and fixtures. |
 | **Full-suite run** | The full test suite, production build and other whole-project checks. A run can cover several ready entries whose changes and prerequisites are in the tested source (AGENTS.md section 5). |
-| **Full-suite decision** | An entry's verification requirement, recorded with a reason and finalized during REVIEW. Check results are recorded separately. |
-| **Task class** | The kind of work recorded on a backlog entry, such as `DOCS` or `CHANGE`. Task tier sets review depth. |
+| **Full-suite decision** | The requirement recorded by Code Review and Quality with its reason. Check results are recorded separately. |
+| **Task class** | The kind of work recorded on a backlog entry, such as `DOCS` or `CHANGE`. |
 | **OPS** | The task class for operating or restoring an existing environment. See WORKFLOW.md section 2. |
 | **Backlog, finding** | `BACKLOG.md` tracks outstanding work. User tasks use `TASK-NNN`. Review findings use `REVIEW-NNN`. A finding starts as `Pending` and requires authorization to fix. Backlog metadata records the schema version and the kit package version that supplied the template. |
 | **Entry UUID** | The durable identity of a backlog entry across renumbering. Checkpoints use the UUID as the filename key. Recovered work gets a new UUID when registered. |

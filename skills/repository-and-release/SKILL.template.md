@@ -33,7 +33,7 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 2. Agree the release scope and version.
 3. Create branches and resolves merge conflicts.
 4. Cut the release branch and bumps the version.
-5. Verify the release candidate.
+5. Verify the release candidate using its recorded full-suite decision. If the decision is missing or stale, record the gap for routing before running candidate checks.
 6. Verify the merged result.
 7. Prepare each commit, push, pull request, merge, tag, release, deployment, rollback, restart or scaling action for approval.
 8. Carry it out once approved.

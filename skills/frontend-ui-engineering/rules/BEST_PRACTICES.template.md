@@ -24,6 +24,8 @@ A UI component library published for other projects treats its public API as a c
 
 ## 2. Client conventions
 
+For unspecified or uncertain client behavior, check official framework or web platform documentation. Verify compatibility across the project's supported browsers when behavior depends on a browser API or CSS feature.
+
 No new state-management, styling or data-fetching libraries without approval, except the new-project defaults in section 10. Focused components; no behavior-switching boolean props; rendering has no side effects.
 
 Prefer composition over configuration. Let callers pass content and parts as children or named slots, and build variants from small parts that work together. When a component grows props that only pass content, toggle sections or pick one of several layouts, split it into parts that callers combine.

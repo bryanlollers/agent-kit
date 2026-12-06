@@ -11,7 +11,7 @@ Route each request through the Quick Reference. Use the requested outcome, the c
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read the task rules in `WORKFLOW.md` section 1, the tiers in section 3, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the request, the matching backlog entry and PROJECT.md where available.
+Follow the shared reading requirements in `AGENTS.md`. Read the task rules in `WORKFLOW.md` section 1, section 3 for read-only or operations requests, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the request, the matching backlog entry and PROJECT.md where available.
 
 ## When to Use
 
@@ -30,7 +30,7 @@ Own skill discovery, selection and handovers. Use AGENTS.md for authorization an
 ## Work Procedure
 
 1. Identify the requested outcome and the next action. For resumed work, read the task record, checkpoint or claim and check whether it still matches the evidence.
-2. Identify the next applicable row using **Skill Discovery** and the task and tier duties in WORKFLOW.md.
+2. Determine the next required action from the task scope, stage gates and current evidence. Select and cross-check its skill using **Skill Discovery**.
 3. Give the opening line required by AGENTS.md section 1. Record the expected route and reason when there is a task record.
 4. Load the selected skill and its applicable Best Practices. Follow its Work Procedure for the action. Split work that spans several skills into actions with one loaded work skill each, in table order.
 5. Before handing over to the next applicable action, check that the current action satisfies **Sequential execution** in WORKFLOW.md section 1. At handover, carry forward the result, supporting evidence and next action under Best Practices section 2.
@@ -47,7 +47,7 @@ Use this diagram to find candidate skills by stage, then follow the Quick Refere
 ```text
 Skill Master
 ├── DEFINE
-│   ├── backlog-management
+│   ├── backlog-management # intake
 │   ├── question-and-answer
 │   └── specifications-and-requirements
 ├── PLAN
@@ -55,7 +55,8 @@ Skill Master
 ├── BUILD
 │   ├── devops-and-configuration
 │   ├── backend-engineering
-│   └── frontend-ui-engineering
+│   ├── frontend-ui-engineering
+│   └── api-and-integration
 ├── VERIFY
 │   ├── test-driven
 │   ├── debugging-and-diagnostics
@@ -64,20 +65,24 @@ Skill Master
 │   ├── code-review-and-quality
 │   └── security-and-hardening
 └── FINALIZE
-    ├── docs-and-comments
+    ├── documentation-and-comments
     ├── repository-and-release
-    └── backlog-management
+    └── backlog-management # closure
 ```
 
 ## Lifecycle Sequence
 
 Follow the stage order in WORKFLOW.md section 1. Use the Quick Reference to select the applicable skill for each action.
 
-Repeat BUILD and VERIFY for each slice under WORKFLOW.md section 1. When new evidence requires a return to an earlier stage, use the workflow's backtracking rules and resume at that stage's first applicable row. Pass the applicable exit gates before advancing.
+Repeat BUILD and VERIFY for each slice under WORKFLOW.md section 1. Use **Stage transitions** to select the next stage and resume at its first applicable row. Pass the applicable exit gates before advancing.
+
+Route engineering review to **code-review-and-quality**. When VERIFY is blocked, use the workflow's **Blocked or deferred checks** rule.
+
+Route early shared prerequisite checks to **code-review-and-quality** in the current stage. Resume the dependent action when the result unblocks it. If a release candidate has no current full-suite decision, route that decision to **code-review-and-quality** before **repository-and-release** verifies the candidate.
 
 ## Quick Reference
 
-This table gives the full sequence for a complete feature. Each request follows the applicable rows in order. Skip stages and skills that the request and its tier do not need.
+This table gives the full sequence for a complete feature. Each request follows the applicable rows in order. Use the same lifecycle for every request. Apply the actions whose conditions are met and record why a stage is inapplicable when its omission affects the route.
 
 | Stage | Skill | Summary |
 |---|---|---|
@@ -86,18 +91,34 @@ This table gives the full sequence for a complete feature. Each request follows 
 | DEFINE | **specifications-and-requirements** | Establishes requirements and tooling, and creates or refreshes the project profile. |
 | PLAN | **planning-and-task-breakdown** | Breaks the outcome into ordered, verifiable steps with dependencies, ownership and checks. |
 | BUILD | **devops-and-configuration** | Sets up toolchains, environments, containers, CI and shared configuration as needed. |
-| BUILD | **backend-engineering** | Implements APIs, business rules, persistence, jobs and other non-client application code. |
+| BUILD | **backend-engineering** | Implements first-party API handlers, business rules, persistence, jobs and other non-client application code. |
 | BUILD | **frontend-ui-engineering** | Implements client behavior, screens and components, including accessibility and interface states. |
+| BUILD | **api-and-integration** | Implements shared API contracts and third-party integrations as the last applicable BUILD skill within a slice. |
 | VERIFY | **test-driven** | Adds or corrects maintained tests when they are the deliverable and records their results. |
 | VERIFY | **debugging-and-diagnostics** | Reproduces unexpected behavior or failed checks, isolates the cause and records diagnostic evidence. |
 | VERIFY | **performance-and-optimization** | Measures a baseline, investigates bottlenecks and checks changes against the performance target. |
-| REVIEW | **code-review-and-quality** | Checks the work against requirements and standards, evaluates verification evidence and reports findings. |
+| REVIEW | **code-review-and-quality** | Reviews file changes, evaluates verification evidence, and records a verdict. |
 | REVIEW | **security-and-hardening** | Assesses reachable security risks and records findings from the audit or finished diff. |
-| FINALIZE | **docs-and-comments** | Writes or checks documentation and comments against the behavior they describe. |
+| FINALIZE | **documentation-and-comments** | Writes or checks documentation and comments against the behavior they describe. |
 | FINALIZE | **repository-and-release** | Checks current state and carries out authorized repository, release or deployment actions. |
 | FINALIZE | **backlog-management** | Closes eligible backlog entries using recorded verification and review evidence. |
 
-This table sets the order. Each skill's selection criteria determine whether its row applies.
+This table sets the order within each slice. Use WORKFLOW.md section 1 **Slices** to resolve dependencies between slices. Each skill's selection criteria determine whether its row applies.
+
+## Stage transitions
+
+Use the current stage's column to route the next action. Apply the backtracking, authorization, and closure rules in WORKFLOW.md and AGENTS.md.
+
+| Destination | From VERIFY | From REVIEW | From FINALIZE |
+|---|---|---|---|
+| **DEFINE** | A requirement, acceptance criterion, or assumption is wrong, or a choice blocks progress. | Review identifies a problem with the requirements or a blocking choice. | A final check exposes a problem with the requirements or a blocking choice. |
+| **PLAN** | The approach, dependency order, or a plan step is wrong. | Review identifies a flaw in the approach or plan. | A final check shows the plan needs correction. |
+| **BUILD** | Fix an in-scope defect or add or correct a covering check. | Address an in-scope defect or an inadequate check found in review. | A final check uncovers an in-scope defect or a check that needs to be added or corrected. |
+| **VERIFY** | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. |
+| **REVIEW** | Advance after applicable checks pass. Route a required separate verdict on available evidence under **Blocked or deferred checks** when a check cannot run. | Complete remaining reviews and finalize the full-suite decision. | Refresh review evidence affected by final changes or completed checks. If verification needs updating first, route to VERIFY. |
+| **FINALIZE** | Proceed through REVIEW first. | Advance when the applicable exit gates are met. | Continue applicable final actions and close the entry once closure requirements are met. |
+
+Use **debugging-and-diagnostics** for unexplained failures routed to VERIFY. When DEFINE resolves a blocking choice, revisit any affected requirements or plan before resuming at the recorded return point.
 
 ## Common Rationalizations
 

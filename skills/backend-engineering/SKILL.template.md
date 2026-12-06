@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: Implement, correct and refactor server-side and other non-client application code, such as APIs, middleware, validation, authorization, sessions, caching, persistence, migrations, transactions, jobs, queues, business rules, libraries, command-line tools and scripts. Use when the change runs outside the client.
+description: Implement, correct and refactor server-side and other non-client application code, such as first-party API handlers, middleware, validation, authorization, sessions, caching, persistence, migrations, transactions, jobs, queues, business rules, libraries, command-line tools and scripts. Use for first-party handlers, business rules and other non-client application code.
 ---
 
 # Backend Engineering
@@ -19,11 +19,13 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 ## When to Use
 
 - The action changes application code that runs outside the client. This includes code shared by the client and server.
-- The change affects APIs, middleware, business rules, persistence, database policies or migrations, background jobs, libraries, application scripts or data pipelines.
+- The change affects first-party API handlers, middleware, business rules, persistence, database policies or migrations, background jobs, libraries, application scripts or data pipelines.
 - The change affects framework settings that one feature's code depends on, such as authentication, session or CORS settings for sign-in.
 - A failure has a supported cause in non-client application code.
 
 ## When Not to Use
+
+- The action changes a shared API contract or implements or changes a third-party integration, including provider clients and webhook adapters.
 
 - The action changes application code that runs only in the client or the interface it presents.
 - The action changes project setup or shared configuration used to build, run, test or operate the project.
@@ -32,8 +34,8 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## Work Procedure
 
-1. Trace the affected entry point, owning rules and consumers. For a new or changed API, define the contract before writing the handler using **API Contracts** below.
-2. Write any new tests the tier requires, then implement the change.
+1. Trace the affected entry point, owning rules and consumers. For a new or changed API handler, check the agreed contract before implementation.
+2. Write any tests needed to cover the change, then implement the change.
 3. Run the covering checks. For a changed API, check the response and relevant validation, authentication and authorization cases through the normal entry point. Resolve failures under WORKFLOW.md section 1.
 4. Before handing off to an affected consumer, record the authoritative contract location, what changed, and the checks and results that support it. Record any outstanding check with its status under WORKFLOW.md section 1.
 
@@ -93,29 +95,11 @@ Inspect related domains and frontend consumers when necessary. Do not compromise
 | Legacy flag selects obsolete logic | Approved target and consumers | Replace within authorized scope |
 | Catalog values repeated in seeders | Definition ownership | Derive seed data from the authoritative catalog |
 
-## API Contracts
-
-Write the contract before the handler. Include the method and path, request fields and validation, success and error response shapes and status codes, and the authentication and record-access rules that apply. Client and server code build against the same contract, and a change to it updates both.
-
-Illustrative contract for a new application with accounts and one resource:
-
-```text
-POST   /api/v1/auth/login       200 current user | 422 invalid | 429 throttled
-POST   /api/v1/auth/logout      204
-GET    /api/v1/auth/user        200 current user | 401
-GET    /api/v1/contacts         200 page of contacts with pagination metadata
-POST   /api/v1/contacts         201 contact | 422
-GET    /api/v1/contacts/{id}    200 contact | 404
-PATCH  /api/v1/contacts/{id}    200 contact | 404 | 422
-DELETE /api/v1/contacts/{id}    204 | 404
-```
+## API Handlers
 
 | Avoid | Prefer |
 |---|---|
-| `POST /api/createContact` | `POST /api/v1/contacts` |
-| A route returns an HTML view to a separate client | The route returns a JSON response resource |
 | `return Contact::all();` | A paginated query, scoped to the owner where records have one, shaped by a response resource |
-| `200` with `{"success": false}` | The matching error status with the project's error shape |
 | Routes registered outside the authentication middleware | Only sign-in and public routes outside it |
 
 ## Persistence and Migrations

@@ -3,7 +3,7 @@
 > This record grants no authorization. Verify it against the repository before acting (`.agents/harness/README.md`, Recovery).
 
 - **Updated:** <ISO-8601 UTC>
-- **Branch / revision:** <branch> @ <short SHA>
+- **Branch / revision:** <branch> @ <short SHA, or no commits>
 - **Current stage:** <WORKFLOW.md section 1 stage>
 - **Entry UUID:** <backlog entry UUID, or None for a slug-based task>
 

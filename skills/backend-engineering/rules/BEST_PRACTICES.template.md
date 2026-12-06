@@ -21,6 +21,8 @@ Engineering standards for server code: routes, validation, use cases, persistenc
 
 ## 2. Server conventions
 
+For unspecified or uncertain server behavior, check the framework, runtime or data store's official reference for the version in use. Use it to verify details such as middleware ordering, transaction semantics and queue delivery.
+
 Use the framework's native validation, ORM, transactions, exceptions and dependency injection rather than hand-built equivalents. Reads never write: no hidden side effects in getters, queries or serializers.
 
 Follow the project's formatter and linter. Use named constants and closed types for fixed values and sets. Avoid behavior-switching flags, unsafe casts, needless inheritance and deprecated APIs. Add packages only for a demonstrated need and preserve lockfile integrity without unrelated upgrades.
@@ -88,9 +90,7 @@ No repositories that only wrap the ORM, and no generic "manager" classes. Non-tr
 
 ## 7. API
 
-When a separate client, such as a single-page app or mobile app, consumes the server, the server is a REST API: JSON requests and responses, including errors, under a versioned prefix such as `/api/v1`, with no server-rendered pages. Use the framework's API routing, resource controllers and response resources, such as Laravel's `routes/api.php`, `Route::apiResource` and API Resources.
-
-Use resource-oriented, versioned paths with correct verbs and status codes (`409` for state conflicts, `422` for validation). Use UTC ISO-8601 timestamps and expose server time where the client shows countdowns. Keep maintained API documentation aligned with the verified contract.
+Implement the agreed API contract using the framework's API routing, resource controllers and response resources, such as Laravel's `routes/api.php`, `Route::apiResource` and API Resources.
 
 ## 8. Containers and configuration
 
@@ -120,7 +120,7 @@ Use these when the request and the stack's own conventions leave a choice open. 
 
 | Concern | Default |
 |---|---|
-| API shape | REST resources under `/api/v1`, JSON only, as in section 7 |
+| API shape | Use the agreed API contract |
 | Authentication | Built in the first slice with the framework's facility, as in section 4. For a browser client on the same site, cookie sessions with CSRF protection, such as Laravel Sanctum's SPA mode; for mobile or third-party clients, revocable tokens |
 | Accounts | Sign-in, sign-out and current user. Self-registration only when the request describes public sign-up; otherwise seeded or invited accounts |
 | Data ownership | As the request or the user's answer sets it: per user, per team or account, or shared across the application. Never assume one; when the request leaves it open, it is a choice to ask the user |

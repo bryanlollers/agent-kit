@@ -7,11 +7,12 @@ This is the working register of outstanding tasks. It is not a changelog, an aud
 
 ## How to use this backlog
 
-<!-- agent-kit-backlog-guidance: 2 -->
+<!-- agent-kit-backlog-guidance: 3 -->
 
 This file holds the register and its entry formats. The rules for intake, identity, readiness, classes, blockers and closure are in [WORKFLOW.md](.agents/rules/WORKFLOW.md) sections 1 and 2. Authorization and verification limits are in [AGENTS.md](AGENTS.md). Use **backlog-management** for dedicated register work.
 
-- Use the entry formats in **Active register**, sized to the task's tier (WORKFLOW.md section 3).
+- Use the entry formats in **Active register** and include the detail needed for the scope, checks and handoff.
+- For older entries, use the current workflow to decide what work applies. Preserve recorded decisions and evidence as history.
 - Record unrelated findings that aren't tasks under **Observations (not tasks)**. Keep work recovered from older backlogs under **Recovered backlog entries for review** until the user approves it.
 - Keep one-line summaries of completed work under **Completed work**.
 - This file grants no authorization.
@@ -25,7 +26,6 @@ This file holds the register and its entry formats. The rules for intake, identi
 ```text
 Entry UUID:            <stable UUID>
 Class:                 DOCS | AUDIT | TEST | CHANGE | RELEASE | OPS
-Tier:                  <Small | Medium | Full, when applicable>
 Status:                <current status>
 Authorization:         <request or approval reference and scope>
 Session claim:         <active session or None>
@@ -34,18 +34,17 @@ Next action:           <concrete action, with skill if useful>
 Outcome and scope:     <acceptance criteria, affected locations, and limits>
 Assumptions:           <defaults used and choices not confirmed by the user, each with its source, or None>
 Security-sensitive:    <the sensitive areas the task touches (WORKFLOW.md section 4), or None>
-Plan:                  <approach, feature map, ordered steps or slices with checks, and the Out of scope list, when the tier has a PLAN stage; for a Full plan, "See Plan below">
+Plan:                  <approach, feature map, ordered steps or slices with checks, and exclusions when applicable; for a longer plan, "See Plan below">
 Dependencies:          <prerequisite IDs and evidence needed before starting, or None>
 Split from:            <original ID, when applicable>
 Task checks:           <planned checks and acceptance coverage, when applicable>
 Verification:          <checks run, results, source and outstanding work>
 Review:                <outcome and reviewed scope, when available>
-Full suite:            <Required | Not required | Decide at REVIEW> - <reason>
+Full suite:            <recorded decision and reason, or Decide at REVIEW if pending; omit when inapplicable>
 ```
 
-- **Small:** one line: `- TASK-012 - Fix the typo in the login error; Entry UUID: <uuid>; Class: CHANGE; Tier: Small; Status: In progress; Authorization: <request>; Session claim: <session>; Current stage: VERIFY; Next action: Check the rendered error; Task checks: <covering checks>; Full suite: Not required - wording only`
-- **Medium:** use the task fields above with brief values.
-- **Full:** expand the outcome, constraints, checks, review evidence and prerequisites as needed. Write the plan under a `#### Plan` heading directly below the entry's field block, and set the Plan field to "See Plan below".
+- For direct work, a one-line entry can carry the applicable fields.
+- For a longer plan, use a `#### Plan` heading below the entry and set the Plan field to "See Plan below".
 
 A finding uses `REVIEW-NNN`, starts as `Pending`, and records authorization as awaiting approval. Include these finding fields. Add execution fields when remediation is authorized and starts. Omit unused optional fields.
 

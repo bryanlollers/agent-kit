@@ -6,14 +6,14 @@ These rules apply to every agent, subagent and skill working on this project.
 
 | Read when | Document |
 |---|---|
-| Changing files, working with backlog entries or findings, reviewing or reporting | [.agents/rules/WORKFLOW.md](.agents/rules/WORKFLOW.md) for the relevant stage, intake, tier or evidence and status terms |
+| Changing files, working with backlog entries or findings, reviewing or reporting | [.agents/rules/WORKFLOW.md](.agents/rules/WORKFLOW.md) for the relevant stage, intake or evidence and status terms |
 | Working with code, commands, ownership, branches or releases | [PROJECT.md](./PROJECT.md) for relevant project conventions, constraints and decisions. |
 | Starting, checkpointing or resuming work that uses the harness | [.agents/harness/README.md](.agents/harness/README.md) for the current operation |
 | Working in an area with local project documentation | The relevant project documentation |
 
 Read applicable sections and skill prerequisites in full, including exceptions. Reuse unchanged sections available in the session. Widen the read if scope, risk, ownership or verification changes, or applicability is unclear. Read the governing text even when a checkpoint or summary is available. If a required governing file is missing, stop affected work and report it. Work can proceed without PROJECT.md.
 
-Start each task with one opening line naming Skill Master and the applicable route expected from its Quick Reference. Include the tier and its reason when the task changes files, and what you read, reused or skipped, with the reason for each skip.
+Start each task with one opening line naming Skill Master and the applicable route expected from its Quick Reference. Include what you read, reused or skipped, with the reason for each skip.
 
 ## 2. Priority and authorization
 

@@ -39,15 +39,16 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | Requirements, tooling and project profiles | [Specifications and Requirements](skills/specifications-and-requirements/SKILL.template.md) |
 | Failure investigation and tests as deliverables | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.template.md), [Test Driven](skills/test-driven/SKILL.template.md) |
 | Application code and business rules | [Backend Engineering](skills/backend-engineering/SKILL.template.md), [Frontend UI Engineering](skills/frontend-ui-engineering/SKILL.template.md) |
+| Shared API contracts and third-party integrations | [API and Integration](skills/api-and-integration/SKILL.template.md) |
 | Performance and security | [Performance and Optimization](skills/performance-and-optimization/SKILL.template.md), [Security and Hardening](skills/security-and-hardening/SKILL.template.md) |
-| Setup, configuration and documentation | [DevOps and Configuration](skills/devops-and-configuration/SKILL.template.md), [Docs and Comments](skills/docs-and-comments/SKILL.template.md) |
+| Setup, configuration and documentation | [DevOps and Configuration](skills/devops-and-configuration/SKILL.template.md), [Documentation and Comments](skills/documentation-and-comments/SKILL.template.md) |
 | Separate review and shared verification | [Code Review and Quality](skills/code-review-and-quality/SKILL.template.md) |
 | Questions about the project | [Question and Answer](skills/question-and-answer/SKILL.template.md) |
 | Repository operations, releases and deployments | [Repository and Release](skills/repository-and-release/SKILL.template.md) |
 
 ## Checkpoints
 
-The harness records how to resume a task and checks the saved context against Git. Checkpoints are required for Full-tier tasks, for Medium tasks that span sessions, and for Small tasks when the session ends mid-task. See the [harness instructions](harness/README.md).
+The harness records how to resume a task and checks the saved context against Git. Checkpoint requirements depend on the work and its need for recovery or handoff. See the [harness instructions](harness/README.md).
 
 ## Day-to-day usage
 
@@ -69,11 +70,11 @@ The harness records how to resume a task and checks the saved context against Gi
 
 Follow the task lifecycle in WORKFLOW.md section 1, from DEFINE through FINALIZE.
 
-The agent records requested work as `TASK-NNN` and review findings as `REVIEW-NNN`. Each task record carries its scope, authorization, stage, next action and verification evidence. Small, Medium and Full tiers determine review depth, task checks and checkpoint detail. Changing skills keeps the same task ID. Split work into separate entries when the outcomes need separate acceptance or tracking.
+The agent records requested work as `TASK-NNN` and review findings as `REVIEW-NNN`. Each task record carries its scope, authorization, stage, next action and verification evidence. The task scope and evidence determine planning, checks, review and checkpoints. Changing skills keeps the same task ID. Split work into separate entries when the outcomes need separate acceptance or tracking.
 
 For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Skill Master** then routes each piece: **Backend Engineering** and **Frontend UI Engineering** implement them in turn with their tests, slicing work that is too large to verify in one step, and each slice passes its checks before dependent work starts. The agent loads one skill at a time and carries the recorded evidence forward.
 
-Passing task checks records `Test-verified`. Review confirms whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied and they meet the definition of done in WORKFLOW.md section 1. The final report includes completed work and any outstanding checks or blockers.
+Passing task checks records `Test-verified`. Code Review and Quality decides whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied and they meet the definition of done in WORKFLOW.md section 1. The final report includes completed work and any outstanding checks or blockers.
 
 ### Approvals
 
@@ -119,7 +120,7 @@ npx @bryanlollers/agent-kit@latest --update
 | `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
 | `PROJECT.md` | Stack, commands, conventions, ownership, and approved decisions |
 | `BACKLOG.md`, `VIOLATIONS.md` | Outstanding tasks and findings, and the agent's confirmed rule breaches. Both stay local by default |
-| `.agents/rules/WORKFLOW.md` | Lifecycle, skill selection, definition of done, backlog intake, tiers and evidence terms |
+| `.agents/rules/WORKFLOW.md` | Lifecycle, skill selection, definition of done, backlog intake and evidence terms |
 | `.agents/skills/<name>/` | When to Use and the Work Procedure in `SKILL.md`, and engineering standards in `rules/BEST_PRACTICES.md` |
 | `.agents/harness/` | Checkpoints and [session recovery](harness/README.md) |
 

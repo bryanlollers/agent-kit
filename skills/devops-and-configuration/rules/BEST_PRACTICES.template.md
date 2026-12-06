@@ -13,6 +13,8 @@ Standards for build, test and delivery infrastructure and the configuration the 
 
 ## 1. Reproducibility
 
+- For unspecified or uncertain build, CI, container or deployment settings, check the tool or hosting platform's official configuration reference for the version in use.
+
 - Pin tool, runtime and dependency versions; commit lockfiles. Never build from `latest`.
 - Declare every dependency the build needs; no reliance on a developer's machine, global installs or absolute paths.
 - The same commands build and test locally and in CI.

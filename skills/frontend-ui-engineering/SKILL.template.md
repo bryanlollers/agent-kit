@@ -20,17 +20,19 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 - The action changes application code that runs only in the client or the interface it presents.
 - The change affects screens, components, forms, client state or routing, layout, styling, accessibility, interface text or interface states.
-- The client needs to consume a verified service contract, or a failure has a supported cause in client application code.
+- The client needs to consume an agreed service contract, or a failure has a supported cause in client application code.
 
 ## When Not to Use
+
+- The action changes a shared API contract or implements or changes a third-party integration, including provider clients and webhook adapters.
 
 - The action changes application code that runs outside the client. This includes code shared by the client and server.
 - The action delivers a maintained test or fixture as a standalone result.
 
 ## Work Procedure
 
-1. Trace the affected interaction and its state owner. If it consumes a service, check the authoritative contract and covering evidence before wiring the screen. Match client types and the applicable loading, success and error states to the request, response and error cases. Resolve missing or conflicting evidence using WORKFLOW.md section 1.
-2. Write any new tests the tier requires, then implement the change.
+1. Trace the affected interaction and its state owner. If it consumes a service, check the agreed contract and any available covering evidence before wiring the screen. Match client types and the applicable loading, success and error states to the request, response and error cases. Resolve missing or conflicting evidence using WORKFLOW.md section 1.
+2. Write any tests needed to cover the change, then implement the change.
 3. Run the covering checks. For a changed browser flow, use **Browser Verification** under the VERIFY duties and verification limits in WORKFLOW.md section 1.
 4. Resolve failures under WORKFLOW.md section 1 and record the states observed, checks run and any remaining verification gap.
 
@@ -205,7 +207,7 @@ Use when the task is classified as a refactor: change structure, not approved be
 - [ ] Existing UI structure and interaction states preserved; no unrequested UI.
 - [ ] Affected consumers, imports and routes updated (server route change requested if needed).
 - [ ] No competing business rules or unauthorized architecture introduced.
-- [ ] Diff reviewed; covering checks run and reported accurately.
+- [ ] Covering checks run and reported accurately, with the diff ready for review.
 - [ ] Applicable browser observations and unrun checks are recorded.
 
 ## Reporting

@@ -2,6 +2,20 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.5.1
+
+- Added **API and Integration** as the final BUILD skill. It owns shared API contracts and third-party adapters, including provider clients and webhook adapters. Backend continues to implement first-party handlers and business rules, and Frontend continues to consume service contracts.
+- API and Integration includes Best Practices for shared contracts, provider clients and webhook delivery.
+- BUILD skills consult and cite applicable official documentation when technical details are uncertain or unspecified.
+- Renamed **Docs and Comments** to **Documentation and Comments** without changing its scope.
+- FINALIZE applies the workflow's backtracking rules when it finds gaps in verification evidence or authorized corrections. The task stops repeating an unresolved gate when there is no new evidence, relevant change or untried authorized action that could resolve it.
+- Removed task tiers. Skill Master routes the shared lifecycle using scope and evidence, with explicit triggers for planning, review and checkpoints. Existing task IDs and history are preserved. When resuming an older entry, apply the current workflow and treat its old tier as historical.
+- Skill Master routes engineering review of file changes to **Code Review and Quality**, including security fixes. Shared whole-project verification follows the suite decision or an explicit request. A separate review can assess available evidence while a required check is blocked, with the check and closure still outstanding. Harness checkpoints also work before the first commit.
+- BUILD skill order applies within each slice. Put contract artifacts or adapters that block consumers in an earlier prerequisite slice.
+- Run shared prerequisite checks when they unblock authorized work. Backtracking resets the task's verification status when required evidence becomes stale.
+- **Code Review and Quality** owns full-suite decisions for tasks and release candidates. **Repository and Release** uses the recorded decision when verifying a candidate.
+- Run `npx @bryanlollers/agent-kit@latest --update` to install the skills and refresh routing. Use `--dry-run` to preview the upgrade. Setup refreshes recognized stock backlog entry examples, preserves project entries, and flags customized tier-based examples for manual review. Manually remove the retired `docs-and-comments` files that setup lists.
+
 ## 1.5.0
 
 ### Workflow and task records

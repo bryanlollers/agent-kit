@@ -24,14 +24,15 @@ This table copies the **Quick Reference** from `skills/skill-master/SKILL.templa
 | DEFINE | **specifications-and-requirements** | Establishes requirements and tooling, and creates or refreshes the project profile. |
 | PLAN | **planning-and-task-breakdown** | Breaks the outcome into ordered, verifiable steps with dependencies, ownership and checks. |
 | BUILD | **devops-and-configuration** | Sets up toolchains, environments, containers, CI and shared configuration as needed. |
-| BUILD | **backend-engineering** | Implements APIs, business rules, persistence, jobs and other non-client application code. |
+| BUILD | **backend-engineering** | Implements first-party API handlers, business rules, persistence, jobs and other non-client application code. |
 | BUILD | **frontend-ui-engineering** | Implements client behavior, screens and components, including accessibility and interface states. |
+| BUILD | **api-and-integration** | Implements shared API contracts and third-party integrations as the last applicable BUILD skill within a slice. |
 | VERIFY | **test-driven** | Adds or corrects maintained tests when they are the deliverable and records their results. |
 | VERIFY | **debugging-and-diagnostics** | Reproduces unexpected behavior or failed checks, isolates the cause and records diagnostic evidence. |
 | VERIFY | **performance-and-optimization** | Measures a baseline, investigates bottlenecks and checks changes against the performance target. |
-| REVIEW | **code-review-and-quality** | Checks the work against requirements and standards, evaluates verification evidence and reports findings. |
+| REVIEW | **code-review-and-quality** | Reviews file changes, evaluates verification evidence, and records a verdict. |
 | REVIEW | **security-and-hardening** | Assesses reachable security risks and records findings from the audit or finished diff. |
-| FINALIZE | **docs-and-comments** | Writes or checks documentation and comments against the behavior they describe. |
+| FINALIZE | **documentation-and-comments** | Writes or checks documentation and comments against the behavior they describe. |
 | FINALIZE | **repository-and-release** | Checks current state and carries out authorized repository, release or deployment actions. |
 | FINALIZE | **backlog-management** | Closes eligible backlog entries using recorded verification and review evidence. |
 
@@ -49,7 +50,7 @@ The installed rules separate policy, task and skill content. Place each rule in 
 | Layer | File | Holds | Belongs here when |
 |---|---|---|---|
 | Policy | `templates/AGENTS.template.md` | Authorization and approval gates, priority order, stop conditions, verification limits, reporting honesty, violation records | It limits what any agent may do, whatever the task or skill |
-| Task | `templates/WORKFLOW.template.md` | Lifecycle stages, skill selection rules, verification and closure, blockers, backlog intake, identity, readiness, classes, tiers, evidence and status terms | It governs the task as a whole, or more than one skill relies on it |
+| Task | `templates/WORKFLOW.template.md` | Lifecycle stages, skill selection rules, verification and closure, blockers, backlog intake, identity, readiness, classes, evidence and status terms | It governs the task as a whole, or more than one skill relies on it |
 | Skill | `skills/<name>/SKILL.template.md` | When to Use, When Not to Use, the Work Procedure and the skill's checklists | Only that skill performs it, or it describes how that skill does its part |
 | Skill standards | `skills/<name>/rules/BEST_PRACTICES.template.md` | Engineering standards for that kind of work and project-type add-ons | It is a quality standard for work done with that skill |
 

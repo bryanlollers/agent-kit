@@ -11,7 +11,7 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `WORKFLOW.md` section 2, the applicable tier in section 3, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). For blockers, deferrals, full-suite status and closure, read **Verification and closure** and **Blocked or deferred checks** in `WORKFLOW.md` section 1. Use WORKFLOW.md section 4 for evidence and status terms.
+Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `WORKFLOW.md` section 2, section 3 for read-only or operations requests, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). For blockers, deferrals, full-suite status and closure, read **Verification and closure** and **Blocked or deferred checks** in `WORKFLOW.md` section 1. Use WORKFLOW.md section 4 for evidence and status terms.
 
 ## When to Use
 
@@ -27,7 +27,7 @@ Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the ba
 ## Work Procedure
 
 1. Match or register the task under WORKFLOW.md section 2. Complete its provisional intake when clarification is needed.
-2. Set the tier and class when the task changes files.
+2. Record the task class and applicable duties.
 3. Claim the entry.
 4. Answer status and readiness questions from the recorded entries.
 5. Close the entry once every stage has passed, from recorded evidence.

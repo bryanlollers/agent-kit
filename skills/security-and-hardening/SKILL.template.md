@@ -11,7 +11,7 @@ Identify security risks and review the evidence that fixes close them. Each find
 
 ## Prerequisites
 
-Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle, tiers, evidence and severity terms in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the reported risk or audit scope, the affected entry points and the project's existing security controls.
+Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle, evidence and severity terms in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Use the reported risk or audit scope, the affected entry points and the project's existing security controls.
 
 ## When to Use
 

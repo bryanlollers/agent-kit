@@ -31,7 +31,7 @@ Standards for planning implementation and sequencing verifiable work.
 
 - Map each acceptance criterion to a check at the appropriate boundary. Include affected consumers and relevant failure paths.
 - Identify blockers and approval boundaries where they affect the sequence. Record the first authorized action and where work resumes after a blocker.
-- Size planning and verification using the task's tier and the shared workflow.
+- Size planning and verification to the scope, dependencies and acceptance criteria.
 
 ## 4. Feature map
 

@@ -46,7 +46,7 @@ For a new application, the plan inventories everything the request implies, such
 
 | Rationalization | Reality |
 |---|---|
-| The task is simple, no plan needed | Size the plan down; don't skip what the tier requires |
+| The task is simple, no plan needed | Size the plan to the dependencies, risks and checks |
 | We'll figure out the details while building | Undecided contracts surface as rework across both sides |
 | The user didn't mention it, so it's out | Record what the request implies and mark assumptions for confirmation |
 | The plan is written, so it stays | Replan when evidence invalidates a step |

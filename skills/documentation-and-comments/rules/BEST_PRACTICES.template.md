@@ -1,4 +1,4 @@
-# Docs and Comments Best Practices
+# Documentation and Comments Best Practices
 
 Standards for the project's user guides, developer references, README, changelog and code comments.
 

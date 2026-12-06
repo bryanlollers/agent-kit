@@ -20,19 +20,20 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 ## When to Use
 
 - The action needs an engineering review verdict or a shared whole-project verification run.
+- The action decides whether a task or release candidate requires a full suite.
 - The user requests a quality audit, proposal review, diff review or follow-up on prior findings.
-- The task's review duties require a separate verdict or the evidence for shared checks needs updating.
+- A file-changing task reaches REVIEW or the evidence for shared checks needs updating.
 
 ## When Not to Use
 
-- The task's primary goal is to find or reduce a security risk.
-- The action implements a fix or performs the building skill's own diff review.
+- The action assesses reachable security risks or gives a security-specific verdict.
+- The action implements a fix.
 
 ## Work Procedure
 
-1. Record the audit's scope, lenses and the evidence to collect.
-2. Give the review verdict.
-3. Run shared whole-project verification.
+1. Record the scope and evidence needed for the routed action.
+2. When routed for review, give the engineering verdict. Decide the full-suite requirement for file-changing work and release candidates using **Full-suite decisions** below.
+3. When routed for a decision or shared verification, apply the corresponding section below.
 
 ## The Five Principles
 
@@ -87,10 +88,16 @@ Use the project's existing commands for:
 - Writing or changing tests is a specialist task within authorized scope; review those changes for weakened assertions or removed coverage.
 - Report each check as Passed, Failed, Blocked, Not executed or Deferred. Never report unexecuted checks as passed.
 
+## Full-suite decisions
+
+- Decide `Required` or `Not required` from the request, diff, affected consumers and current check evidence. Record the reason and revisit it when the scope or evidence changes. Use `Decide at REVIEW` while a decision for task closure is still pending.
+- Require a full suite when the user requests one, a release candidate ships code, or targeted checks cannot bound the impact. Consider shared infrastructure, global fixtures, test discovery or execution, and cross-cutting behavior when assessing that impact.
+- When no full-suite requirement applies, use targeted checks that cover the affected behavior and consumers. Record the reason for the decision separately from actual check results.
+
 ## Shared full-suite runs
 
-- Finalize the full-suite decision during REVIEW using the class rules in WORKFLOW.md section 2 and the diff's effect on consumers and shared systems. Reassess when scope changes.
-- Group entries marked `Required` when their task checks pass, reviews are complete, and no unresolved in-scope blocker remains. The tested source must contain all covered changes and prerequisites.
+- Run an early prerequisite check when it can unblock authorized work. Record what it unblocks, the source covered and which checks or reviews are outstanding. Keep its result separate from readiness for a closure run.
+- For a grouped closure run, include entries marked `Required` whose task checks passed and reviews are complete, with no unresolved in-scope blockers. The tested source must contain all covered changes and prerequisites.
 - Exclude reruns awaiting a documented diagnostic return condition. Keep the prior failure in the results until a justified rerun produces new evidence.
 - Refresh stale task or review evidence under WORKFLOW.md section 1 before running checks. Record covered IDs, the tested revision or identifiable working-tree snapshot, and the actual result of each check.
 
@@ -140,8 +147,7 @@ Report non-blocking findings and verification status alongside the verdict. A ve
 
 ## Reporting
 
-Report standalone reviews and include verification results in the request's final report. Use the recorded register outcome for entries removed or still open. Keep the report as short as the tier allows. Use the reporting terms and distinguish implementation, verification and completion. Include relevant source changes, removed code, affected consumers, breaking changes, decisions, open risks, verification results and deployment steps. Give the reason for any `Blocked` result.
+Report standalone reviews and include verification results in the request's final report. Use the recorded register outcome for entries removed or still open. Keep the report proportional to the scope and findings. Use the reporting terms and distinguish implementation, verification and completion. Include relevant source changes, removed code, affected consumers, breaking changes, decisions, open risks, verification results and deployment steps. Give the reason for any `Blocked` result.
 
-Use the report depth in WORKFLOW.md section 3.
 
 Use the reporting statuses in WORKFLOW.md section 4.
