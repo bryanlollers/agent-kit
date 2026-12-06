@@ -14,7 +14,7 @@ This file holds the register and its entry formats. The rules for intake, identi
 - Use the entry formats in **Active register** and include the detail needed for the scope, checks and handoff.
 - For older entries, use the current workflow to decide what work applies. Preserve recorded decisions and evidence as history.
 - Record unrelated findings that aren't tasks under **Observations (not tasks)**. Keep work recovered from older backlogs under **Recovered backlog entries for review** until the user approves it.
-- Keep one-line summaries of completed work under **Completed work**.
+- Keep active entries in the register, including entries marked `Test-verified`. Before moving an entry to **Completed work**, record required review evidence and all other applicable evidence under **Closure requirements** in TASK_LIFECYCLE.md. Keep completion summaries to one line.
 - This file grants no authorization.
 
 ## Active register
@@ -39,7 +39,7 @@ Dependencies:          <prerequisite IDs and evidence needed before starting, or
 Split from:            <original ID, when applicable>
 Task checks:           <planned checks and acceptance coverage, when applicable>
 Verification:          <checks run, results, source and outstanding work>
-Review:                <outcome and reviewed scope, when available>
+Review:                <engineering verdict and reviewed scope, or Pending while active if required and outstanding>
 Full suite:            <recorded decision and reason, or Decide at REVIEW if pending; omit when inapplicable>
 ```
 

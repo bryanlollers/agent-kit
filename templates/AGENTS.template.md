@@ -14,7 +14,7 @@ Reuse unchanged text and widen reading when scope, risk, ownership or verificati
 
 ### Execution gates
 
-Follow the applicable lifecycle. Meet applicable DEFINE, PLAN and authorization requirements before implementation. Run mandatory verification and obtain an engineering verdict for every file change under TASK_LIFECYCLE.md section 1. Passing tests are review evidence. Complete applicable handovers and satisfy closure requirements before reporting `Complete`.
+Follow the applicable lifecycle. Meet applicable DEFINE, PLAN and authorization requirements before implementation. Run mandatory verification and obtain an engineering verdict for every file change under TASK_LIFECYCLE.md section 1. Passing verification supplies evidence for review and leaves the task open. Keep the task open until all applicable lifecycle stages and closure requirements are satisfied, including required handovers.
 
 Scale execution depth to the task. Simplicity, familiarity, confidence, successful tests, convenience and perceived overhead grant no exception to an applicable skill, reference or mandatory step. Apply and record exceptions under the existing governing rules.
 

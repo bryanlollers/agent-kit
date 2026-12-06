@@ -2,12 +2,9 @@
 
 ## Work Procedure
 
-1. Match or register the task under BACKLOG_INTAKE.md section 2. Complete its provisional intake when clarification is needed.
-2. Record the task class and applicable duties.
-3. Claim the entry.
-4. Answer status and readiness questions from the recorded entries.
-5. Close the entry from recorded evidence under **Verification and closure** in TASK_LIFECYCLE.md.
-6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
+1. For intake, match or register the task under BACKLOG_INTAKE.md section 2 and complete provisional intake when clarification is needed. Record the task class and applicable duties, then claim the entry.
+2. For status reconciliation, update the entry from current evidence and answer status and readiness questions. Record outstanding blockers and their return points. Return the result once the requested intake or reconciliation is complete.
+3. Close an entry only when invoked for closure as the final applicable action of FINALIZE. Apply **Closure requirements** in TASK_LIFECYCLE.md and record the disposition under BACKLOG_INTAKE.md section 2. If evidence or a prerequisite is outstanding, keep the entry open and record the return point.
 
 ## Completion Checklist
 

@@ -38,7 +38,7 @@ A security risk is a weakness with evidence: a reachable entry point, the input 
 
 ### Task and finding status
 
-Use `Pending`, `In progress`, `Blocked`, `Statically remediated`, `Test-verified`, `Expected failure verified`, `Deferred (user-approved)` or `Invalidated`. `Test-verified` means task tests and covering checks passed. Use `Expected failure verified` only under the test-ahead exception in TASK_LIFECYCLE.md section 1. Close entries under TASK_LIFECYCLE.md section 1.
+Use `Pending`, `In progress`, `Blocked`, `Statically remediated`, `Test-verified`, `Expected failure verified`, `Deferred (user-approved)` or `Invalidated`. `Test-verified` is an active status that records passing task tests and covering checks. Use `Expected failure verified` only under the test-ahead exception in TASK_LIFECYCLE.md section 1. Close entries under TASK_LIFECYCLE.md section 1.
 
 ### Reporting
 

@@ -11,7 +11,7 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Read BACKLOG.md. For blockers, deferrals, suite status or closure, read **Verification and closure** and **Blocked or deferred checks** in TASK_LIFECYCLE.md. Use EVIDENCE_AND_REPORTING.md for status terms.
+Read BACKLOG.md. In TASK_LIFECYCLE.md, read **Verification requirements** for check evidence and suite status, **Blocked or deferred checks** for blockers and deferrals, and **Closure requirements** when routed to close an entry. Use EVIDENCE_AND_REPORTING.md for status terms.
 
 ## When to Use
 
