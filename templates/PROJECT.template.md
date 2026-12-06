@@ -1,6 +1,6 @@
 # Project Profile
 
-What agents need to know about this project that the general rules leave out. Rules and authorization: [AGENTS.md](./AGENTS.md). Process: [TASK_LIFECYCLE.md](.agents/skills/skill-master/references/TASK_LIFECYCLE.md). Standards: `.agents/skills/*/references/BEST_PRACTICES.md`.
+What agents need to know about this project that the general rules leave out. Rules and authorization: [AGENTS.md](./AGENTS.md). Process: [WORKFLOW.md](.agents/rules/WORKFLOW.md). Standards: `.agents/skills/*/rules/BEST_PRACTICES.md`.
 
 Specifications and Requirements fills and refreshes this profile. Review detected facts when convenient. Mark entries you approve as `Confirmed`, correct inaccurate entries and add facts the repository cannot establish.
 

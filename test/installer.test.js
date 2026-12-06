@@ -9,7 +9,8 @@ const { test } = require('node:test');
 
 const root = path.resolve(__dirname, '..');
 const manifestPath = '.agents/kit-manifest';
-const lifecycle = 'skill-master/references/TASK_LIFECYCLE.md';
+const workflow = '.agents/rules/WORKFLOW.md';
+const standards = 'skill-master/rules/BEST_PRACTICES.md';
 const integrations = {
   codex: null, opencode: null, claude: '.claude/skills', cursor: '.cursor/skills',
   copilot: '.github/skills', gemini: null,
@@ -80,7 +81,7 @@ test('preflight preserves unmanaged instructions and requires an exact replaceme
   assert.equal(read(target, 'AGENTS.md'), read(root, 'templates/AGENTS.template.md'));
 });
 
-test('missing packaged lifecycle fails preflight without creating the target', t => {
+test('missing packaged shared workflow fails preflight without creating the target', t => {
   const directory = fixture(t);
   const source = path.join(directory, 'package');
   fs.mkdirSync(source);
@@ -88,11 +89,11 @@ test('missing packaged lifecycle fails preflight without creating the target', t
     fs.cpSync(path.join(root, folder), path.join(source, folder), { recursive: true });
   }
   fs.copyFileSync(path.join(root, 'package.json'), path.join(source, 'package.json'));
-  fs.unlinkSync(path.join(source, 'skills/skill-master/references/TASK_LIFECYCLE.template.md'));
+  fs.unlinkSync(path.join(source, 'templates/WORKFLOW.template.md'));
   const target = path.join(directory, 'project');
   const result = setup(target, ['--init', '--tools', 'all'], source);
   assert.equal(result.status, 2);
-  assert.match(result.stderr, /Missing required installation file: skills\/skill-master\/references\/TASK_LIFECYCLE\.template\.md/);
+  assert.match(result.stderr, /Missing required installation file: templates\/WORKFLOW\.template\.md/);
   assert.equal(fs.existsSync(target), false);
 });
 
@@ -113,7 +114,7 @@ test('late path collision fails before any project writes and can be retried', t
 test('health check detects missing canonical and mirror files, missing mirror directory and drift', t => {
   const target = path.join(fixture(t), 'project');
   pass(setup(target, ['--init', '--tools', 'claude']));
-  const paths = ['.agents/skills/' + lifecycle, '.claude/skills/' + lifecycle];
+  const paths = [workflow, '.agents/skills/' + standards, '.claude/skills/' + standards];
   for (const file of paths) {
     fs.unlinkSync(path.join(target, file));
     const result = setup(target, ['--check']);
@@ -130,7 +131,7 @@ test('health check detects missing canonical and mirror files, missing mirror di
   assert.equal(missing.status, 1);
   assert.match(missing.stdout, /missing\s+\.claude\/skills\/skill-master\/SKILL\.md/);
   fs.renameSync(saved, mirror);
-  write(target, paths[1], 'Mirror drift');
+  write(target, paths[2], 'Mirror drift');
   const drift = setup(target, ['--check']);
   assert.equal(drift.status, 1);
   assert.match(drift.stdout, /drift\s+\.claude\/skills\//);
@@ -139,7 +140,7 @@ test('health check detects missing canonical and mirror files, missing mirror di
 test('health check distinguishes unexpected kit instructions from retained retired files and custom skills', t => {
   const target = path.join(fixture(t), 'project');
   pass(setup(target, ['--init', '--tools', 'claude']));
-  write(target, '.agents/skills/skill-master/rules/BEST_PRACTICES.md', 'Retired and preserved');
+  write(target, '.agents/skills/skill-master/references/TASK_LIFECYCLE.md', 'Retired and preserved');
   write(target, '.claude/skills/custom-skill/SKILL.md', 'Unmanaged unrelated skill');
   pass(setup(target, ['--check']));
   write(target, '.claude/skills/skill-master/AGENTS.md', 'Unexpected active instruction');
@@ -178,8 +179,8 @@ test('tool selection persists on plain reinstall and changes only on explicit se
   assert.deepEqual(snapshot(target), before);
   pass(setup(target, ['--tools', 'cursor']));
   assert.match(read(target, manifestPath), /^tools cursor$/m);
-  assert.ok(fs.existsSync(path.join(target, integrations.claude, lifecycle)));
-  assert.ok(fs.existsSync(path.join(target, integrations.cursor, lifecycle)));
+  assert.ok(fs.existsSync(path.join(target, integrations.claude, standards)));
+  assert.ok(fs.existsSync(path.join(target, integrations.cursor, standards)));
   const after = snapshot(target);
   pass(setup(target, ['--update']));
   assert.deepEqual(snapshot(target), after);
@@ -188,17 +189,18 @@ test('tool selection persists on plain reinstall and changes only on explicit se
 test('preserved project records warn about retired references without changing custom content', t => {
   const target = path.join(fixture(t), 'project');
   pass(setup(target, ['--init']));
-  const profile = '# Custom profile\n[Workflow](.agents/rules/WORKFLOW.md)\n';
-  const backlog = read(target, 'BACKLOG.md') + '\nLegacy path: .agents/skills/backend-engineering/rules/BEST_PRACTICES.md\n';
+  const previousLifecycle = '.agents/skills/skill-master/references/TASK_LIFECYCLE.md';
+  const profile = `# Custom profile\n[Workflow](${previousLifecycle})\n`;
+  const backlog = read(target, 'BACKLOG.md') + '\nLegacy path: .agents/skills/backend-engineering/references/BEST_PRACTICES.md\n';
   write(target, 'PROJECT.md', profile);
   write(target, 'BACKLOG.md', backlog);
-  write(target, '.agents/rules/WORKFLOW.md', 'Local archived policy');
+  write(target, previousLifecycle, 'Local archived policy');
   const before = snapshot(target);
   for (const args of [['--update', '--dry-run'], ['--update']]) {
     const output = pass(setup(target, args));
-    assert.match(output, /PROJECT\.md still references \.agents\/rules\/WORKFLOW\.md/);
-    assert.match(output, /skill-master\/references\/TASK_LIFECYCLE\.md/);
-    assert.match(output, /backend-engineering\/references\/BEST_PRACTICES\.md/);
+    assert.match(output, /PROJECT\.md still references \.agents\/skills\/skill-master\/references\/TASK_LIFECYCLE\.md/);
+    assert.match(output, /Update that reference to \.agents\/rules\/WORKFLOW\.md/);
+    assert.match(output, /backend-engineering\/rules\/BEST_PRACTICES\.md/);
     assert.ok(output.indexOf('PROJECT.md still references') < output.indexOf('no longer part of the kit'));
     assert.deepEqual(snapshot(target), before);
   }
@@ -248,7 +250,7 @@ test('all integration layouts install completely and dry runs create no target',
         assert.equal(read(target, installed), read(root, path.join('skills', file)), installed);
       }
     }
-    assert.equal(fs.existsSync(path.join(target, '.agents/rules/WORKFLOW.md')), false);
+    assert.equal(read(target, workflow), read(root, 'templates/WORKFLOW.template.md'));
     pass(setup(target, ['--check']));
   }
 });

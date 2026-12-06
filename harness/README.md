@@ -2,7 +2,7 @@
 
 Helps an agent resume an active task after a session ends or changes hands. The installer supplies the instructions and checkpoint template. The agent writes the working records and checks them against Git during recovery.
 
-The harness records execution state. [AGENTS.md](../../AGENTS.md) governs authorization, [TASK_LIFECYCLE.md](../skills/skill-master/references/TASK_LIFECYCLE.md) defines the lifecycle, and [BACKLOG.md](../../BACKLOG.md) tracks tasks. Skills in `.agents/skills/` guide the work. Status terms come from EVIDENCE_AND_REPORTING.md section 4.
+The harness records execution state. [AGENTS.md](../../AGENTS.md) governs authorization, [WORKFLOW.md](../rules/WORKFLOW.md) defines the lifecycle, and [BACKLOG.md](../../BACKLOG.md) tracks tasks. Skills in `.agents/skills/` guide the work. Status terms come from WORKFLOW.md section 4.
 
 Records are evidence, not current truth, and **never grant authorization**. If a record and the repository disagree, the repository wins.
 
@@ -20,7 +20,7 @@ Records are evidence, not current truth, and **never grant authorization**. If a
 - `entry_uuid`: the backlog entry's immutable UUID, or `null` for a slug-based task or when no task is active. Older records may omit this field.
 - `branch`, `revision`: `git branch --show-current` and `git rev-parse --short HEAD` when written. On a branch with no commits, record the branch name and `revision: null`.
 - `next_skill`: exact installed skill name for the next step, or `null` when unnecessary. Older records may use `domain`. Resolve `reviewer` to `code-review-and-quality`, `backlog-manager` to `backlog-management`, `devops-specialist` to `devops-and-configuration`, `release-manager` to `repository-and-release`, `docs-specialist` or `docs-and-comments` to `documentation-and-comments`, `frontend-specialist` or `frontend-and-ui` to `frontend-ui-engineering`, `backend-specialist` or `backend-and-server` to `backend-engineering`, and `domain`, `domain-rules-specialist`, `domain-rules` or `domain-driven` to `backend-engineering` when they match the saved action. For other retired skills, select the applicable installed skill from the saved action and current source.
-- `stage`: TASK_LIFECYCLE.md section 1 stage; `verification`: EVIDENCE_AND_REPORTING.md section 4 term
+- `stage`: WORKFLOW.md section 1 stage; `verification`: WORKFLOW.md section 4 term
 - `checkpoint`: path; `next_step`: one concrete action; `updated_at`: ISO-8601 UTC
 
 When a task finishes, set `task_id` and `entry_uuid` to `null`. Keep its checkpoint while its backlog entry remains, if it has one.
@@ -32,14 +32,14 @@ Load in order, stopping once the next step is covered:
 1. The governing documents (and sections) read for this task; never substitute a summary or checkpoint.
 2. The task's `BACKLOG.md` entry, matched by entry UUID when available.
 3. Its checkpoint. For a slug-based task outside the backlog, use the objective and approved scope recorded there.
-4. The skill applicable to the next action. Use the backlog, checkpoint and matching active state as evidence, then check the selection rules in TASK_LIFECYCLE.md section 1.
+4. The skill applicable to the next action. Use the backlog, checkpoint and matching active state as evidence, then check the selection rules in WORKFLOW.md section 1.
 5. Only the files the next step needs, starting with those the checkpoint lists.
 
 Don't reload recorded investigations, unrelated files, inactive skills or past conversation. Re-read a recorded file only if it changed since the checkpoint's revision or the next step needs its exact contents.
 
 ## When to checkpoint
 
-When **Checkpoints** in TASK_LIFECYCLE.md section 1 applies, update it and the state at these points:
+When **Checkpoints** in WORKFLOW.md section 1 applies, update it and the state at these points:
 
 - when the task starts;
 - when a change materially affects what the next session must do or verify;
@@ -57,12 +57,12 @@ Keep the checkpoint under the same task identity when skills change. Record rout
 4. Validate the working copy against the recorded branch and revision. If the branch differs, stop and ask. With a saved revision, inspect commits using `git log --oneline <revision>..HEAD`. For a pre-commit checkpoint, inspect any commits now on that branch without a revision range. In either case, inspect `git status --short --untracked-files=all`, relevant unstaged changes with `git diff`, staged changes with `git diff --cached`, and task-related untracked files directly.
 5. Reconcile each recorded change against the current source and diffs. Keep work that is already present. Preserve any changes of uncertain ownership, including changes inside a file listed in the checkpoint, and ask before editing the affected work. Reconstruct missing task work only after confirming it is still needed and authorized.
 6. Load the skill applicable to the next action. Use the recorded stage, action and skill as context. Older checkpoints may record a `Domain / stage` instead. Check the choice against the current source, scope and remaining work.
-7. Confirm the next step is within the recorded authorization. For a matched legacy active entry, assign an entry UUID if needed under the intake rules in BACKLOG_INTAKE.md section 2. Before continuing, write the selected checkpoint and update `state/active-task.json` with its current task ID, UUID and checkpoint path if the entry was renumbered, uses a legacy checkpoint, or differs from the active pointer. Keep previous checkpoints as evidence. Continue and update the checkpoint at the next trigger.
+7. Confirm the next step is within the recorded authorization. For a matched legacy active entry, assign an entry UUID if needed under the intake rules in WORKFLOW.md section 2. Before continuing, write the selected checkpoint and update `state/active-task.json` with its current task ID, UUID and checkpoint path if the entry was renumbered, uses a legacy checkpoint, or differs from the active pointer. Keep previous checkpoints as evidence. Continue and update the checkpoint at the next trigger.
 
 ## Record rules
 
 - Summaries only: no secrets, credentials, tokens, environment values, personal data or conversation transcripts.
 - Quote authorizations exactly, with date, and only to the scope they named.
-- Use EVIDENCE_AND_REPORTING.md section 4 evidence labels.
+- Use WORKFLOW.md section 4 evidence labels.
 - Repository-relative paths; reference symbols and line ranges instead of pasting code.
 - Records never trigger commits, pushes, deployments, tests or builds.

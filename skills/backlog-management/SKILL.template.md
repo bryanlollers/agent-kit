@@ -11,7 +11,7 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Read BACKLOG.md. In TASK_LIFECYCLE.md, read **Verification requirements** for check evidence and suite status, **Blocked or deferred checks** for blockers and deferrals, and **Closure requirements** when routed to close an entry. Use EVIDENCE_AND_REPORTING.md for status terms.
+Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `WORKFLOW.md` section 2, section 3 for read-only or operations requests, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). For blockers, deferrals, full-suite status and closure, read **Verification and closure** and **Blocked or deferred checks** in `WORKFLOW.md` section 1. Use WORKFLOW.md section 4 for evidence and status terms.
 
 ## When to Use
 
@@ -24,12 +24,39 @@ Read BACKLOG.md. In TASK_LIFECYCLE.md, read **Verification requirements** for ch
 - The action answers a factual project question from existing evidence.
 - The action establishes requirements or profiles the project after any required intake.
 
-## Reference navigation
+## Work Procedure
 
-| Reference | Read when |
+1. Match or register the task under WORKFLOW.md section 2. Complete its provisional intake when clarification is needed.
+2. Record the task class and applicable duties.
+3. Claim the entry.
+4. Answer status and readiness questions from the recorded entries.
+5. Close the entry once every stage has passed, from recorded evidence.
+6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
 |---|---|
-| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
-| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Record integrity at intake or closure, dependencies when ordering work, evidence when updating status, and recovery when handling archives. |
-| [BACKLOG_INTAKE.md](references/BACKLOG_INTAKE.md) | Registering, classifying, claiming, splitting, recovering or closing an entry. |
-| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| It's a tiny task, no entry needed | Recorded work is what lets it be resumed and closed |
+| Close it now, checks can follow | Closure follows recorded evidence |
+| Renumber to keep things tidy | IDs and UUIDs are references other records depend on |
+
+## Red Flags
+
+- Work started with no matching entry.
+- Status ahead of the recorded evidence.
+- Reused or changed IDs or UUIDs.
+- Unrelated entries edited during intake.
+
+## Completion Checklist
+
+- [ ] Entries follow the existing format and preserve their IDs and UUIDs.
+- [ ] Scope, session claims, priorities and dependencies reflect the request and available evidence.
+- [ ] Status and completion records match actual verification and approvals.
+- [ ] Any full-suite blocker has a recorded check and return point.
+- [ ] Existing metadata and unrelated entries are preserved.
+- [ ] Recovered entries cite their source and stay in review until approved for intake.
+
+## Reporting
+
+Report the IDs changed, the reasons for any split or status change, and the next actionable work or unresolved blockers.

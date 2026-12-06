@@ -4,7 +4,7 @@
 
 - **Updated:** <ISO-8601 UTC>
 - **Branch / revision:** <branch> @ <short SHA, or no commits>
-- **Current stage:** <TASK_LIFECYCLE.md section 1 stage>
+- **Current stage:** <WORKFLOW.md section 1 stage>
 - **Entry UUID:** <backlog entry UUID, or None for a slug-based task>
 
 ## Objective and approved scope
@@ -17,7 +17,7 @@
 
 ## Decisions
 
-| Decision | Evidence (EVIDENCE_AND_REPORTING.md section 4) | Source |
+| Decision | Evidence (WORKFLOW.md section 4) | Source |
 |---|---|---|
 | <decision> | <Confirmed / Observed / Inferred> | <path:lines, commit, or user instruction> |
 
@@ -39,7 +39,7 @@
 
 ## Verification
 
-<Status (EVIDENCE_AND_REPORTING.md section 4), what ran and its result, and any restriction (e.g. checks against real services awaiting authorization).>
+<Status (WORKFLOW.md section 4), what ran and its result, and any restriction (e.g. checks against real services awaiting authorization).>
 
 ## Remaining work
 

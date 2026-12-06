@@ -1,23 +1,18 @@
-{
-  "api-and-integration": [],
-  "backend-engineering": [],
-  "backlog-management": [
-    "BACKLOG_INTAKE"
-  ],
-  "code-review-and-quality": [],
-  "debugging-and-diagnostics": [],
-  "devops-and-configuration": [],
-  "documentation-and-comments": [],
-  "frontend-ui-engineering": [],
-  "performance-and-optimization": [],
-  "planning-and-task-breakdown": [],
-  "question-and-answer": [],
-  "repository-and-release": [],
-  "security-and-hardening": [],
-  "skill-master": [
-    "EVIDENCE_AND_REPORTING",
-    "TASK_LIFECYCLE"
-  ],
-  "specifications-and-requirements": [],
-  "test-driven": []
-}
+[
+  "api-and-integration",
+  "backend-engineering",
+  "backlog-management",
+  "code-review-and-quality",
+  "debugging-and-diagnostics",
+  "devops-and-configuration",
+  "documentation-and-comments",
+  "frontend-ui-engineering",
+  "performance-and-optimization",
+  "planning-and-task-breakdown",
+  "question-and-answer",
+  "repository-and-release",
+  "security-and-hardening",
+  "skill-master",
+  "specifications-and-requirements",
+  "test-driven"
+]

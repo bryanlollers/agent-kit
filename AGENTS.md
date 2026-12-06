@@ -11,21 +11,21 @@ These instructions apply to the Agent Kit source repository. The rules installed
 
 ## Skill routing in this repository
 
-Use `skills/skill-master/references/TASK_LIFECYCLE.template.md` and the Quick Reference in `skills/skill-master/SKILL.template.md` as the lifecycle and routing baseline. Confirm each skill's selection criteria and preserve authorization and backtracking rules.
+Use `templates/WORKFLOW.template.md` and the Quick Reference in `skills/skill-master/SKILL.template.md` as the lifecycle and routing baseline. Confirm each skill's selection criteria and preserve authorization and backtracking rules.
 
 ## Template conventions
 
-- Keep the shared lifecycle in Skill Master's references; each skill owns its execution workflow.
-- Keep the core orchestration, procedure and checklist in Skill Master's SKILL.md. For specialists, put the overview, prerequisites, selection criteria, ownership and navigation in SKILL.md and the procedure and checklist in references/WORKFLOW.md.
+- Keep the shared lifecycle in `templates/WORKFLOW.template.md`; each skill owns its execution workflow.
+- Keep skill selection, procedures and checklists in each skill's `SKILL.template.md`.
 - Write each Work Procedure as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
 - Keep skill procedures and Best Practices within their own scope. Put selection triggers in **When to Use** and record dependencies as prerequisites. Record the scope and next step before starting an authorized task.
 - Keep Best Practices files easy to scan. Use a short scope statement, a **Navigation** table with **Read when** and **Sections** columns, then numbered rules. Write domain standards from the perspective of someone working in that area. Put project-type add-ons under their own heading and preserve existing section numbers and anchors.
 ## Content placement
 
 - Universal execution, activation, reporting and authorization policy: `templates/AGENTS.template.md`.
-- Discovery, selection, routing and handovers: Skill Master. Keep the authoritative routing table in SKILL.md and detailed lifecycle, transitions and evidence rules in its references.
-- Backlog intake and identity: Backlog Management's references.
-- Skill execution and standards: each skill's `references/WORKFLOW.template.md` and `references/BEST_PRACTICES.template.md`; topic guidance belongs in additional references.
+- Discovery, selection, routing and handovers: Skill Master. Keep the authoritative routing table in Skill Master and detailed lifecycle, transitions and evidence rules in the shared workflow.
+- Backlog intake and identity: the shared workflow.
+- Skill execution and standards: each skill's `SKILL.template.md` and `rules/BEST_PRACTICES.template.md`.
 - Keep specialists independent. Express dependencies as required inputs, evidence or outcomes and return outstanding work to Skill Master. Keep specialist-to-specialist instructions and routing out of specialist files.
 - Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Supporting project, backlog, violation and harness records retain their existing roles.
 

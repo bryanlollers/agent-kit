@@ -7,14 +7,14 @@ This is the working register of outstanding tasks. It is not a changelog, an aud
 
 ## How to use this backlog
 
-<!-- agent-kit-backlog-guidance: 4 -->
+<!-- agent-kit-backlog-guidance: 3 -->
 
-This file holds the register and its entry formats. The rules for intake, identity, readiness, classes, blockers and closure are in [TASK_LIFECYCLE.md](.agents/skills/skill-master/references/TASK_LIFECYCLE.md) section 1 and [BACKLOG_INTAKE.md](.agents/skills/backlog-management/references/BACKLOG_INTAKE.md) section 2. Authorization and verification limits are in [AGENTS.md](AGENTS.md). Use **backlog-management** for dedicated register work.
+This file holds the register and its entry formats. The rules for intake, identity, readiness, classes, blockers and closure are in [WORKFLOW.md](.agents/rules/WORKFLOW.md) sections 1 and 2. Authorization and verification limits are in [AGENTS.md](AGENTS.md). Use **backlog-management** for dedicated register work.
 
 - Use the entry formats in **Active register** and include the detail needed for the scope, checks and handoff.
 - For older entries, use the current workflow to decide what work applies. Preserve recorded decisions and evidence as history.
 - Record unrelated findings that aren't tasks under **Observations (not tasks)**. Keep work recovered from older backlogs under **Recovered backlog entries for review** until the user approves it.
-- Keep active entries in the register, including entries marked `Test-verified`. Before moving an entry to **Completed work**, record required review evidence and all other applicable evidence under **Closure requirements** in TASK_LIFECYCLE.md. Keep completion summaries to one line.
+- Keep one-line summaries of completed work under **Completed work**.
 - This file grants no authorization.
 
 ## Active register
@@ -33,13 +33,13 @@ Current stage:         DEFINE | PLAN | BUILD | VERIFY | REVIEW | FINALIZE (the s
 Next action:           <concrete action, with skill if useful>
 Outcome and scope:     <acceptance criteria, affected locations, and limits>
 Assumptions:           <defaults used and choices not confirmed by the user, each with its source, or None>
-Security-sensitive:    <the sensitive areas the task touches (EVIDENCE_AND_REPORTING.md section 4), or None>
+Security-sensitive:    <the sensitive areas the task touches (WORKFLOW.md section 4), or None>
 Plan:                  <approach, feature map, ordered steps or slices with checks, and exclusions when applicable; for a longer plan, "See Plan below">
 Dependencies:          <prerequisite IDs and evidence needed before starting, or None>
 Split from:            <original ID, when applicable>
 Task checks:           <planned checks and acceptance coverage, when applicable>
 Verification:          <checks run, results, source and outstanding work>
-Review:                <engineering verdict and reviewed scope, or Pending while active if required and outstanding>
+Review:                <outcome and reviewed scope, when available>
 Full suite:            <recorded decision and reason, or Decide at REVIEW if pending; omit when inapplicable>
 ```
 
@@ -49,7 +49,7 @@ Full suite:            <recorded decision and reason, or Decide at REVIEW if pen
 A finding uses `REVIEW-NNN`, starts as `Pending`, and records authorization as awaiting approval. Include these finding fields. Add execution fields when remediation is authorized and starts. Omit unused optional fields.
 
 ```text
-Severity / Evidence:  EVIDENCE_AND_REPORTING.md section 4
+Severity / Evidence:  WORKFLOW.md section 4
 Location:             path:lines - symbol
 Rule:                 document and section, or approved behavior
 Evidence:             what the source shows
