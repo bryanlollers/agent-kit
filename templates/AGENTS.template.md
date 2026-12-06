@@ -80,7 +80,8 @@ Honor the user's verification limits and deferrals. Use isolated test environmen
 
 These constraints apply to every agent, subagent and skill.
 
-- Do not do any action without invoking the right skill.
+- Do not perform actions outside the responsibilities of the currently active skill.
+- Do not resume a previously invoked skill's responsibilities without invoking it again.
 - Do not skip mandatory skill instructions, required reading, workflow steps or prerequisites.
 - Do not substitute your own approach for an applicable skill's prescribed workflow.
 - Do not assume a file is missing based solely on search results or Git-tracked file inventories. Access its established path directly.
