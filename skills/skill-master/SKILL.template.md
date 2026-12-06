@@ -116,7 +116,7 @@ Use the current stage's column to route the next action. Apply the backtracking,
 | **BUILD** | Fix an in-scope defect or add or correct a covering check. | Address an in-scope defect or an inadequate check found in review. | A final check uncovers an in-scope defect or a check that needs to be added or corrected. |
 | **VERIFY** | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. |
 | **REVIEW** | Advance after applicable checks pass. Route a required separate verdict on available evidence under **Blocked or deferred checks** when a check cannot run. | Complete remaining reviews and finalize the full-suite decision. | Refresh review evidence affected by final changes or completed checks. If verification needs updating first, route to VERIFY. |
-| **FINALIZE** | Proceed through REVIEW first. | Advance when the applicable exit gates are met. | Continue applicable final actions and close the entry once closure requirements are met. |
+| **FINALIZE** | Proceed through REVIEW first. | Advance when the applicable exit gates are met. | Continue applicable final actions, then follow **Closure** in WORKFLOW.md section 1. |
 
 Use **debugging-and-diagnostics** for unexplained failures routed to VERIFY. When DEFINE resolves a blocking choice, revisit any affected requirements or plan before resuming at the recorded return point.
 

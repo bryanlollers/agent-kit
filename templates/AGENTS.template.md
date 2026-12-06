@@ -80,7 +80,7 @@ Honor the user's verification limits and deferrals. Use isolated test environmen
 
 These constraints apply to every agent, subagent and skill.
 
-- Do not begin task-specific work before identifying and activating applicable skills.
+- Do not do any action without invoking the right skill.
 - Do not skip mandatory skill instructions, required reading, workflow steps or prerequisites.
 - Do not substitute your own approach for an applicable skill's prescribed workflow.
 - Do not assume a file is missing based solely on search results or Git-tracked file inventories. Access its established path directly.
@@ -88,8 +88,8 @@ These constraints apply to every agent, subagent and skill.
 - Do not substitute implementation self-checks for mandatory engineering review.
 - Do not record a review verdict without executing the required review skill.
 - Do not fabricate execution evidence, verification results, approvals or completion records.
-- Do not close a backlog entry before all applicable lifecycle stages and closure requirements are satisfied.
-- Do not treat passing tests as authorization to skip review or close a task.
+- Do not treat successful implementation, verification or review as authorization to close a backlog entry. Follow the closure rule in WORKFLOW.md section 1.
+- Do not treat passing tests as authorization to skip review.
 - Do not leave confirmed violations of your own execution unrecorded.
 - Do not use task simplicity, familiarity, confidence, convenience or perceived overhead to justify bypassing mandatory requirements.
 

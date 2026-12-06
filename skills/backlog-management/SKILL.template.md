@@ -30,7 +30,7 @@ Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the ba
 2. Record the task class and applicable duties.
 3. Claim the entry.
 4. Answer status and readiness questions from the recorded entries.
-5. Close the entry once every stage has passed, from recorded evidence.
+5. When routed specifically for closure, apply **Closure** in WORKFLOW.md section 1 and record the disposition under section 2.
 6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
 
 ## Common Rationalizations
