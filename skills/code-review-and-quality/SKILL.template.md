@@ -11,11 +11,7 @@ Evaluate engineering decisions, changes and verification evidence against approv
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Read sections 1-3 for review work, section 4 for verification, section 5 when tests are in scope, and sections 6-10 for the findings, statuses or reports you produce.
-- The acceptance criteria, governing requirements and recorded engineering constraints for the affected work.
-- The project's own documentation for the area, and applicable nested instructions.
+Read acceptance criteria, governing requirements, engineering constraints and affected project instructions.
 
 ## When to Use
 
@@ -31,14 +27,15 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [THE FIVE PRINCIPLES](references/THE_FIVE_PRINCIPLES.md): The Five Principles.
-- [REVIEW LENSES](references/REVIEW_LENSES.md): Review Lenses.
-- [VERIFICATION MODE](references/VERIFICATION_MODE.md): Verification Mode.
-- [FULL SUITE DECISIONS](references/FULL_SUITE_DECISIONS.md): Full-suite decisions.
-- [SHARED FULL SUITE RUNS](references/SHARED_FULL_SUITE_RUNS.md): Shared full-suite runs.
-- [REVIEW VERDICT](references/REVIEW_VERDICT.md): Review Verdict.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Sections 1?3 for review, 4 for verification, 5 for tests in scope, and 6?10 for the findings, statuses or reports produced. |
+| [FULL_SUITE_DECISIONS.md](references/FULL_SUITE_DECISIONS.md) | Deciding whether task or release-candidate verification requires a suite. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REVIEW_LENSES.md](references/REVIEW_LENSES.md) | Reviewing a diff in any listed engineering area. |
+| [REVIEW_VERDICT.md](references/REVIEW_VERDICT.md) | Recording an engineering verdict. |
+| [SHARED_FULL_SUITE_RUNS.md](references/SHARED_FULL_SUITE_RUNS.md) | Running a shared prerequisite or closure suite. |
+| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Preparing or performing an engineering review. |
+| [VERIFICATION_MODE.md](references/VERIFICATION_MODE.md) | Running checks requested by the user or assigned by the lifecycle. |

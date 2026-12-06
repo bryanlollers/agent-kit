@@ -31,6 +31,6 @@ Standards for writing and running focused acceptance and regression tests.
 
 ## 4. Baseline and rerun
 
-- Verify that a regression case fails without the correction where practical. Confirm the assertion fails for the intended reason before treating it as evidence.
+- Apply TEST_CYCLE.md to establish that the regression test fails for the intended reason. Record limitations if a failing baseline cannot be checked.
 - Use a separate working copy for a baseline comparison when the current tree already includes the correction. Preserve staged, unstaged and untracked changes in the active working copy.
 - Rerun the case after the correction and keep the affected existing checks. Record unrun or blocked checks with the reason. Preserve assertions and coverage when diagnosing failures.

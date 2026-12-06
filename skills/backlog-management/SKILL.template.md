@@ -11,7 +11,7 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `TASK_LIFECYCLE.md` section 2, section 3 for read-only or operations requests, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). For blockers, deferrals, full-suite status and closure, read **Verification and closure** and **Blocked or deferred checks** in `TASK_LIFECYCLE.md` section 1. Use EVIDENCE_AND_STATUS.md section 4 for evidence and status terms.
+Read BACKLOG.md. For blockers, deferrals, suite status or closure, read **Verification and closure** and **Blocked or deferred checks** in TASK_LIFECYCLE.md. Use EVIDENCE_AND_STATUS.md for status terms.
 
 ## When to Use
 
@@ -26,10 +26,10 @@ Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the ba
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-
-- [Backlog Intake](references/BACKLOG_INTAKE.md): required intake, identity, readiness, classes and closure records.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Record integrity at intake or closure, dependencies when ordering work, evidence when updating status, and recovery when handling archives. |
+| [BACKLOG_INTAKE.md](references/BACKLOG_INTAKE.md) | Registering, classifying, claiming, splitting, recovering or closing an entry. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |

@@ -6,7 +6,7 @@
 2. Record the task class and applicable duties.
 3. Claim the entry.
 4. Answer status and readiness questions from the recorded entries.
-5. Close the entry once every stage has passed, from recorded evidence.
+5. Close the entry from recorded evidence under **Verification and closure** in TASK_LIFECYCLE.md.
 6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
 
 ## Completion Checklist

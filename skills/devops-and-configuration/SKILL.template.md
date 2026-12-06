@@ -11,10 +11,7 @@ Keep the project buildable, testable, configurable and deployable. Cover the set
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
-- The project's own documentation for the area, and applicable nested instructions.
+Read the affected project and nested instructions.
 
 ## When to Use
 
@@ -32,9 +29,10 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [DIAGNOSTIC SIGNALS](references/DIAGNOSTIC_SIGNALS.md): Diagnostic Signals.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Reproducibility, checks and secrets for DevOps work. Add sections for affected infrastructure, configuration, flags or new-project setup. |
+| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill?s area. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |

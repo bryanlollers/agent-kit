@@ -7,11 +7,11 @@ description: Route each request to the skills that do the work, in order, and ha
 
 ## Overview
 
-Route each request through the Quick Reference. Use the requested outcome, the current stage and the available evidence to choose what to load next.
+Route each request by outcome, current stage and evidence.
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Determine the execution mode using `references/EXECUTION_MODES.md`. Read the applicable lifecycle duties in `references/TASK_LIFECYCLE.md` and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Use the request, the matching backlog entry and PROJECT.md where available.
+Use the request, current stage, evidence, matching backlog entry and PROJECT.md where available. Every reference below is relative to this skill.
 
 ## When to Use
 
@@ -25,21 +25,19 @@ Follow the shared reading requirements in `AGENTS.md`. Determine the execution m
 
 ## Ownership
 
-Own skill discovery, selection and handovers. Use AGENTS.md for authorization and core behaviors, and TASK_LIFECYCLE.md for stage duties, verification and closure.
+Own routing, gate checks and handovers. Specialists perform the work and decide within their scopes.
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [SKILL ROUTING](references/SKILL_ROUTING.md): Skill Discovery; Lifecycle Sequence; Quick Reference.
-- [STAGE TRANSITIONS](references/STAGE_TRANSITIONS.md): Stage transitions.
-
-- [Execution Modes](references/EXECUTION_MODES.md): determine mode at intake.
-- [Task Lifecycle](references/TASK_LIFECYCLE.md): applicable stage duties and gates.
-- [Handover](references/HANDOVER.md): switching skills.
-- [Evidence and Status](references/EVIDENCE_AND_STATUS.md): evidence, security classification and reporting terms.
-
-Read Skill Routing before selection and Stage Transitions at stage boundaries.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when routing or resuming work. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Matching when choosing a skill. Handovers when changing skills. |
+| [EVIDENCE_AND_STATUS.md](references/EVIDENCE_AND_STATUS.md) | Read the matching subsection for evidence, severity, task status or reporting. Use the security subsections when establishing baseline controls or classifying a change or risk. |
+| [EXECUTION_MODES.md](references/EXECUTION_MODES.md) | Classifying the request at intake or when its type changes. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [HANDOVER.md](references/HANDOVER.md) | Switching skills or resuming from a saved action. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [SKILL_ROUTING.md](references/SKILL_ROUTING.md) | Selecting a skill for the next action. |
+| [STAGE_TRANSITIONS.md](references/STAGE_TRANSITIONS.md) | Advancing a stage or rerouting after a failure, correction or evidence gap. |
+| [TASK_LIFECYCLE.md](references/TASK_LIFECYCLE.md) | Apply the current stage and its exit gate. Read the named subsection before slicing, checkpointing, backtracking, handling blocked checks or evaluating closure. |

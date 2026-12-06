@@ -11,10 +11,7 @@ Keep the repository history clean and get the right commit released under the ri
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
-- The changelog, for its existing format.
+Read the changelog for its existing format.
 
 ## When to Use
 
@@ -29,10 +26,11 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [THE FIVE PRINCIPLES](references/THE_FIVE_PRINCIPLES.md): The Five Principles.
-- [STATE CHECKS](references/STATE_CHECKS.md): State Checks.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | The sections for the current branch, commit, merge, release, publish, deployment or rollback action. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [STATE_CHECKS.md](references/STATE_CHECKS.md) | Preparing an applicable branch, commit, push, tag, release, merge or rollback action. |
+| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Preparing repository, release or outward actions. |

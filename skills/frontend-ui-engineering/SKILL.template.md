@@ -11,10 +11,7 @@ Deliver correct, maintainable client code and a consistent, accessible interface
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
-- The project's own documentation for the area, and applicable nested instructions.
+Read the affected project and nested instructions.
 
 ## When to Use
 
@@ -31,14 +28,15 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [THE FIVE PRINCIPLES](references/THE_FIVE_PRINCIPLES.md): The Five Principles.
-- [DIAGNOSTIC SIGNALS](references/DIAGNOSTIC_SIGNALS.md): Diagnostic Signals.
-- [TECHNOLOGY SPECIFIC GUIDANCE](references/TECHNOLOGY_SPECIFIC_GUIDANCE.md): Technology-Specific Guidance.
-- [API AND ROUTING](references/API_AND_ROUTING.md): API and Routing.
-- [BROWSER VERIFICATION](references/BROWSER_VERIFICATION.md): Browser Verification.
-- [REFACTOR MODE](references/REFACTOR_MODE.md): Refactor Mode.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Client design and conventions for frontend work. Add affected structure, state, routing, security, UI and test sections and matching project-type add-ons from Navigation. |
+| [API_AND_ROUTING.md](references/API_AND_ROUTING.md) | Changing client transport, endpoint use, sessions, CSRF or navigation. |
+| [BROWSER_VERIFICATION.md](references/BROWSER_VERIFICATION.md) | Verifying a changed browser flow. |
+| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill?s area. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REFACTOR_MODE.md](references/REFACTOR_MODE.md) | Performing an authorized refactor. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [TECHNOLOGY_SPECIFIC_GUIDANCE.md](references/TECHNOLOGY_SPECIFIC_GUIDANCE.md) | Working in a framework or stack covered by this reference. |
+| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Designing or reviewing feature ownership, components, client state or accessibility. |

@@ -11,7 +11,7 @@ Make the next implementation step clear. Size the plan to the task and connect e
 
 ## Prerequisites
 
-Read the applicable requirements in `AGENTS.md`, the PLAN stage in `TASK_LIFECYCLE.md`, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Consult the split rules in `TASK_LIFECYCLE.md` section 2 if parts may need separate entries. Use the task's acceptance criteria, approved scope, known blockers and current source.
+Use acceptance criteria, approved scope, known blockers and current source. Read the PLAN duties in TASK_LIFECYCLE.md and the split rules in Backlog Management's BACKLOG_INTAKE.md when considering separate entries.
 
 ## When to Use
 
@@ -26,9 +26,10 @@ Read the applicable requirements in `AGENTS.md`, the PLAN stage in `TASK_LIFECYC
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [PLAN SHAPE](references/PLAN_SHAPE.md): Plan Shape.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Scope, steps and verification for plans. Feature map for new applications or work spanning multiple features. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [PLAN_SHAPE.md](references/PLAN_SHAPE.md) | Writing or revising a plan with dependencies or slices. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |

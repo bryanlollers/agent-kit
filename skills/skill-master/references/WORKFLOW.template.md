@@ -6,7 +6,7 @@
 2. Determine the next required action from the task scope, stage gates and current evidence. Select and cross-check its skill using **Skill Discovery**.
 3. Give the opening line required by AGENTS.md section 1. Record the expected route and reason when there is a task record.
 4. Load the selected SKILL.md, its references/WORKFLOW.md and applicable Best Practices and supporting references. Follow its Work Procedure for the action. Split work that spans several skills into actions with one loaded work skill each, in table order.
-5. Before handing over to the next applicable action, check that the current action satisfies **Sequential execution** in TASK_LIFECYCLE.md section 1. Apply HANDOVER.md. At handover, carry forward the result, supporting evidence and next action under Best Practices section 2.
+5. Before handing over to the next applicable action, check that the current action satisfies **Sequential execution** in TASK_LIFECYCLE.md section 1. Apply HANDOVER.md.
 6. Continue the **Lifecycle Sequence** as the evidence changes. Apply TASK_LIFECYCLE.md's verification and closure rules before reporting the outcome.
 
 ## Completion Checklist

@@ -11,10 +11,7 @@ Deliver correct server-side implementations using the framework's native facilit
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
-- The project's own documentation for the area, and applicable nested instructions.
+Read the affected project and nested instructions.
 
 ## When to Use
 
@@ -34,15 +31,16 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [THE FIVE PRINCIPLES](references/THE_FIVE_PRINCIPLES.md): The Five Principles.
-- [DIAGNOSTIC SIGNALS](references/DIAGNOSTIC_SIGNALS.md): Diagnostic Signals.
-- [API HANDLERS](references/API_HANDLERS.md): API Handlers.
-- [PERSISTENCE AND MIGRATIONS](references/PERSISTENCE_AND_MIGRATIONS.md): Persistence and Migrations.
-- [QUEUES AND COMPLETION](references/QUEUES_AND_COMPLETION.md): Queues and Completion.
-- [TECHNOLOGY SPECIFIC GUIDANCE](references/TECHNOLOGY_SPECIFIC_GUIDANCE.md): Technology-Specific Guidance.
-- [REFACTOR MODE](references/REFACTOR_MODE.md): Refactor Mode.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Server design and conventions for backend work. Add the affected layer, verification and matching project-type sections from Navigation. |
+| [API_HANDLERS.md](references/API_HANDLERS.md) | Implementing or changing first-party handlers. |
+| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill?s area. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [PERSISTENCE_AND_MIGRATIONS.md](references/PERSISTENCE_AND_MIGRATIONS.md) | Changing stored state, transactions or migrations. |
+| [QUEUES_AND_COMPLETION.md](references/QUEUES_AND_COMPLETION.md) | Changing workers, job dispatch or completion semantics. |
+| [REFACTOR_MODE.md](references/REFACTOR_MODE.md) | Performing an authorized refactor. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [TECHNOLOGY_SPECIFIC_GUIDANCE.md](references/TECHNOLOGY_SPECIFIC_GUIDANCE.md) | Working in a framework or stack covered by this reference. |
+| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Designing or reviewing server layers, business rules or persistence behavior. |

@@ -11,7 +11,7 @@ Add and correct maintained tests when the test itself is the deliverable. Keep t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md), the approved acceptance criteria, affected contracts, existing tests and project test commands.
+Read approved acceptance criteria, affected contracts, existing tests and project test commands.
 
 ## When to Use
 
@@ -27,9 +27,10 @@ Follow the shared reading requirements in `AGENTS.md`. Read this skill's [refere
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [TEST CYCLE](references/TEST_CYCLE.md): Test Cycle.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Acceptance cases, boundaries and determinism when designing tests. Baseline and rerun when proving coverage. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [TEST_CYCLE.md](references/TEST_CYCLE.md) | Writing or checking a regression or coverage test. |

@@ -1,6 +1,6 @@
 # Task Lifecycle
 
-Apply AGENTS.md. Shared intake rules are in Backlog Management's BACKLOG_INTAKE.md; execution modes and evidence/security terms are in Skill Master's EXECUTION_MODES.md and EVIDENCE_AND_STATUS.md.
+Read the current stage and exit gate first. Use Sequential execution across actions, and load the named subsections for checkpoints, backtracking, slicing, verification, closure or blockers as those actions arise.
 
 ## 1. Task Lifecycle
 
@@ -56,7 +56,7 @@ Create a harness checkpoint for new applications, work with dependent slices or 
 
 The skill doing the work slices it when it is too large to verify as one step, using the size limits in its plan. No separate skill orders or accepts slices.
 
-- Keep every slice under the task's one backlog ID and plan. Use the split criteria in BACKLOG_INTAKE.md section 2 only when a part needs a separately tracked outcome or prerequisite.
+- Keep slices under one backlog ID and plan. Use Backlog Management?s BACKLOG_INTAKE.md section 2 only when a part needs a separately tracked outcome or prerequisite.
 - Give each slice a coherent result verifiable at its boundary: a workflow or interaction for client changes, a use case or endpoint for server changes, a rule or business outcome for domain changes.
 - Build source changes before their dependent consumers. If an artifact or adapter owned by a later BUILD skill blocks a consumer, put it in an earlier prerequisite slice. Verify that slice at its boundary and check the consumer once its slice is built. Keep the code coherent between slices.
 - Repeat BUILD and VERIFY for each slice, one layer at a time. Meet the slice gates and record results before starting the next slice. Pause remaining slices if a required check is blocked or deferred.

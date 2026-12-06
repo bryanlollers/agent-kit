@@ -11,7 +11,7 @@ Keep service contracts consistent across producers and consumers. Keep provider-
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read the applicable sections of this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md), including **Official provider sources** for third-party work. Read the applicable project instructions and agreed contracts. Apply the framework and library evidence rules in TASK_LIFECYCLE.md section 1.
+Read project instructions and agreed contracts. Apply the framework and library evidence rules in TASK_LIFECYCLE.md.
 
 ## When to Use
 
@@ -28,7 +28,8 @@ Own shared request and response schemas, wire formats, version compatibility, pr
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Contract, provider client or webhook changes. Always read Official provider sources for third-party work. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |

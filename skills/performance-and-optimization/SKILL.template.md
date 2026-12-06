@@ -11,7 +11,7 @@ Make the system measurably faster or lighter without changing what it does. Ever
 
 ## Prerequisites
 
-Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle and evidence terms in `TASK_LIFECYCLE.md`, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Use the reported symptom or target, the affected entry points and any existing benchmarks, budgets or profiles.
+Use the symptom or target, affected entry points, benchmarks, budgets and profiles. Read applicable lifecycle duties and EVIDENCE_AND_STATUS.md terms.
 
 ## When to Use
 
@@ -26,9 +26,10 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [THE FOUR PRINCIPLES](references/THE_FOUR_PRINCIPLES.md): The Four Principles.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Measurement for baselines and comparisons, profiling for bottlenecks, optimization for changes and regression guards when planned. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [THE_FOUR_PRINCIPLES.md](references/THE_FOUR_PRINCIPLES.md) | Selecting a baseline, profiling or evaluating an optimization. |

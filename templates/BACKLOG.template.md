@@ -7,7 +7,7 @@ This is the working register of outstanding tasks. It is not a changelog, an aud
 
 ## How to use this backlog
 
-<!-- agent-kit-backlog-guidance: 3 -->
+<!-- agent-kit-backlog-guidance: 4 -->
 
 This file holds the register and its entry formats. The rules for intake, identity, readiness, classes, blockers and closure are in [TASK_LIFECYCLE.md](.agents/skills/skill-master/references/TASK_LIFECYCLE.md) section 1 and [BACKLOG_INTAKE.md](.agents/skills/backlog-management/references/BACKLOG_INTAKE.md) section 2. Authorization and verification limits are in [AGENTS.md](AGENTS.md). Use **backlog-management** for dedicated register work.
 

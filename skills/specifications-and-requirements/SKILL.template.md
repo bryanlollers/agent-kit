@@ -11,7 +11,7 @@ Turn the request and project evidence into a specification that can be planned a
 
 ## Prerequisites
 
-Read AGENTS.md sections 1–3, the DEFINE duties and evidence terms in TASK_LIFECYCLE.md sections 1 and 4, the request, any matching backlog entry, PROJECT.md if present, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md).
+Read AGENTS.md sections 1?3, DEFINE in TASK_LIFECYCLE.md, evidence terms in EVIDENCE_AND_STATUS.md, the request, matching backlog entry and PROJECT.md if present.
 
 ## When to Use
 
@@ -31,8 +31,9 @@ Own requirements discovery, the tool inventory and project profiling. Use the ta
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [WORKED EXAMPLE](references/WORKED_EXAMPLE.md): Worked Example.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Requirements and tools when defining work. Profile evidence when creating or refreshing PROJECT.md. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [WORKED_EXAMPLE.md](references/WORKED_EXAMPLE.md) | Working through an ambiguous request or confirming how intake choices become requirements. |

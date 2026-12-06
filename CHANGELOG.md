@@ -6,6 +6,9 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 
 Unreleased.
 
+- Moved the shared lifecycle and routing references into Skill Master and installed specialist procedures and standards in each skill's `references/` directory. Skill entry points identify which references to read for each action.
+- Setup and tool mirrors install the modular layout. Upgrades refresh recognized stock backlog guidance and examples, preserve task entries and custom text, and flag the centralized workflow and former standards files for manual cleanup.
+
 ## 1.5.1
 
 - Added **API and Integration** as the final BUILD skill. It owns shared API contracts and third-party adapters, including provider clients and webhook adapters. Backend continues to implement first-party handlers and business rules, and Frontend continues to consume service contracts.

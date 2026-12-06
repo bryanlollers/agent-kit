@@ -29,7 +29,7 @@ The installer adds Markdown files and tool integration files. Your project can u
 
 ## The toolbox
 
-Give the agent the outcome you want or name a skill directly. Each skill describes when to use it, the lifecycle stages it loads in, and the Best Practices for that work. **Skill Master** loads at the start of every request. Its skill map matches each situation to its starting skill, and its common sequences cover tasks such as building a new application or fixing a bug. Its lifecycle sequence shows the full path from intake to release, and its quick reference lists every skill by stage.
+Give the agent the outcome you want or name a skill directly. Each skill describes when to use it, the lifecycle stages it loads in, and the Best Practices for that work. **Skill Master** loads at the start of every request. Its Quick Reference lists candidate skills by stage. Skill Master checks each candidate against its selection criteria and reads the references needed for the current action.
 
 | Work | Skills |
 |---|---|
@@ -90,7 +90,7 @@ The request authorizes the work it names. Remediating a recorded finding, changi
 | `gemini` | Configures Gemini CLI to load `AGENTS.md` through `.gemini/settings.json`. |
 | `all` | Sets up all supported integrations. |
 
-Pass a comma-separated list for multiple tools. Setup refreshes the canonical skills and the selected tool mirrors from the package. It reports manual steps when an existing integration file needs changes.
+Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and `references/` in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
 
 ## Upgrading
 
@@ -105,10 +105,10 @@ npx @bryanlollers/agent-kit@latest --update
 - Setup archives an unversioned backlog as `BACKLOG.OLD.md` and creates a fresh `BACKLOG.md` with its schema and package versions. Use **Backlog Management** to log recoverable entries in **Recovered backlog entries for review**, then approve the entries you want to carry forward. If an existing archive contains different work, setup keeps both files and reports the collision.
 - Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and TASK_LIFECYCLE.md if older backlog instructions conflict. Tool selections carry forward on update.
 - Setup ignores `BACKLOG.md` by default. To share the backlog through Git, remove its ignore rule and stage the file. Setup and updates respect that choice once Git tracks the file.
-- Backlog guidance lives under **How to use this backlog**. Setup can refresh the previous standard section while preserving task entries. If setup flags customized guidance, merge the relevant changes from the [backlog template](templates/BACKLOG.template.md).
+- Setup refreshes recognized stock backlog guidance and entry examples while preserving task entries. If setup flags customized guidance or examples, merge the relevant changes from the [backlog template](templates/BACKLOG.template.md).
 - For an existing backlog, add **Completed work** at the end and move completion summaries there. Setup preserves existing entries and reports when the section needs to be added.
 - Existing Lite installations upgrade to the same workflow and harness as other installations. Remove `--lite` from setup commands.
-- Setup flags retired skill files and the former `PRINCIPLES.md` for manual cleanup. Applicable engineering standards now live in each skill's Best Practices.
+- When upgrading an older install, review the retired paths listed by setup. Migrate any project-specific guidance before removing `.agents/rules/WORKFLOW.md`, old `rules/BEST_PRACTICES.md` files in the canonical skills or tool mirrors, and other retired files. The shared lifecycle and skill standards now live in the owning skills' `references/` directories.
 - Keep `.agents/kit-manifest` in version control. Use a pinned package version for repeatable installs. See [CHANGELOG.md](CHANGELOG.md) for version changes.
 
 ## Reference
@@ -121,7 +121,7 @@ npx @bryanlollers/agent-kit@latest --update
 | `PROJECT.md` | Stack, commands, conventions, ownership, and approved decisions |
 | `BACKLOG.md`, `VIOLATIONS.md` | Outstanding tasks and findings, and the agent's confirmed rule breaches. Both stay local by default |
 | `.agents/skills/skill-master/references/TASK_LIFECYCLE.md` | Shared lifecycle and definition of done; routing, evidence and intake live in the owning skills' references |
-| `.agents/skills/<name>/` | When to Use and the Work Procedure in `references/WORKFLOW.md`, and engineering standards in `references/BEST_PRACTICES.md` |
+| `.agents/skills/<name>/` | Skill selection and reference navigation in `SKILL.md`, work procedure in `references/WORKFLOW.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/harness/` | Checkpoints and [session recovery](harness/README.md) |
 
 ### Standards add-ons
@@ -138,7 +138,3 @@ Each matching add-on applies alongside the numbered rules. For other project typ
 Run `npx @bryanlollers/agent-kit@latest --help` for the full option list, including `--branch NAME` with `--init`. From a checkout of this repository, use `node bin/agent-kit.js [options] [target-repo]`.
 
 [Glossary](GLOSSARY.md) | [Changelog](CHANGELOG.md) | [MIT License](LICENSE)
-
-### 1.5.2 Markdown migration (unreleased)
-
-The source templates now use per-skill `references/` directories and Skill Master owns the shared lifecycle. Installer and upgrade support have not yet been updated; the current setup command is not compatible with the new template layout.

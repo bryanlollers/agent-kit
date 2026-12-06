@@ -13,7 +13,7 @@ Work in the other direction too: when the next step depends on a choice only the
 
 ## Prerequisites
 
-Read the applicable rules in `AGENTS.md`, the evidence terms in `TASK_LIFECYCLE.md` section 4, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Use the question, the relevant source, PROJECT.md and any recorded decisions.
+Use the question, relevant source, PROJECT.md and recorded decisions. Use evidence terms in EVIDENCE_AND_STATUS.md.
 
 ## When to Use
 
@@ -29,10 +29,11 @@ Read the applicable rules in `AGENTS.md`, the evidence terms in `TASK_LIFECYCLE.
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [THE FOUR PRINCIPLES](references/THE_FOUR_PRINCIPLES.md): The Four Principles.
-- [ASKING THE USER](references/ASKING_THE_USER.md): Asking the User.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Research and answers for project questions. Impact, rationale and question grouping for unresolved decisions. |
+| [ASKING_THE_USER.md](references/ASKING_THE_USER.md) | A material decision blocks dependent work. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [THE_FOUR_PRINCIPLES.md](references/THE_FOUR_PRINCIPLES.md) | Researching an answer or resolving a blocking choice. |

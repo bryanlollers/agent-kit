@@ -6,37 +6,9 @@ Start with the result the next action needs to produce. Find candidate rows in t
 
 Check the evidence when a request can point to more than one action. For example, a failing check with an unknown cause calls for diagnosis. A confirmed defect with a standalone regression test requested calls for writing that test. Use Best Practices section 1 to resolve the match.
 
-Use this diagram to find candidate skills by stage, then follow the Quick Reference in order and confirm each skill's selection criteria.
-
-```text
-Skill Master
-├── DEFINE
-│   ├── backlog-management # intake
-│   ├── question-and-answer
-│   └── specifications-and-requirements
-├── PLAN
-│   └── planning-and-task-breakdown
-├── BUILD
-│   ├── devops-and-configuration
-│   ├── backend-engineering
-│   ├── frontend-ui-engineering
-│   └── api-and-integration
-├── VERIFY
-│   ├── test-driven
-│   ├── debugging-and-diagnostics
-│   └── performance-and-optimization
-├── REVIEW
-│   ├── code-review-and-quality
-│   └── security-and-hardening
-└── FINALIZE
-    ├── documentation-and-comments
-    ├── repository-and-release
-    └── backlog-management # closure
-```
-
 ## Lifecycle Sequence
 
-Follow the stage order in TASK_LIFECYCLE.md section 1. Use the Quick Reference to select the applicable skill for each action.
+Follow the stage order in TASK_LIFECYCLE.md section 1.
 
 Repeat BUILD and VERIFY for each slice under TASK_LIFECYCLE.md section 1. Use **Stage transitions** to select the next stage and resume at its first applicable row. Pass the applicable exit gates before advancing.
 
@@ -46,7 +18,7 @@ Route early shared prerequisite checks to **code-review-and-quality** in the cur
 
 ## Quick Reference
 
-This table gives the full sequence for a complete feature. Each request follows the applicable rows in order. Use the same lifecycle for every request. Apply the actions whose conditions are met and record why a stage is inapplicable when its omission affects the route.
+Use the applicable rows in order. Record why a stage is inapplicable when its omission affects the route.
 
 | Stage | Skill | Summary |
 |---|---|---|

@@ -11,7 +11,7 @@ Turn a symptom into a reproducible failure and a supported explanation. Record w
 
 ## Prerequisites
 
-Read the applicable authorization and verification rules in `AGENTS.md`, the lifecycle and evidence terms in `TASK_LIFECYCLE.md`, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Use the reported symptom, expected behavior, relevant source and available check output.
+Use the symptom, expected behavior, relevant source and check output. Read lifecycle duties in TASK_LIFECYCLE.md and evidence terms in EVIDENCE_AND_STATUS.md.
 
 ## When to Use
 
@@ -26,9 +26,10 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 
 ## Reference navigation
 
-Read [Workflow](references/WORKFLOW.md) before executing this skill. Read the applicable sections of [Best Practices](references/BEST_PRACTICES.md). Load supporting references when their topics apply, including any referenced by the procedure; read Reporting before handover or final reporting. Resolve shared task rules in Skill Master's references and backlog intake rules in Backlog Management's references, not in this skill's local workflow.
-
-- [WORKFLOW](references/WORKFLOW.md): Work Procedure; Completion Checklist.
-- [REPORTING](references/REPORTING.md): Reporting.
-- [GUIDANCE](references/GUIDANCE.md): Common Rationalizations; Red Flags.
-- [DIAGNOSIS CYCLE](references/DIAGNOSIS_CYCLE.md): Diagnosis Cycle.
+| Reference | Read when |
+|---|---|
+| [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Reproduction and isolation for unexpected failures. Diagnostic evidence for results, blockers and retries. |
+| [DIAGNOSIS_CYCLE.md](references/DIAGNOSIS_CYCLE.md) | Reproducing or isolating an unexplained failure. |
+| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
