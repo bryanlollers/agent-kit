@@ -32,4 +32,4 @@ Use acceptance criteria, approved scope, known blockers and current source. Read
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Scope, steps and verification for plans. Feature map for new applications or work spanning multiple features. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
 | [PLAN_SHAPE.md](references/PLAN_SHAPE.md) | Writing or revising a plan with dependencies or slices. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |

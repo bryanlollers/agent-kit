@@ -3,8 +3,8 @@
 ## Work Procedure
 
 1. Record the scope and evidence needed for the routed action.
-2. When routed for review, give the engineering verdict. Decide the full-suite requirement for file-changing work and release candidates using **Full-suite decisions** below.
-3. When routed for a decision or shared verification, apply the corresponding section below.
+2. When routed for review, give the engineering verdict. For file-changing work and release candidates, apply FULL_SUITE_DECISIONS.md. Use the same reference when routed only for a full-suite decision.
+3. When routed for shared whole-project verification, apply SHARED_FULL_SUITE_RUNS.md.
 
 ## Completion Checklist
 

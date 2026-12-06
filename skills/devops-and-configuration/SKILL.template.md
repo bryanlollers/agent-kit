@@ -33,6 +33,6 @@ Read the affected project and nested instructions.
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Reproducibility, checks and secrets for DevOps work. Add sections for affected infrastructure, configuration, flags or new-project setup. |
-| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill?s area. |
+| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill's area. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |

@@ -32,4 +32,4 @@ Read BACKLOG.md. For blockers, deferrals, suite status or closure, read **Verifi
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Record integrity at intake or closure, dependencies when ordering work, evidence when updating status, and recovery when handling archives. |
 | [BACKLOG_INTAKE.md](references/BACKLOG_INTAKE.md) | Registering, classifying, claiming, splitting, recovering or closing an entry. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |

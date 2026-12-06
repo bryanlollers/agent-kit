@@ -30,10 +30,10 @@ Read acceptance criteria, governing requirements, engineering constraints and af
 | Reference | Read when |
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
-| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Sections 1?3 for review, 4 for verification, 5 for tests in scope, and 6?10 for the findings, statuses or reports produced. |
+| [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Sections 1 through 3 for review, 4 for verification, 5 for tests in scope, and 6 through 10 for the findings, statuses or reports produced. |
 | [FULL_SUITE_DECISIONS.md](references/FULL_SUITE_DECISIONS.md) | Deciding whether task or release-candidate verification requires a suite. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [REVIEW_LENSES.md](references/REVIEW_LENSES.md) | Reviewing a diff in any listed engineering area. |
 | [REVIEW_VERDICT.md](references/REVIEW_VERDICT.md) | Recording an engineering verdict. |
 | [SHARED_FULL_SUITE_RUNS.md](references/SHARED_FULL_SUITE_RUNS.md) | Running a shared prerequisite or closure suite. |

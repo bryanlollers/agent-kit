@@ -35,5 +35,5 @@ Use the question, relevant source, PROJECT.md and recorded decisions. Use eviden
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Research and answers for project questions. Impact, rationale and question grouping for unresolved decisions. |
 | [ASKING_THE_USER.md](references/ASKING_THE_USER.md) | A material decision blocks dependent work. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [THE_FOUR_PRINCIPLES.md](references/THE_FOUR_PRINCIPLES.md) | Researching an answer or resolving a blocking choice. |

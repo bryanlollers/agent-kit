@@ -32,5 +32,5 @@ Read the documents being changed and their contribution or release conventions.
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Accuracy, structure and writing for documentation changes. Add sections for examples, maintenance, changelogs, API docs, comments or decision records. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
 | [RELEASE_NOTES.md](references/RELEASE_NOTES.md) | Writing release notes or a changelog entry for a release. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Writing or checking documentation, comments or published history. |

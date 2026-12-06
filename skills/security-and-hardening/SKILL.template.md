@@ -32,5 +32,5 @@ Use the risk or audit scope, affected entry points and existing controls. Read a
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Standards for the affected entry points and controls. Findings and proof for risk reports, threat model for a security audit or changed entry point. |
 | [FINDING_FORMAT.md](references/FINDING_FORMAT.md) | Recording a security finding. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [THE_FOUR_PRINCIPLES.md](references/THE_FOUR_PRINCIPLES.md) | Assessing a security-sensitive change or security finding. |

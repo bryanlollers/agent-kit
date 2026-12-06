@@ -11,7 +11,7 @@ Turn the request and project evidence into a specification that can be planned a
 
 ## Prerequisites
 
-Read AGENTS.md sections 1?3, DEFINE in TASK_LIFECYCLE.md, evidence terms in EVIDENCE_AND_STATUS.md, the request, matching backlog entry and PROJECT.md if present.
+Read AGENTS.md sections 1 through 3, DEFINE in TASK_LIFECYCLE.md, evidence terms in EVIDENCE_AND_STATUS.md, the request, matching backlog entry and PROJECT.md if present.
 
 ## When to Use
 
@@ -35,5 +35,5 @@ Own requirements discovery, the tool inventory and project profiling. Use the ta
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Requirements and tools when defining work. Profile evidence when creating or refreshing PROJECT.md. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [WORKED_EXAMPLE.md](references/WORKED_EXAMPLE.md) | Working through an ambiguous request or confirming how intake choices become requirements. |

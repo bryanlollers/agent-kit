@@ -32,5 +32,5 @@ Read approved acceptance criteria, affected contracts, existing tests and projec
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Acceptance cases, boundaries and determinism when designing tests. Baseline and rerun when proving coverage. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [TEST_CYCLE.md](references/TEST_CYCLE.md) | Writing or checking a regression or coverage test. |

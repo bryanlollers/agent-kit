@@ -32,4 +32,4 @@ Use the symptom, expected behavior, relevant source and check output. Read lifec
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Reproduction and isolation for unexpected failures. Diagnostic evidence for results, blockers and retries. |
 | [DIAGNOSIS_CYCLE.md](references/DIAGNOSIS_CYCLE.md) | Reproducing or isolating an unexplained failure. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |

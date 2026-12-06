@@ -36,11 +36,11 @@ Read the affected project and nested instructions.
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Server design and conventions for backend work. Add the affected layer, verification and matching project-type sections from Navigation. |
 | [API_HANDLERS.md](references/API_HANDLERS.md) | Implementing or changing first-party handlers. |
-| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill?s area. |
+| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill's area. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
 | [PERSISTENCE_AND_MIGRATIONS.md](references/PERSISTENCE_AND_MIGRATIONS.md) | Changing stored state, transactions or migrations. |
 | [QUEUES_AND_COMPLETION.md](references/QUEUES_AND_COMPLETION.md) | Changing workers, job dispatch or completion semantics. |
 | [REFACTOR_MODE.md](references/REFACTOR_MODE.md) | Performing an authorized refactor. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [TECHNOLOGY_SPECIFIC_GUIDANCE.md](references/TECHNOLOGY_SPECIFIC_GUIDANCE.md) | Working in a framework or stack covered by this reference. |
-| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Designing or reviewing server layers, business rules or persistence behavior. |
+| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Designing, implementing, modifying, troubleshooting or reviewing server behavior covered by these principles. |

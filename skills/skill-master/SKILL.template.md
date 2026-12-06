@@ -37,7 +37,7 @@ Own routing, gate checks and handovers. Specialists perform the work and decide 
 | [EXECUTION_MODES.md](references/EXECUTION_MODES.md) | Classifying the request at intake or when its type changes. |
 | [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
 | [HANDOVER.md](references/HANDOVER.md) | Switching skills or resuming from a saved action. |
-| [REPORTING.md](references/REPORTING.md) | Preparing this skill?s final report. |
+| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
 | [SKILL_ROUTING.md](references/SKILL_ROUTING.md) | Selecting a skill for the next action. |
 | [STAGE_TRANSITIONS.md](references/STAGE_TRANSITIONS.md) | Advancing a stage or rerouting after a failure, correction or evidence gap. |
 | [TASK_LIFECYCLE.md](references/TASK_LIFECYCLE.md) | Apply the current stage and its exit gate. Read the named subsection before slicing, checkpointing, backtracking, handling blocked checks or evaluating closure. |
