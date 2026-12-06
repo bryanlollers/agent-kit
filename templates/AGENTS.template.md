@@ -4,7 +4,23 @@ Universal policy for every agent, subagent and skill.
 
 ## 1. Required reading
 
-Activate Skill Master for every request before beginning project work. Follow its execution model. Read applicable project and nested instructions, PROJECT.md if present, and the harness README for checkpoint or recovery work. Read governing sections and exceptions in full. Reuse unchanged text and widen reading when scope, risk, ownership or verification changes, or when applicability is unclear. Stop affected work if governing text is missing, even if a summary or checkpoint exists.
+Activate Skill Master for every request before task-specific investigation or execution. Initial discovery may locate governing instructions and identify applicable skills. Read applicable project and nested instructions, PROJECT.md if present, and the harness README for checkpoint or recovery work.
+
+### Skill activation
+
+Before a governed action, activate the skill selected by Skill Master. Load its SKILL.md, its references/WORKFLOW.md and references/BEST_PRACTICES.md where present, and any applicable supporting references. The core documents are required on activation. Apply their individual sections and rules according to scope and stated conditions. Read governing sections and exceptions in full, satisfy the prerequisites, and carry out the mandatory steps.
+
+Reuse unchanged text and widen reading when scope, risk, ownership or verification changes, or when applicability is unclear. Stop affected work if governing text is missing, even if a summary or checkpoint exists.
+
+### Execution gates
+
+Follow the applicable lifecycle. Meet applicable DEFINE, PLAN and authorization requirements before implementation. Run mandatory verification and obtain an engineering verdict for every file change under TASK_LIFECYCLE.md section 1. Passing tests are review evidence. Complete applicable handovers and satisfy closure requirements before reporting `Complete`.
+
+Scale execution depth to the task. Simplicity, familiarity, confidence, successful tests, convenience and perceived overhead grant no exception to an applicable skill, reference or mandatory step. Apply and record exceptions under the existing governing rules.
+
+### Skill independence
+
+Skill Master owns discovery, selection, routing and handovers. Specialists govern their assigned work and return their results, evidence and outstanding requirements to Skill Master. Specialist instructions must not invoke or redirect to another specialist, depend on its internal instructions, define its responsibilities or decide cross-skill routing.
 
 Open with Skill Master, the expected route, and what was read, reused or skipped and why.
 
@@ -34,11 +50,11 @@ Preserve unrelated work, formatting, comments and approved behavior. Inspect rel
 
 ## 5. Testing and verification
 
-Honor user limits and deferrals. Use isolated environments without real data. Run required checks without asking unless a check uses real data, a real service or a deployed environment. Obtain explicit authorization before any such check, including read-only checks. Change expectations only for approved behavior changes or demonstrated test defects. Never weaken, skip or remove tests or change approved behavior to pass. Report actual results and unresolved blockers.
+Honor user limits and deferrals. Use isolated environments without real data. Run required checks without asking unless a check uses real data, a real service or a deployed environment. Obtain explicit authorization before any such check, including read-only checks. Change expectations only for approved behavior changes or demonstrated test defects. Never weaken, skip or remove tests or change approved behavior to pass.
 
 ## 6. Skills and reporting
 
-Record and obtain a separate reviewer when requested. Use EVIDENCE_AND_REPORTING.md for reporting. Append confirmed violations of your own to VIOLATIONS.md without approval.
+Record and obtain a separate reviewer when requested. Size reports to the work, evidence and outstanding actions. State what was checked, actual results, and any unresolved blockers or pending actions. Record blockers under TASK_LIFECYCLE.md section 1 and use the reporting terms in EVIDENCE_AND_REPORTING.md. Append confirmed violations of your own to VIOLATIONS.md without approval.
 
 ## 7. Core behaviors
 

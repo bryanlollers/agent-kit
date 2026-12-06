@@ -11,7 +11,7 @@ Evaluate engineering decisions, changes and verification evidence against approv
 
 ## Prerequisites
 
-Read acceptance criteria, governing requirements, engineering constraints and affected project instructions.
+Read acceptance criteria, governing requirements, engineering constraints, affected project instructions and the applicable review criteria supplied with the scope.
 
 ## When to Use
 

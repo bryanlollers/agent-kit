@@ -27,27 +27,12 @@ Use the request, current stage, evidence, matching backlog entry and PROJECT.md 
 
 Own routing, gate checks and handovers. Specialists perform the work and decide within their scopes.
 
-## Execution Model
-
-Activate Skill Master before task-specific work on every request. Reassess skill applicability as the action or evidence changes. Execution requires carrying out the owning skill's procedure.
-
-### Mandatory Execution Gates
-
-- Before performing a governed action, select and activate the owning skill. Load its workflow, applicable Best Practices and supporting references, and satisfy its prerequisites and mandatory steps.
-- Before implementing, meet the applicable DEFINE, PLAN and authorization requirements.
-- Follow the Lifecycle Sequence and run the required verification. Every file change requires an engineering review through **code-review-and-quality**, subject to the existing authorized exceptions in TASK_LIFECYCLE.md section 1. Passing tests provide evidence for that review, which remains required.
-- Complete applicable handovers and meet the closure rules before declaring the task complete.
-
-### Essential Anti-Rationalization
-
-Scale the depth of execution to the task. Simplicity, familiarity, confidence, successful tests, convenience and perceived overhead never authorize skipping an applicable skill, reference, verification, review or closure requirement. Apply exceptions only under the governing policies and authorization rules.
-
 ## Work Procedure
 
 1. Identify the requested outcome and execution mode using TASK_LIFECYCLE.md section 3, then determine the next action. For resumed work, read the task record, checkpoint or claim and check whether it still matches the evidence.
-2. Determine the next required action from the task scope, stage gates and current evidence. Limit pre-activation discovery to finding governing instructions and selecting the skill. Use **Skill Discovery** to select the owner and inspect the activation criteria of every plausible match. Begin task-specific investigation under the skill that governs it.
+2. Determine the next required action from the task scope, stage gates and current evidence. Use **Skill Discovery** to select the owner and inspect the activation criteria of every plausible match.
 3. Give the opening line required by AGENTS.md section 1. Record the expected route and reason when there is a task record.
-4. Activate the selected skill by loading its SKILL.md, references/WORKFLOW.md and applicable Best Practices and supporting references. Satisfy its prerequisites and applicable preceding requirements before following its Work Procedure. Split work that spans several skills into actions with one loaded work skill each, in table order.
+4. Check activation and prerequisites under AGENTS.md section 1. Split work that spans several skills into actions with one active work skill each, in table order. Supply the applicable standards and evidence for the selected action.
 5. Before handing over to the next applicable action, check that the current action satisfies **Sequential execution** in TASK_LIFECYCLE.md section 1. Apply **Handover** in TASK_LIFECYCLE.md.
 6. Continue the **Lifecycle Sequence** as evidence changes. Before reporting the task as `Complete`, confirm each applicable action ran under its owning skill and TASK_LIFECYCLE.md’s closure rules are satisfied.
 
@@ -64,6 +49,8 @@ Follow the stage order in TASK_LIFECYCLE.md section 1.
 Repeat BUILD and VERIFY for each slice under TASK_LIFECYCLE.md section 1. Use **Stage transitions** to select the next stage and resume at its first applicable row. Pass the applicable exit gates before advancing.
 
 When VERIFY is blocked, use **Blocked or deferred checks** in TASK_LIFECYCLE.md section 1.
+
+Route the required engineering verdict to **code-review-and-quality**.
 
 Route early shared prerequisite checks to **code-review-and-quality** in the current stage. Resume the dependent action when the result unblocks it. If a release candidate has no current full-suite decision, route that decision to **code-review-and-quality** before **repository-and-release** verifies the candidate.
 

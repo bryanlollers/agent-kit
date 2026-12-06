@@ -18,7 +18,7 @@ Record entries in the formats in BACKLOG.md.
 - Stay within named work. When asked to choose, select the highest-priority actionable entry in scope. Check authorization, prerequisites, blockers and session claims. Readiness questions are read-only.
 - Claim authorized work by recording the session and setting `In progress`. Keep the same entry and claim when changing skills. Update the stage and next action. Avoid concurrent work on overlapping files or responsibilities.
 - Record prerequisite IDs and the evidence needed to start dependent work, and check that the evidence is still current (Skill Master's TASK_LIFECYCLE.md section 1). If current review and passing task checks suffice, dependent work can start while a prerequisite awaits the suite. Close the dependent entry after its prerequisites are complete.
-- Keep one ID for one outcome. Split work that needs separate acceptance, scheduling or prerequisites. Record the outcome, checks, prerequisite IDs, class and `Split from` reference for each part. Parts inherit approved scope. Remediation findings still need authorization. Review parts separately and assign combined checks to the integrating part.
+- Use **Slices** in TASK_LIFECYCLE.md section 1 to determine when separate entries are needed. Record the outcome, checks, prerequisite IDs, class and `Split from` reference for each part. Parts inherit approved scope. Remediation findings still need authorization. Record each part's review separately and associate combined checks with the integrating part.
 
 ### Task classes
 

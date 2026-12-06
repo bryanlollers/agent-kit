@@ -18,7 +18,7 @@ Use EVIDENCE_AND_REPORTING.md section 4 for shared evidence, severity and status
 
 ## 1. Review against the owner's standards
 
-- Review each change against the Best Practices applicable to the work, including matching project add-ons. Cite the rule in each finding. Check for new sources of truth, unexplained dependencies, workaround code and structural changes that alter approved behavior.
+- Review each change against the criteria supplied for that scope, including matching project add-ons. Cite the rule in each finding. Check for new sources of truth, unexplained dependencies, workaround code and structural changes that alter approved behavior.
 - Review cross-domain changes against every applicable domain's standards and verify that contracts agree across boundaries.
 - Existing code that breaks a rule is not a precedent, and not a finding against this change unless the change makes it worse; record it as pre-existing.
 
@@ -61,7 +61,7 @@ Run task checks and required whole-project checks under AGENTS.md section 5. Use
 
 - A changed expectation needs a reason: an approved behavior change or a demonstrated test defect.
 - Look for weakened assertions, removed or skipped tests, broadened mocks, sleeps instead of controlled time, and tests that would pass without the fix.
-- New behavior has tests at the level the owning skill's rules ask for (unit, integration, UI).
+- New behavior has tests at the level the applicable review criteria require (unit, integration, UI).
 - Probe coverage of a new condition when the task allows working-tree changes: invert it, run the covering tests, then restore the file and confirm it matches. Tests that stay green show a missing case. In a read-only review, recommend the probe in the finding instead.
 - Check that each material acceptance criterion has observable coverage at an appropriate boundary. Treat gaps as findings when they leave a concrete behavior or failure path unverified.
 
@@ -129,7 +129,7 @@ Do not invent defects, test results, citations or file coverage.
 
 ### 2. Focus Without Isolation
 
-Start with the requested domain. Trace upstream and downstream dependencies, including other specialists' layers. Compare approved architecture with actual implementation. Existing non-compliance is not precedent.
+Start with the requested domain. Trace upstream and downstream dependencies across affected layers. Compare approved architecture with actual implementation. Existing non-compliance is not precedent.
 
 Record unrelated findings separately. Do not turn a focused review into an unsolicited full-project audit.
 

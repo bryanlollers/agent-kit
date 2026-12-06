@@ -8,7 +8,7 @@ The lifecycle is **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE*
 
 ### Skill selection
 
-Use the routing procedure in Skill Master. When an action changes or audits work covered by additional Best Practices, read their applicable sections as standards. When standards conflict, follow the loaded skill's standards for its goal and record the conflict in the task record.
+Use Skill Master's routing procedure. When an action changes or audits work covered by additional Best Practices, Skill Master reads the applicable sections and supplies the governing criteria as inputs to the action. When standards conflict, apply the active skill's standards for its goal and record the conflict in the task record.
 
 ### Stages
 
@@ -56,7 +56,7 @@ Create a harness checkpoint for new applications, work with dependent slices or 
 
 The skill doing the work slices it when it is too large to verify as one step, using the size limits in its plan. No separate skill orders or accepts slices.
 
-- Keep slices under one backlog ID and plan. Use Backlog Management's BACKLOG_INTAKE.md section 2 only when a part needs a separately tracked outcome or prerequisite.
+- Keep slices under one backlog ID and plan. Keep one ID for one outcome. Use separate entries for parts that need separate acceptance, scheduling or prerequisites. Apply the intake procedure and review the parts separately.
 - Give each slice a coherent result verifiable at its boundary: a workflow or interaction for client changes, a use case or endpoint for server changes, a rule or business outcome for domain changes.
 - Build source changes before their dependent consumers. If an artifact or adapter owned by a later BUILD skill blocks a consumer, put it in an earlier prerequisite slice. Verify that slice at its boundary and check the consumer once its slice is built. Keep the code coherent between slices.
 - Repeat BUILD and VERIFY for each slice, one layer at a time. Meet the slice gates and record results before starting the next slice. Pause remaining slices if a required check is blocked or deferred.

@@ -22,10 +22,11 @@ Use `skills/skill-master/references/TASK_LIFECYCLE.template.md` and the Quick Re
 - Keep Best Practices files easy to scan. Use a short scope statement, a **Navigation** table with **Read when** and **Sections** columns, then numbered rules. Write domain standards from the perspective of someone working in that area. Put project-type add-ons under their own heading and preserve existing section numbers and anchors.
 ## Content placement
 
-- Universal authorization and policy: `templates/AGENTS.template.md`.
-- Shared routing: Skill Master's SKILL.md. Shared lifecycle, transitions and evidence: Skill Master's references.
+- Universal execution, activation, reporting and authorization policy: `templates/AGENTS.template.md`.
+- Discovery, selection, routing and handovers: Skill Master. Keep the authoritative routing table in SKILL.md and detailed lifecycle, transitions and evidence rules in its references.
 - Backlog intake and identity: Backlog Management's references.
 - Skill execution and standards: each skill's `references/WORKFLOW.template.md` and `references/BEST_PRACTICES.template.md`; topic guidance belongs in additional references.
+- Keep specialists independent. Express dependencies as required inputs, evidence or outcomes and return outstanding work to Skill Master. Keep specialist-to-specialist instructions and routing out of specialist files.
 - Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Supporting project, backlog, violation and harness records retain their existing roles.
 
 ## Markdown and release documentation

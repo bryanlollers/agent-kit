@@ -7,7 +7,7 @@ description: Change project setup or shared configuration used to build, run, te
 
 ## Overview
 
-Keep the project buildable, testable, configurable and deployable. Cover the setup and configuration every other skill relies on: the pipeline, environments, the shared test setup, dependency versions and the configuration the application reads. Change it with the same care as application code: it is code, it has consumers, and a broken pipeline blocks everyone.
+Keep the project buildable, testable, configurable and deployable. Cover the pipeline, environments, shared test setup, dependency versions and configuration the application reads. Apply the same care as for application code because failures can block dependent work.
 
 ## Prerequisites
 

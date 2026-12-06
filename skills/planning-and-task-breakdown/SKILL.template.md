@@ -11,7 +11,7 @@ Make the next implementation step clear. Size the plan to the task and connect e
 
 ## Prerequisites
 
-Use acceptance criteria, approved scope, known blockers and current source. Read the PLAN duties in TASK_LIFECYCLE.md and the split rules in Backlog Management's BACKLOG_INTAKE.md when considering separate entries.
+Use acceptance criteria, approved scope, known blockers and current source. Read the PLAN duties in TASK_LIFECYCLE.md and its **Slices** rules when considering separate entries.
 
 ## When to Use
 
