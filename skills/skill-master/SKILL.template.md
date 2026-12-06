@@ -29,6 +29,8 @@ Own routing, gate checks and handovers. Specialists perform the work and decide 
 
 ## Reference navigation
 
+Read each reference before the action it governs when its **Read when** condition applies.
+
 | Reference | Read when |
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when routing or resuming work. |

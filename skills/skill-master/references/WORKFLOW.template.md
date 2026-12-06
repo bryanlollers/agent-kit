@@ -7,7 +7,7 @@
 3. Give the opening line required by AGENTS.md section 1. Record the expected route and reason when there is a task record.
 4. Load the selected SKILL.md, its references/WORKFLOW.md and applicable Best Practices and supporting references. Follow its Work Procedure for the action. Split work that spans several skills into actions with one loaded work skill each, in table order.
 5. Before handing over to the next applicable action, check that the current action satisfies **Sequential execution** in TASK_LIFECYCLE.md section 1. Apply HANDOVER.md.
-6. Continue the **Lifecycle Sequence** as the evidence changes. Apply TASK_LIFECYCLE.md's verification and closure rules before reporting the outcome.
+6. Continue the **Lifecycle Sequence** as evidence changes. Before reporting the task as `Complete`, confirm each applicable action ran under its owning skill and TASK_LIFECYCLE.md’s closure rules are satisfied.
 
 ## Completion Checklist
 
