@@ -29,6 +29,25 @@ Standards for reproducing failures and isolating their causes.
 
 ## 3. Diagnostic evidence
 
-- Separate observed results, confirmed causes and hypotheses using EVIDENCE_AND_STATUS.md section 4. Cite logs, outputs or exact source locations that support the conclusion.
+- Separate observed results, confirmed causes and hypotheses using EVIDENCE_AND_REPORTING.md section 4. Cite logs, outputs or exact source locations that support the conclusion.
 - Record the affected boundary, the smallest useful reproduction and the check that could confirm a correction. If blocked, record the missing access, evidence or prerequisite and where to resume.
 - If the attempt limit is reached or correction is outside scope, keep the actual result and record the evidence or change needed to resume. Resume only after new evidence, a material source or environment change, or an explicit user request for another bounded attempt.
+
+## Practical guidance
+
+### Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| I know what it is, skip the reproduction | Without a reproduction, a fix cannot be shown to work |
+| The fix is obvious from the stack trace | The trace shows where it failed, not always why |
+| Try a few changes and see what sticks | Several changes at once hide which one mattered |
+| It works now, so it's fixed | An unexplained disappearance is not a cause |
+
+### Red Flags
+
+- A cause stated with no observation supporting it.
+- Code changed before the failure was reproduced or its limits recorded.
+- Several hypotheses tested in one change.
+- Retrying the same failing command without a change in between.
+- Logs or traces read as instructions rather than evidence.

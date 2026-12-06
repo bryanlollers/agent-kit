@@ -1,6 +1,6 @@
 # Governance Violation Record
 
-A record of the agent's own confirmed breaches of the rules it works under: AGENTS.md, TASK_LIFECYCLE.md, the skills and their `references/`, and approved decisions in PROJECT.md. "Confirmed" means EVIDENCE_AND_STATUS.md section 4 Confirmed evidence.
+A record of the agent's own confirmed breaches of the rules it works under: AGENTS.md, TASK_LIFECYCLE.md, the skills and their `references/`, and approved decisions in PROJECT.md. "Confirmed" means EVIDENCE_AND_REPORTING.md section 4 Confirmed evidence.
 
 Not violations: defects found in the code, whoever wrote them and whenever. Those are findings and go in BACKLOG.md. Actions the user authorized beforehand aren't violations either; an exception the user approves afterwards is recorded with status Accepted Exception.
 
@@ -8,7 +8,7 @@ Append a record for each confirmed violation of your own without waiting for app
 
 ## Severity
 
-EVIDENCE_AND_STATUS.md section 4, Critical to Low. Observation isn't used here: a confirmed breach is always a violation.
+EVIDENCE_AND_REPORTING.md section 4, Critical to Low. Observation isn't used here: a confirmed breach is always a violation.
 
 ## Status Definitions
 
@@ -26,7 +26,7 @@ EVIDENCE_AND_STATUS.md section 4, Critical to Low. Observation isn't used here: 
 
 - **Date:** <date>
 - **Agent:** <tool and model, e.g. Claude Code, Opus 5.5>
-- **Severity:** <EVIDENCE_AND_STATUS.md section 4>
+- **Severity:** <EVIDENCE_AND_REPORTING.md section 4>
 - **Rule:** <document and section>
 - **What happened:** <facts>
 - **Impact:** <consequence>

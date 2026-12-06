@@ -31,11 +31,11 @@ Read acceptance criteria, governing requirements, engineering constraints and af
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Sections 1 through 3 for review, 4 for verification, 5 for tests in scope, and 6 through 10 for the findings, statuses or reports produced. |
-| [FULL_SUITE_DECISIONS.md](references/FULL_SUITE_DECISIONS.md) | Deciding whether task or release-candidate verification requires a suite. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
-| [REVIEW_LENSES.md](references/REVIEW_LENSES.md) | Reviewing a diff in any listed engineering area. |
-| [REVIEW_VERDICT.md](references/REVIEW_VERDICT.md) | Recording an engineering verdict. |
-| [SHARED_FULL_SUITE_RUNS.md](references/SHARED_FULL_SUITE_RUNS.md) | Running a shared prerequisite or closure suite. |
-| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Preparing or performing an engineering review. |
-| [VERIFICATION_MODE.md](references/VERIFICATION_MODE.md) | Running checks requested by the user or assigned by the lifecycle. |
+| [Full-suite decisions](references/WORKFLOW.md#full-suite-decisions) | Deciding whether task or release-candidate verification requires a suite. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [Review Lenses](references/BEST_PRACTICES.md#review-lenses) | Reviewing a diff in any listed engineering area. |
+| [Review Verdict](references/WORKFLOW.md#review-verdict) | Recording an engineering verdict. |
+| [Shared full-suite runs](references/WORKFLOW.md#shared-full-suite-runs) | Running a shared prerequisite or closure suite. |
+| [The Five Principles](references/BEST_PRACTICES.md#the-five-principles) | Preparing or performing an engineering review. |
+| [Verification Mode](references/WORKFLOW.md#verification-mode) | Running checks requested by the user or assigned by the lifecycle. |

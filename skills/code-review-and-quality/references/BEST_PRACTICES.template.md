@@ -2,7 +2,7 @@
 
 Standards for evaluating correctness, maintainability, coverage and verification evidence during a read-only review.
 
-Use EVIDENCE_AND_STATUS.md section 4 for shared evidence, severity and status terms.
+Use EVIDENCE_AND_REPORTING.md section 4 for shared evidence, severity and status terms.
 
 ## Navigation
 
@@ -67,7 +67,7 @@ Run task checks and required whole-project checks under AGENTS.md section 5. Use
 
 ## 6. Evidence
 
-Label review evidence using EVIDENCE_AND_STATUS.md section 4. Cite the source or recorded check that supports the label.
+Label review evidence using EVIDENCE_AND_REPORTING.md section 4. Cite the source or recorded check that supports the label.
 
 ## 7. Severity
 
@@ -84,3 +84,63 @@ Record new findings as pending. On follow-up, cite the evidence for any status c
 ## 10. Reporting status
 
 Report the review verdict and actual check results separately. Include coverage and the reason for any blocked or deferred check.
+
+## Practical guidance
+
+### Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The specialist says it works | Independently inspect the evidence |
+| The pattern looks unfamiliar | Verify framework and project conventions |
+| Both files contain similar code | Establish whether they own the same responsibility |
+| Tests passed, so architecture is correct | Functional verification and compliance are separate |
+| I can fix this while reviewing | Record the evidence and a concrete correction |
+| No findings means no defects | State review coverage and verification limitations |
+
+### Red Flags
+
+- Findings without source evidence or applicable requirements.
+- Severity inflated by stylistic preferences.
+- Missing baseline, partial diff or unexamined consumers.
+- Review work silently modifying implementation, tests or governing files.
+- Treating an inferred failure as reproduced behavior.
+- Approving obsolete compatibility workarounds, unapproved value changes or weakened tests.
+- Counting live operational checks as evidence that isolated verification passed.
+- Claiming full compliance despite unresolved material findings.
+
+## Review Lenses
+
+| Domain rules | Backend | Frontend | DevOps | Docs |
+|---|---|---|---|---|
+| Single authoritative rule source | Layer and domain ownership | Feature boundaries and dependency direction | Reproducible builds, pinned versions | Statements traceable to source |
+| Determinism and evaluation order | Validation and owner-scoped authorization | State ownership and derived values | Checks no weaker than before | Terminology consistent across docs |
+| Approved values unchanged unless authorized | Transactions, constraints and lock order | Effect dependencies and cleanup | No secret values in files or logs | Links and anchors |
+| Rule versioning and snapshot integrity | Queue retries and completion idempotency | Stale requests and invalidation | Deterministic shared test setup | Governing files untouched without approval |
+| Catalog-derived seeders | Migrations (every driver, rollback) | Type safety, API contracts, routing, accessibility | Real environments untouched without approval | Changelog history preserved |
+
+## The Five Principles
+
+### 1. Evidence Before Conclusions
+
+Inspect actual source, configuration, contracts and applicable requirements. Record exact paths and symbols; include line ranges and revision identifiers when available. Distinguish source observation from runtime proof. Use the shared evidence labels in EVIDENCE_AND_REPORTING.md section 4.
+
+Do not invent defects, test results, citations or file coverage.
+
+### 2. Focus Without Isolation
+
+Start with the requested domain. Trace upstream and downstream dependencies, including other specialists' layers. Compare approved architecture with actual implementation. Existing non-compliance is not precedent.
+
+Record unrelated findings separately. Do not turn a focused review into an unsolicited full-project audit.
+
+### 3. Review Responsibility, Not Appearance
+
+Identify the authoritative owner and necessary responsibilities. Similar code is not necessarily duplicate logic. Framework-native behavior is not a violation merely because another pattern is possible. Verify installed versions and configuration when framework semantics matter.
+
+### 4. Assess Risk Proportionally
+
+Use the shared severity scale in EVIDENCE_AND_REPORTING.md section 4. Severity reflects impact and exposure, not file length or number of duplicated lines. State uncertainty separately from severity.
+
+### 5. Assess the Evidence and Stay Read-Only
+
+Assess the proposed solution and actual diff against the approved scope and source evidence. Keep findings separate from implementation edits. Restricted-action authorization remains with the user.

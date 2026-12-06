@@ -74,3 +74,35 @@ Set these up in the first slice of a new project, before feature code:
 - Containers for services the app needs locally, such as the database, with pinned image versions, named volumes and health checks.
 - A separate test database for migrations and tests, holding only generated data: a second database that the test configuration creates and resets on the same server, or a database service in CI. Never point tests at the database the user named. Confirm the test connection settings before the first migration.
 - When the request puts only some services in containers, such as "MySQL inside Docker", containerize exactly those and run the rest on the host. When it says the app runs in Docker, or names no split, containerize every service with one compose file, so one command starts the whole stack. Record the choice as an assumption.
+
+## Diagnostic Signals
+
+| Signal | Investigate | Preferred correction |
+|---|---|---|
+| Test passes locally, fails in CI | Environment, ordering, time, network, shared state | Make the test or setup deterministic |
+| Flaky test | Shared state, timing, randomness, external calls | Fix the cause; never retry-until-green or skip silently |
+| Slow pipeline | Caching, parallelism, redundant steps | Cache or split without dropping checks |
+| Secret in a file or log | Where it is read and printed | Move to the secret store; flag the exposure as a finding |
+| Pinned version blocks an upgrade | Changelogs, breaking changes, consumers | Identify the required compatibility changes |
+| Duplicated fixtures across domains | Who uses them | Move to the shared setup only if genuinely shared |
+
+## Practical guidance
+
+### Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| Add a retry and the flaky test passes | Find and fix the nondeterminism |
+| Skip this check to unblock the pipeline | Weakening a check stops for the user |
+| The upgrade is minor, no need to read the notes | Minor versions break things; read them |
+| It's only config | Config has consumers; trace them |
+| Add a flag and decide its removal later | Record each flag's owner and removal condition when adding it |
+
+### Red Flags
+
+- Secret values in files, logs or pipeline output.
+- Checks removed, skipped or made non-blocking.
+- `latest` or unpinned versions in builds.
+- Deploy or infrastructure changes applied to a real environment without authorization.
+- Test setup that depends on test order or on a developer's machine.
+- Configuration keys read by code but missing from every environment, or defined but never read.

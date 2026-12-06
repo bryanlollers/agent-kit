@@ -126,6 +126,7 @@ npx @bryanlollers/agent-kit@latest --update
 | `BACKLOG.md`, `VIOLATIONS.md` | Outstanding tasks and findings, and the agent's confirmed rule breaches. Both stay local by default |
 | `.agents/skills/skill-master/SKILL.md` | Core execution gates, routing table, orchestration procedure and checklist |
 | `.agents/skills/skill-master/references/TASK_LIFECYCLE.md` | Shared lifecycle and definition of done |
+| `.agents/skills/skill-master/references/EVIDENCE_AND_REPORTING.md` | Shared evidence, severity, security classification, status and reporting rules |
 | `.agents/skills/<specialist>/` | Skill selection and reference navigation in `SKILL.md`, work procedure in `references/WORKFLOW.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/harness/` | Checkpoints and [session recovery](harness/README.md) |
 

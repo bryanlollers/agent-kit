@@ -11,11 +11,11 @@ Identify security risks and review the evidence that fixes close them. Each find
 
 ## Prerequisites
 
-Use the risk or audit scope, affected entry points and existing controls. Read applicable lifecycle duties and EVIDENCE_AND_STATUS.md for evidence and severity.
+Use the risk or audit scope, affected entry points and existing controls. Read applicable lifecycle duties and EVIDENCE_AND_REPORTING.md for evidence and severity.
 
 ## When to Use
 
-- The action assesses a security risk or reviews a completed security-sensitive change under EVIDENCE_AND_STATUS.md section 4.
+- The action assesses a security risk or reviews a completed security-sensitive change under EVIDENCE_AND_REPORTING.md section 4.
 - The action performs a security audit, threat review or vulnerability assessment.
 - The action reviews a completed security fix and the checks that support it.
 
@@ -30,7 +30,7 @@ Use the risk or audit scope, affected entry points and existing controls. Read a
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Standards for the affected entry points and controls. Findings and proof for risk reports, threat model for a security audit or changed entry point. |
-| [FINDING_FORMAT.md](references/FINDING_FORMAT.md) | Recording a security finding. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
-| [THE_FOUR_PRINCIPLES.md](references/THE_FOUR_PRINCIPLES.md) | Assessing a security-sensitive change or security finding. |
+| [Finding Format](references/WORKFLOW.md#finding-format) | Recording a security finding. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [The Four Principles](references/BEST_PRACTICES.md#the-four-principles) | Assessing a security-sensitive change or security finding. |

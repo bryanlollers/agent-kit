@@ -15,3 +15,18 @@
 - [ ] A test or check proves each fix and failed before it.
 - [ ] No secret values, live systems or real data were touched.
 - [ ] Actions needed outside the repository are reported.
+
+## Finding Format
+
+```text
+Entry point: PATCH /api/v1/contacts/{id}
+Input: an id belonging to another account
+Weakness: the contact is loaded by id without owner scoping
+Asset: other accounts' contacts
+Proof: a feature test as account B updating account A's contact returns 200
+Fix: load through the signed-in account; the same test now returns 404
+```
+
+## Reporting
+
+Report the scope, each finding with its severity and status, the fixes and their proving checks, and anything the user must act on outside the repository.

@@ -11,7 +11,7 @@ Turn a symptom into a reproducible failure and a supported explanation. Record w
 
 ## Prerequisites
 
-Use the symptom, expected behavior, relevant source and check output. Read lifecycle duties in TASK_LIFECYCLE.md and evidence terms in EVIDENCE_AND_STATUS.md.
+Use the symptom, expected behavior, relevant source and check output. Read lifecycle duties in TASK_LIFECYCLE.md and evidence terms in EVIDENCE_AND_REPORTING.md.
 
 ## When to Use
 
@@ -30,6 +30,6 @@ Use the symptom, expected behavior, relevant source and check output. Read lifec
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Reproduction and isolation for unexpected failures. Diagnostic evidence for results, blockers and retries. |
-| [DIAGNOSIS_CYCLE.md](references/DIAGNOSIS_CYCLE.md) | Reproducing or isolating an unexplained failure. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [Diagnosis Cycle](references/WORKFLOW.md#diagnosis-cycle) | Reproducing or isolating an unexplained failure. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |

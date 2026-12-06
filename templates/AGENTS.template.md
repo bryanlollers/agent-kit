@@ -12,7 +12,7 @@ Open with Skill Master, the expected route, and what was read, reused or skipped
 
 Precedence: user instructions, this policy, shared task rules, project facts and conventions, skill guidance. Authorization must name the action or scope. Silence, access, checks and records grant none. Plans authorize only approved, named actions.
 
-Stop affected work when a failure, security risk or data-integrity risk is Critical. Also stop for missing authorization, changes to approved behavior or weakened tests, conflicting rules, possibly user-owned changes, or unresolved material stack, scope, ownership or architecture choices. Explain the blocker and ask when a decision is needed. Continue independent authorized work. Resolve other choices conservatively and record the decision and any assumptions with evidence labels from EVIDENCE_AND_STATUS.md.
+Stop affected work when a failure, security risk or data-integrity risk is Critical. Also stop for missing authorization, changes to approved behavior or weakened tests, conflicting rules, possibly user-owned changes, or unresolved material stack, scope, ownership or architecture choices. Explain the blocker and ask when a decision is needed. Continue independent authorized work. Resolve other choices conservatively and record the decision and any assumptions with evidence labels from EVIDENCE_AND_REPORTING.md.
 
 ## 3. Needs explicit authorization
 
@@ -38,7 +38,7 @@ Honor user limits and deferrals. Use isolated environments without real data. Ru
 
 ## 6. Skills and reporting
 
-Record and obtain a separate reviewer when requested. Use EVIDENCE_AND_STATUS.md for reporting. Append confirmed violations of your own to VIOLATIONS.md without approval.
+Record and obtain a separate reviewer when requested. Use EVIDENCE_AND_REPORTING.md for reporting. Append confirmed violations of your own to VIOLATIONS.md without approval.
 
 ## 7. Core behaviors
 

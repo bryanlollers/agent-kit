@@ -11,7 +11,7 @@ Make the system measurably faster or lighter without changing what it does. Ever
 
 ## Prerequisites
 
-Use the symptom or target, affected entry points, benchmarks, budgets and profiles. Read applicable lifecycle duties and EVIDENCE_AND_STATUS.md terms.
+Use the symptom or target, affected entry points, benchmarks, budgets and profiles. Read applicable lifecycle duties and EVIDENCE_AND_REPORTING.md terms.
 
 ## When to Use
 
@@ -30,6 +30,6 @@ Use the symptom or target, affected entry points, benchmarks, budgets and profil
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Measurement for baselines and comparisons, profiling for bottlenecks, optimization for changes and regression guards when planned. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
-| [THE_FOUR_PRINCIPLES.md](references/THE_FOUR_PRINCIPLES.md) | Selecting a baseline, profiling or evaluating an optimization. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [The Four Principles](references/BEST_PRACTICES.md#the-four-principles) | Selecting a baseline, profiling or evaluating an optimization. |

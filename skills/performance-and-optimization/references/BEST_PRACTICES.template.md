@@ -40,3 +40,40 @@ Standards for measuring and improving performance without changing behavior.
 
 - Add a benchmark, size budget or load check that fails when the gain is lost. Set its threshold from the measured result with a recorded margin.
 - Keep guards deterministic enough to run in the project's normal checks, or record where and how often they run.
+
+## Practical guidance
+
+### Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| This is obviously the slow part | Profiles routinely contradict intuition; measure |
+| One run is enough | Variance hides or invents gains; repeat the runs |
+| A small behavior change is fine for the speedup | Behavior changes need their own approval |
+| Cache it and move on | A cache without an invalidation rule serves stale data |
+
+### Red Flags
+
+- An optimization with no recorded baseline.
+- Before and after measured differently.
+- Changes to code the profile doesn't implicate.
+- Task checks changed to make an optimization pass.
+- A gain with no benchmark or budget guarding it.
+
+## The Four Principles
+
+### 1. Measure Before Changing
+
+No optimization starts without a baseline measured on the current source. A change justified only by reasoning is a hypothesis.
+
+### 2. One Method, Both Sides
+
+Measure before and after with the same inputs, environment, warm-up and run count. Results from different methods are not comparable.
+
+### 3. Behavior Stays the Same
+
+An optimization preserves outputs, contracts and error handling. Existing task checks must pass unchanged.
+
+### 4. Optimize the Measured Bottleneck
+
+Change the path the profile shows is costly. Leave code the measurement doesn't implicate.

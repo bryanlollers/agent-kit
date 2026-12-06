@@ -124,3 +124,142 @@ Apps installed on phones and tablets, released through app stores.
 - **Platform conventions and accessibility:** follow each platform's navigation, gesture and design guidelines; support dynamic text sizes, screen readers and sufficient contrast (section 5).
 - **Store releases are slow and permanent.** Use feature flags and staged rollouts for risky changes because a shipped version can't be recalled.
 - **Tests:** unit tests for logic, UI tests on the oldest and newest supported operating system versions and on small and large screens, and tests for offline, slow network and process-death recovery.
+
+## API and Routing
+
+Keep endpoint definitions in their owning features. Preserve session and CSRF integration. Align client routes with server entry routes where they depend on them. Preserve lazy loading and browser history. Never hardcode generated asset filenames.
+
+## Diagnostic Signals
+
+| Signal | Investigate | Preferred correction |
+|---|---|---|
+| Effect copies props into state | Competing state ownership | Derive during render when appropriate |
+| Mutation runs from an effect | Interaction lifecycle | Invoke from the corresponding event handler |
+| Old response replaces new data | Request identity and lifetime | Use existing cancellation or stale-response protection |
+| UI remains stale after mutation | Missing invalidation | Refresh affected authoritative data |
+| Type assertion hides mismatch | Actual API contract | Correct the contract or consumer within scope |
+| Shared code imports a feature | Dependency direction | Keep domain behavior in its owner |
+| One file or directory owns several distinct features | Feature responsibilities and directory ownership | Give each feature's UI and logic its own directory |
+| Overlapping text or clipped controls | Sizing, wrapping, grid and flex constraints | Correct layout while preserving structure |
+| Countdown reaches zero | Server completion state | Refetch and show processing until confirmed |
+
+## Practical guidance
+
+### Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The backend already validates it | The UI still needs accurate interaction states; server validation remains authoritative |
+| A reload fixes stale data | Correct invalidation and synchronization |
+| A cast makes the build pass | Establish the actual response contract |
+| Removing the fieldset makes layout easier | Fix the layout without losing semantics |
+| A new state library would simplify this | Use established mechanisms unless a new architecture is approved |
+| A small extra button would help | Add only UI the task names |
+| It is shorter, so it is better | Evaluate clarity and behavioral equivalence |
+
+### Red Flags
+
+- Effects with missing dependencies or no cleanup.
+- Mutations triggered by rendering or unintended effect reruns.
+- Duplicated server-owned rules or stale resource identity.
+- Unrequested controls, visual redesign, missing labels or inaccessible controls.
+- Type suppression, invented response fields or silent error handling.
+- Unapproved dependencies or parallel API clients.
+
+## Technology-Specific Guidance
+
+### Components and Types (React-style example)
+
+```tsx
+// Avoid redundant state when the value is purely derived.
+const visibleItems = items.filter(item => item.name.includes(query));
+```
+
+Use typed API contracts, narrowing and explicit state variants where useful. Avoid `any`, unsafe assertions and suppressed dependency warnings. Use stable list keys and memoization only when justified.
+
+### Component Patterns (React-style example)
+
+```tsx
+// Avoid: configuration props that pass content and toggle sections.
+<Card title="Acme" subtitle="Customer" showFooter footerAction="edit" icon="building" />
+
+// Prefer: parts that callers combine.
+<Card>
+  <Card.Header>
+    <BuildingIcon />
+    <Card.Title>Acme</Card.Title>
+  </Card.Header>
+  <Card.Body>{summary}</Card.Body>
+  <Card.Footer>
+    <Button onClick={onEdit}>Edit</Button>
+  </Card.Footer>
+</Card>
+```
+
+Keep shared state between parts inside the parent component. Callers choose which parts appear and in what order, so new uses need no new props.
+
+### File Structure (illustrative)
+
+```text
+src/components/
+  ContactList/
+    ContactList.tsx   # component implementation
+    ContactList.test.tsx
+    contactsApi.ts
+    contactTypes.ts
+    ContactForm/
+      ContactForm.tsx
+      ContactForm.test.tsx
+      useContactForm.ts
+      contactFormSchema.ts
+  contactsApi.ts
+  contactTypes.ts
+```
+
+A single-file component stays flat beside its test and styles. `ContactForm` has private parts, so it gets a directory. Deleting a component removes everything that belongs to it.
+
+### Layout
+
+Start from the screen's main task. A contact list is a sortable table with search and a link to each record, not a grid of cards; a record view puts its fields and recent activity first. Add summary metrics only when the request names them and the API supplies them.
+
+### Styling
+
+```tsx
+// Illustrative: allow a flex child to shrink and truncate.
+<div className="flex min-w-0 items-center gap-2">
+  <span className="min-w-0 flex-1 truncate">{name}</span>
+  <span className="shrink-0">{label}</span>
+</div>
+```
+
+Use existing component styles; truncation is appropriate only where the full value remains accessible when needed. Keep utility classes statically discoverable. Preserve fieldsets and other meaningful markup.
+
+## The Five Principles
+
+### 1. Respect Feature Ownership
+
+Use the client structure in Frontend Best Practices. Keep bootstrap and shell responsibilities distinct from feature behavior and domain-independent infrastructure and UI.
+
+Before creating client files in a new project, list the features the request implies and the directory each one owns. Compare the list with the planned layout and add any missing feature directory before writing code. A request described as simple or small still gets one directory per feature.
+
+Keep shared modules independent of features. Avoid cyclic cross-feature imports. Keep small features flat inside their own directories; extract only meaningful responsibilities. Inspect actual paths before creating files.
+
+### 2. Derive, Do Not Duplicate
+
+Keep local interaction state local. Use the existing server-data hooks and the shared HTTP client. Calculate derived values during rendering. Store stable resource identifiers when the underlying objects can change.
+
+Do not reproduce server eligibility, scoring, pricing or progression formulas as competing client rules. Presentation-only calculations are permitted.
+
+### 3. Use Effects for Synchronization
+
+Effects synchronize with external systems, not ordinary derived values or user-triggered mutations. Declare dependencies, clean up resources and prevent stale asynchronous responses from updating the wrong entity.
+
+Do not remove legitimate effects merely to reduce their number. Do not use remounts, reloads or state resets to conceal synchronization defects.
+
+### 4. Preserve UI Integrity
+
+Reuse established components, design tokens and layouts. Preserve semantic fieldsets, legends, labels, dialogs and keyboard interaction. Correct layout defects without redesigning unrelated UI. Handle loading, empty, error, success and locked states. Add no controls or messages the task does not name.
+
+### 5. Respect Contracts and Scope
+
+Before changing a service consumer, trace its validation, authorization and response contract. Do not suppress type errors or invent fallback data to conceal mismatches. Inspect backend dependencies as needed to verify the client contract.

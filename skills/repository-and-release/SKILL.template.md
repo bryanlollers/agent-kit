@@ -30,7 +30,7 @@ Read the changelog for its existing format.
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | The sections for the current branch, commit, merge, release, publish, deployment or rollback action. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
-| [STATE_CHECKS.md](references/STATE_CHECKS.md) | Preparing an applicable branch, commit, push, tag, release, merge or rollback action. |
-| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Preparing repository, release or outward actions. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [State Checks](references/WORKFLOW.md#state-checks) | Preparing an applicable branch, commit, push, tag, release, merge or rollback action. |
+| [The Five Principles](references/BEST_PRACTICES.md#the-five-principles) | Preparing repository, release or outward actions. |

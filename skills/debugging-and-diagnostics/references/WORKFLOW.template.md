@@ -13,3 +13,17 @@
 - [ ] Reproduction steps or their limits are recorded.
 - [ ] The explanation distinguishes observations from hypotheses.
 - [ ] The record identifies the affected boundary and the next useful check.
+
+## Diagnosis Cycle
+
+```text
+Record expected vs observed -> reproduce -> narrow the boundary
+-> form one hypothesis -> test it with one observation
+-> confirm the cause or discard the hypothesis
+```
+
+Narrow by halving: compare a working and a failing input, revision or configuration, and check the midpoint. Change one variable per observation.
+
+## Reporting
+
+Report the symptom, reproduction status, supporting evidence and confirmed cause or remaining uncertainty. Include the next diagnostic or verification action.

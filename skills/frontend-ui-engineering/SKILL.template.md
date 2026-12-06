@@ -32,11 +32,11 @@ Read the affected project and nested instructions.
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Client design and conventions for frontend work. Add affected structure, state, routing, security, UI and test sections and matching project-type add-ons from Navigation. |
-| [API_AND_ROUTING.md](references/API_AND_ROUTING.md) | Changing client transport, endpoint use, sessions, CSRF or navigation. |
-| [BROWSER_VERIFICATION.md](references/BROWSER_VERIFICATION.md) | Verifying a changed browser flow. |
-| [DIAGNOSTIC_SIGNALS.md](references/DIAGNOSTIC_SIGNALS.md) | Source or observations suggest a defect pattern in this skill's area. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REFACTOR_MODE.md](references/REFACTOR_MODE.md) | Performing an authorized refactor. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
-| [TECHNOLOGY_SPECIFIC_GUIDANCE.md](references/TECHNOLOGY_SPECIFIC_GUIDANCE.md) | Working in a framework or stack covered by this reference. |
-| [THE_FIVE_PRINCIPLES.md](references/THE_FIVE_PRINCIPLES.md) | Designing, implementing, modifying, troubleshooting or reviewing client behavior covered by these principles. |
+| [API and Routing](references/BEST_PRACTICES.md#api-and-routing) | Changing client transport, endpoint use, sessions, CSRF or navigation. |
+| [Browser Verification](references/WORKFLOW.md#browser-verification) | Verifying a changed browser flow. |
+| [Diagnostic Signals](references/BEST_PRACTICES.md#diagnostic-signals) | Source or observations suggest a defect pattern in this skill's area. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Refactor Mode](references/WORKFLOW.md#refactor-mode) | Performing an authorized refactor. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [Technology-Specific Guidance](references/BEST_PRACTICES.md#technology-specific-guidance) | Working in a framework or stack covered by this reference. |
+| [The Five Principles](references/BEST_PRACTICES.md#the-five-principles) | Designing, implementing, modifying, troubleshooting or reviewing client behavior covered by these principles. |

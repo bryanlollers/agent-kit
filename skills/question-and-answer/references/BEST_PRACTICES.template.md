@@ -38,3 +38,39 @@ Standards for answering questions about the project from its source.
 - Never ask what the request already answered, and never ask the same question twice.
 - An explicit choice, or the reply "defaults" to the offered option, is an answer: record the chosen or recommended options as `Confirmed`.
 - Treat "sounds good", "whatever you think" or silence as no answer: apply the stated default and record it as `Assumed`, not `Confirmed`.
+
+## Practical guidance
+
+### Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The function name says what it does | Names are leads; read the body |
+| It probably works like most projects | Answer from this project's source |
+| A quick fix while answering saves time | Questions change no files; report it |
+| Saying "unknown" looks unhelpful | A guess presented as fact is worse |
+
+### Red Flags
+
+- Claims with no file, symbol or record behind them.
+- Answers drawn from documentation or comments without checking code.
+- Project files changed to answer a standalone factual question.
+- Gaps filled with plausible assumptions.
+
+## The Four Principles
+
+### 1. Answer From Source
+
+Read the code, configuration and records before answering. Memory, names and comments are leads, not evidence.
+
+### 2. Show Where It Comes From
+
+Point to the file, symbol, line range or record behind each claim, so the user can check it.
+
+### 3. Say What Is Unknown
+
+When the source doesn't settle a point, say so and name what would. Never fill a gap with a plausible guess.
+
+### 4. Answer, Don't Change
+
+Questions change no files. If the answer reveals a defect or a needed change, report it as a finding or a suggestion and leave the decision to the user. The one exception is recording the user's answers to asked choices in PROJECT.md and the task record.

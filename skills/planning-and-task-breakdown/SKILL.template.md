@@ -30,6 +30,6 @@ Use acceptance criteria, approved scope, known blockers and current source. Read
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Scope, steps and verification for plans. Feature map for new applications or work spanning multiple features. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [PLAN_SHAPE.md](references/PLAN_SHAPE.md) | Writing or revising a plan with dependencies or slices. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Plan Shape](references/WORKFLOW.md#plan-shape) | Writing or revising a plan with dependencies or slices. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |

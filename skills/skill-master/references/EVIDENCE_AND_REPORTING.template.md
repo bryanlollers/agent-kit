@@ -1,4 +1,4 @@
-# Evidence and Status
+# Evidence and Reporting
 
 ## 4. Evidence, severity and status
 
@@ -43,3 +43,7 @@ Use `Pending`, `In progress`, `Blocked`, `Statically remediated`, `Test-verified
 ### Reporting
 
 Size the report to the changes, evidence and outstanding actions. State what was checked and record blockers under TASK_LIFECYCLE.md section 1. For verification use Passed, Failed, Blocked, Not executed, Deferred or N/A. For the work outcome use Analysis complete, Implementation complete, Review complete, Functionally verified, Awaiting approval or Complete as applicable. Report implementation complete after passing task checks, or state which task checks could not run and why. Follow BACKLOG.md for the finding fields.
+
+## Skill Master reporting
+
+Report the route when it helps explain the outcome. Include any skipped stage or route change that affected the work, and the next action if work remains.

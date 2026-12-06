@@ -33,7 +33,7 @@ Current stage:         DEFINE | PLAN | BUILD | VERIFY | REVIEW | FINALIZE (the s
 Next action:           <concrete action, with skill if useful>
 Outcome and scope:     <acceptance criteria, affected locations, and limits>
 Assumptions:           <defaults used and choices not confirmed by the user, each with its source, or None>
-Security-sensitive:    <the sensitive areas the task touches (EVIDENCE_AND_STATUS.md section 4), or None>
+Security-sensitive:    <the sensitive areas the task touches (EVIDENCE_AND_REPORTING.md section 4), or None>
 Plan:                  <approach, feature map, ordered steps or slices with checks, and exclusions when applicable; for a longer plan, "See Plan below">
 Dependencies:          <prerequisite IDs and evidence needed before starting, or None>
 Split from:            <original ID, when applicable>
@@ -49,7 +49,7 @@ Full suite:            <recorded decision and reason, or Decide at REVIEW if pen
 A finding uses `REVIEW-NNN`, starts as `Pending`, and records authorization as awaiting approval. Include these finding fields. Add execution fields when remediation is authorized and starts. Omit unused optional fields.
 
 ```text
-Severity / Evidence:  EVIDENCE_AND_STATUS.md section 4
+Severity / Evidence:  EVIDENCE_AND_REPORTING.md section 4
 Location:             path:lines - symbol
 Rule:                 document and section, or approved behavior
 Evidence:             what the source shows

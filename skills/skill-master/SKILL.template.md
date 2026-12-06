@@ -44,11 +44,11 @@ Scale the depth of execution to the task. Simplicity, familiarity, confidence, s
 
 ## Work Procedure
 
-1. Identify the requested outcome and execution mode using EXECUTION_MODES.md, then determine the next action. For resumed work, read the task record, checkpoint or claim and check whether it still matches the evidence.
+1. Identify the requested outcome and execution mode using TASK_LIFECYCLE.md section 3, then determine the next action. For resumed work, read the task record, checkpoint or claim and check whether it still matches the evidence.
 2. Determine the next required action from the task scope, stage gates and current evidence. Limit pre-activation discovery to finding governing instructions and selecting the skill. Use **Skill Discovery** to select the owner and inspect the activation criteria of every plausible match. Begin task-specific investigation under the skill that governs it.
 3. Give the opening line required by AGENTS.md section 1. Record the expected route and reason when there is a task record.
 4. Activate the selected skill by loading its SKILL.md, references/WORKFLOW.md and applicable Best Practices and supporting references. Satisfy its prerequisites and applicable preceding requirements before following its Work Procedure. Split work that spans several skills into actions with one loaded work skill each, in table order.
-5. Before handing over to the next applicable action, check that the current action satisfies **Sequential execution** in TASK_LIFECYCLE.md section 1. Apply HANDOVER.md.
+5. Before handing over to the next applicable action, check that the current action satisfies **Sequential execution** in TASK_LIFECYCLE.md section 1. Apply **Handover** in TASK_LIFECYCLE.md.
 6. Continue the **Lifecycle Sequence** as evidence changes. Before reporting the task as `Complete`, confirm each applicable action ran under its owning skill and TASK_LIFECYCLE.md’s closure rules are satisfied.
 
 ## Skill Discovery
@@ -107,10 +107,10 @@ Read each reference before the action it governs when its **Read when** conditio
 | Reference | Read when |
 |---|---|
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Matching when choosing a skill. Handovers when changing skills. |
-| [EVIDENCE_AND_STATUS.md](references/EVIDENCE_AND_STATUS.md) | Read the matching subsection for evidence, severity, task status or reporting. Use the security subsections when establishing baseline controls or classifying a change or risk. |
-| [EXECUTION_MODES.md](references/EXECUTION_MODES.md) | Classifying the request at intake or when its type changes. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [HANDOVER.md](references/HANDOVER.md) | Switching skills or resuming from a saved action. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
-| [STAGE_TRANSITIONS.md](references/STAGE_TRANSITIONS.md) | Advancing a stage or rerouting after a failure, correction or evidence gap. |
+| [EVIDENCE_AND_REPORTING.md](references/EVIDENCE_AND_REPORTING.md) | Read the matching subsection for evidence, severity, task status or reporting. Use the security subsections when establishing baseline controls or classifying a change or risk. |
+| [3. Read-only and operations requests](references/TASK_LIFECYCLE.md#3-read-only-and-operations-requests) | Classifying the request at intake or when its type changes. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Handover](references/TASK_LIFECYCLE.md#handover) | Switching skills or resuming from a saved action. |
+| [Skill Master reporting](references/EVIDENCE_AND_REPORTING.md#skill-master-reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [Stage transitions](references/TASK_LIFECYCLE.md#stage-transitions) | Advancing a stage or rerouting after a failure, correction or evidence gap. |
 | [TASK_LIFECYCLE.md](references/TASK_LIFECYCLE.md) | Apply the current stage and its exit gate. Read the named subsection before slicing, checkpointing, backtracking, handling blocked checks or evaluating closure. |

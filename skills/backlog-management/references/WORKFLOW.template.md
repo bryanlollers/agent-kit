@@ -17,3 +17,7 @@
 - [ ] Any full-suite blocker has a recorded check and return point.
 - [ ] Existing metadata and unrelated entries are preserved.
 - [ ] Recovered entries cite their source and stay in review until approved for intake.
+
+## Reporting
+
+Report the IDs changed, the reasons for any split or status change, and the next actionable work or unresolved blockers.

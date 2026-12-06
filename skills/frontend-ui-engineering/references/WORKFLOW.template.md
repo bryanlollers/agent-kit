@@ -18,3 +18,32 @@
 - [ ] No competing business rules or unauthorized architecture introduced.
 - [ ] Covering checks run and reported accurately, with the diff ready for review.
 - [ ] Applicable browser observations and unrun checks are recorded.
+
+## Browser Verification
+
+Use the project's available browser tools and isolated local environment. Open the affected route with representative test data, perform the changed interaction, and compare the resulting screen and state with the acceptance criteria. Inspect the request and response when the flow calls a service, and the browser console when an error or warning is relevant.
+
+For accessibility-sensitive changes, complete the interaction with a keyboard and check tab order, visible focus and where focus moves after the action. Record the route, starting state, action and observed results, including any relevant network or console evidence. If a required browser check cannot run, record its actual status and reason under TASK_LIFECYCLE.md section 1.
+
+## Refactor Mode
+
+Use when the task is classified as a refactor: change structure, not approved behavior. If a correction changes behavior, classify and authorize it separately; never hide it inside a refactor.
+
+- Establish the behavioral contract first: rendered output, interactions, requests, state transitions, accessibility and layout.
+- Understand before removing. An apparently unused component or export is a candidate for investigation; check dynamic imports and lazy routes.
+- Consolidate responsibilities, not similar markup. Extract a component only for a shared visual and interaction contract.
+
+| Area | Refactoring standard |
+|---|---|
+| Components | Extract coherent presentation or interaction responsibilities |
+| Hooks | Reuse meaningful behavior without changing lifecycle semantics |
+| State | Remove redundant derived state only after checking synchronization and identity |
+| Effects | Preserve legitimate synchronization, dependencies and cleanup |
+| API integration | Reuse shared transport and feature-owned endpoints |
+| Types | Clarify contracts without unsafe assertions or error suppression |
+| Routing | Preserve direct navigation, redirects, history and lazy loading |
+| Markup / styles | Preserve visual layout, semantic structure and accessibility |
+
+## Reporting
+
+For the final report, record changes, affected contracts, material decisions, limitations and verification status.

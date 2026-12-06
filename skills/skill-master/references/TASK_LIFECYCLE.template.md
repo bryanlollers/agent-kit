@@ -4,7 +4,7 @@ Read the current stage and exit gate first. Use Sequential execution across acti
 
 ## 1. Task Lifecycle
 
-The lifecycle is **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE**. For read-only and operations requests, see EXECUTION_MODES.md section 3.
+The lifecycle is **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE**. For read-only and operations requests, see **3. Read-only and operations requests**.
 
 ### Skill selection
 
@@ -18,7 +18,7 @@ Use the routing procedure in Skill Master. When an action changes or audits work
 | **PLAN** | Plan work with dependent steps, multiple features or layers, or decisions about contracts, approvals or risks. For a direct change, record the scope, approach and covering check in the task entry. Include applicable contracts, risks and approvals. When the task creates new code, record the files and directories it adds and the feature that owns each. Select checks for the acceptance criteria and consumers even if a suite will run later. |
 | **BUILD** | Implement the scoped change, update consumers and preserve unrelated behavior and user work. Apply Framework and library evidence where relevant. Fix in-scope defects, backtrack on invalid assumptions and record unrelated findings. Seek approval for scope expansion. |
 | **VERIFY** | Apply Verification and closure. For visible runtime changes with a run command in PROJECT.md, observe the change in an isolated local run. If the run needs a database, use one confirmed disposable under AGENTS.md section 3. Exercise in-scope migrations on a confirmed disposable database. Use Backtracking for unexpected failures. |
-| **REVIEW** | For every file change, hand off the full diff and verification evidence for an engineering verdict against the spec and applicable rules. Apply security review under EVIDENCE_AND_STATUS.md section 4 and any separate reviewer requirement under AGENTS.md. Use Backtracking for authorized corrections. Record the outcome and full-suite decision. |
+| **REVIEW** | For every file change, hand off the full diff and verification evidence for an engineering verdict against the spec and applicable rules. Apply security review under EVIDENCE_AND_REPORTING.md section 4 and any separate reviewer requirement under AGENTS.md. Use Backtracking for authorized corrections. Record the outcome and full-suite decision. |
 | **FINALIZE** | Check requested documentation against current behavior and run applicable checks. Apply AGENTS.md section 3 to requested repository, release or deployment actions and record each outcome. |
 
 **Framework and library evidence.** Before implementing a change that depends on framework or library behavior, apply AGENTS.md section 7. Record the version from project evidence and what the relevant official documentation confirms, with a link. Mark any version or behavior you cannot establish as `Unverified`. When the request and project sources leave a technical detail unspecified or you are unsure about it, check the applicable official documentation before choosing an implementation. Record direct links and what they support using the same evidence rules. Keep compatible project conventions and handle confirmed conflicts under AGENTS.md sections 2 and 3.
@@ -31,7 +31,7 @@ A task runs one applicable action at a time. Once an action starts, resolve it a
 
 | Step | Exit gate |
 |---|---|
-| **DEFINE** | Record the outcome, acceptance criteria, scope, material exclusions and assumptions, and security-sensitive areas or None (EVIDENCE_AND_STATUS.md section 4). Resolve blocking choices under AGENTS.md section 2. For a new application, read the new-project Best Practices for each implied layer and record the defaults used. |
+| **DEFINE** | Record the outcome, acceptance criteria, scope, material exclusions and assumptions, and security-sensitive areas or None (EVIDENCE_AND_REPORTING.md section 4). Resolve blocking choices under AGENTS.md section 2. For a new application, read the new-project Best Practices for each implied layer and record the defaults used. |
 | **PLAN**, when applicable | Record the approach and checks. For a new application or work with dependent steps, map acceptance criteria to ordered steps or slices, with owner layers, checks and exclusions. Update Security-sensitive when the plan changes the areas touched. |
 | **BUILD**, per slice | Code and tests are complete for the slice under Slices below. |
 | **VERIFY**, per slice | The slice meets the slice-level definition of done. |
@@ -47,7 +47,7 @@ Create a harness checkpoint for new applications, work with dependent slices or 
 
 #### Backtracking
 
-- **Route the next action.** Use Skill Master's STAGE_TRANSITIONS.md for failures, evidence gaps and authorized corrections. For an undiagnosed bug, record the symptom and expected behavior at intake. Plan and build the fix only after reproducing and diagnosing the failure. Revisit any plan the diagnosis invalidates. Resolve blocking choices and scope changes under AGENTS.md section 2.
+- **Route the next action.** Use **Stage transitions** for failures, evidence gaps and authorized corrections. For an undiagnosed bug, record the symptom and expected behavior at intake. Plan and build the fix only after reproducing and diagnosing the failure. Revisit any plan the diagnosis invalidates. Resolve blocking choices and scope changes under AGENTS.md section 2.
 - **Record and resume.** Log the failure or gap, known cause, return stage and attempt number. Update Current stage. If required verification evidence is invalidated, preserve the earlier results as history and set Status to `In progress` or `Blocked` as applicable. Restore `Test-verified` only after current task and covering checks pass. Repeat applicable VERIFY and REVIEW checks before resuming FINALIZE.
 - **Stop repeated backtracks.** Return for the same unresolved gate only if material new evidence, a relevant source or environment change, or an untried authorized action could resolve it. Apply this across stage and skill changes, even if diagnostics or an individual check passed. If blocked, follow the blocker rules below and record what would allow work to resume.
 - **Honor exit gates.** Skip a gate only on the user's explicit instruction and record it in the entry.
@@ -134,3 +134,32 @@ Apply the stop conditions and verification limits in AGENTS.md sections 2 and 5.
 - **Review while VERIFY is blocked.** If a required task check cannot run, record its blocker and VERIFY return point, then allow the required separate engineering review of available evidence. Keep verification and closure outstanding. Record the review verdict and refresh any review evidence affected when verification resumes.
 - **User-deferred:** Wait for explicit resumption or cancellation. Keep dependent work on hold until its required checks pass.
 - **Suite blocker:** Record each blocked suite check with its affected IDs and return point. Keep affected entries open, preserve their individual statuses and existing completion records, and report outstanding blockers before pausing. Clear the blocker when the check returns a passing or failing result, and keep failed results visible until there is new evidence.
+
+## 3. Read-only and operations requests
+
+| Step | READ-ONLY | OPERATIONS |
+|---|---|---|
+| When | Changes no project files; records findings and diagnosed causes in BACKLOG.md: audits, analysis, diagnosis, explanations, status and readiness questions | Changes only repository or environment state, version files and the changelog as part of a release: commits, pushes, pull requests, merges, tags, releases, deployments, rollbacks, restarts and scaling |
+| Backlog entry (BACKLOG.md) | Audit findings and diagnosed causes as `REVIEW-NNN`; none for other questions | Short entry with class `RELEASE` or `OPS` under Backlog Management's BACKLOG_INTAKE.md section 2 |
+| Stage duties (TASK_LIFECYCLE.md section 1) | Answer, diagnose or review as requested. Apply intake and closure duties when a record is required | Record the request, confirm the target and starting state, and apply the approval rules before the operation. Check and record the result. |
+| Approvals | Follow AGENTS.md sections 2 and 5 for reading and verification, including section 3 authorization for restricted actions | Each outward action under AGENTS.md section 3, after a state check |
+| Report | Findings or the answer | Each action and its status |
+
+## Handover
+
+Apply BEST_PRACTICES.md section 2 and the **Sequential execution** and **Current evidence** rules above. Use the outgoing skill's reporting navigation to capture its result and the evidence the next action needs. Use **Stage transitions** when the result changes the route. For persistent recovery, follow the harness README. Preserve the existing task record and authorization; a handover does not authorize new work.
+
+## Stage transitions
+
+Use the current stage's column to route the next action. Apply the backtracking, authorization, and closure rules in TASK_LIFECYCLE.md and AGENTS.md.
+
+| Destination | From VERIFY | From REVIEW | From FINALIZE |
+|---|---|---|---|
+| **DEFINE** | A requirement, acceptance criterion, or assumption is wrong, or a choice blocks progress. | Review identifies a problem with the requirements or a blocking choice. | A final check exposes a problem with the requirements or a blocking choice. |
+| **PLAN** | The approach, dependency order, or a plan step is wrong. | Review identifies a flaw in the approach or plan. | A final check shows the plan needs correction. |
+| **BUILD** | Fix an in-scope defect or add or correct a covering check. | Address an in-scope defect or an inadequate check found in review. | A final check uncovers an in-scope defect or a check that needs to be added or corrected. |
+| **VERIFY** | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. | Rerun an existing check with missing or stale results, or diagnose an unexplained failure. |
+| **REVIEW** | Advance after applicable checks pass. Route a required separate verdict on available evidence under **Blocked or deferred checks** when a check cannot run. | Complete remaining reviews and finalize the full-suite decision. | Refresh review evidence affected by final changes or completed checks. If verification needs updating first, route to VERIFY. |
+| **FINALIZE** | Proceed through REVIEW first. | Advance when the applicable exit gates are met. | Continue applicable final actions and close the entry once closure requirements are met. |
+
+Use **debugging-and-diagnostics** for unexplained failures routed to VERIFY. When DEFINE resolves a blocking choice, revisit any affected requirements or plan before resuming at the recorded return point.

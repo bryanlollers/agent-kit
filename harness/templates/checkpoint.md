@@ -17,7 +17,7 @@
 
 ## Decisions
 
-| Decision | Evidence (EVIDENCE_AND_STATUS.md section 4) | Source |
+| Decision | Evidence (EVIDENCE_AND_REPORTING.md section 4) | Source |
 |---|---|---|
 | <decision> | <Confirmed / Observed / Inferred> | <path:lines, commit, or user instruction> |
 
@@ -39,7 +39,7 @@
 
 ## Verification
 
-<Status (EVIDENCE_AND_STATUS.md section 4), what ran and its result, and any restriction (e.g. checks against real services awaiting authorization).>
+<Status (EVIDENCE_AND_REPORTING.md section 4), what ran and its result, and any restriction (e.g. checks against real services awaiting authorization).>
 
 ## Remaining work
 

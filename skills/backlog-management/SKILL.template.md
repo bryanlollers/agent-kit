@@ -11,7 +11,7 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Read BACKLOG.md. For blockers, deferrals, suite status or closure, read **Verification and closure** and **Blocked or deferred checks** in TASK_LIFECYCLE.md. Use EVIDENCE_AND_STATUS.md for status terms.
+Read BACKLOG.md. For blockers, deferrals, suite status or closure, read **Verification and closure** and **Blocked or deferred checks** in TASK_LIFECYCLE.md. Use EVIDENCE_AND_REPORTING.md for status terms.
 
 ## When to Use
 
@@ -31,5 +31,5 @@ Read BACKLOG.md. For blockers, deferrals, suite status or closure, read **Verifi
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Record integrity at intake or closure, dependencies when ordering work, evidence when updating status, and recovery when handling archives. |
 | [BACKLOG_INTAKE.md](references/BACKLOG_INTAKE.md) | Registering, classifying, claiming, splitting, recovering or closing an entry. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |

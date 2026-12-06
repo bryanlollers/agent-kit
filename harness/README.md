@@ -2,7 +2,7 @@
 
 Helps an agent resume an active task after a session ends or changes hands. The installer supplies the instructions and checkpoint template. The agent writes the working records and checks them against Git during recovery.
 
-The harness records execution state. [AGENTS.md](../../AGENTS.md) governs authorization, [TASK_LIFECYCLE.md](../skills/skill-master/references/TASK_LIFECYCLE.md) defines the lifecycle, and [BACKLOG.md](../../BACKLOG.md) tracks tasks. Skills in `.agents/skills/` guide the work. Status terms come from EVIDENCE_AND_STATUS.md section 4.
+The harness records execution state. [AGENTS.md](../../AGENTS.md) governs authorization, [TASK_LIFECYCLE.md](../skills/skill-master/references/TASK_LIFECYCLE.md) defines the lifecycle, and [BACKLOG.md](../../BACKLOG.md) tracks tasks. Skills in `.agents/skills/` guide the work. Status terms come from EVIDENCE_AND_REPORTING.md section 4.
 
 Records are evidence, not current truth, and **never grant authorization**. If a record and the repository disagree, the repository wins.
 
@@ -20,7 +20,7 @@ Records are evidence, not current truth, and **never grant authorization**. If a
 - `entry_uuid`: the backlog entry's immutable UUID, or `null` for a slug-based task or when no task is active. Older records may omit this field.
 - `branch`, `revision`: `git branch --show-current` and `git rev-parse --short HEAD` when written. On a branch with no commits, record the branch name and `revision: null`.
 - `next_skill`: exact installed skill name for the next step, or `null` when unnecessary. Older records may use `domain`. Resolve `reviewer` to `code-review-and-quality`, `backlog-manager` to `backlog-management`, `devops-specialist` to `devops-and-configuration`, `release-manager` to `repository-and-release`, `docs-specialist` or `docs-and-comments` to `documentation-and-comments`, `frontend-specialist` or `frontend-and-ui` to `frontend-ui-engineering`, `backend-specialist` or `backend-and-server` to `backend-engineering`, and `domain`, `domain-rules-specialist`, `domain-rules` or `domain-driven` to `backend-engineering` when they match the saved action. For other retired skills, select the applicable installed skill from the saved action and current source.
-- `stage`: TASK_LIFECYCLE.md section 1 stage; `verification`: EVIDENCE_AND_STATUS.md section 4 term
+- `stage`: TASK_LIFECYCLE.md section 1 stage; `verification`: EVIDENCE_AND_REPORTING.md section 4 term
 - `checkpoint`: path; `next_step`: one concrete action; `updated_at`: ISO-8601 UTC
 
 When a task finishes, set `task_id` and `entry_uuid` to `null`. Keep its checkpoint while its backlog entry remains, if it has one.
@@ -63,6 +63,6 @@ Keep the checkpoint under the same task identity when skills change. Record rout
 
 - Summaries only: no secrets, credentials, tokens, environment values, personal data or conversation transcripts.
 - Quote authorizations exactly, with date, and only to the scope they named.
-- Use EVIDENCE_AND_STATUS.md section 4 evidence labels.
+- Use EVIDENCE_AND_REPORTING.md section 4 evidence labels.
 - Repository-relative paths; reference symbols and line ranges instead of pasting code.
 - Records never trigger commits, pushes, deployments, tests or builds.

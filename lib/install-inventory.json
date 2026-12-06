@@ -1,86 +1,23 @@
 {
   "api-and-integration": [],
-  "backend-engineering": [
-    "API_HANDLERS",
-    "DIAGNOSTIC_SIGNALS",
-    "GUIDANCE",
-    "PERSISTENCE_AND_MIGRATIONS",
-    "QUEUES_AND_COMPLETION",
-    "REFACTOR_MODE",
-    "TECHNOLOGY_SPECIFIC_GUIDANCE",
-    "THE_FIVE_PRINCIPLES"
-  ],
+  "backend-engineering": [],
   "backlog-management": [
-    "BACKLOG_INTAKE",
-    "GUIDANCE"
+    "BACKLOG_INTAKE"
   ],
-  "code-review-and-quality": [
-    "FULL_SUITE_DECISIONS",
-    "GUIDANCE",
-    "REVIEW_LENSES",
-    "REVIEW_VERDICT",
-    "SHARED_FULL_SUITE_RUNS",
-    "THE_FIVE_PRINCIPLES",
-    "VERIFICATION_MODE"
-  ],
-  "debugging-and-diagnostics": [
-    "DIAGNOSIS_CYCLE",
-    "GUIDANCE"
-  ],
-  "devops-and-configuration": [
-    "DIAGNOSTIC_SIGNALS",
-    "GUIDANCE"
-  ],
-  "documentation-and-comments": [
-    "GUIDANCE",
-    "RELEASE_NOTES",
-    "THE_FIVE_PRINCIPLES"
-  ],
-  "frontend-ui-engineering": [
-    "API_AND_ROUTING",
-    "BROWSER_VERIFICATION",
-    "DIAGNOSTIC_SIGNALS",
-    "GUIDANCE",
-    "REFACTOR_MODE",
-    "TECHNOLOGY_SPECIFIC_GUIDANCE",
-    "THE_FIVE_PRINCIPLES"
-  ],
-  "performance-and-optimization": [
-    "GUIDANCE",
-    "THE_FOUR_PRINCIPLES"
-  ],
-  "planning-and-task-breakdown": [
-    "GUIDANCE",
-    "PLAN_SHAPE"
-  ],
-  "question-and-answer": [
-    "ASKING_THE_USER",
-    "GUIDANCE",
-    "THE_FOUR_PRINCIPLES"
-  ],
-  "repository-and-release": [
-    "GUIDANCE",
-    "STATE_CHECKS",
-    "THE_FIVE_PRINCIPLES"
-  ],
-  "security-and-hardening": [
-    "FINDING_FORMAT",
-    "GUIDANCE",
-    "THE_FOUR_PRINCIPLES"
-  ],
+  "code-review-and-quality": [],
+  "debugging-and-diagnostics": [],
+  "devops-and-configuration": [],
+  "documentation-and-comments": [],
+  "frontend-ui-engineering": [],
+  "performance-and-optimization": [],
+  "planning-and-task-breakdown": [],
+  "question-and-answer": [],
+  "repository-and-release": [],
+  "security-and-hardening": [],
   "skill-master": [
-    "EVIDENCE_AND_STATUS",
-    "EXECUTION_MODES",
-    "GUIDANCE",
-    "HANDOVER",
-    "STAGE_TRANSITIONS",
+    "EVIDENCE_AND_REPORTING",
     "TASK_LIFECYCLE"
   ],
-  "specifications-and-requirements": [
-    "WORKED_EXAMPLE"
-  ],
-  "test-driven": [
-    "GUIDANCE",
-    "TEST_CYCLE"
-  ]
+  "specifications-and-requirements": [],
+  "test-driven": []
 }

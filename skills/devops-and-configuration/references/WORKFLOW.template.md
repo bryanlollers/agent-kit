@@ -12,3 +12,7 @@
 - [ ] Consumers of changed configuration, setup or dependencies identified and checked.
 - [ ] No check weakened; no secret exposed.
 - [ ] Affected builds, pipeline steps and tests run; anything not run reported with the reason.
+
+## Reporting
+
+For the final report, record changes, affected environments and consumers, blockers and verification status.

@@ -13,7 +13,7 @@ Work in the other direction too: when the next step depends on a choice only the
 
 ## Prerequisites
 
-Use the question, relevant source, PROJECT.md and recorded decisions. Use evidence terms in EVIDENCE_AND_STATUS.md.
+Use the question, relevant source, PROJECT.md and recorded decisions. Use evidence terms in EVIDENCE_AND_REPORTING.md.
 
 ## When to Use
 
@@ -33,7 +33,7 @@ Use the question, relevant source, PROJECT.md and recorded decisions. Use eviden
 |---|---|
 | [WORKFLOW.md](references/WORKFLOW.md) | Always when this skill is activated. |
 | [BEST_PRACTICES.md](references/BEST_PRACTICES.md) | Research and answers for project questions. Impact, rationale and question grouping for unresolved decisions. |
-| [ASKING_THE_USER.md](references/ASKING_THE_USER.md) | A material decision blocks dependent work. |
-| [GUIDANCE.md](references/GUIDANCE.md) | Checking a proposed shortcut, skipped step or suspect handoff. |
-| [REPORTING.md](references/REPORTING.md) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
-| [THE_FOUR_PRINCIPLES.md](references/THE_FOUR_PRINCIPLES.md) | Researching an answer or resolving a blocking choice. |
+| [Asking the User](references/WORKFLOW.md#asking-the-user) | A material decision blocks dependent work. |
+| [Practical guidance](references/BEST_PRACTICES.md#practical-guidance) | Checking a proposed shortcut, skipped step or suspect handoff. |
+| [Reporting](references/WORKFLOW.md#reporting) | Handing off a result, reporting an intermediate result that needs this skill's evidence, or preparing the final skill report. |
+| [The Four Principles](references/BEST_PRACTICES.md#the-four-principles) | Researching an answer or resolving a blocking choice. |

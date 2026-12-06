@@ -12,3 +12,7 @@
 - [ ] The shared contract and affected producers and consumers agree.
 - [ ] Supported versions and any approved breaking changes are accounted for.
 - [ ] Applicable provider failure and webhook delivery cases have covering evidence.
+
+## Reporting
+
+Report changed contracts and integrations, affected consumers, compatibility implications and verification status.
