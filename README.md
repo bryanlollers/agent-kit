@@ -29,12 +29,14 @@ The installer adds Markdown files and tool integration files. Your project can u
 
 ## The toolbox
 
-Give the agent the outcome you want or name a skill directly. Each skill describes when to use it, the lifecycle stages it loads in, and the Best Practices for that work.
+Give the agent the outcome you want or name a skill directly. Each skill describes when to use it, the lifecycle stages it loads in, and the Best Practices for that work. **Skill Master** loads at the start of every request. Its skill map matches each situation to its starting skill, and its common sequences cover tasks such as building a new application or fixing a bug. Its lifecycle sequence shows the full path from intake to release, and its quick reference lists every skill by stage.
 
 | Work | Skills |
 |---|---|
+| Routing requests and handing over between skills | [Skill Master](skills/skill-master/SKILL.template.md) |
 | Intake, readiness and closure | [Backlog Management](skills/backlog-management/SKILL.template.md) |
-| Planning and verified slices | [Planning and Task Breakdown](skills/planning-and-task-breakdown/SKILL.template.md), [Incremental Implementation](skills/incremental-implementation/SKILL.template.md) |
+| Planning | [Planning and Task Breakdown](skills/planning-and-task-breakdown/SKILL.template.md) |
+| Requirements, tooling and project profiles | [Specifications and Requirements](skills/specifications-and-requirements/SKILL.template.md) |
 | Failure investigation and tests as deliverables | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.template.md), [Test Driven](skills/test-driven/SKILL.template.md) |
 | Application code and business rules | [Backend Engineering](skills/backend-engineering/SKILL.template.md), [Frontend UI Engineering](skills/frontend-ui-engineering/SKILL.template.md) |
 | Performance and security | [Performance and Optimization](skills/performance-and-optimization/SKILL.template.md), [Security and Hardening](skills/security-and-hardening/SKILL.template.md) |
@@ -51,6 +53,7 @@ The harness records how to resume a task and checks the saved context against Gi
 
 | Ask the agent | How it uses the toolbox |
 |---|---|
+| "Build a CRM using React and Laravel, with MySQL in Docker." | **Planning and Task Breakdown** maps the features the request implies, including accounts, setup and each resource, with their build order and an out-of-scope list. **DevOps and Configuration** sets up the project, containers and CI first; then the REST API contract and authentication; then each resource end to end. Defaults the request leaves open are recorded as assumptions. |
 | "Fix the typo on the settings page." | If the change qualifies as Small, the agent makes the targeted edit, reviews its diff, and runs the covering checks. |
 | "Review the export flow for correctness." | **Code Review and Quality** records evidence-backed findings as `REVIEW-NNN` entries. |
 | "Find out why export sometimes stays queued." | **Debugging and Diagnostics** reproduces the symptom and traces it to a cause or records what evidence is still missing. |
@@ -64,13 +67,13 @@ The harness records how to resume a task and checks the saved context against Gi
 
 ### Task flow
 
-**DEFINE → PLAN → BUILD → VERIFY → REVIEW**
+Follow the task lifecycle in WORKFLOW.md section 1, from DEFINE through FINALIZE.
 
 The agent records requested work as `TASK-NNN` and review findings as `REVIEW-NNN`. Each task record carries its scope, authorization, stage, next action and verification evidence. Small, Medium and Full tiers determine review depth, task checks and checkpoint detail. Changing skills keeps the same task ID. Split work into separate entries when the outcomes need separate acceptance or tracking.
 
-For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work and name the skills for each step. **Backend Engineering** and **Frontend UI Engineering** implement the two pieces with their tests, and **Incremental Implementation** accepts each slice before dependent work starts. The agent loads up to three skills for a step and carries the recorded evidence forward.
+For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Skill Master** then routes each piece: **Backend Engineering** and **Frontend UI Engineering** implement them in turn with their tests, slicing work that is too large to verify in one step, and each slice passes its checks before dependent work starts. The agent loads one skill at a time and carries the recorded evidence forward.
 
-Passing task checks records `Test-verified`. Review confirms whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied. The final report includes completed work and any outstanding checks or blockers.
+Passing task checks records `Test-verified`. Review confirms whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied and they meet the definition of done in WORKFLOW.md section 1. The final report includes completed work and any outstanding checks or blockers.
 
 ### Approvals
 
@@ -99,8 +102,10 @@ npx @bryanlollers/agent-kit@latest --update
 - `--check` reports the installed version, local changes, and skill-copy drift.
 - Setup and `--update` replace kit-managed `AGENTS.md`, rules, skills, configured tool mirrors, and harness instructions with the packaged versions, including when those files have local edits. Setup refuses to overwrite a newer installed kit. Use `--dry-run` to preview replacements.
 - Setup archives an unversioned backlog as `BACKLOG.OLD.md` and creates a fresh `BACKLOG.md` with its schema and package versions. Use **Backlog Management** to log recoverable entries in **Recovered backlog entries for review**, then approve the entries you want to carry forward. If an existing archive contains different work, setup keeps both files and reports the collision.
-- Setup preserves edits to a versioned `BACKLOG.md` and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and WORKFLOW.md if older backlog instructions conflict. Tool selections carry forward on update.
+- Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and WORKFLOW.md if older backlog instructions conflict. Tool selections carry forward on update.
+- Setup ignores `BACKLOG.md` by default. To share the backlog through Git, remove its ignore rule and stage the file. Setup and updates respect that choice once Git tracks the file.
 - Backlog guidance lives under **How to use this backlog**. Setup can refresh the previous standard section while preserving task entries. If setup flags customized guidance, merge the relevant changes from the [backlog template](templates/BACKLOG.template.md).
+- For an existing backlog, add **Completed work** at the end and move completion summaries there. Setup preserves existing entries and reports when the section needs to be added.
 - Existing Lite installations upgrade to the same workflow and harness as other installations. Remove `--lite` from setup commands.
 - Setup flags retired skill files and the former `PRINCIPLES.md` for manual cleanup. Applicable engineering standards now live in each skill's Best Practices.
 - Keep `.agents/kit-manifest` in version control. Use a pinned package version for repeatable installs. See [CHANGELOG.md](CHANGELOG.md) for version changes.
@@ -111,11 +116,11 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Installed path | Purpose |
 |---|---|
-| `AGENTS.md` | Required reading, approval boundaries, scope, testing, and reporting |
+| `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
 | `PROJECT.md` | Stack, commands, conventions, ownership, and approved decisions |
 | `BACKLOG.md`, `VIOLATIONS.md` | Outstanding tasks and findings, and the agent's confirmed rule breaches. Both stay local by default |
-| `.agents/rules/WORKFLOW.md` | Lifecycle, skill selection, backlog intake, tiers and evidence terms |
-| `.agents/skills/<name>/` | When to Use and Load Conditions in `SKILL.md`, and engineering standards in `rules/BEST_PRACTICES.md` |
+| `.agents/rules/WORKFLOW.md` | Lifecycle, skill selection, definition of done, backlog intake, tiers and evidence terms |
+| `.agents/skills/<name>/` | When to Use and the Work Procedure in `SKILL.md`, and engineering standards in `rules/BEST_PRACTICES.md` |
 | `.agents/harness/` | Checkpoints and [session recovery](harness/README.md) |
 
 ### Standards add-ons

@@ -1,6 +1,6 @@
 ---
 name: test-driven
-description: Design and implement task-level tests from approved behavior. Use for test-first behavior changes, reproducing confirmed defects with regression tests, and adding or correcting focused test coverage.
+description: Deliver a standalone test or fixture for approved behavior. Use to add or correct focused coverage, fix a local test defect, or write a regression test for a confirmed defect ahead of its fix.
 ---
 
 # Test Driven
@@ -15,27 +15,56 @@ Follow the shared reading requirements in `AGENTS.md`. Read this skill's [rules/
 
 ## When to Use
 
-- The test itself is the deliverable.
-- Coverage for working behavior, or a regression test ahead of a fix.
-- Fixing a test, fixture or expectation local to one feature.
-- No production code changes.
+- The action delivers a maintained test or fixture as a standalone result.
+- The task adds or corrects focused coverage for established behavior, or writes a regression test for a confirmed defect ahead of the fix.
+- The failure is in a test, fixture or expectation local to one feature, with evidence that the test needs correction.
 
-## Load Conditions
+## When Not to Use
 
-This skill can load in these stages when its When to Use conditions are met:
+- The action diagnoses an unexpected result whose cause is still unknown.
+- The tests are part of implementing a production behavior change in the same action.
+- The change is to shared test infrastructure, runners or CI.
 
-**BUILD**
+## Work Procedure
 
-- Writes or corrects the maintained test that is the deliverable.
+1. Write or corrects the maintained test that is the deliverable.
+2. Record the result for the kind of test.
+3. Rerun affected checks.
 
-**VERIFY**
+## Test Cycle
 
-- Records the result for the kind of test.
-- Reruns affected checks.
+```text
+Write the test -> run it and watch it fail for the expected reason
+-> make or confirm the behavior it covers -> run it and watch it pass
+-> rerun the affected checks
+```
 
-**REVIEW**
+A test that has never failed has not shown it can catch the defect. For coverage of working behavior, confirm the test fails when the asserted outcome is deliberately broken, then restore it.
 
-- Reviews its own diff when the tier doesn't call for a separate verdict.
+| Avoid | Prefer |
+|---|---|
+| Asserting that a mock was called | Asserting the stored record, response or output |
+| One test covering several behaviors | One behavior per test, named after it |
+| Shared fixtures that tests modify | Fresh data built inside each test |
+| `sleep` or real time in tests | A controlled clock |
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The test passes, so it works | A test that never failed may not exercise the behavior |
+| Update the expected value so the test passes | First establish whether approved behavior changed |
+| Mocking everything is faster | Mocks hide the integration the test should prove |
+| It's only a prototype | Untested prototypes become the production baseline |
+| This test is flaky, skip it | A flaky test is a defect in the test or the code; record it |
+
+## Red Flags
+
+- A new test that passed on its first run without a failing run.
+- Assertions on calls or internal state instead of observable results.
+- Tests that depend on execution order, shared state or the wall clock.
+- Skipped or deleted tests without a recorded reason.
+- Production code changed by a task whose deliverable is the test.
 
 ## Completion Checklist
 

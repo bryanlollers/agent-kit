@@ -17,6 +17,9 @@ Standards for measuring and improving performance without changing behavior.
 - Measure in an isolated environment with synthetic or test-generated data sized like the real case. Never measure against live systems without authorization.
 - Keep the environment stable between runs. Note anything that changed, such as machine load, versions or cache state.
 - Treat a difference smaller than the run-to-run spread as no difference.
+- Keep an optimization only when it beats the target or the spread with task checks unchanged. Revert neutral or worse results.
+- Log every attempt with its result, including reverted ones, in the task record, so a failed idea isn't retried.
+- For web pages without project budgets, use Core Web Vitals at the 75th percentile: Largest Contentful Paint at most 2.5 s, Interaction to Next Paint at most 200 ms, Cumulative Layout Shift at most 0.1.
 
 ## 2. Profiling
 
@@ -28,6 +31,8 @@ Standards for measuring and improving performance without changing behavior.
 
 - Prefer removing work over speeding it up: fetch less, compute once, batch, paginate or index.
 - Add caching only with a recorded invalidation rule and owner. A cache without invalidation is a correctness risk.
+- Put every input that changes the response in the cache key, including the user or tenant. Never cache data that must be fresh. Guard expensive entries against many requests rebuilding them at once.
+- Size connection pools so that instances times pool size stays below the database's connection limit.
 - Keep the change local to the bottleneck. Preserve public contracts, outputs and error handling.
 - Record trade-offs in memory, consistency, readability or cost next to the change.
 

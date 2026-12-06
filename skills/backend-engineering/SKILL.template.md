@@ -18,39 +18,24 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 
 ## When to Use
 
-- Server-side or other non-client application code for one feature or layer.
-- Code shared by the client and the server, such as validation, types or utilities.
-- APIs, middleware, validation, authorization logic, sessions and caching.
-- Persistence, migrations, transactions, jobs, queues and scheduling.
-- Database schema, policies, functions or migrations, including hosted backends such as Supabase or Firebase.
-- Libraries, CLIs, scripts and data pipelines.
-- Defining or calling business rules and reference data outside the client.
-- Adding, correcting or refactoring that code's behavior.
-- A failure with a recorded cause in that code.
+- The action changes application code that runs outside the client. This includes code shared by the client and server.
+- The change affects APIs, middleware, business rules, persistence, database policies or migrations, background jobs, libraries, application scripts or data pipelines.
+- The change affects framework settings that one feature's code depends on, such as authentication, session or CORS settings for sign-in.
+- A failure has a supported cause in non-client application code.
 
-**When NOT to use:**
+## When Not to Use
 
-- The test itself is the deliverable.
-- A performance target, regression or slowness to measure.
-- Finding or reducing a security risk.
+- The action changes application code that runs only in the client or the interface it presents.
+- The action changes project setup or shared configuration used to build, run, test or operate the project.
+- The action delivers a maintained test or fixture as a standalone result.
+- The action assesses a security risk or measures performance.
 
-## Load Conditions
+## Work Procedure
 
-This skill can load in these stages when its When to Use conditions are met:
-
-**BUILD**
-
-- Implements the change.
-- Adds the tests the tier requires, written first when they are new.
-
-**VERIFY**
-
-- Runs its task checks.
-- Corrects failures within scope.
-
-**REVIEW**
-
-- Reviews its own diff when the tier doesn't call for a separate verdict.
+1. Trace the affected entry point, owning rules and consumers. For a new or changed API, define the contract before writing the handler using **API Contracts** below.
+2. Write any new tests the tier requires, then implement the change.
+3. Run the covering checks. For a changed API, check the response and relevant validation, authentication and authorization cases through the normal entry point. Resolve failures under WORKFLOW.md section 1.
+4. Before handing off to an affected consumer, record the authoritative contract location, what changed, and the checks and results that support it. Record any outstanding check with its status under WORKFLOW.md section 1.
 
 ## The Five Principles
 
@@ -67,6 +52,8 @@ This skill can load in these stages when its When to Use conditions are met:
 | Models / ORM | Persistence, relationships and model-owned behavior |
 | Serializers | Response transformation |
 | Jobs / commands | Invocation of application workflows |
+
+Before creating server files in a new project, list the API resources the request implies, their routes and the feature directory each one owns, and the authentication endpoints the application needs. Compare the list with the planned layout and add anything missing before writing code. A request described as simple or small still gets this list.
 
 Use only the layers required by the operation. Do not add repositories that merely wrap the ORM or generic managers that erase domain ownership.
 
@@ -101,8 +88,35 @@ Inspect related domains and frontend consumers when necessary. Do not compromise
 | State-dependent check without completing due work | Lazy completion | Call the owner's completion method first |
 | Job duplicates application logic | Workflow ownership | Invoke the existing use case |
 | Retry grants value again | Idempotency and terminal state | Enforce atomic state transition |
+| Separate client calls server-rendered routes or receives HTML | API contract | Serve JSON from versioned REST resource routes |
+| Routes reachable without sign-in in an app with user data | Authentication layer | Put the routes behind the framework's authentication |
 | Legacy flag selects obsolete logic | Approved target and consumers | Replace within authorized scope |
 | Catalog values repeated in seeders | Definition ownership | Derive seed data from the authoritative catalog |
+
+## API Contracts
+
+Write the contract before the handler. Include the method and path, request fields and validation, success and error response shapes and status codes, and the authentication and record-access rules that apply. Client and server code build against the same contract, and a change to it updates both.
+
+Illustrative contract for a new application with accounts and one resource:
+
+```text
+POST   /api/v1/auth/login       200 current user | 422 invalid | 429 throttled
+POST   /api/v1/auth/logout      204
+GET    /api/v1/auth/user        200 current user | 401
+GET    /api/v1/contacts         200 page of contacts with pagination metadata
+POST   /api/v1/contacts         201 contact | 422
+GET    /api/v1/contacts/{id}    200 contact | 404
+PATCH  /api/v1/contacts/{id}    200 contact | 404 | 422
+DELETE /api/v1/contacts/{id}    204 | 404
+```
+
+| Avoid | Prefer |
+|---|---|
+| `POST /api/createContact` | `POST /api/v1/contacts` |
+| A route returns an HTML view to a separate client | The route returns a JSON response resource |
+| `return Contact::all();` | A paginated query, scoped to the owner where records have one, shaped by a response resource |
+| `200` with `{"success": false}` | The matching error status with the project's error shape |
+| Routes registered outside the authentication middleware | Only sign-in and public routes outside it |
 
 ## Persistence and Migrations
 
@@ -185,11 +199,12 @@ Moving queries can alter eager loading, lock timing or transaction visibility; i
 
 - [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Owning layers, authoritative rules and affected consumers identified.
-- [ ] Validation and owner-scoped authorization remain enforced.
+- [ ] In a new project, the planned API resources, routes and authentication endpoints exist.
+- [ ] Validation, authentication and, where records have owners, owner-scoped authorization remain enforced.
 - [ ] Transactions, constraints, locking and retries preserve invariants.
 - [ ] Approved rules and historical record semantics preserved.
 - [ ] Migrations reviewed for every database driver and rollback; none executed without authorization.
-- [ ] Superseded code within scope removed; consumers aligned; API contract note written if needed.
+- [ ] Superseded code within scope removed, and affected consumers have the current contract and its covering evidence.
 - [ ] Covering checks run and reported accurately; checks not run (and why) identified.
 
 ## Reporting

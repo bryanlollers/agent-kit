@@ -15,23 +15,48 @@ Read the applicable requirements in `AGENTS.md`, the PLAN stage in `WORKFLOW.md`
 
 ## When to Use
 
-- A tier with a PLAN stage and no recorded plan.
-- A requested plan, breakdown, dependency order or approach comparison.
-- Replanning after new evidence.
-- Output is a plan with steps, checks and the skills for each step.
+- The action orders implementation steps and checks for an established outcome.
+- The user requests a plan, breakdown or comparison of implementation approaches with dependencies and verification.
+- New evidence invalidates part of the current plan and the affected steps need reordering or replacement.
 
-## Load Conditions
+## When Not to Use
 
-This skill can load in these stages when its When to Use conditions are met:
+- The action establishes requirements, identifies required tools or creates or refreshes the project profile.
+- The current plan still covers the approved outcome, prerequisites and checks.
 
-**PLAN**
+## Work Procedure
 
-- Records the approach, step order, prerequisites and checks.
-- Records the skills each step may use.
+1. Record the approach, step order, prerequisites and checks.
+2. Replan when new evidence invalidates the plan.
 
-**Any stage**
+## Plan Shape
 
-- Replans when new evidence invalidates the plan.
+Each step names its result, the files it adds or changes, the check that proves it and the steps it depends on.
+
+| Avoid | Prefer |
+|---|---|
+| "Build the backend" | "Contacts API: list, create, update and delete routes with request validation; feature tests pass" |
+| "Add auth" | "Sign-in, sign-out and current-user endpoints; protected routes return 401 without a session" |
+| Steps without checks | Each step ends with an observable check |
+| Layer-by-layer order | Contract first, then working paths end to end |
+
+For a new application, the plan inventories everything the request implies, such as accounts, each resource and the screens that use them, before ordering any step.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The task is simple, no plan needed | Size the plan down; don't skip what the tier requires |
+| We'll figure out the details while building | Undecided contracts surface as rework across both sides |
+| The user didn't mention it, so it's out | Record what the request implies and mark assumptions for confirmation |
+| The plan is written, so it stays | Replan when evidence invalidates a step |
+
+## Red Flags
+
+- Steps with no observable result or check.
+- A dependency order with cycles, or steps that need work scheduled later.
+- A new application plan that omits accounts, contracts or a resource the request implies.
+- Assumptions that affect scope recorded nowhere.
 
 ## Completion Checklist
 
