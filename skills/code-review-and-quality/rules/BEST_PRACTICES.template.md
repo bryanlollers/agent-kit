@@ -13,7 +13,7 @@ Use WORKFLOW.md section 4 for shared evidence, severity and status terms.
 | Reviewing tests | [5. Tests under review](#5-tests-under-review) |
 | Labeling evidence or severity | [6. Evidence](#6-evidence), [7. Severity](#7-severity) |
 | Recording findings | [8. Finding format](#8-finding-format) |
-| Updating a task or finding | [9. Task and finding status](#9-task-and-finding-status) |
+| Recording finding status | [9. Task and finding status](#9-task-and-finding-status) |
 | Reporting results | [10. Reporting status](#10-reporting-status) |
 
 ## 1. Review against the owner's standards
@@ -79,8 +79,8 @@ Use the finding fields in BACKLOG.md. Describe a corrective outcome the evidence
 
 ## 9. Task and finding status
 
-Record new findings as pending. On follow-up, cite the evidence for any status change using the shared terms.
+Record new findings as pending. On follow-up, cite evidence that supports the finding disposition. Report engineering verdicts and check results as task evidence under WORKFLOW.md section 4.
 
 ## 10. Reporting status
 
-Report the review verdict and actual check results separately. Include coverage and the reason for any blocked or deferred check.
+Report the review verdict, actual check results and applicable full-suite decision separately. Include coverage and the reason for any blocked or deferred check. Use the outcome of the review action when reporting review completion.

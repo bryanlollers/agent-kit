@@ -12,9 +12,9 @@ This is the working register of outstanding tasks. It is not a changelog, an aud
 This file holds the register and its entry formats. The rules for intake, identity, readiness, classes, blockers and closure are in [WORKFLOW.md](.agents/rules/WORKFLOW.md) sections 1 and 2. Authorization and verification limits are in [AGENTS.md](AGENTS.md). Use **backlog-management** for dedicated register work.
 
 - Use the entry formats in **Active register** and include the detail needed for the scope, checks and handoff.
-- For older entries, use the current workflow to decide what work applies. Preserve recorded decisions and evidence as history.
+- For older entries, apply the status rules in WORKFLOW.md section 4 and preserve recorded decisions and evidence as history.
 - Record unrelated findings that aren't tasks under **Observations (not tasks)**. Keep work recovered from older backlogs under **Recovered backlog entries for review** until the user approves it.
-- Keep one-line summaries of completed work under **Completed work**.
+- Only **Backlog Management** closes entries under **Closure** in WORKFLOW.md section 1. Keep entries marked `Ready for closure` in the active register until formal closure, then record a one-line summary under **Completed work**.
 - This file grants no authorization.
 
 ## Active register
@@ -26,7 +26,7 @@ This file holds the register and its entry formats. The rules for intake, identi
 ```text
 Entry UUID:            <stable UUID>
 Class:                 DOCS | AUDIT | TEST | CHANGE | RELEASE | OPS
-Status:                <current status>
+Status:                <current status under WORKFLOW.md section 4>
 Authorization:         <request or approval reference and scope>
 Session claim:         <active session or None>
 Current stage:         DEFINE | PLAN | BUILD | VERIFY | REVIEW | FINALIZE (the stage in progress; once a stage's exit gate is met, the next stage)
@@ -38,7 +38,7 @@ Plan:                  <approach, feature map, ordered steps or slices with chec
 Dependencies:          <prerequisite IDs and evidence needed before starting, or None>
 Split from:            <original ID, when applicable>
 Task checks:           <planned checks and acceptance coverage, when applicable>
-Verification:          <checks run, results, source and outstanding work>
+Verification:          <checks run, including passing results, source and outstanding work>
 Review:                <outcome and reviewed scope, when available>
 Full suite:            <recorded decision and reason, or Decide at REVIEW if pending; omit when inapplicable>
 ```
@@ -67,4 +67,4 @@ Out of scope:         related changes that need separate approval
 ## Completed work
 
 <!-- One-line summaries of completed work, e.g.:
-TASK-012 complete (Entry UUID: <uuid>). Fixed the login error wording. Covering check and review passed. -->
+TASK-012 complete (Entry UUID: <uuid>). Fixed the login error wording. Backlog Management closed the entry in FINALIZE after Skill Master confirmed readiness from the recorded check, review and applicable finalization evidence. -->

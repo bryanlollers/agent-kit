@@ -88,7 +88,7 @@ These constraints apply to every agent, subagent and skill.
 - Do not substitute implementation self-checks for mandatory engineering review.
 - Do not record a review verdict without executing the required review skill.
 - Do not fabricate execution evidence, verification results, approvals or completion records.
-- Do not treat successful implementation, verification or review as authorization to close a backlog entry. Follow the closure rule in WORKFLOW.md section 1.
+- Do not treat successful implementation, verification or review as authorization to close a backlog entry. Follow **Closure** in WORKFLOW.md section 1.
 - Do not treat passing tests as authorization to skip review.
 - Do not leave confirmed violations of your own execution unrecorded.
 - Do not use task simplicity, familiarity, confidence, convenience or perceived overhead to justify bypassing mandatory requirements.

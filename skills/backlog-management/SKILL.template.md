@@ -11,13 +11,13 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `WORKFLOW.md` section 2, section 3 for read-only or operations requests, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). For blockers, deferrals, full-suite status and closure, read **Verification and closure** and **Blocked or deferred checks** in `WORKFLOW.md` section 1. Use WORKFLOW.md section 4 for evidence and status terms.
+Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `WORKFLOW.md` section 2, section 3 for read-only or operations requests, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Read **Verification** for checks and full-suite evidence, **Blocked or deferred checks** for outstanding checks, and **Closure** when routed to close an entry in WORKFLOW.md section 1. Use WORKFLOW.md section 4 for evidence and status terms.
 
 ## When to Use
 
 - The action registers, manages or closes a backlog entry, or answers a question about recorded task status or readiness.
 - The work changes files or records findings and needs intake, or an existing task needs triage, dependency updates, a split or archive recovery.
-- Recorded evidence changes an entry's status or satisfies the applicable closure criteria.
+- Recorded evidence changes an entry's status, or the action is routed for formal closure under WORKFLOW.md section 1.
 
 ## When Not to Use
 
@@ -30,7 +30,7 @@ Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the ba
 2. Record the task class and applicable duties.
 3. Claim the entry.
 4. Answer status and readiness questions from the recorded entries.
-5. When routed specifically for closure, apply **Closure** in WORKFLOW.md section 1 and record the disposition under section 2.
+5. When routed specifically for closure under WORKFLOW.md section 1, close the entry marked `Ready for closure` and record the disposition under section 2.
 6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
 
 ## Common Rationalizations

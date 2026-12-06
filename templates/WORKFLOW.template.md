@@ -17,7 +17,7 @@ Use the routing procedure in Skill Master. When an action changes or audits work
 | **DEFINE** | Establish the requirements, tools and project facts needed for the task. Trace applicable callers, data flow, errors and concurrency in source. Record material constraints, owners and consumers. Before removal, identify what the item does, who depends on it and whether it is approved, defective or obsolete. |
 | **PLAN** | Plan work with dependent steps, multiple features or layers, or decisions about contracts, approvals or risks. For a direct change, record the scope, approach and covering check in the task entry. Include applicable contracts, risks and approvals. When the task creates new code, record the files and directories it adds and the feature that owns each. Select checks for the acceptance criteria and consumers even if a suite will run later. |
 | **BUILD** | Implement the scoped change, update consumers and preserve unrelated behavior and user work. Apply Framework and library evidence where relevant. Fix in-scope defects, backtrack on invalid assumptions and record unrelated findings. Seek approval for scope expansion. |
-| **VERIFY** | Apply the verification rules below. For visible runtime changes with a run command in PROJECT.md, observe the change in an isolated local run. If the run needs a database, use one confirmed disposable under AGENTS.md section 3. Exercise in-scope migrations on a confirmed disposable database. Use Backtracking for unexpected failures. |
+| **VERIFY** | Apply **Verification**. For visible runtime changes with a run command in PROJECT.md, observe the change in an isolated local run. If the run needs a database, use one confirmed disposable under AGENTS.md section 3. Exercise in-scope migrations on a confirmed disposable database. Use Backtracking for unexpected failures. |
 | **REVIEW** | For every file change, hand off the full diff and verification evidence for an engineering verdict against the spec and applicable rules. Apply security review under section 4 and any separate reviewer requirement under AGENTS.md. Use Backtracking for authorized corrections. Record the outcome and full-suite decision. |
 | **FINALIZE** | Check requested documentation against current behavior and run applicable checks. Apply AGENTS.md section 3 to requested repository, release or deployment actions and record each outcome. |
 
@@ -35,7 +35,7 @@ A task runs one applicable action at a time. Once an action starts, resolve it a
 | **PLAN**, when applicable | Record the approach and checks. For a new application or work with dependent steps, map acceptance criteria to ordered steps or slices, with owner layers, checks and exclusions. Update Security-sensitive when the plan changes the areas touched. |
 | **BUILD**, per slice | Code and tests are complete for the slice under Slices below. |
 | **VERIFY**, per slice | The slice meets the slice-level definition of done. |
-| **VERIFY**, task | Integrated task and covering checks satisfy the verification rules below. |
+| **VERIFY**, task | Integrated task and covering checks satisfy **Verification**. |
 | **REVIEW** | The required review has no unresolved in-scope blockers. When the Security-sensitive field isn't None, record the threat model for each listed area and the security review findings. |
 | **FINALIZE** | Record current evidence for documentation and action outcomes. The skill handling the last applicable action before closure returns control and the recorded evidence to **Skill Master** for routing under **Closure** below. |
 
@@ -48,7 +48,7 @@ Create a harness checkpoint for new applications, work with dependent slices or 
 #### Backtracking
 
 - **Route the next action.** Use Skill Master's **Stage transitions** for failures, evidence gaps and authorized corrections. For an undiagnosed bug, record the symptom and expected behavior at intake. Plan and build the fix only after reproducing and diagnosing the failure. Revisit any plan the diagnosis invalidates. Resolve blocking choices and scope changes under AGENTS.md section 2.
-- **Record and resume.** Log the failure or gap, known cause, return stage and attempt number. Update Current stage. If required verification evidence is invalidated, preserve the earlier results as history and set Status to `In progress` or `Blocked` as applicable. Restore `Test-verified` only after current task and covering checks pass. Repeat applicable VERIFY and REVIEW checks before resuming FINALIZE.
+- **Record and resume.** Log the failure or gap, known cause, return stage and attempt number. Update Current stage. If required verification evidence is invalidated, preserve the earlier results as history and set Status to `In progress` or `Blocked` as applicable. Repeat applicable VERIFY and REVIEW checks before resuming FINALIZE.
 - **Stop repeated backtracks.** Return for the same unresolved gate only if material new evidence, a relevant source or environment change, or an untried authorized action could resolve it. Apply this across stage and skill changes, even if diagnostics or an individual check passed. If blocked, follow the blocker rules below and record what would allow work to resume.
 - **Honor exit gates.** Skip a gate only on the user's explicit instruction and record it in the entry.
 
@@ -62,14 +62,13 @@ The skill doing the work slices it when it is too large to verify as one step, u
 - Repeat BUILD and VERIFY for each slice, one layer at a time. Meet the slice gates and record results before starting the next slice. Pause remaining slices if a required check is blocked or deferred.
 - Check interactions across completed slices against the task's acceptance criteria before task VERIFY.
 
-### Verification and closure
+### Verification
 
 Apply the verification limits in AGENTS.md section 5.
 
-- **Task checks.** In VERIFY, run the task tests and the affected type, lint and format checks. Fix unexpected failures the change caused within scope and rerun the affected checks. Record `Test-verified` when task and covering checks pass. Apply the test-ahead exception below when applicable.
+- **Task checks.** In VERIFY, run the task tests and the affected type, lint and format checks. Fix unexpected failures the change caused within scope and rerun the affected checks. Record task and covering check results as verification evidence. Apply the test-ahead exception below when applicable.
 - **Current evidence.** Record the source and behavior each check and review covered. Refresh checks, reviews and full-suite decisions affected by later changes to code, contracts or prerequisites. Do this before starting dependent work, running shared checks or closing an entry, including when later work affects a completed slice.
 - **Full suite.** Use the decision recorded by **code-review-and-quality**. Record the requirement separately from check results. Route shared checks to **code-review-and-quality** and release-candidate checks to **repository-and-release**. Record failures before changing skills, and resume outstanding checks with the skill that started them.
-- **Closure.** Only **Backlog Management** closes backlog entries. **Skill Master** routes closure during FINALIZE after all other applicable lifecycle requirements are satisfied. Close an authorized entry when its task checks pass, it meets the definition of done, its required review has no unresolved in-scope blockers, its applicable full-suite decision is final and its dependencies are complete. When the suite is required, a passing run on the final source must cover the entry and its prerequisites.
 - **Test ahead of a fix.** For an entry whose deliverable is a regression test ahead of a separately tracked fix, record `Expected failure verified` when the test fails for the expected reason. That result satisfies the passing-check requirements in task VERIFY, the definition of done, and closure for this test only. All other applicable checks and closure requirements still apply. The fix's entry depends on the test entry and must show the regression test passing.
 
 If a suite failure is traced to a task's change, set the task to `In progress`. After an authorized fix, repeat its covering checks and applicable review, then rerun required checks against the corrected source.
@@ -77,6 +76,12 @@ If a suite failure is traced to a task's change, set the task to `In progress`. 
 Use **debugging-and-diagnostics** for unexplained suite failures. When its attempt limit is reached and no correction can proceed, keep affected entries open with the recorded failure and return condition. Treat those checks as outstanding until that condition is met.
 
 Continue any authorized work that becomes actionable. Give one final report once no actionable work or ready required checks remain. Include the assumptions used and the recorded findings, checks and closure results that apply.
+
+### Closure
+
+During FINALIZE, **Skill Master** determines readiness from current recorded evidence after all other applicable lifecycle requirements are satisfied. An authorized entry is ready when its task and covering checks pass, it meets the definition of done, its required review has no unresolved in-scope blockers, its applicable full-suite decision is final and its dependencies are complete. When the suite is required, a passing run on the final source must cover the entry and its prerequisites. Apply the test-ahead exception under **Verification** when applicable.
+
+Once these prerequisites are met, **Skill Master** records `Ready for closure` and routes the closure action. Only **Backlog Management** closes backlog entries. If a prerequisite becomes outstanding before closure, return the entry to the applicable active status under section 4 and route the outstanding action.
 
 ### Definition of done
 
@@ -152,7 +157,7 @@ Record entries in the formats in BACKLOG.md.
 
 - Stay within named work. When asked to choose, select the highest-priority actionable entry in scope. Check authorization, prerequisites, blockers and session claims. Readiness questions are read-only.
 - Claim authorized work by recording the session and setting `In progress`. Keep the same entry and claim when changing skills. Update the stage and next action. Avoid concurrent work on overlapping files or responsibilities.
-- Record prerequisite IDs and the evidence needed to start dependent work, and check that the evidence is still current (section 1). If current review and passing task checks suffice, dependent work can start while a prerequisite awaits the suite. Close the dependent entry after its prerequisites are complete.
+- Record prerequisite IDs and the evidence needed to start dependent work, and check that the evidence is still current (section 1). If current review and passing task checks suffice, dependent work can start while a prerequisite awaits the suite. Apply **Closure** in section 1 after the prerequisites are complete.
 - Keep one ID for one outcome. Split work that needs separate acceptance, scheduling or prerequisites. Record the outcome, checks, prerequisite IDs, class and `Split from` reference for each part. Parts inherit approved scope. Remediation findings still need authorization. Review parts separately and assign combined checks to the integrating part.
 
 ### Task classes
@@ -171,7 +176,7 @@ Classify by the primary requested outcome. A rollback carried out as part of a r
 ### Closure records and recovery
 
 - Record failed, blocked or deferred checks, remaining work and the return point in the existing entry.
-- Close in dependency order under section 1. A read-only audit uses its review and requested checks as evidence. Record removed IDs and dispositions in one-line summaries so prerequisite references remain traceable. Reconcile `Invalidated` entries only within the recorded scope.
+- Close in dependency order under **Closure** in section 1. A read-only audit uses its review and requested checks as evidence. Record removed IDs and dispositions in one-line summaries so prerequisite references remain traceable. Reconcile `Invalidated` entries only within the recorded scope.
 - Keep validly closed tasks closed. Give each authorized follow-up or regression fix a new task ID and UUID. Reference the original task ID and preserve its completion summary.
 - Reopen a task only when evidence shows that it failed to meet its original closure criteria at the time it closed. Restore the active entry with the same ID, UUID and approved scope, set it to `In progress`, and record why it reopened and the next action. Keep the earlier completion summary as historical evidence and mark it superseded. Apply the readiness and dependency rules before resuming affected work.
 - Preserve archive sources. Keep recoverable work in **Recovered backlog entries for review** with its source, original ID or heading, UUID if present, remaining scope, dependencies and recorded status. Register approved recovered work as a new entry with a new ID and UUID and link it to the source. Treat old statuses, checks and checkpoints as historical evidence.
@@ -182,7 +187,7 @@ Classify by the primary requested outcome. A rollback carried out as part of a r
 |---|---|---|
 | When | Changes no project files; records findings and diagnosed causes in BACKLOG.md: audits, analysis, diagnosis, explanations, status and readiness questions | Changes only repository or environment state, version files and the changelog as part of a release: commits, pushes, pull requests, merges, tags, releases, deployments, rollbacks, restarts and scaling |
 | Backlog entry (BACKLOG.md) | Audit findings and diagnosed causes as `REVIEW-NNN`; none for other questions | Short entry with class `RELEASE` or `OPS` under section 2 |
-| Stage duties (section 1) | Answer, diagnose or review as requested. Apply intake and closure duties when a record is required | Record the request, confirm the target and starting state, and apply the approval rules before the operation. Check and record the result. |
+| Stage duties (section 1) | Answer, diagnose or review as requested. Apply intake and route closure under **Closure** in section 1 when a record is required | Record the request, confirm the target and starting state, and apply the approval rules before the operation. Check and record the result. |
 | Approvals | Follow AGENTS.md sections 2 and 5 for reading and verification, including section 3 authorization for restricted actions | Each outward action under AGENTS.md section 3, after a state check |
 | Report | Findings or the answer | Each action and its status |
 
@@ -214,6 +219,8 @@ Not security-sensitive: ORM or query-builder queries with bound values, filters 
 
 **Security risk.** A security risk is a weakness with evidence: a reachable entry point, the input that reaches it and the asset it exposes. Assess reachability against the current application, including unfinished code and controls scheduled for later slices. Keep unfinished work and planned controls in BUILD when the relevant entry point is unreachable. A plausible weakness with no demonstrated reachable path is a potential risk. Record a security risk as a finding with its severity.
 
-**Task and finding status.** Use `Pending`, `In progress`, `Blocked`, `Statically remediated`, `Test-verified`, `Expected failure verified`, `Deferred (user-approved)` or `Invalidated`. `Test-verified` means task tests and covering checks passed. Use `Expected failure verified` only under the test-ahead exception in section 1. Close entries under section 1.
+**Task and finding status.** Use `Pending`, `In progress`, `Blocked`, `Statically remediated`, `Ready for closure`, `Expected failure verified`, `Deferred (user-approved)` or `Invalidated`. Keep tasks `In progress` through BUILD, VERIFY, REVIEW and outstanding finalization actions, subject to the applicable blocker, deferral, invalidation and test-ahead rules. Use `Expected failure verified` only under the test-ahead exception in section 1.
 
-**Reporting.** Size the report to the changes, evidence and outstanding actions. State what was checked and record blockers under section 1. For verification use Passed, Failed, Blocked, Not executed, Deferred or N/A. For the work outcome use Analysis complete, Implementation complete, Review complete, Functionally verified, Awaiting approval or Complete as applicable. Report implementation complete after passing task checks, or state which task checks could not run and why. Follow BACKLOG.md for the finding fields.
+`Ready for closure` means the entry is still active and awaits formal closure under **Closure** in section 1. When reconciling a legacy `Test-verified` entry, keep its recorded checks as historical verification evidence and set the status from current evidence and outstanding work.
+
+**Reporting.** Size the report to the changes, evidence and outstanding actions. State what was checked and record blockers under section 1. For verification use Passed, Failed, Blocked, Not executed, Deferred or N/A. For the work outcome use Analysis complete, Implementation complete, Review complete, Functionally verified, Awaiting approval or Complete as applicable. Use Complete for a backlog entry after formal closure. Report implementation complete after passing task checks, or state which task checks could not run and why. Follow BACKLOG.md for the finding fields.

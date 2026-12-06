@@ -74,7 +74,7 @@ The agent records requested work as `TASK-NNN` and review findings as `REVIEW-NN
 
 For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Skill Master** then routes each piece: **Backend Engineering** and **Frontend UI Engineering** implement them in turn with their tests, slicing work that is too large to verify in one step, and each slice passes its checks before dependent work starts. The agent loads one skill at a time and carries the recorded evidence forward.
 
-Passing task checks records `Test-verified`. Code Review and Quality decides whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied and they meet the definition of done in WORKFLOW.md section 1. The final report includes completed work and any outstanding checks or blockers.
+Passing task checks adds verification evidence to the entry. **Code Review and Quality** returns its verdict, check evidence and full-suite decision to **Skill Master**. One suite run can cover multiple eligible entries when the tested source includes their changes and prerequisites. During FINALIZE, **Skill Master** marks the entry `Ready for closure` once the requirements in WORKFLOW.md section 1 are met. The entry stays active until **Backlog Management** closes it. The final report includes completed work and any outstanding checks or blockers.
 
 ### Approvals
 
