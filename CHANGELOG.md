@@ -2,6 +2,10 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.5.2
+
+Unreleased.
+
 ## 1.5.1
 
 - Added **API and Integration** as the final BUILD skill. It owns shared API contracts and third-party adapters, including provider clients and webhook adapters. Backend continues to implement first-party handlers and business rules, and Frontend continues to consume service contracts.
