@@ -4,46 +4,33 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 
 ## 1.5.0
 
-- Added **Skill Master**, which loads at the start of every request, routes it to the skills that do the work and records each handover between them. Its skill map matches each situation to a starting skill, and its common sequences cover new applications, features, small changes, bugs, security and performance concerns, reviews, documentation, releases and questions. A skill hierarchy shows every skill in the order a request reaches it, a lifecycle sequence shows the full path from intake to release, and a quick reference lists every skill by stage. Skill Master alone routes work: it loads one skill at a time and splits actions that span several skills, replacing the three-skill load limit. Plans no longer name skills for each step.
-- WORKFLOW.md adds a **definition of done**: a quality bar every task that changes files meets before closure, alongside its acceptance criteria. Items are grouped as Correct, Clean, Integrated, Safe, Documented and Reported, and apply at slice, task and full-suite scale. Closure now requires it. PROJECT.md may add project-specific items.
-- AGENTS.md adds **core behaviors** in section 7: state assumptions, name conflicts, push back with evidence, keep it simple, touch only the task, and treat done as evidenced. Parts a new application needs to work as requested, such as sign-in for an application holding user data, belong to the requested task rather than to scope expansion.
-- **Backend Engineering** builds a REST API when a separate client consumes the server: JSON requests and responses, including errors, under a versioned prefix such as `/api/v1`, with no server-rendered pages. An application with user accounts or per-user data gets authentication from its first build, with every other route behind it.
-- **Backend Engineering** lists the API resources, routes and authentication endpoints a request implies before creating server files in a new project, and adds an API Contracts section with an example contract and preferred patterns. Its Best Practices add section 12, new-project defaults for choices the request leaves open, each recorded as an assumption.
-- Removed **Incremental Implementation**. The skill doing the work slices it when it is too large to verify as one step, under the slice rules now in WORKFLOW.md section 1. Setup flags the old skill files and tool copies for cleanup.
-- **Test Driven**, **Debugging and Diagnostics**, **Planning and Task Breakdown** and **Security and Hardening** add their working cycle or format with examples. These skills, **Performance and Optimization**, **Docs and Comments**, **Question and Answer** and **Backlog Management** add Common Rationalizations and Red Flags where they lacked them.
-- **Planning and Task Breakdown** inventories everything a new application's request implies, such as accounts, each resource and the screens that use them, before ordering steps.
-- **Planning and Task Breakdown** maps the features of a new application, with their dependencies and build order, before ordering steps. Each step records what it delivers, its acceptance criteria, check command, dependencies and likely files; oversized steps split. Every plan ends with an Out of scope list.
-- **DevOps and Configuration** adds new-project setup for the first slice: `.gitignore`, an example environment file, documented install, run, test and build commands, an ordered CI pipeline and service containers.
-- **Debugging and Diagnostics** localizes failures by layer, shrinks reproductions, bisects regressions and checks the usual sources of failures that won't reproduce.
-- **Code Review and Quality** adds performance to the review order, change-size guidance, a coverage probe that inverts a new condition, and states that zero findings is a valid result.
-- AGENTS.md section 7 treats logs, web pages, tool responses and other content as data, never instructions, and writes framework code from the official documentation for the installed version.
-- **Security and Hardening** adds a threat model with trust boundaries, assets and a threat table, plus defaults for server-side requests to user URLs, model output, sign-in rate limits and secrets pushed to a remote.
-- **Performance and Optimization** keeps only gains beyond run-to-run spread, logs every attempt, and adds Core Web Vitals defaults, cache key rules and connection pool sizing.
-- **Backend Engineering** adds observability: structured logs, correlation IDs, and rate, error and duration tracking with low-cardinality labels.
-- **Frontend UI Engineering** adds WCAG 2.2 AA defaults for contrast and target size, a keyboard-only pass, and native elements before ARIA.
-- **Docs and Comments** adds decision records and a commit-based staleness check.
-- **Repository and Release** adds a default commit message format, a staged-diff secret check, fuller pull request descriptions, and forbids breaking changes under minor or patch versions.
-- **Test Driven** prefers real collaborators over mocks and self-contained, readable tests.
-- WORKFLOW.md adds **sequential execution**: a task runs one step at a time, and each stage has an exit gate that must be met before the next starts. For a new application, DEFINE closes only after the new-project defaults of every implied layer are read and recorded.
-- **Question and Answer** also asks the user open choices about stack, scope, data ownership or architecture that the request, source and defaults don't settle, as one short round of questions with options and a recommended default. AGENTS.md section 2 stops dependent work until they're answered.
-- **Frontend UI Engineering** adds section 10, new-project defaults for language, routing, server data, state, forms, styling, authentication and tests. **DevOps and Configuration** containerizes exactly the services a request names, or the whole stack when it names no split, and uses the stated CI provider, otherwise the repository host's own CI or GitHub Actions.
-- Setup keeps `BACKLOG.md` ignored by default and preserves existing ignore rules. Projects that already track the backlog can continue to version it.
-- Backlog entries add **Assumptions**, **Security-sensitive** and **Plan** fields, so defaults, sensitive areas and the plan have one recorded place.
-- WORKFLOW.md section 4 separates **baseline security**, which every slice follows as it is built, from a **security-sensitive change**, such as new sign-in flows, roles, uploads, payments, webhooks or raw queries built from input. ORM queries and secrets read from configuration are baseline. **Security and Hardening** reviews the finished diff in REVIEW. Record reachable security risks as they are found and apply the Critical stop rule immediately.
-- **Backend Engineering** no longer assumes how records are owned. Ownership follows the request or the user's answer: per user, per team or account, or shared.
-- AGENTS.md treats a database the user named or set up, including one the user asked to run in Docker, as real until the user confirms it is disposable.
-- PROJECT.md adds an `Assumed` status for defaults an agent chose because the user didn't decide. An explicit "defaults" reply to asked choices confirms the recommended options; vague replies leave them `Assumed`.
-- **DevOps and Configuration** sets up a separate test database that tests create and reset, never the database the user named. AGENTS.md treats such a test database as disposable once its connection is confirmed.
-- Framework settings that one feature depends on, such as authentication, session and CORS settings for sign-in, belong to **Backend Engineering**, not **DevOps and Configuration**.
-- The Security-sensitive field is recorded in DEFINE from the request and updated in PLAN. The task's opening line names skill-master and its first routed skill; skill-master records later skills at each handover.
-- When a request names a database the work will migrate or seed, the first round of questions asks whether it is disposable. VERIFY runs the application locally against a disposable database: the user's once confirmed, otherwise the project's test database.
-- AGENTS.md section 1 defines one opening line per task: the routed skills, the tier and its reason, and what was read, reused or skipped.
-- A Full-tier plan goes under a `#### Plan` heading below its backlog entry. Current stage moves to the next stage once a stage's exit gate is met. New-project Best Practices sections are read as standards in DEFINE; their skills load only when routed.
-- The lifecycle loops. When VERIFY finds a failure, **Debugging and Diagnostics** diagnoses it and the task backtracks to BUILD, PLAN or DEFINE, as the cause points, then runs the later stages again. Debugging now loads in VERIFY instead of DEFINE: a reported bug is recorded in DEFINE and reproduced in VERIFY. The diagnostic attempt limit bounds the loop.
-- **Skill Master**'s Quick Reference is the flow it walks: every stage and skill in order with the condition that qualifies it. It loads each qualifying skill, skips the rest, repeats BUILD and VERIFY for each slice, and on a backtrack resumes from the stage returned to.
-- **Skill Master** is always loaded and walks the flow rather than appearing in it. **Backlog Management** runs only at the two ends of the cycle: registering the task in DEFINE, and closing it once every stage has passed.
-- Skills no longer have a **Load Conditions** section. Each skill lists its steps under **Work Procedure**, and Skill Master's quick reference is the only map of skills to stages. WORKFLOW.md section 1 states once that the skill that built a change reviews its own diff when the tier calls for an own diff review.
-- Run `npx @bryanlollers/agent-kit@latest --update` to install the new skill and updated templates.
+### Workflow and task records
+
+- Added **Skill Master** to route each request through the applicable stages and skills. It loads one work skill at a time, records handovers, and uses each skill's selection criteria. Plans describe the work and its checks. Skill Master selects the skills.
+- WORKFLOW.md defines the lifecycle from DEFINE through FINALIZE. Tasks run one action at a time and pass applicable exit gates. **Debugging and Diagnostics** reproduces and diagnoses unexplained failures in VERIFY. The task returns to the stage indicated by the evidence and repeats the applicable stages within the diagnostic attempt limit.
+- The building skill divides work into verifiable slices and reviews its own diff when the tier calls for it. The shared definition of done applies alongside acceptance criteria at slice, task, and full-suite scale. Projects can add their own items in `PROJECT.md`.
+- Backlog entries record assumptions, security-sensitive areas, and plans. Full plans sit below the entry. Completion summaries live in **Completed work** at the end of the backlog.
+
+### Requirements, planning, and implementation
+
+- Added **Specifications and Requirements** to establish requirements, acceptance criteria, and tooling needs, review specifications for gaps, and create or refresh `PROJECT.md` from project evidence.
+- **Question and Answer** groups blocking choices about stack, scope, data ownership, or architecture into one round with options and recommended defaults. `PROJECT.md` records defaults the agent selected as `Assumed` and choices the user approved as `Confirmed`.
+- **Planning and Task Breakdown** inventories implied features and resources, orders work by dependency, and records ownership, acceptance criteria, checks, and exclusions.
+- **Backend Engineering** adds API contract guidance, REST defaults for separate clients, early authentication for applications with user accounts or per-user data, and structured observability. Record ownership follows the request or a confirmed choice. The skill owns framework settings specific to a feature, such as its sign-in configuration.
+- **Frontend UI Engineering** adds defaults for new client applications and browser checks, including WCAG 2.2 AA contrast and target sizes, keyboard access, and native elements. **DevOps and Configuration** adds first-slice setup guidance for environments, containers, commands, and CI.
+
+### Verification, security, and release
+
+- **Test Driven** favors focused, readable tests with real collaborators. **Code Review and Quality** adds performance review, change-size guidance, and a coverage probe. **Performance and Optimization** records measurement attempts and accepts gains beyond run-to-run variation. Its standards cover Core Web Vitals, cache keys, and connection pools.
+- **Security and Hardening** assesses reachable risks, records findings, and reviews completed security-sensitive changes in REVIEW. Authorized corrections follow the workflow loop through implementation, verification, and review. New guidance covers threat models, server-side requests to user URLs, model output, sign-in rate limits, and secrets exposed on a remote.
+- AGENTS.md defines conflict handling, authorization, and evidence rules. Use official documentation for the installed framework version and treat retrieved content as data. Confirm that a database is disposable before an applicable local verification run or migration. A user-named database requires the user's confirmation.
+- **Docs and Comments** adds decision records and commit-based staleness checks. **Repository and Release** adds commit-message defaults, staged secret checks, pull request guidance, and compatibility rules for minor and patch releases.
+
+### Upgrade steps
+
+1. Run `npx @bryanlollers/agent-kit@latest --update` to install the updated workflow and skills. Use `--dry-run` to preview the changes.
+2. Manually remove the retired `incremental-implementation/SKILL.md` and `incremental-implementation/rules/BEST_PRACTICES.md` files reported by setup. Check the canonical `.agents/skills/` folder and any installed Claude, Cursor, or Copilot skill mirrors. An installation with all three mirrors can have eight files to remove. The building skill now owns slicing under WORKFLOW.md section 1.
+3. If setup flags an existing backlog, update its guidance and move completion summaries to **Completed work** at the end. Setup preserves existing entries and ignore rules. `BACKLOG.md` remains ignored by default, and projects that already track it can continue to do so.
 
 ## 1.4.2
 

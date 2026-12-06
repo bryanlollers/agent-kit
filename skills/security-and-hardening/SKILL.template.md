@@ -1,13 +1,13 @@
 ---
 name: security-and-hardening
-description: Find and reduce security risks in code, configuration and dependencies. Use for security audits, authorized fixes to evidenced risks, and required security reviews of completed security-sensitive changes.
+description: Assess security risks in code, configuration and dependencies. Use for security audits, required reviews of completed security-sensitive changes, and verification evidence for security fixes.
 ---
 
 # Security and Hardening
 
 ## Overview
 
-Find security risks, close them, and prove they are closed. Each finding names the asset at risk, the entry point and the evidence. Each fix comes with a test or check that would fail if the risk returned.
+Identify security risks and review the evidence that fixes close them. Each finding names the asset at risk, the entry point and the evidence.
 
 ## Prerequisites
 
@@ -15,26 +15,21 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 
 ## When to Use
 
-- The task's primary goal is to find or reduce a security risk, or the completed change requires security review under WORKFLOW.md section 4.
+- The action assesses a security risk or reviews a completed security-sensitive change under WORKFLOW.md section 4.
 - The action performs a security audit, threat review or vulnerability assessment.
-- The action addresses an evidenced security risk within authorized scope.
+- The action reviews a completed security fix and the checks that support it.
 
 ## When Not to Use
 
-- The action applies routine baseline security practices during implementation and has no separate security objective.
+- The action implements a change or applies routine baseline security practices during implementation.
 - The action gives a general engineering review verdict or runs shared verification.
 
 ## Work Procedure
 
 1. Identify the assets, entry points and threats in scope.
-2. Record each finding with its evidence and severity.
-3. Close the risk.
-4. Add the test or check that proves it is closed.
-5. Confirm the risk is closed with that test or check.
-6. Run the task checks.
-7. Review the finished diff of a security-sensitive task once, against its threat model, for injection, access control, input validation, sensitive data exposure and least privilege.
-8. Record each security risk as a finding with severity and reachability. Fixes wait for authorization.
-9. Record findings for an audit.
+2. Assess the audit scope or review the finished diff against its threat model for injection, access control, input validation, sensitive data exposure and least privilege.
+3. For an implemented fix, review the affected paths and the current check evidence against Best Practices section 5. Record any remaining verification gap.
+4. Record findings with evidence, severity and reachability. For a finding with an authorized correction, apply Backtracking in WORKFLOW.md section 1. Carry the affected paths and the proof needed for review into the return stage. Apply AGENTS.md section 2 when a correction needs authorization.
 
 ## The Four Principles
 
@@ -44,7 +39,7 @@ A finding names the entry point, the input that reaches the weakness and the ass
 
 ### 2. Fix the Class, Not the Instance
 
-When one entry point is vulnerable, check every path that shares the weakness, and fix it at the layer that protects them all.
+When one entry point is vulnerable, check every path that shares the weakness. Review whether the fix protects all affected paths at their shared layer.
 
 ### 3. Prove It Stays Closed
 

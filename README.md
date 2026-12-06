@@ -59,7 +59,7 @@ The harness records how to resume a task and checks the saved context against Gi
 | "Find out why export sometimes stays queued." | **Debugging and Diagnostics** reproduces the symptom and traces it to a cause or records what evidence is still missing. |
 | "Add a regression test for the export bug." | **Test Driven** writes the test ahead of the fix and records its expected failure. |
 | "The cart page is slow." | **Performance and Optimization** measures a baseline, optimizes the measured bottleneck and measures again. |
-| "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings and fixes only what you authorize. |
+| "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings. Authorized fixes follow the workflow loop and return to security review. |
 | "What’s ready to start?" | The agent uses **Backlog Management** to check prerequisites, authorization, blockers and session claims. The register review is read-only. |
 | "Start TASK-012." | The agent checks readiness using **Backlog Management**, then continues with the applicable skill under the same task ID or reports what blocks it. |
 | "Start REVIEW-001." | The named finding is authorized for remediation within its scope. |

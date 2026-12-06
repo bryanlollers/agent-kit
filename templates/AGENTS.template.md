@@ -27,7 +27,7 @@ Continue authorized work without waiting. In these cases, stop the affected work
 - a failure, security risk or data-integrity risk is Critical (WORKFLOW.md section 4);
 - a fix requires changing approved behavior or weakening a test;
 - the rules conflict, or the working tree holds changes that may be the user's;
-- the next step depends on an open choice about stack, scope, data ownership or architecture that the request, source and recorded defaults don't settle. Ask it with options under WORKFLOW.md section 1.
+- the next step depends on an open choice about stack, scope, data ownership or architecture that the request, source and recorded defaults don't settle. Ask the user to resolve the choice before continuing the affected work.
 
 Resolve other decisions conservatively, preserving approved behavior. Record the decision and its evidence label (WORKFLOW.md section 4), then continue.
 

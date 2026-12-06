@@ -49,7 +49,7 @@ Standards for finding, fixing and preventing security weaknesses.
 
 - Record each finding with the entry point, the reaching input, the affected asset, the evidence and the severity.
 - Mark a weakness with no demonstrated reachable path as a potential risk.
-- Set urgency by reachability: a weakness on a path the running application reaches is fixed before closure; one only in development tooling, tests or unused code is recorded for later with a reason.
+- Set urgency by reachability. Verify authorized fixes on reachable application paths before closing their remediation entries. Record findings outside the authorized scope or confined to development tooling, tests or unused code, and explain why any remaining work is deferred.
 - Prove each fix with a test or check that fails against the vulnerable version. Keep the proof in the project's normal checks.
 - Never demonstrate a vulnerability against live systems, real accounts or real data.
 

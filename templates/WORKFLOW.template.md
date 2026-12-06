@@ -18,7 +18,7 @@ Use the routing procedure in Skill Master. When an action changes or audits work
 | **PLAN** | When planning applies, record the plan at the depth the tier requires. Include applicable contracts, risks and approvals. When the task creates new code, record the files and directories it adds and the feature that owns each. Select checks for the acceptance criteria and consumers even if a suite will run later. |
 | **BUILD** | Implement the scoped change, update consumers and preserve unrelated behavior and user work. Apply Framework and library evidence where relevant. Fix in-scope defects, backtrack on invalid assumptions and record unrelated findings. Seek approval for scope expansion. |
 | **VERIFY** | Apply Verification and closure. For visible runtime changes with a run command in PROJECT.md, observe the change in an isolated local run. If the run needs a database, use one confirmed disposable under AGENTS.md section 3. Exercise in-scope migrations on a confirmed disposable database. Use Backtracking for unexpected failures. |
-| **REVIEW** | Compare the full diff with the spec and applicable rules. When the tier calls for an own diff review (section 3), the skill that built the change reviews its own diff. Return to BUILD and VERIFY for authorized corrections. Record the outcome and full-suite decision. |
+| **REVIEW** | Compare the full diff with the spec and applicable rules. When the tier calls for an own diff review (section 3), the skill that built the change reviews its own diff. Apply Backtracking for authorized corrections. Record the outcome and full-suite decision. |
 | **FINALIZE** | Check requested documentation against current behavior and run applicable checks. Apply AGENTS.md section 3 to requested repository, release or deployment actions and record each outcome. |
 
 **Framework and library evidence.** Before implementing a change that depends on framework or library behavior, apply AGENTS.md section 7. Record the version from project evidence and what the relevant official documentation confirms, with a link. Mark any version or behavior you cannot establish as `Unverified`. Keep compatible project conventions and handle confirmed conflicts under AGENTS.md sections 2 and 3.
@@ -39,10 +39,12 @@ A task runs one applicable action at a time. Once an action starts, resolve it a
 
 - Resolve a failed gate inside its own step when the cause is local to it: fix, rerun and record the result.
 
-**Backtracking.** Use **debugging-and-diagnostics** when VERIFY finds a failure with no recorded cause. Return to the stage indicated below, then repeat the following stages until VERIFY and REVIEW pass.
+**Backtracking.** Use **debugging-and-diagnostics** when VERIFY finds a failure with no recorded cause. Apply the same return rules when REVIEW finds an authorized correction or a gap in verification evidence. Return to the stage indicated below, then repeat the applicable stages through VERIFY and REVIEW until both pass.
 
-| Diagnosed cause | Return to |
+| Cause or evidence gap | Return to |
 |---|---|
+| An existing check has missing or stale results | VERIFY, to run the check and record current results |
+| A check covering the implementation needs to be added or corrected | BUILD, to update the affected slice's checks |
 | An implementation defect within the plan | BUILD, for the affected slice |
 | The approach, order or a step of the plan is wrong | PLAN, to replan the affected steps |
 | A requirement, acceptance criterion or assumption is wrong | DEFINE, and ask the user when the fix changes scope |
