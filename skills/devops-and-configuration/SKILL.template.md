@@ -23,7 +23,7 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The change affects shared observability setup, feature flags or secret references.
 - A failure has a supported cause in project setup or CI.
 
-## When Not to Use
+### When Not to Use
 
 - The action establishes requirements or tooling needs without applying setup changes.
 - The change affects framework settings that one feature's code depends on, such as authentication, session or CORS settings for sign-in.

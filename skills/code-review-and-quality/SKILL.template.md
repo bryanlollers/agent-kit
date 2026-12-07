@@ -24,7 +24,7 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The user requests a quality audit, proposal review, diff review or follow-up on prior findings.
 - A file-changing task reaches REVIEW or the evidence for shared checks needs updating.
 
-## When Not to Use
+### When Not to Use
 
 - The action assesses reachable security risks or gives a security-specific verdict.
 - The action implements a fix.
@@ -85,9 +85,9 @@ Use the project's existing commands for:
 
 - Verify the current source in isolated test environments with synthetic or test-generated data. If a required check depends on real data or a live service, report the limitation and leave the check outstanding.
 - Show that new regression tests fail without the fix where practical.
-- On failure, identify the failed expectation and determine whether the cause is in the implementation, test or environment. Keep verification read-only.
+- On failure, identify the failed expectation and apply Best Practices section 4 to classify the cause.
 - Writing or changing tests is a specialist task within authorized scope; review those changes for weakened assertions or removed coverage.
-- Report each check as Passed, Failed, Blocked, Not executed or Deferred. Never report unexecuted checks as passed.
+- Report each check using the statuses in WORKFLOW.md section 4. Never report an unexecuted check as passed.
 
 ## Full-suite decisions
 
@@ -98,7 +98,7 @@ Use the project's existing commands for:
 ## Shared full-suite runs
 
 - Run an early prerequisite check when it can unblock authorized work. Record what it unblocks, the source covered and which checks or reviews are outstanding. Keep its result separate from eligibility for a grouped full-suite run.
-- For a grouped full-suite run, include entries marked `Required` whose task checks passed and reviews are complete, with no unresolved in-scope blockers. The tested source must contain all covered changes and prerequisites.
+- For a grouped full-suite run, include entries marked `Required` that meet the task VERIFY gate and have completed review with no unresolved in-scope blockers. The tested source must contain all covered changes and prerequisites. Record the actual suite result, including any known test-ahead failure.
 - Exclude reruns awaiting a documented diagnostic return condition. Keep the prior failure in the results until a justified rerun produces new evidence.
 - Refresh stale task or review evidence under WORKFLOW.md section 1 before running checks. Record covered IDs, the tested revision or identifiable working-tree snapshot, and the actual result of each check.
 

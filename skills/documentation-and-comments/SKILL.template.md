@@ -22,15 +22,16 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The work writes or updates guides, references, README content, changelog entries, release notes, doc comments or docstrings.
 - A verified change leaves existing documentation or comments inaccurate.
 
-## When Not to Use
+### When Not to Use
 
 - The action operates on repository state, cuts a release or changes a live environment.
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 
 ## Work Procedure
 
-1. Write documentation or comments when the writing is the task.
-2. Check documentation and comments against the verified change.
+1. Identify the affected documents, intended readers and authoritative sources.
+2. Write or update the requested material against verified behavior. For release notes, follow **Release Notes**.
+3. Check the result against the source and verify affected links, anchors, examples and commands.
 
 ## The Five Principles
 

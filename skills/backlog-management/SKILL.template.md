@@ -19,19 +19,17 @@ Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the ba
 - The work changes files or records findings and needs intake, or an existing task needs triage, dependency updates, a split or archive recovery.
 - Recorded evidence changes an entry's status, or the action is routed for formal closure under WORKFLOW.md section 1.
 
-## When Not to Use
+### When Not to Use
 
 - The action answers a factual project question from existing evidence.
 - The action establishes requirements or profiles the project after any required intake.
 
 ## Work Procedure
 
-1. Match or register the task under WORKFLOW.md section 2. Complete its provisional intake when clarification is needed.
-2. Record the task class and applicable duties.
-3. Claim the entry.
-4. Answer status and readiness questions from the recorded entries.
-5. When routed specifically for closure under WORKFLOW.md section 1, close the entry marked `Ready for closure` and record the disposition under section 2.
-6. Record any blocker still outstanding, with its return point, when the cycle stops short of closure.
+1. For intake, match or register the task under WORKFLOW.md section 2. Complete provisional intake when clarification is needed. Record the task class and applicable duties, then claim authorized work.
+2. For status reconciliation or a readiness question, use recorded evidence. Record blockers and return points as applicable. Keep readiness questions read-only under WORKFLOW.md section 2.
+3. When routed specifically for closure, apply **Closure** in WORKFLOW.md section 1 and record the disposition under section 2.
+4. Return the outcome and any outstanding work to **Skill Master**.
 
 ## Common Rationalizations
 

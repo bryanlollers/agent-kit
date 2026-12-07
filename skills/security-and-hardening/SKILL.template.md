@@ -19,7 +19,7 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 - The action performs a security audit, threat review or vulnerability assessment.
 - The action reviews a completed security fix and the checks that support it.
 
-## When Not to Use
+### When Not to Use
 
 - The action implements a change or applies routine baseline security practices during implementation.
 - The action gives a general engineering review verdict or runs shared verification.

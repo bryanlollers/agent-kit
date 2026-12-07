@@ -7,7 +7,9 @@ Standards for build, test and delivery infrastructure and the configuration the 
 | Read when | Sections |
 |---|---|
 | Any DevOps task | [1. Reproducibility](#1-reproducibility), [2. Checks](#2-checks), [3. Secrets and configuration](#3-secrets-and-configuration) |
-| The affected infrastructure | [4. Shared test setup](#4-shared-test-setup), [5. Infrastructure and deployment](#5-infrastructure-and-deployment), [6. Dependency upgrades](#6-dependency-upgrades) |
+| Changing shared test fixtures or runners | [4. Shared test setup](#4-shared-test-setup) |
+| Changing infrastructure or deployment configuration | [5. Infrastructure and deployment](#5-infrastructure-and-deployment) |
+| Upgrading dependencies | [6. Dependency upgrades](#6-dependency-upgrades) |
 | Changing application configuration or feature flags | [7. Application configuration](#7-application-configuration), [8. Feature flags](#8-feature-flags) |
 | Setting up a new project | [9. New-project setup](#9-new-project-setup) |
 

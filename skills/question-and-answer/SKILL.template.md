@@ -21,7 +21,7 @@ Read the applicable rules in `AGENTS.md`, the evidence terms in `WORKFLOW.md` se
 - The question concerns how the project works, where behavior is implemented or which consumers a proposed change would affect.
 - The next action depends on a choice covered by AGENTS.md section 2 that the request, source and recorded defaults leave open.
 
-## When Not to Use
+### When Not to Use
 
 - The action answers a question about recorded task status or readiness.
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
@@ -29,10 +29,9 @@ Read the applicable rules in `AGENTS.md`, the evidence terms in `WORKFLOW.md` se
 
 ## Work Procedure
 
-1. Identify what the question needs.
-2. Locate where in the source the answer lives.
-3. Answer from that evidence, with references.
-4. State what remains unknown.
+1. Identify whether the next action needs a factual answer or a decision from the user.
+2. For a factual question, inspect the relevant source, cite the evidence and state what remains unknown.
+3. For a blocking decision, follow **Asking the User** and return the recorded outcome or remaining blocker to **Skill Master**.
 
 ## The Four Principles
 

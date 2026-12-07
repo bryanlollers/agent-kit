@@ -19,20 +19,18 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 - The work needs a baseline for reported slowness, a regression investigation, an optimization or a benchmark or budget to guard a metric.
 - The optimization can be evaluated against the same workload and existing behavior.
 
-## When Not to Use
+### When Not to Use
 
 - The task calls for a behavior change and performance is only a routine acceptance check.
 - The task needs to diagnose a functional failure independent of performance.
 
 ## Work Procedure
 
-1. Measure the baseline.
-2. Record the target and the measuring method.
-3. Make the optimization.
-4. Add the benchmark or budget check that guards it.
-5. Measure against the baseline with the same method.
-6. Run the task checks.
-7. Report the baseline and bottleneck for an analysis.
+1. Measure the baseline and record the target and measurement method.
+2. Profile the affected path and record the measured bottleneck. For an analysis-only request, report the findings and stop here.
+3. Make the in-scope optimization and add the benchmark or budget check that guards it.
+4. Repeat the measurement with the same method and run the task checks.
+5. Record the comparison and any remaining gap to the target.
 
 ## The Four Principles
 

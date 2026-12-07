@@ -16,5 +16,5 @@ Standards for routing requests to skills and handing work between them.
 
 ## 2. Handovers
 
-- Keep the task ID, scope and session claim across handovers. Carry the completed result and the evidence the next action depends on, including any unresolved prerequisite.
+- Keep the task ID, scope and session claim across handovers. Pass the owning skill's recorded result and supporting evidence to the next skill, with any unresolved prerequisite.
 - On resume, validate the recorded next action against current evidence before relying on it.

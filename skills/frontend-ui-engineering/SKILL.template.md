@@ -22,7 +22,7 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The change affects screens, components, forms, client state or routing, layout, styling, accessibility, interface text or interface states.
 - The client needs to consume an agreed service contract, or a failure has a supported cause in client application code.
 
-## When Not to Use
+### When Not to Use
 
 - The action changes a shared API contract or implements or changes a third-party integration, including provider clients and webhook adapters.
 

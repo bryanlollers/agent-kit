@@ -19,7 +19,7 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 - A reported bug, failed check or intermittent symptom needs a reproduction and evidence that locates its cause.
 - The task needs to distinguish an application defect from a failure in the test or environment.
 
-## When Not to Use
+### When Not to Use
 
 - The cause is supported by recorded evidence and the next action is to implement the correction.
 - The task's primary goal is to measure or improve a performance target.
@@ -27,8 +27,8 @@ Read the applicable authorization and verification rules in `AGENTS.md`, the lif
 ## Work Procedure
 
 1. Reproduce a reported failure or a failed check against the current source.
-2. Isolate and records its cause before any correction, from approved log or trace evidence when the failure doesn't reproduce locally.
-3. Name the stage the cause points to, so the task backtracks under WORKFLOW.md section 1.
+2. Isolate and record the cause before any correction. If the failure does not reproduce locally, use approved log or trace evidence and record any uncertainty.
+3. Return the diagnostic evidence and remaining gaps to **Skill Master** for routing under **Backtracking** in WORKFLOW.md section 1.
 4. Report the reproduction, the supported cause and the check that would confirm a fix.
 
 ## Diagnosis Cycle

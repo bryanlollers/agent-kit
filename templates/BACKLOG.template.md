@@ -29,7 +29,7 @@ Class:                 DOCS | AUDIT | TEST | CHANGE | RELEASE | OPS
 Status:                <current status under WORKFLOW.md section 4>
 Authorization:         <request or approval reference and scope>
 Session claim:         <active session or None>
-Current stage:         DEFINE | PLAN | BUILD | VERIFY | REVIEW | FINALIZE (the stage in progress; once a stage's exit gate is met, the next stage)
+Current stage:         DEFINE | PLAN | BUILD | VERIFY | REVIEW | FINALIZE (the stage in progress; once a stage's exit gate is met, the next applicable stage)
 Next action:           <concrete action, with skill if useful>
 Outcome and scope:     <acceptance criteria, affected locations, and limits>
 Assumptions:           <defaults used and choices not confirmed by the user, each with its source, or None>
@@ -67,4 +67,4 @@ Out of scope:         related changes that need separate approval
 ## Completed work
 
 <!-- One-line summaries of completed work, e.g.:
-TASK-012 complete (Entry UUID: <uuid>). Fixed the login error wording. Backlog Management closed the entry in FINALIZE after Skill Master confirmed readiness from the recorded check, review and applicable finalization evidence. -->
+TASK-012 complete (Entry UUID: <uuid>). Fixed the login error wording. Backlog Management confirmed readiness from the recorded check, review and applicable finalization evidence, then closed the entry in FINALIZE. -->
