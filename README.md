@@ -28,11 +28,11 @@ The installer adds Markdown files and tool integration files. Your project can u
 
 ## The toolbox
 
-Give the agent the outcome you want or name a skill directly. Each skill describes when to use it and the Best Practices for its work. **Skill Master** checks project relevance at the start of each request. For project work, it uses its Quick Reference to select and invoke a skill by stage and action intent. The invoked skill performs and records the work.
+Give the agent the outcome you want or name a skill directly. Each skill describes when to use it and the Best Practices for its work. **Skill Master** establishes the initial route. Each invoked skill performs and reports its own work. The agent invokes the next applicable skill directly when the route is clear, returning to Skill Master when routing or completion is uncertain. The skill that fulfills the request gives the final response once every applicable gate is met.
 
 | Work | Skills |
 |---|---|
-| Routing requests and handing over between skills | [Skill Master](skills/skill-master/SKILL.md) |
+| Initial routing, uncertain routing and completion standards | [Skill Master](skills/skill-master/SKILL.md) |
 | Planning | [Planning and Task Breakdown](skills/planning-and-task-breakdown/SKILL.md) |
 | Requirements, tooling and project profiles | [Specifications and Requirements](skills/specifications-and-requirements/SKILL.md) |
 | Failure investigation and tests as deliverables | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.md), [Test Driven](skills/test-driven/SKILL.md) |
@@ -59,11 +59,11 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 
 ### Task flow
 
-For each project request, Skill Master assesses DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE in order and performs the applicable work at each stage. For a direct change, the plan can be a brief approach and covering check.
+Each project request moves through DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE in order. Skill Master defines the stages and their gates, and each skill satisfies the applicable gates before work advances, including on direct handoffs. For a direct change, the plan can be a brief approach and covering check.
 
-For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Skill Master** then routes each piece: **Backend Engineering** and **Frontend UI Engineering** implement them in turn with their tests, slicing work that is too large to verify in one step, and each slice passes its checks before dependent work starts. Skill Master invokes one work skill per action and carries the recorded evidence forward.
+For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Backend Engineering** and **Frontend UI Engineering** implement their respective responsibilities with covering tests. Each skill reports its outcome and passes the necessary evidence to the next applicable skill. Prerequisites and applicable checks must be satisfied before dependent work starts.
 
-**Code Review and Quality** reports the engineering verdict, check evidence and full-suite decision separately. **Skill Master** assesses final completion from current evidence, required reviews and outstanding checks or blockers. Specialists can also perform their own responsibilities with the necessary inputs in the current request.
+**Code Review and Quality** reports the engineering verdict, check evidence and full-suite decision separately. Every final response meets Skill Master's completion criteria: current evidence, required reviews and no outstanding checks or blockers. **Skill Master** assesses completion when it is uncertain. Specialists can also perform their own responsibilities with the necessary inputs in the current request.
 
 ### Approvals
 
@@ -107,7 +107,7 @@ npx @bryanlollers/agent-kit@latest --update
 | Installed path | Purpose |
 |---|---|
 | `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
-| `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion assessment |
+| `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion standards |
 | `.agents/skills/<name>/` | Skill selection and work procedure in `SKILL.md`, and standards in `rules/BEST_PRACTICES.md` |
 | `.agents/kit-manifest` | Installed version, tool selection and file ownership hashes |
 

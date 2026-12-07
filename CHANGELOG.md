@@ -6,7 +6,8 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 
 Unreleased.
 
-- Installs standalone Agent Kit instructions and skills. Skill Master owns the lifecycle, and specialists use the request, source and available evidence independently.
+- Installs standalone Agent Kit instructions and skills. Skill Master defines the lifecycle, and specialists use the request, source and available evidence independently.
+- Skill Master sets the initial route and resolves uncertain routing and completion. Skills hand off directly when the next skill and its prerequisites are clear. The skill that fulfills the request gives the final response once every applicable gate is met. Lifecycle gates and verification requirements apply to every transition.
 - Upgrades retire unchanged kit-managed legacy instructions and mirrors when manifest ownership and local Git evidence permit it. Existing project records and harness state are preserved. Setup reports modified or unmanaged conflicts for manual resolution.
 - Preview an upgrade with `npx @bryanlollers/agent-kit@1.6.0 --update --dry-run`, then rerun without `--dry-run` and verify with `--check`.
 

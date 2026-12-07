@@ -2,6 +2,8 @@
 
 Standards for skill matching, handovers, prerequisite order and security-review triage.
 
+These standards govern routing and lifecycle progression, including direct handoffs between skills.
+
 ## Navigation
 
 | Section | Purpose |

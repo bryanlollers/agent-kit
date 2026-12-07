@@ -7,7 +7,7 @@ description: Mandatory entry point for every project-related request, including 
 
 ## Overview
 
-Guide project work through all six lifecycle stages. Select the skill that owns each action and assess its outcome before progressing.
+Guide project work through all six lifecycle stages. Establish the initial route, resolve routing uncertainty and assess completion when it is uncertain.
 
 ## Prerequisites
 
@@ -17,8 +17,8 @@ Guide project work through all six lifecycle stages. Select the skill that owns 
 ## When to Use
 
 - A request has arrived or resumed and needs its next applicable action routed.
-- A skill has reported and the next owning skill is unclear, or new evidence changes the expected route.
-- The request appears fulfilled and needs a completion assessment.
+- A skill has reported and the next owning skill, applicable prerequisites or lifecycle progression is unclear.
+- The request appears fulfilled, but work, gates or approvals may remain outstanding.
 - The user names a skill or asks which skill fits.
 
 ### When Not to Use
@@ -27,11 +27,10 @@ Guide project work through all six lifecycle stages. Select the skill that owns 
 
 ## Ownership
 
-- Skill discovery and selection.
-- Skill invocation and routing.
-- Lifecycle coordination.
-- Stage gate assessment.
-- Final completion assessment.
+- Skill discovery and initial routing.
+- Resolution of uncertain routing and lifecycle progression.
+- Lifecycle stages, gates and transition standards.
+- Completion standards and assessment of uncertain completion.
 
 ## Constraints
 
@@ -41,28 +40,23 @@ Guide project work through all six lifecycle stages. Select the skill that owns 
 
 ## Process
 
-1. Identify the requested project outcome and assess the current
-   lifecycle stage using available context and evidence.
-2. Select the appropriate skill for the next action.
-3. Invoke the selected skill with the relevant scope, constraints
-   and available context and evidence.
-4. When control returns, assess the skill's outcome and route
-   outstanding work, failures or unmet requirements to the
-   appropriate skill.
-5. Confirm applicable stage gates before advancing and assess
-   final completion.
+1. Identify the requested outcome and assess the current lifecycle stage using available context and evidence.
+2. Assess completed work, outstanding requirements and applicable stage gates, including gates passed on direct handoffs.
+3. If the request appears fulfilled, perform the completion assessment.
+4. Otherwise, select and invoke the skill that owns the next applicable action with its scope, constraints and available evidence.
+5. Reassess the request when invoked again.
 
 ## Skill Discovery
 
 Use the **Quick Reference** and Best Practices section 1 to consider all potentially applicable skills. Confirm candidates against their own **When to Use** and **When Not to Use** criteria, including when the user names a skill.
 
-For work spanning multiple skills, order the actions by prerequisite and activate each owner when its action becomes applicable. Reassess selection when scope, evidence or stage changes.
+For work spanning multiple skills, establish prerequisite order and identify the next applicable action. Resolve routing uncertainty using the current scope, evidence and lifecycle stage.
 
 If domain standards conflict, assess the conflict and route the work according to the applicable skill's scope, subject to AGENTS.md.
 
 ## Lifecycle Sequence
 
-Assess **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** for every project request, including questions, audits and operations. Route applicable work to the appropriate skills and confirm their outcomes before advancing. Keep read-only work within its requested scope.
+Assess **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** for every project request, including questions, audits and operations. These stages and gates govern progression regardless of which skill is active. The active skill satisfies the applicable gates before a direct handoff. Keep read-only work within its requested scope.
 
 For operations, confirm the target and starting state in DEFINE, the action order and checks in PLAN, and applicable candidate verification and review before the authorized outward action.
 
@@ -77,6 +71,8 @@ For operations, confirm the target and starting state in DEFINE, the action orde
 
 ### Verification and review
 
+These requirements apply to every transition, including direct handoffs.
+
 - Route focused checks to the skill that owns them. Route separate engineering verification, engineering review, shared checks and full-suite decisions to **code-review-and-quality**. Route early shared checks when they unblock an authorized action. Route release candidate checks to **repository-and-release** after a current full-suite decision is available. Keep suite decisions distinct from actual results. After a suite failure caused by the change, route affected checks and review after the authorized correction, then route the required suite again.
 - Confirm that the AGENTS.md engineering review requirement is satisfied for every file change. For security-sensitive changes, route **security-and-hardening** on the finished diff and obtain the threat model and findings for the affected areas. Confirm baseline security is addressed throughout BUILD and reachable risks are reported when discovered.
 - For a regression-test deliverable ahead of a separate fix, a test failing for the intended reason satisfies that test's focused check. Report the expected failure as such. The fix must demonstrate a passing regression. Keep that known failure out of shared-suite eligibility until the tested source includes the fix. Any required suite remains outstanding until it passes.
@@ -85,7 +81,7 @@ For operations, confirm the target and starting state in DEFINE, the action orde
 
 ## Quick Reference
 
-Skill Master uses this mapping to route specialist actions. Applicability shows typical use. A skill's own criteria govern activation, and lifecycle gates and prerequisite order govern timing.
+Use this mapping to route specialist actions, including direct handoffs. Applicability shows typical use. A skill's own criteria govern activation, and lifecycle gates and prerequisite order govern timing.
 
 | Intent or responsibility | Skill | Applicability |
 |---|---|---|
@@ -106,7 +102,7 @@ Skill Master uses this mapping to route specialist actions. Applicability shows 
 
 ## Stage transitions
 
-Use the condition in the current stage's column to choose a destination. Apply the same cause-based backtracking to earlier stages. Route applicable work to its owning skill. Follow AGENTS.md and Best Practices section 2.
+Use the condition in the current stage's column to choose a destination. Apply the same cause-based backtracking to earlier stages. Route applicable work to its owning skill. Invoke it directly when the destination and owning skill are clear. Otherwise invoke **Skill Master**. Follow AGENTS.md and Best Practices section 2.
 
 | Destination | From VERIFY | From REVIEW | From FINALIZE |
 |---|---|---|---|
@@ -123,8 +119,9 @@ Route unexplained failures to **debugging-and-diagnostics**. When a blocking cho
 
 | Rationalization | Reality |
 |---|---|
+| Every skill transition requires Skill Master | Invoke the next applicable skill directly when the route and prerequisites are clear |
 | The planned route still holds | Check the next skill against the specialist's actual result. Return when it is unclear |
-| The last skill finished, so the request is done | Only a completion assessment declares the request fulfilled |
+| The last skill finished, so the request is done | Give the final response directly only when the request is fulfilled and every applicable gate is met |
 | Reading the sources first improves routing | Gather only routing context; the specialist investigates |
 | It is only a quick question | Project-related questions still route to their owning skill |
 | Saying "back to Skill Master" is enough | Only an invocation counts |
@@ -134,10 +131,12 @@ Route unexplained failures to **debugging-and-diagnostics**. When a blocking cho
 
 - A specialist invoked directly when the next owning skill is unclear.
 - Skill Master investigating, editing or running checks beyond routing context.
-- A final response given without a completion assessment.
+- A final response given while work, gates or approvals remain outstanding.
 - Lifecycle stages skipped without stating why.
 
 ## Completion
+
+Apply these criteria before every final response, whether the fulfilling skill gives it directly or after a Skill Master assessment.
 
 - [ ] All six stages were assessed and applicable gates met. Any permitted explicit waiver and its effect are disclosed.
 - [ ] Acceptance criteria and prerequisites are satisfied on current evidence. The scoped change is clean, integrated, safe, and documented where applicable.

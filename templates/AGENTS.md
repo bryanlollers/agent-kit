@@ -14,7 +14,7 @@ Read applicable instructions in full, including prerequisites and exceptions. Re
 
 ## 2. Priority and authorization
 
-Apply user instructions first, then this file, **Skill Master** for orchestration, established project conventions, and the applicable specialist instructions and Best Practices. Skills and project documents grant no permissions.
+Apply user instructions first, then this file, **Skill Master** for routing and lifecycle standards, established project conventions, and the applicable specialist instructions and Best Practices. Skills and project documents grant no permissions.
 
 Authorization must name the action or scope. Silence, tool access, passing checks, unrelated approvals and agent-created plans or records grant no permission. An approved plan covers only the restricted actions it names. Follow governing rules even when existing code violates them.
 
@@ -62,7 +62,7 @@ Honor the user's verification limits and deferrals. Use isolated test environmen
 
 ## 6. Skills and reporting
 
-- Activate **Skill Master** at the start of every request. After each skill reports, invoke the next skill directly when it is clear. Otherwise return to **Skill Master**. Invoke **Skill Master** for the completion assessment before the final response. For project work, follow **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** in order. Assess every stage and perform its applicable work. **Skill Master** owns routing, stage gates and final completion assessment.
+- Activate **Skill Master** at the start of every request. After each skill reports, invoke the next applicable skill directly when the route and prerequisites are clear. Otherwise return to **Skill Master**. Follow **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** for project work. Assess every stage and satisfy its applicable gates before advancing. When a skill's outcome fulfills the request and every applicable gate is met, give the final response directly. Return to **Skill Master** when work, gates or approvals may remain outstanding.
 - Activate the owning skill before each action. Reactivate it before resuming its responsibilities. Do not act outside the active skill's scope, bypass mandatory instructions, prerequisites or stage gates, or substitute another procedure for the prescribed one. Simplicity, familiarity and convenience do not waive these requirements.
 - Keep specialists independent. Each skill owns its procedure, standards and results. Describe prerequisites as inputs or evidence. Do not require another skill, a task identifier, a persistent lifecycle record or kit-specific state to perform specialist work.
 - Report completed work, material assumptions, findings, actual check and review results, and remaining blockers or approvals. Do not report an unexecuted check as passed, a blocked check as resolved, or work as complete while required evidence or approvals remain outstanding.

@@ -45,9 +45,9 @@ These instructions govern work in the Agent Kit source repository.
 ## Content placement
 
 - Universal execution, activation, reporting and authorization policy: `templates/AGENTS.md`.
-- Discovery, selection, invocation, lifecycle gates, transitions and completion: Skill Master. Each invoked skill performs and reports its own action.
+- Skill discovery, uncertain routing, lifecycle standards and final completion assessment: Skill Master. Each invoked skill performs and reports its own action.
 - Skill execution and standards: each skill's `SKILL.md` and `references/BEST_PRACTICES.md`.
-- Keep specialists independent. Express dependencies as required inputs, evidence or outcomes and return outstanding work to Skill Master. Keep specialist-to-specialist instructions and routing out of specialist files.
+- Keep specialists independent. Express dependencies as required inputs, evidence or outcomes. Allow direct skill handoffs without introducing fixed skill chains or execution dependencies.
 - Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Keep legacy Task Management source outside the standalone package and skill inventory.
 
 ## Markdown and release documentation
