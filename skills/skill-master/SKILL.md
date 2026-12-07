@@ -40,12 +40,24 @@ Guide project work through all six lifecycle stages. Establish the initial route
 
 ## Process
 
-1. Identify the requested outcome and assess the current lifecycle stage using available context and evidence.
-2. Assess completed work, outstanding requirements and applicable stage gates, including gates passed on direct handoffs.
-3. If the request appears fulfilled, assess completion. Give the final response if all applicable requirements are satisfied.
-4. If no authorized action can resolve the remaining blockers, report the incomplete outcome and what is needed to resume.
-5. If actionable work remains, select and invoke the skill that owns the next applicable action with its scope, constraints and available evidence.
-6. Reassess the request when invoked again.
+1. Identify the requested outcome and assess the current
+   lifecycle stage using available context and evidence.
+2. Establish backlog applicability under AGENTS.md.
+   Route required task registration or identification
+   before executing tracked work.
+3. Assess completed work, outstanding requirements and
+   applicable stage gates, including gates passed on
+   direct handoffs.
+4. If the request appears fulfilled, assess completion.
+   Route any outstanding backlog reconciliation before
+   giving the final response.
+5. If no authorized action can resolve the remaining
+   blockers, reconcile any tracked task and report the
+   incomplete outcome and what is needed to resume.
+6. If actionable work remains, select and invoke the
+   skill that owns the next applicable action with its
+   scope, constraints and available evidence.
+7. Reassess the request when invoked again.
 
 ## Skill Discovery
 
@@ -54,6 +66,19 @@ Use the **Quick Reference** and Best Practices section 1 to consider all potenti
 For work spanning multiple skills, establish prerequisite order and identify the next applicable action. Resolve routing uncertainty using the current scope, evidence and lifecycle stage.
 
 If domain standards conflict, assess the conflict and route the work according to the applicable skill's scope, subject to AGENTS.md.
+
+## Backlog Routing
+
+Apply the backlog management policy in AGENTS.md to initial routing, direct handoffs and completion.
+
+- Route required task registration or identification before executing tracked work.
+- Route material record updates when needed to preserve task continuity.
+- Route outstanding blockers and incomplete outcomes for reconciliation before reporting.
+- Route task closure when current evidence satisfies all applicable completion requirements.
+- Route backlog queries and explicitly authorized initialization to Backlog Management.
+- Continue through the applicable lifecycle stages after backlog operations. Use direct handoffs when the next action and prerequisites are clear.
+
+Backlog operations do not replace engineering requirements or introduce additional lifecycle stages.
 
 ## Lifecycle Sequence
 
@@ -75,7 +100,8 @@ For operations, confirm the target and starting state in DEFINE, the action orde
 These requirements apply to every transition, including direct handoffs.
 
 - Route focused checks to the skill that owns them. Route separate engineering verification, engineering review, shared checks and full-suite decisions to **code-review-and-quality**. Route early shared checks when they unblock an authorized action. Route release candidate checks to **repository-and-release** after a current full-suite decision is available. Keep suite decisions distinct from actual results. After a suite failure caused by the change, route affected checks and review after the authorized correction, then route the required suite again.
-- Confirm that the AGENTS.md engineering review requirement is satisfied for every file change. For security-sensitive changes, route **security-and-hardening** on the finished diff and obtain the threat model and findings for the affected areas. Confirm baseline security is addressed throughout BUILD and reachable risks are reported when discovered.
+- Confirm that applicable engineering review requirements
+  under AGENTS.md are satisfied. For security-sensitive changes, route **security-and-hardening** on the finished diff and obtain the threat model and findings for the affected areas. Confirm baseline security is addressed throughout BUILD and reachable risks are reported when discovered.
 - For a regression-test deliverable ahead of a separate fix, a test failing for the intended reason satisfies that test's focused check. Report the expected failure as such. The fix must demonstrate a passing regression. Keep that known failure out of shared-suite eligibility until the tested source includes the fix. Any required suite remains outstanding until it passes.
 - If a required check cannot run, preserve the result, blocker and return point. Route required separate review of available evidence when it can proceed. Keep verification and completion outstanding. Route resumption of a user-deferred check only with explicit direction, and keep dependent work paused.
 - Route renewed checks, reviews and suite decisions affected by changes to source, contracts or prerequisites before dependent work, shared checks or completion. Preserve earlier results as historical evidence. Route outstanding checks to their owning skills.
@@ -89,6 +115,7 @@ Use this mapping to route specialist actions, including direct handoffs. Applica
 | Explain project behavior or clarify a blocking choice | **question-and-answer** | DEFINE, or when a decision blocks progress |
 | Establish requirements, acceptance criteria or tooling needs | **specifications-and-requirements** | DEFINE |
 | Choose and order an approach and its checks | **planning-and-task-breakdown** | PLAN, including replanning |
+| Register, maintain, resume, reconcile or close task records | **backlog-management** | Intake, material record updates, backlog queries and final reconciliation |
 | Change project setup or shared configuration | **devops-and-configuration** | BUILD, including CI and shared test infrastructure |
 | Change first-party handlers, domain logic or non-client application code | **backend-engineering** | BUILD and focused verification |
 | Change client behavior or the interface | **frontend-ui-engineering** | BUILD and focused verification |
@@ -137,9 +164,14 @@ Route unexplained failures to **debugging-and-diagnostics**. When a blocking cho
 
 ## Completion
 
-Apply these criteria before every final response, whether the fulfilling skill gives it directly or after a Skill Master assessment.
+Assess these criteria before declaring completion, whether
+the fulfilling skill gives the final response directly or
+after a Skill Master assessment. Report incomplete outcomes
+accurately when requirements remain outstanding.
 
 - [ ] All six stages were assessed and applicable gates met. Any permitted explicit waiver and its effect are disclosed.
 - [ ] Acceptance criteria and prerequisites are satisfied on current evidence. The scoped change is clean, integrated, safe, and documented where applicable.
 - [ ] Required checks and applicable suites passed on current source, subject to the focused test-ahead exception. Required reviews reached conclusions with no unresolved in-scope blockers.
 - [ ] Requested final actions have verified outcomes, and no mandatory check, approval or requirement is outstanding.
+- [ ] Applicable backlog records are reconciled with current
+      evidence and the actual task outcome.

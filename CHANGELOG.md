@@ -8,7 +8,11 @@ Unreleased.
 
 - Installs standalone Agent Kit instructions and skills. Skill Master defines the lifecycle, and specialists use the request, source and available evidence independently.
 - Skill Master sets the initial route and resolves uncertain routing and completion. Skills hand off directly when the next skill and its prerequisites are clear. The skill that fulfills the request gives the final response once every applicable gate is met. Lifecycle gates and verification requirements apply to every transition.
-- Upgrades retire unchanged kit-managed legacy instructions and mirrors when manifest ownership and local Git evidence permit it. Existing project records and harness state are preserved. Setup reports modified or unmanaged conflicts for manual resolution.
+- Restored **Backlog Management** for optional project-level task tracking. Every install includes the skill; tracking is enabled only while `BACKLOG.md` exists in the project root. Move the file out of the root to disable tracking and restore it to re-enable.
+- Added `--backlog` to create only `BACKLOG.md`. It preserves an existing backlog, supports `--dry-run`, and changes no skills, governing files, manifest or tool integrations.
+- Task records use a sequential ID, a UUID and five statuses: Pending, In progress, Blocked, Completed and Cancelled. Task classes, session claims and persisted lifecycle stages are removed.
+- With tracking enabled, Skill Master routes task intake, material record updates and final reconciliation to Backlog Management. Direct skill handoffs continue, and the lifecycle and completion requirements are the same with or without a backlog.
+- Upgrades retire unchanged kit-managed legacy instructions and mirrors when manifest ownership and local Git evidence permit it. Upgrades install the current Backlog Management skill. Existing project records, including `BACKLOG.md`, and harness state are preserved; installs and updates never create, overwrite, migrate or restore a backlog. Setup reports modified or unmanaged conflicts for manual resolution.
 - Preview an upgrade with `npx @bryanlollers/agent-kit@1.6.0 --update --dry-run`, then rerun without `--dry-run` and verify with `--check`.
 
 ## 1.5.2

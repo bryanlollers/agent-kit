@@ -30,9 +30,9 @@
     "CHANGELOG.md",
     "README.md",
     "templates/AGENTS.md",
+    "templates/BACKLOG.md",
     "skills/*/SKILL.md",
     "skills/*/references/BEST_PRACTICES.md",
-    "!skills/backlog-management/",
     "!skills/context-engineering/"
   ],
   "engines": {

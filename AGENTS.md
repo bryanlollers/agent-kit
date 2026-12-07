@@ -48,7 +48,7 @@ These instructions govern work in the Agent Kit source repository.
 - Skill discovery, uncertain routing, lifecycle standards and final completion assessment: Skill Master. Each invoked skill performs and reports its own action.
 - Skill execution and standards: each skill's `SKILL.md` and `references/BEST_PRACTICES.md`.
 - Keep specialists independent. Express dependencies as required inputs, evidence or outcomes. Allow direct skill handoffs without introducing fixed skill chains or execution dependencies.
-- Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Keep legacy Task Management source outside the standalone package and skill inventory.
+- Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Keep Backlog Management in the package and skill inventory, with backlog tracking optional at the project level. Keep Context Engineering outside both.
 
 ## Markdown and release documentation
 

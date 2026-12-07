@@ -4,7 +4,7 @@ Agent Kit is a toolbox for your coding agent. It equips one agent to plan change
 
 Install it in a Git repository to give the agent universal instructions, lifecycle orchestration, and independent specialist skills.
 
-[Quick start](#quick-start) | [The toolbox](#the-toolbox) | [Day-to-day usage](#day-to-day-usage) | [Tool compatibility](#tool-compatibility) | [Upgrading](#upgrading) | [Reference](#reference)
+[Quick start](#quick-start) | [The toolbox](#the-toolbox) | [Day-to-day usage](#day-to-day-usage) | [Backlog tracking](#backlog-tracking) | [Tool compatibility](#tool-compatibility) | [Upgrading](#upgrading) | [Reference](#reference)
 
 ## Quick start
 
@@ -43,6 +43,7 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | Separate review and shared verification | [Code Review and Quality](skills/code-review-and-quality/SKILL.md) |
 | Questions about the project | [Question and Answer](skills/question-and-answer/SKILL.md) |
 | Repository operations, releases and deployments | [Repository and Release](skills/repository-and-release/SKILL.md) |
+| Persistent task records, when backlog tracking is enabled | [Backlog Management](skills/backlog-management/SKILL.md) |
 
 ## Day-to-day usage
 
@@ -55,7 +56,7 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | "Add a regression test for the export bug." | **Test Driven** writes the test ahead of the fix and records its expected failure. |
 | "The cart page is slow." | **Performance and Optimization** measures a baseline, optimizes the measured bottleneck and measures again. |
 | "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings. Authorized fixes follow the workflow loop and return to security review. |
-| "Resume the CSV export change." | Skill Master re-establishes scope and progress from the request, source and available evidence before routing the next action. |
+| "Resume the CSV export change." | Skill Master re-establishes scope and progress from the request, source and available evidence before routing the next action. With backlog tracking enabled, **Backlog Management** first identifies the recorded task; recorded evidence is reassessed against the current source. |
 
 ### Task flow
 
@@ -69,6 +70,39 @@ For example, a background CSV export might use **Planning and Task Breakdown** t
 
 The request authorizes the work it names. Remediating a recorded finding, changing approved behavior or architecture, and expanding scope require authorization. Commits, pushes, merges, tags, releases, deployments, and operations against real services or data have explicit approval gates. The kit provides written instructions. Tool permissions and repository protections govern what actions can run.
 
+## Backlog tracking
+
+Every installation includes **Backlog Management**, but tracking is optional for each project. It is enabled only while `BACKLOG.md` exists directly in the project root.
+
+```sh
+npx @bryanlollers/agent-kit@latest --backlog --dry-run
+npx @bryanlollers/agent-kit@latest --backlog
+```
+
+`--backlog` creates only `BACKLOG.md` in the root of an existing Git repository. It does not install or update skills, governing files, the manifest or tool integrations. It accepts only `--dry-run` and a target path.
+
+| Action | Result |
+|---|---|
+| Enable | Run `--backlog`. An existing `BACKLOG.md` is preserved unchanged. |
+| Disable | Move `BACKLOG.md` outside the project root. Records are kept; deletion is not required. |
+| Re-enable | Restore the file to the project root as `BACKLOG.md`. |
+
+The agent does not search for a moved backlog, and setup never creates, overwrites, migrates or restores one. Default installs and `--update` leave existing backlog records byte-for-byte unchanged.
+
+With tracking enabled, the agent registers or identifies a task before tracked work, such as changes and actionable investigations, and reconciles it before the final response. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
+
+```mermaid
+flowchart LR
+    subgraph Standalone
+        A[Skill Master] --> B[Specialists] --> C[Code Review and Quality] --> D[Final response]
+    end
+    subgraph Backlog enabled
+        E[Skill Master] --> F[Backlog Management: intake] --> G[Specialists] --> H[Code Review and Quality] --> I[Backlog Management: reconciliation] --> J[Final response]
+    end
+```
+
+Both flows use the same lifecycle, verification, review and completion requirements. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and UUID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
+
 ## Tool compatibility
 
 | `--tools` value | What setup provides |
@@ -79,7 +113,7 @@ The request authorizes the work it names. Remediating a recorded finding, changi
 | `gemini` | Configures Gemini CLI to load `AGENTS.md` through `.gemini/settings.json`. |
 | `all` | Sets up all supported integrations. |
 
-Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and `rules/BEST_PRACTICES.md` in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
+Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and `references/BEST_PRACTICES.md` in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
 
 If an existing Claude or Gemini entry point is incompatible, setup reports what to change and stops before writing. Correct the existing file and retry. Setup preserves its other settings.
 
@@ -95,7 +129,7 @@ npx @bryanlollers/agent-kit@latest --update
 - Setup validates inventory, manifest and destinations before writing, and refuses to downgrade a newer install. Use `--dry-run` to preview writes, retirements and conflicts.
 - Setup preserves differing unmanaged or locally modified governing files and stops before writing. Move the file aside, merge the guidance, or explicitly authorize replacement with `--replace-unmanaged PATH`, using the reported repository-relative path. Identical contents can be recorded as managed without rewriting.
 - If the manifest is invalid, restore a known-good copy from Git or a backup and retry. The installer preserves the existing files and mirrors while ownership is uncertain.
-- Upgrading from 1.5.2 preserves project records, existing harness state and Git ignore settings. Setup retires obsolete instructions, including Backlog Management and its mirrors, only when the manifest hash matches and Git reports no local changes to those files.
+- Upgrading from 1.5.2 preserves project records, including `BACKLOG.md`, existing harness state and Git ignore settings. Legacy backlogs are not migrated. Setup installs the current Backlog Management skill and retires obsolete instructions, including legacy Backlog Management files and their mirrors, only when the manifest hash matches and Git reports no local changes to those files.
 - Setup preserves obsolete files with unclear ownership or local changes, reports the paths and exits nonzero. Review and move those files outside active instruction paths, then rerun setup and `--check`. Existing project records may still link to retired instructions.
 - Omitting `--tools` keeps the saved selection. When the selection changes, setup applies the same retirement checks to deselected skill mirrors. Existing tool bridge files and custom skills stay in place.
 - Keep `.agents/kit-manifest` in version control. Use a pinned package version for repeatable installs. See [CHANGELOG.md](CHANGELOG.md) for version changes.
@@ -108,17 +142,18 @@ npx @bryanlollers/agent-kit@latest --update
 |---|---|
 | `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
 | `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion standards |
-| `.agents/skills/<name>/` | Skill selection and work procedure in `SKILL.md`, and standards in `rules/BEST_PRACTICES.md` |
+| `.agents/skills/<name>/` | Skill selection and work procedure in `SKILL.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/kit-manifest` | Installed version, tool selection and file ownership hashes |
+| `BACKLOG.md` | Optional task records, created only by `--backlog` |
 
 ### Standards add-ons
 
 | Project type | Rules |
 |---|---|
-| Libraries and SDKs | [Backend A1](skills/backend-engineering/rules/BEST_PRACTICES.md#a1-libraries-and-sdks) |
-| Command-line tools | [Backend A2](skills/backend-engineering/rules/BEST_PRACTICES.md#a2-command-line-tools) |
-| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/rules/BEST_PRACTICES.md#a3-data-pipelines-and-batch-jobs) |
-| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/rules/BEST_PRACTICES.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/rules/BEST_PRACTICES.md#a4-backends-for-mobile-apps) |
+| Libraries and SDKs | [Backend A1](skills/backend-engineering/references/BEST_PRACTICES.md#a1-libraries-and-sdks) |
+| Command-line tools | [Backend A2](skills/backend-engineering/references/BEST_PRACTICES.md#a2-command-line-tools) |
+| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/references/BEST_PRACTICES.md#a3-data-pipelines-and-batch-jobs) |
+| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/references/BEST_PRACTICES.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/references/BEST_PRACTICES.md#a4-backends-for-mobile-apps) |
 
 Each matching add-on applies alongside the numbered rules. For other project types, start with the applicable skill standards.
 

@@ -1,56 +1,109 @@
 ---
 name: backlog-management
-description: Maintains the project's task register from intake through closure. Use when an action records, prioritizes, splits, closes, recovers or reconciles task register entries.
+description: Maintains persistent project task records from registration through closure. Use when initializing, registering, prioritizing, splitting, updating, resuming, reconciling or closing backlog entries, or answering questions about recorded tasks.
 ---
 
 # Backlog Management
 
 ## Overview
 
-Keep `BACKLOG.md` current so the agent can select, resume and close work using the same task record. Preserve task identity and approval history as scope, dependencies and verification change.
-
-## Prerequisites
-
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+Maintain accurate and consistent task records that support
+project continuity, prioritization and completion tracking.
 
 ## When to Use
 
-- The action registers, manages or closes a backlog entry, or answers a question about recorded task status or readiness.
-- The work changes files or records findings and needs intake, or an existing task needs triage, dependency updates, a split or archive recovery.
-- Recorded evidence changes an entry's status, or the action is routed for formal closure under WORKFLOW.md section 1.
+- Initializing a project backlog when explicitly requested.
+- Registering or identifying tasks for tracking.
+- Updating task scope, priority or dependencies.
+- Splitting tasks into independently trackable outcomes.
+- Recording material progress, verification or blockers.
+- Resuming or reconciling existing tasks.
+- Closing completed or cancelled tasks.
+- Answering questions about recorded tasks.
 
 ### When Not to Use
 
-- The action answers a factual project question from existing evidence.
-- The action establishes requirements or profiles the project after any required intake.
+- Backlog tracking is disabled, unless initialization is requested.
+- Answering questions unrelated to backlog records.
+- Establishing project requirements or implementation plans.
+- Implementing, testing or reviewing project changes.
+
+## Prerequisites
+
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read the existing `BACKLOG.md` directly from the project root,
+  when present.
+
+## Ownership
+
+Own the creation, maintenance and integrity of backlog records.
+
+Record task requirements, progress, dependencies, evidence,
+blockers and completion outcomes without assuming ownership
+of their execution.
+
+## Constraints
+
+- Do not create a backlog without explicit authorization.
+- Do not search for backlog files outside the project root.
+- Do not overwrite an existing backlog during initialization.
+- Do not register duplicate tasks.
+- Do not reuse or change existing task IDs or UUIDs.
+- Do not change approved task scope without authorization.
+- Do not treat task records as authorization to perform work.
+- Do not record unverified outcomes as established facts.
+- Do not close tasks with outstanding mandatory requirements.
+- Do not delete task records or modify unrelated entries.
+- Do not perform work outside backlog management responsibilities.
 
 ## Process
 
-1. For intake, match or register the task under WORKFLOW.md section 2. Complete provisional intake when clarification is needed. Record the task class and applicable duties, then claim authorized work.
-2. For status reconciliation or a readiness question, use recorded evidence. Record blockers and return points as applicable. Keep readiness questions read-only under WORKFLOW.md section 2.
-3. When routed specifically for closure, apply **Closure** in WORKFLOW.md section 1 and record the disposition under section 2.
-4. Return the outcome and any outstanding work to **Skill Master**.
+1. Establish the requested backlog operation and inspect the
+   applicable records.
+2. For initialization, create the standard backlog structure
+   only when explicitly authorized.
+3. For registration, match existing tasks before creating
+   a new entry with a unique ID and UUID.
+4. For task updates, preserve identity and approved scope.
+   Record material changes to progress, priorities,
+   dependencies, evidence or blockers.
+5. For resumption, identify recorded progress, outstanding
+   requirements and available evidence. Report what remains
+   necessary to continue.
+6. For closure, confirm that current evidence satisfies all
+   applicable completion requirements. Record the final
+   outcome and preserve the task record.
+7. Verify record integrity and report the outcome, outstanding
+   requirements and limitations.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| It's a tiny task, no entry needed | Recorded work is what lets it be resumed and closed |
-| Close it now, checks can follow | Closure follows recorded evidence |
-| Renumber to keep things tidy | IDs and UUIDs are references other records depend on |
+| This task is too small to register | Tracking follows project policy, not task size |
+| The task already exists, so the work is authorized | Records do not grant authorization |
+| Tests passed, so the task is complete | Completion requires all applicable requirements |
+| The previous session verified it | Recorded evidence may no longer be current |
+| Renumbering keeps the backlog tidy | Task identities must remain stable |
+| Every action needs a progress entry | Record material progress, not activity logs |
 
 ## Red Flags
 
-- Work started with no matching entry.
-- Status ahead of the recorded evidence.
-- Reused or changed IDs or UUIDs.
-- Unrelated entries edited during intake.
+- Duplicate tasks representing the same outcome.
+- Missing, reused or modified task identities.
+- Status inconsistent with recorded evidence.
+- Completion recorded with unresolved blockers.
+- Unrelated task records modified.
+- Recorded evidence treated as current without assessment.
+- Backlog records used to bypass authorization.
 
 ## Verification
 
-- [ ] Entries follow the existing format and preserve their IDs and UUIDs.
-- [ ] Scope, session claims, priorities and dependencies reflect the request and available evidence.
-- [ ] Status and completion records match actual verification and approvals.
-- [ ] Any full-suite blocker has a recorded check and return point.
-- [ ] Existing metadata and unrelated entries are preserved.
-- [ ] Recovered entries cite their source and stay in review until approved for intake.
+- [ ] Records follow the established backlog structure.
+- [ ] Task IDs and UUIDs are unique and preserved.
+- [ ] Scope, priorities and dependencies are accurate.
+- [ ] Status reflects actual progress and evidence.
+- [ ] Blockers identify outstanding requirements.
+- [ ] Completed tasks satisfy applicable completion requirements.
+- [ ] Existing records and unrelated entries are preserved.
+- [ ] Reported outcomes match the actual backlog changes.
