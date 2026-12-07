@@ -2,9 +2,17 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
-## 1.5.2
+## 1.6.0
 
 Unreleased.
+
+- Installs standalone Agent Kit instructions and skills. Skill Master owns the lifecycle, and specialists use the request, source and available evidence independently.
+- Upgrades retire unchanged kit-managed legacy instructions and mirrors when manifest ownership and local Git evidence permit it. Existing project records and harness state are preserved. Setup reports modified or unmanaged conflicts for manual resolution.
+- Preview an upgrade with `npx @bryanlollers/agent-kit@1.6.0 --update --dry-run`, then rerun without `--dry-run` and verify with `--check`.
+
+## 1.5.2
+
+Released 2026-12-07.
 
 - Restored the 1.5.1 instruction templates, shared workflow, skill layout, and harness documentation.
 - Setup refreshes recognized stock backlog guidance and examples while preserving task entries and custom text. Upgrades from development builds flag retired skill references for manual cleanup and preserve project records and harness state.

@@ -1,0 +1,130 @@
+---
+name: skill-master
+description: Mandatory entry point for every project-related request, including questions, investigations, implementation, reviews and operations. Invoke before performing project-related actions. Coordinates skill selection and lifecycle progression.
+---
+
+# Skill Master
+
+## Overview
+
+Guide project work through all six lifecycle stages. Select the skill that owns each action and assess its outcome before progressing.
+
+## Prerequisites
+
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Use the current request, available project evidence and applicable instructions in `AGENTS.md`.
+
+## When to Use
+
+- A request has arrived or resumed and needs its next applicable action routed.
+- The current action ends, the work reaches a stage boundary or new evidence changes the expected route.
+- The user names a skill or asks which skill fits.
+
+### When Not to Use
+
+- The action performs the project work assigned to a routed skill.
+
+## Ownership
+
+- Skill discovery and selection.
+- Skill invocation and routing.
+- Lifecycle coordination.
+- Stage gate assessment.
+- Final completion assessment.
+
+## Constraints
+
+- Do not perform a skill's responsibilities before completing its prerequisites.
+- Do not perform specialist responsibilities.
+- Gather only the context necessary for scope determination, skill selection and lifecycle assessment.
+
+## Work Procedure
+
+1. Identify the requested project outcome and assess the current
+   lifecycle stage using available context and evidence.
+2. Select the appropriate skill for the next action and provide
+   the required opening line.
+3. Invoke the selected skill with the relevant scope, constraints
+   and available context and evidence.
+4. Assess the skill's outcome and route outstanding work, failures
+   or unmet requirements to the appropriate skill.
+5. Confirm applicable stage gates before advancing and assess
+   final completion.
+
+## Skill Discovery
+
+Use the **Quick Reference** and Best Practices section 1 to consider all potentially applicable skills. Confirm candidates against their own **When to Use** and **When Not to Use** criteria, including when the user names a skill.
+
+For work spanning multiple skills, order the actions by prerequisite and activate each owner when its action becomes applicable. Reassess selection when scope, evidence or stage changes.
+
+If domain standards conflict, assess the conflict and route the work according to the applicable skill's scope, subject to AGENTS.md.
+
+## Lifecycle Sequence
+
+Assess **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** for every project request, including questions, audits and operations. Route applicable work to the appropriate skills and confirm their outcomes before advancing. Keep read-only work within its requested scope.
+
+For operations, confirm the target and starting state in DEFINE, the action order and checks in PLAN, and applicable candidate verification and review before the authorized outward action.
+
+| Stage | Objective and required outcome | Prerequisites and exit gate |
+|---|---|---|
+| **DEFINE** | Established outcome, acceptance criteria, scope, exclusions, assumptions, required tools and affected owners and consumers. Relevant callers, data flow, error and concurrency paths are understood. For removal, the item's purpose, dependencies and obsolescence are established. | Requirements are supported by the request and project evidence. Applicable new-project standards and defaults are accounted for. Security-sensitive areas are identified under Best Practices section 4, and blocking choices are resolved. |
+| **PLAN** | Established approach, checks, approvals and risks. Dependent work has acceptance criteria mapped to ordered steps or slices under Best Practices section 3. Ownership of new files is identified. | Requirements are established and unknown failures are diagnosed before planning their fix. A direct request may have a brief approach and covering check. Dependencies and affected security-sensitive areas are accounted for. |
+| **BUILD** | Scoped implementation and its tests are complete, affected consumers are updated and unrelated behavior is preserved. Unrelated findings are reported separately. | Authorization, agreed contracts and prerequisite evidence are confirmed. Official version-specific framework evidence is used where applicable. The scoped result is ready for verification. |
+| **VERIFY** | Results of task and covering checks are available, including applicable type, lint, format and integration checks. Visible runtime changes are observed in an isolated run when a project run command is available. In-scope migrations are exercised on a confirmed disposable database. | Verification evidence reflects the current source and respects AGENTS.md verification limits. Applicable requirements under **Verification and review** are satisfied before verification is claimed. |
+| **REVIEW** | Applicable engineering and security verdicts, separate review where required, and an explicit full-suite decision where applicable are available. | Review evidence covers the scoped diff, requirements, standards and current evidence. In-scope blockers are resolved before the gate is satisfied. When VERIFY is blocked, available evidence is assessed under **Verification and review**. |
+| **FINALIZE** | Affected documentation and requested deliverables are verified. Authorized repository, release or deployment actions are completed and their outcomes confirmed. Final completion is assessed. | Current evidence supports every applicable prior gate and prerequisite. New gaps are routed through **Stage transitions**. Requirements under **Completion** are satisfied before completion is declared. |
+
+### Verification and review
+
+- Route focused checks to the skill that owns them. Route separate engineering verification, engineering review, shared checks and full-suite decisions to **code-review-and-quality**. Route early shared checks when they unblock an authorized action. Route release candidate checks to **repository-and-release** after a current full-suite decision is available. Keep suite decisions distinct from actual results. After a suite failure caused by the change, route affected checks and review after the authorized correction, then route the required suite again.
+- Confirm that the AGENTS.md engineering review requirement is satisfied for every file change. For security-sensitive changes, route **security-and-hardening** on the finished diff and obtain the threat model and findings for the affected areas. Confirm baseline security is addressed throughout BUILD and reachable risks are reported when discovered.
+- For a regression-test deliverable ahead of a separate fix, a test failing for the intended reason satisfies that test's focused check. Report the expected failure as such. The fix must demonstrate a passing regression. Keep that known failure out of shared-suite eligibility until the tested source includes the fix. Any required suite remains outstanding until it passes.
+- If a required check cannot run, preserve the result, blocker and return point. Route required separate review of available evidence when it can proceed. Keep verification and completion outstanding. Route resumption of a user-deferred check only with explicit direction, and keep dependent work paused.
+- Route renewed checks, reviews and suite decisions affected by changes to source, contracts or prerequisites before dependent work, shared checks or completion. Preserve earlier results as historical evidence. Route outstanding checks to their owning skills.
+
+## Quick Reference
+
+Skill Master uses this mapping to route specialist actions. Applicability shows typical use. A skill's own criteria govern activation, and lifecycle gates and prerequisite order govern timing.
+
+| Intent or responsibility | Skill | Applicability |
+|---|---|---|
+| Explain project behavior or clarify a blocking choice | **question-and-answer** | DEFINE, or when a decision blocks progress |
+| Establish requirements, acceptance criteria or tooling needs | **specifications-and-requirements** | DEFINE |
+| Choose and order an approach and its checks | **planning-and-task-breakdown** | PLAN, including replanning |
+| Change project setup or shared configuration | **devops-and-configuration** | BUILD, including CI and shared test infrastructure |
+| Change first-party handlers, domain logic or non-client application code | **backend-engineering** | BUILD and focused verification |
+| Change client behavior or the interface | **frontend-ui-engineering** | BUILD and focused verification |
+| Change a shared API contract or external integration | **api-and-integration** | BUILD before dependent consumers when needed |
+| Deliver or correct a maintained test or fixture as its own outcome | **test-driven** | VERIFY, including a regression test ahead of its fix |
+| Isolate the cause of unexpected behavior or a failed check | **debugging-and-diagnostics** | When the cause is unknown, including before planning a fix |
+| Measure or improve performance against a target | **performance-and-optimization** | When performance is the requested outcome |
+| Give an engineering verdict, run shared checks or decide full-suite requirements | **code-review-and-quality** | REVIEW and applicable shared verification |
+| Assess reachable security risks or review a security-sensitive change | **security-and-hardening** | Security audits and required security review |
+| Write or verify documentation and comments | **documentation-and-comments** | Documentation deliverables and FINALIZE checks |
+| Verify a release candidate or handle authorized repository, release or live operations | **repository-and-release** | Candidate checks and FINALIZE operations |
+
+## Stage transitions
+
+Use the condition in the current stage's column to choose a destination. Apply the same cause-based backtracking to earlier stages. Route applicable work to its owning skill. Follow AGENTS.md and Best Practices section 2.
+
+| Destination | From VERIFY | From REVIEW | From FINALIZE |
+|---|---|---|---|
+| **DEFINE** | Verification exposes an incorrect requirement, acceptance criterion or assumption, or a blocking choice. | Review exposes a requirement problem or a blocking choice. | A final check exposes a requirement problem or a blocking choice. |
+| **PLAN** | Verification invalidates the approach, dependency order or a plan step. | Review exposes a flaw in the approach or plan. | A final check shows the plan needs correction. |
+| **BUILD** | Verification exposes an in-scope defect or a missing or inadequate covering check. | Review exposes an in-scope defect or an inadequate check. | A final check exposes an in-scope defect or a missing or inadequate check. |
+| **VERIFY** | An existing check has missing or stale results, or a failure requires diagnosis. | An existing check has missing or stale results, or a failure requires diagnosis. | An existing check has missing or stale results, or a failure requires diagnosis. |
+| **REVIEW** | Assess REVIEW when the VERIFY gate is met. Route review of available evidence when a required check is blocked. | Required reviews or the full-suite decision remain outstanding. | Review evidence is invalidated by final changes or completed checks. Reassess VERIFY first if needed. |
+| **FINALIZE** | Assess REVIEW before advancing to FINALIZE. | Advance when applicable gates are met. | Route remaining authorized final actions and assess **Completion**. |
+
+Route unexplained failures to **debugging-and-diagnostics**. When a blocking choice is resolved in DEFINE, reassess affected requirements and plans before resuming.
+
+## Completion
+
+- [ ] All six stages were assessed and applicable gates met. Any permitted explicit waiver and its effect are disclosed.
+- [ ] Acceptance criteria and prerequisites are satisfied on current evidence. The scoped change is clean, integrated, safe, and documented where applicable.
+- [ ] Required checks and applicable suites passed on current source, subject to the focused test-ahead exception. Required reviews reached conclusions with no unresolved in-scope blockers.
+- [ ] Requested final actions have verified outcomes, and no mandatory check, approval or requirement is outstanding.
+
+## Reporting
+
+Report the actual outcome under AGENTS.md section 6. Distinguish the scoped implementation being in place, successful verification, completed review and final completion. If work is incomplete, state the outstanding requirement and what would allow it to resume. Route remaining independent authorized actions before giving the final report.
