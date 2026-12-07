@@ -11,7 +11,7 @@ Turn the request and project evidence into a verifiable specification or a proje
 
 ## Prerequisites
 
-Use the request, available project source and documentation, confirmed decisions and applicable [Best Practices](references/BEST_PRACTICES.md).
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

@@ -11,7 +11,7 @@ Keep `BACKLOG.md` current so the agent can select, resume and close work using t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read `BACKLOG.md`, the backlog rules in `WORKFLOW.md` section 2, section 3 for read-only or operations requests, and this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md). Read **Verification** for checks and full-suite evidence, **Blocked or deferred checks** for outstanding checks, and **Closure** when routed to close an entry in WORKFLOW.md section 1. Use WORKFLOW.md section 4 for evidence and status terms.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

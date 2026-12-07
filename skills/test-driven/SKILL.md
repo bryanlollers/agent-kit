@@ -11,7 +11,7 @@ Add and correct maintained tests when the test itself is the deliverable. Keep t
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Read this skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md), the approved acceptance criteria, affected contracts, existing tests and project test commands.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

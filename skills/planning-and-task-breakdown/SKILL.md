@@ -11,7 +11,7 @@ Make the next action clear. Size the plan to the task and connect each step to t
 
 ## Prerequisites
 
-Use the requested outcome, approved scope, acceptance criteria, source evidence and known blockers. Read the applicable [Best Practices](references/BEST_PRACTICES.md).
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

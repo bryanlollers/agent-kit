@@ -11,11 +11,7 @@ Evaluate engineering decisions, changes and verification evidence against approv
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [Best Practices](references/BEST_PRACTICES.md), using its navigation table.
-- The request, scoped diff or proposal, acceptance criteria, applicable engineering standards and available check evidence.
-- The project's own documentation for the area, and applicable nested instructions.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

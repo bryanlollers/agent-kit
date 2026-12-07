@@ -11,10 +11,7 @@ Deliver correct, maintainable client code and a consistent, accessible interface
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
-- The project's own documentation for the area, and applicable nested instructions.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

@@ -11,7 +11,7 @@ Keep service contracts consistent across producers and consumers. Keep provider-
 
 ## Prerequisites
 
-Use the requested contract or integration change, current schemas and adapters, affected producers and consumers, and the applicable [Best Practices](references/BEST_PRACTICES.md). For third-party work, read **Official provider sources**. For uncertain framework or library behavior, cite official documentation for the installed version and flag what remains unverified.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

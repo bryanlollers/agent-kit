@@ -11,7 +11,7 @@ Turn a symptom into a reproducible failure and a supported explanation. Record w
 
 ## Prerequisites
 
-Use the reported symptom, expected behavior, relevant source, test environment and available check output. Read the applicable [Best Practices](references/BEST_PRACTICES.md).
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

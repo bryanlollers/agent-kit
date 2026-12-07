@@ -30,11 +30,7 @@ context to support accurate, consistent and efficient execution.
 
 ## Prerequisites
 
-- Read [Best Practices](references/BEST_PRACTICES.md) in full before proceeding.
-- Establish the intended agent behavior, operating environment and
-  applicable constraints.
-- Identify the existing context sources and how they become available
-  to the agent.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## Ownership
 

@@ -11,10 +11,7 @@ Keep the repository history clean and get the right commit released under the ri
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
-- The changelog, for its existing format.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

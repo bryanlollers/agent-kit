@@ -11,10 +11,7 @@ Keep documentation and code comments truthful to the code. Both describe what is
 
 ## Prerequisites
 
-Follow the shared reading requirements in `AGENTS.md`. Also read:
-
-- This skill's [references/BEST_PRACTICES.md](references/BEST_PRACTICES.md): read the applicable sections, including any marked always applicable, and add-ons matching the project type.
-- The existing documents you will change, including any release or contribution conventions they describe.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

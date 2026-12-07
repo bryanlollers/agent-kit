@@ -11,7 +11,7 @@ Identify security risks and review the evidence that fixes close them. Each find
 
 ## Prerequisites
 
-Use the reported risk or audit scope, affected entry points, existing security controls, available check results and the finished diff when reviewing a change. Read the applicable [Best Practices](references/BEST_PRACTICES.md).
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

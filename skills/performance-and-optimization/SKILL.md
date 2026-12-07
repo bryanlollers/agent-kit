@@ -11,7 +11,7 @@ Make the system measurably faster or lighter without changing what it does. Ever
 
 ## Prerequisites
 
-Use the reported symptom or target, affected entry points, representative workload and any existing benchmarks, budgets or profiles. Read the applicable [Best Practices](references/BEST_PRACTICES.md).
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 

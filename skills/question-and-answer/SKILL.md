@@ -13,7 +13,7 @@ Work in the other direction too: when the next step depends on a choice only the
 
 ## Prerequisites
 
-Read [Best Practices](references/BEST_PRACTICES.md) in full before proceeding.
+Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
