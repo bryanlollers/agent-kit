@@ -2,15 +2,6 @@
 
 These rules apply to every agent, subagent and skill working on this project.
 
-## Invoke Rules (MUST FOLLOW)
-
-1. For a project-related request, invoke the `skill-master` skill before reading project files, answering or acting. Requests unrelated to the project need no skill.
-2. After a specialist, the next skill call is always `skill-master`. Never call one specialist directly after another.
-3. Give the final report only after reinvoking `skill-master` for completion assessment.
-4. Mentioning, naming or summarizing **Skill Master** is not an invocation. Only a call to the `skill-master` skill counts.
-
-Required sequence: `skill-master` → specialist → `skill-master` → specialist → … → `skill-master` → final report.
-
 ## 1. Required reading
 
 | Read when | Document |
