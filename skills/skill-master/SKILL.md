@@ -1,6 +1,6 @@
 ---
 name: skill-master
-description: Mandatory entry point for every project-related request, including questions, investigations, implementation, reviews and operations. Invoke before performing project-related actions. Coordinates skill selection and lifecycle progression.
+description: Determines request relevance, establishes initial routing, resolves routing and lifecycle uncertainty, and assesses uncertain completion. Use at the start of every request or when routing or completion is unclear.
 ---
 
 # Skill Master
@@ -42,9 +42,10 @@ Guide project work through all six lifecycle stages. Establish the initial route
 
 1. Identify the requested outcome and assess the current lifecycle stage using available context and evidence.
 2. Assess completed work, outstanding requirements and applicable stage gates, including gates passed on direct handoffs.
-3. If the request appears fulfilled, perform the completion assessment.
-4. Otherwise, select and invoke the skill that owns the next applicable action with its scope, constraints and available evidence.
-5. Reassess the request when invoked again.
+3. If the request appears fulfilled, assess completion. Give the final response if all applicable requirements are satisfied.
+4. If no authorized action can resolve the remaining blockers, report the incomplete outcome and what is needed to resume.
+5. If actionable work remains, select and invoke the skill that owns the next applicable action with its scope, constraints and available evidence.
+6. Reassess the request when invoked again.
 
 ## Skill Discovery
 
@@ -56,7 +57,7 @@ If domain standards conflict, assess the conflict and route the work according t
 
 ## Lifecycle Sequence
 
-Assess **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** for every project request, including questions, audits and operations. These stages and gates govern progression regardless of which skill is active. The active skill satisfies the applicable gates before a direct handoff. Keep read-only work within its requested scope.
+Assess **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** for every project request, including questions, audits and operations. These stages and gates govern progression regardless of which skill is active. Confirm applicable exit gates before advancing to the next stage. Route outstanding requirements to their owning skills. Keep read-only work within its requested scope.
 
 For operations, confirm the target and starting state in DEFINE, the action order and checks in PLAN, and applicable candidate verification and review before the authorized outward action.
 
@@ -131,7 +132,7 @@ Route unexplained failures to **debugging-and-diagnostics**. When a blocking cho
 
 - A specialist invoked directly when the next owning skill is unclear.
 - Skill Master investigating, editing or running checks beyond routing context.
-- A final response given while work, gates or approvals remain outstanding.
+- Completion declared while mandatory work, gates or approvals remain outstanding.
 - Lifecycle stages skipped without stating why.
 
 ## Completion
