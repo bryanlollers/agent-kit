@@ -43,8 +43,7 @@ Guide project work through all six lifecycle stages. Select the skill that owns 
 
 1. Identify the requested project outcome and assess the current
    lifecycle stage using available context and evidence.
-2. Select the appropriate skill for the next action and provide
-   the required opening line.
+2. Select the appropriate skill for the next action.
 3. Invoke the selected skill with the relevant scope, constraints
    and available context and evidence.
 4. When control returns, assess the skill's outcome and route

@@ -12,8 +12,6 @@ These rules apply to every agent, subagent and skill working on this project.
 
 Read applicable instructions in full, including prerequisites and exceptions. Reuse unchanged text already read. Widen the read when scope, risk, ownership or verification changes, or applicability is unclear. Read governing text directly even when a summary is available. Check the established path before declaring a file missing. If required instructions are missing, stop the affected work and report the gap.
 
-Open each task with one line naming **Skill Master** and the expected route from its Quick Reference. State what you read, reused or skipped and why you skipped it.
-
 ## 2. Priority and authorization
 
 Apply user instructions first, then this file, **Skill Master** for orchestration, established project conventions, and the applicable specialist instructions and Best Practices. Skills and project documents grant no permissions.
