@@ -36,14 +36,17 @@ These instructions govern work in the Agent Kit source repository.
 
 - Keep the standalone lifecycle in Skill Master. Each specialist owns its execution procedure.
 - Keep skill selection, procedures and checklists in each skill's `SKILL.md`.
-- Write each Work Procedure as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
+- Place each skill in `skills/<name>/SKILL.md` with YAML frontmatter containing `name` and `description`.
+- Start each description with what the skill does, in the third person, followed by its trigger conditions ("Use when...").
+- Give every skill these sections: **Overview**, **When to Use**, **Process**, **Common Rationalizations**, **Red Flags** and **Verification**. Preserve **Constraints** and **Ownership** where present, and preserve Skill Master's other sections.
+- Write each Process as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
 - Keep skill procedures and Best Practices within their own scope. Put selection triggers in **When to Use**, nest **When Not to Use** under it when needed, and list dependencies in **Prerequisites**. Record the scope and next step before starting an authorized task.
 - Keep Best Practices files easy to scan. Use a short scope statement, a **Navigation** table with **Read when** and **Sections** columns, then numbered rules. Write domain standards from the perspective of someone working in that area. Put project-type add-ons under their own heading and preserve existing section numbers and anchors.
 ## Content placement
 
 - Universal execution, activation, reporting and authorization policy: `templates/AGENTS.md`.
 - Discovery, selection, invocation, lifecycle gates, transitions and completion: Skill Master. Each invoked skill performs and reports its own action.
-- Skill execution and standards: each skill's `SKILL.md` and `rules/BEST_PRACTICES.md`.
+- Skill execution and standards: each skill's `SKILL.md` and `references/BEST_PRACTICES.md`.
 - Keep specialists independent. Express dependencies as required inputs, evidence or outcomes and return outstanding work to Skill Master. Keep specialist-to-specialist instructions and routing out of specialist files.
 - Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Keep legacy Task Management source outside the standalone package and skill inventory.
 

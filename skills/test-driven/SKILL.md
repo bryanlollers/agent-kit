@@ -1,6 +1,6 @@
 ---
 name: test-driven
-description: Deliver a standalone test or fixture for approved behavior. Use to add or correct focused coverage, fix a local test defect, or write a regression test for a confirmed defect ahead of its fix.
+description: Delivers standalone tests and fixtures for approved behavior. Use when focused coverage is the deliverable, a test defect needs correcting, or a confirmed defect needs a regression test ahead of its fix.
 ---
 
 # Test Driven
@@ -25,7 +25,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The tests are part of implementing a production behavior change in the same action.
 - The change is to shared test infrastructure, runners or CI.
 
-## Work Procedure
+## Process
 
 1. Write or correct the maintained test or fixture against approved behavior.
 2. Establish and record the baseline and test result using **Test Cycle** and Best Practices section 4.
@@ -68,13 +68,9 @@ For coverage of working behavior, use a reversible probe where practical to conf
 - Skipped or deleted tests without a recorded reason.
 - Production code changed by a task whose deliverable is the test.
 
-## Completion Checklist
+## Verification
 
 - [ ] Assertions follow approved behavior and exercise an observable result.
 - [ ] The chosen boundary covers the acceptance criteria and affected interactions.
 - [ ] Existing coverage is preserved and fixtures use isolated test data.
 - [ ] Baseline and post-change results, or their limitations, are recorded.
-
-## Reporting
-
-Record the cases covered, the commands and results, and any remaining gap. Distinguish a reproduced defect, a passing regression check and a check that could not run.

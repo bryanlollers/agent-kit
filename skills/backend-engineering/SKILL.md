@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: Implement, correct and refactor server-side and other non-client application code, including first-party API handlers, business rules, persistence, jobs, libraries and command-line tools.
+description: Implements, corrects and refactors server-side and other non-client application code, including first-party API handlers, business rules, persistence, jobs, libraries and command-line tools. Use when an action changes application code that does not run only in the client.
 ---
 
 # Backend Engineering
@@ -29,7 +29,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action delivers a maintained test or fixture as a standalone result.
 - The action assesses a security risk or measures performance.
 
-## Work Procedure
+## Process
 
 1. Trace the affected entry point, owning rules and consumers. For a new or changed API handler, check the agreed contract before implementation.
 2. Write any tests needed to cover the change, then implement the change.
@@ -176,9 +176,8 @@ Moving queries can alter eager loading, lock timing or transaction visibility; i
 - Obsolete compatibility branches, unauthorized schema resets or weakened validation.
 - Migrations executed without authorization.
 
-## Completion Checklist
+## Verification
 
-- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Owning layers, authoritative rules and affected consumers identified.
 - [ ] In a new project, the planned API resources, routes and authentication endpoints exist.
 - [ ] Validation, authentication and, where records have owners, owner-scoped authorization remain enforced.
@@ -187,7 +186,3 @@ Moving queries can alter eager loading, lock timing or transaction visibility; i
 - [ ] Migrations reviewed for every database driver and rollback; none executed without authorization.
 - [ ] Superseded code within scope removed, and affected consumers have the current contract and its covering evidence.
 - [ ] Covering checks run and reported accurately; checks not run (and why) identified.
-
-## Reporting
-
-For the final report, record changes, affected rules and contracts, material decisions, breaking changes, blockers and verification status.

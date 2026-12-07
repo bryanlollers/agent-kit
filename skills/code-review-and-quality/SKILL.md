@@ -1,6 +1,6 @@
 ---
 name: code-review-and-quality
-description: Review code, designs and verification evidence for correctness, maintainability and conformance. Use for separate review passes, read-only quality audits, follow-up findings and authorized shared verification.
+description: Reviews code, designs and verification evidence for correctness, maintainability and conformance. Use when a change needs an engineering review, a read-only quality audit is requested, earlier findings need follow-up, or shared checks or a full-suite decision are required.
 ---
 
 # Code Review and Quality
@@ -30,11 +30,11 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - Do not modify project source or tests, even temporarily.
 - Perform modification-based verification only in an authorized, isolated working copy.
 
-## Work Procedure
+## Process
 
 1. Establish the review or verification scope and identify missing evidence.
 2. For review, inspect the change, report findings and give an engineering verdict. Use **Full-suite decisions** when assessing the requirement for file-changing work or a release candidate.
-3. For requested or required shared checks, apply **Verification Mode** and **Shared full-suite runs**.
+3. For requested or required shared checks, apply **Shared Check Mode** and **Shared full-suite runs**.
 4. Report findings, verdict, actual check results, the suite decision and any outstanding checks or evidence.
 
 ## The Five Principles
@@ -73,7 +73,7 @@ Assess the proposed solution and actual diff against the approved scope and sour
 | Rule versioning and snapshot integrity | Queue retries and completion idempotency | Stale requests and invalidation | Deterministic shared test setup | Governing files untouched without approval |
 | Catalog-derived seeders | Migrations (every driver, rollback) | Type safety, API contracts, routing, accessibility | Real environments untouched without approval | Changelog history preserved |
 
-## Verification Mode
+## Shared Check Mode
 
 Confirm covering check evidence during review. Run requested or required shared checks under the applicable verification limits. When a required check is blocked, assess the available evidence and report the remaining verification gap separately from the verdict.
 
@@ -135,9 +135,8 @@ Report non-blocking findings and verification gaps alongside the verdict. A revi
 - Counting live operational checks as evidence that isolated verification passed.
 - Claiming full compliance despite unresolved material findings.
 
-## Completion Checklist
+## Verification
 
-- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Requirements, governing rules and review baseline identified.
 - [ ] Relevant domain-rules, backend, frontend and docs paths traced as needed.
 - [ ] Findings supported by evidence and proportionate severity.
@@ -146,7 +145,3 @@ Report non-blocking findings and verification gaps alongside the verdict. A revi
 - [ ] Recommendations preserve approved domain ownership and behavior.
 - [ ] Review coverage, blockers and verification gaps disclosed.
 - [ ] No unauthorized source changes or verification executed.
-
-## Reporting
-
-Report the reviewed scope, engineering verdict, findings, verification results and applicable full-suite decision. Include affected consumers, breaking changes and open risks where they inform the review. Give the reason for any `Blocked` result.

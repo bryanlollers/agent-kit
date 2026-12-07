@@ -1,6 +1,6 @@
 ---
 name: performance-and-optimization
-description: Measure and improve performance against a recorded baseline and target, such as latency, throughput, memory, bundle size, query cost, build and CI time, and resource use. Use when the goal of the work is a performance target, a performance regression or slowness to measure.
+description: Measures and improves performance against a recorded baseline and target, such as latency, throughput, memory, bundle size, query cost, build and CI time, and resource use. Use when the goal of the work is a performance target, a performance regression or slowness to measure.
 ---
 
 # Performance and Optimization
@@ -24,7 +24,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The task calls for a behavior change and performance is only a routine acceptance check.
 - The task needs to diagnose a functional failure independent of performance.
 
-## Work Procedure
+## Process
 
 1. Measure the baseline and record the target and measurement method.
 2. Profile the affected path and record the measured bottleneck. For an analysis-only request, report the findings and stop here.
@@ -67,14 +67,10 @@ Change the path the profile shows is costly. Leave code the measurement doesn't 
 - Task checks changed to make an optimization pass.
 - A gain with no benchmark or budget guarding it.
 
-## Completion Checklist
+## Verification
 
 - [ ] Baseline, target and measuring method recorded before any change.
 - [ ] The change addresses a bottleneck shown by the profile.
 - [ ] Behavior and contracts unchanged; task checks pass.
 - [ ] Before and after measured with the same method.
 - [ ] A benchmark, budget or load check guards the gain.
-
-## Reporting
-
-Report the target, the baseline and final measurements with their method, the bottleneck addressed, any trade-offs and anything left above target.

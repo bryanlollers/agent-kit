@@ -1,11 +1,11 @@
 ---
 name: context-engineering
-description: Design, assess and maintain AI agent context, instructions, skills, rules, memory, retrieval and context delivery. Improve clarity, consistency, relevance and context efficiency while preserving intended behavior.
+description: Designs, assesses and maintains AI agent context, including instructions, skills, rules, memory, retrieval and context delivery. Use when agent-consumed context is created or changed, or when agent behavior suggests missing, conflicting or undelivered context.
 ---
 
 # Context Engineering
 
-## Objective
+## Overview
 
 Provide AI agents with relevant, reliable and appropriately structured
 context to support accurate, consistent and efficient execution.
@@ -20,7 +20,7 @@ context to support accurate, consistent and efficient execution.
 - Investigating behavior influenced by context or instruction design.
 - Evaluating context changes against intended agent behavior.
 
-## When Not to Use
+### When Not to Use
 
 - Defining application requirements unrelated to agent context.
 - Implementing application features unrelated to context engineering.
@@ -51,7 +51,7 @@ context selection, retrieval, memory and delivery mechanisms.
 - Do not claim improved behavior or context efficiency without evidence.
 - Do not introduce unnecessary abstraction or enforcement mechanisms.
 
-## Work Procedure
+## Process
 
 1. Establish the intended behavior, context requirements and constraints.
 2. Inspect the existing context sources, structure, ownership and
@@ -68,6 +68,24 @@ context selection, retrieval, memory and delivery mechanisms.
 8. Report the outcome, supporting evidence, limitations and remaining
    concerns.
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| A stronger warning will fix it | Emphasis changes wording, not behavior; restructure the rule |
+| The agent will find the reference file | Supporting material loads only through an explicit pointer |
+| One successful run proves the fix | A run shows compliance for that scenario only |
+| Shorter context is better context | Size alone is not quality; keep required behavior |
+| The agent said it followed the rule | Verify from tool calls and results |
+
+## Red Flags
+
+- Instructions changed after a single failed run without failure analysis.
+- Activation or selection rules placed in content loaded after invocation.
+- The same requirement stated in more than one source.
+- Improved behavior claimed without fresh-session evidence.
+- Untrusted content treated as instructions.
+
 ## Verification
 
 - Confirm context is relevant, accessible and appropriately structured.
@@ -77,14 +95,3 @@ context selection, retrieval, memory and delivery mechanisms.
 - Check affected references and context delivery mechanisms.
 - Evaluate intended behavior using representative scenarios when applicable.
 - Distinguish observed results from assumptions and unverified expectations.
-
-## Reporting
-
-Report the context changes or findings, their rationale, verification
-results and remaining limitations.
-
-Distinguish instruction-design problems, context-delivery problems and
-observed model-compliance failures.
-
-Disclose unresolved conflicts, unverified behavior and any requirements
-that could not be preserved or validated.

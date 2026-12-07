@@ -1,6 +1,6 @@
 ---
 name: repository-and-release
-description: Manage the repository and its releases, such as branches, commits, pull requests, merges, conflicts, tags, versions, releases, hotfixes, deployments, rollbacks, restarts and scaling, with a state check before every outward step. Use for any repository operation, release step or live environment action.
+description: Manages the repository and its releases, such as branches, commits, pull requests, merges, conflicts, tags, versions, hotfixes, deployments, rollbacks, restarts and scaling, with a state check before every outward step. Use when an action operates on the repository, a release or a live environment.
 ---
 
 # Repository and Release
@@ -24,7 +24,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action changes project setup or shared configuration used to build, run, test or operate the project.
 - The action delivers or verifies documentation or code comments.
 
-## Work Procedure
+## Process
 
 1. Confirm the operation's branch, target and scope. For a release, agree the release scope and version and follow **Order Matters**.
 2. Before each applicable action, run its **State Checks** and confirm authorization under AGENTS.md section 3, including any applicable standing instruction.
@@ -91,7 +91,7 @@ Report any unexpected local commits before pushing a branch: a push publishes al
 - A commit that mixes unrelated changes or includes generated files or secrets.
 - A conflict resolved by discarding one side without checking its intent.
 
-## Completion Checklist
+## Verification
 
 - [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Scope and version agreed with the user.
@@ -102,7 +102,3 @@ Report any unexpected local commits before pushing a branch: a push publishes al
 - [ ] Release target merged back into the development branch.
 - [ ] Deploy steps reported; deploy run only if asked.
 - [ ] Rollback target and migration reversibility recorded before any deploy or rollback.
-
-## Reporting
-
-Report the version, the commits and tag, each step's status, verification status, and anything left for the user.

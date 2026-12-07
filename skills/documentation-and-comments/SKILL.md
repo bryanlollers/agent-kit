@@ -1,6 +1,6 @@
 ---
 name: documentation-and-comments
-description: Write and check documentation and code comments so they match the implemented system, including user guides, developer references, the README, changelog, release notes, doc comments and docstrings. Use when the writing itself is the deliverable or documentation needs checking against the code.
+description: Writes and checks documentation and code comments so they match the implemented system, including user guides, developer references, the README, changelog, release notes, doc comments and docstrings. Use when the writing itself is the deliverable or documentation needs checking against the code.
 ---
 
 # Documentation and Comments
@@ -24,7 +24,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action operates on repository state, cuts a release or changes a live environment.
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 
-## Work Procedure
+## Process
 
 1. Identify the affected documents, intended readers and authoritative sources.
 2. Write or update the requested material against verified behavior. For release notes, follow **Release Notes**.
@@ -76,15 +76,10 @@ Published changelog entries and tags are fixed. Follow the changelog's existing 
 - Renamed headings that break anchors or cross-links.
 - Rewritten published changelog entries.
 
-## Completion Checklist
+## Verification
 
-- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Every changed statement verified against current source.
 - [ ] Only existing documents changed, unless the task asked for new ones.
 - [ ] Links and anchors intact.
 - [ ] No governing files changed without authorization.
 - [ ] Code/docs discrepancies reported rather than silently resolved.
-
-## Reporting
-
-For the final report, record documents changed, sources verified against, discrepancies found and anything left for approval.

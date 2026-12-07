@@ -1,6 +1,6 @@
 ---
 name: backlog-management
-description: Maintain the project's task register from intake through closure. Use for readiness, prioritization, task splitting, dependencies, archive recovery and reconciliation against recorded evidence.
+description: Maintains the project's task register from intake through closure. Use when an action records, prioritizes, splits, closes, recovers or reconciles task register entries.
 ---
 
 # Backlog Management
@@ -24,7 +24,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action answers a factual project question from existing evidence.
 - The action establishes requirements or profiles the project after any required intake.
 
-## Work Procedure
+## Process
 
 1. For intake, match or register the task under WORKFLOW.md section 2. Complete provisional intake when clarification is needed. Record the task class and applicable duties, then claim authorized work.
 2. For status reconciliation or a readiness question, use recorded evidence. Record blockers and return points as applicable. Keep readiness questions read-only under WORKFLOW.md section 2.
@@ -46,7 +46,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - Reused or changed IDs or UUIDs.
 - Unrelated entries edited during intake.
 
-## Completion Checklist
+## Verification
 
 - [ ] Entries follow the existing format and preserve their IDs and UUIDs.
 - [ ] Scope, session claims, priorities and dependencies reflect the request and available evidence.
@@ -54,7 +54,3 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - [ ] Any full-suite blocker has a recorded check and return point.
 - [ ] Existing metadata and unrelated entries are preserved.
 - [ ] Recovered entries cite their source and stay in review until approved for intake.
-
-## Reporting
-
-Report the IDs changed, the reasons for any split or status change, and the next actionable work or unresolved blockers.

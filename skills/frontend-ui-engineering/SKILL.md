@@ -1,6 +1,6 @@
 ---
 name: frontend-ui-engineering
-description: Implement, correct and refactor application code that runs only in the client or the interface it presents, including screens, components, forms, client state, routing, layout, styling, accessibility and interface states.
+description: Implements, corrects and refactors application code that runs only in the client and the interface it presents, including screens, components, forms, client state, routing, layout, styling, accessibility and interface states. Use when an action changes client behavior or the interface.
 ---
 
 # Frontend UI Engineering
@@ -26,7 +26,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action changes application code that runs outside the client. This includes code shared by the client and server.
 - The action delivers a maintained test or fixture as a standalone result.
 
-## Work Procedure
+## Process
 
 1. Trace the affected interaction and its state owner. If it consumes a service, confirm the agreed contract against available evidence before wiring the screen. Match client types and loading, success and error states to the contract. Surface missing or conflicting evidence that blocks the change.
 2. Write any tests needed to cover the change, then implement the change.
@@ -195,9 +195,8 @@ Use when the task is classified as a refactor: change structure, not approved be
 - Type suppression, invented response fields or silent error handling.
 - Unapproved dependencies or parallel API clients.
 
-## Completion Checklist
+## Verification
 
-- [ ] This skill's rules followed, including every add-on that matches the project.
 - [ ] Frontend diff matches the planned feature directories and ownership.
 - [ ] Client types and interaction states match affected service contracts where applicable.
 - [ ] State, effects and asynchronous behavior are correct by source review.
@@ -206,7 +205,3 @@ Use when the task is classified as a refactor: change structure, not approved be
 - [ ] No competing business rules or unauthorized architecture introduced.
 - [ ] Covering checks run and reported accurately, with the diff ready for review.
 - [ ] Applicable browser observations and unrun checks are recorded.
-
-## Reporting
-
-For the final report, record changes, affected contracts, material decisions, limitations and verification status.

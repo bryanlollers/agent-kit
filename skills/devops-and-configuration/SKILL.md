@@ -1,6 +1,6 @@
 ---
 name: devops-and-configuration
-description: Change project setup or shared configuration used to build, run, test or operate the project, including CI, containers, environments, infrastructure as code, toolchains, dependencies and feature flags.
+description: Changes project setup and shared configuration used to build, run, test or operate the project, including CI, containers, environments, infrastructure as code, toolchains, dependencies and feature flags. Use when an action changes how the project is built, run, tested or operated.
 ---
 
 # DevOps and Configuration
@@ -27,7 +27,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The change adds logging, metrics or tracing calls inside application code.
 - The action assesses a security risk or measures performance.
 
-## Work Procedure
+## Process
 
 1. Change setup, configuration, toolchains or dependencies.
 2. Run the affected pipeline steps and checks.
@@ -63,13 +63,8 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - Test setup that depends on test order or on a developer's machine.
 - Configuration keys read by code but missing from every environment, or defined but never read.
 
-## Completion Checklist
+## Verification
 
-- [ ] This skill's rules followed.
 - [ ] Consumers of changed configuration, setup or dependencies identified and checked.
 - [ ] No check weakened; no secret exposed.
 - [ ] Affected builds, pipeline steps and tests run; anything not run reported with the reason.
-
-## Reporting
-
-For the final report, record changes, affected environments and consumers, blockers and verification status.

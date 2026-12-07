@@ -1,6 +1,6 @@
 ---
 name: security-and-hardening
-description: Assess security risks in code, configuration and dependencies. Use for security audits, required reviews of completed security-sensitive changes, and verification evidence for security fixes.
+description: Assesses security risks in code, configuration and dependencies. Use when a security audit is requested, a completed change touches security-sensitive areas, or a security fix needs verification evidence.
 ---
 
 # Security and Hardening
@@ -24,7 +24,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action implements a change or applies routine baseline security practices during implementation.
 - The action gives a general engineering review verdict or runs shared verification.
 
-## Work Procedure
+## Process
 
 1. Identify the assets, entry points and threats in scope.
 2. Assess the audit scope or review the finished diff against its threat model for injection, access control, input validation, sensitive data exposure and least privilege.
@@ -78,7 +78,7 @@ Fix: load through the signed-in account; the same test now returns 404
 - Secrets in source, logs, images or client bundles.
 - A fix without a test that failed before it.
 
-## Completion Checklist
+## Verification
 
 - [ ] Scope, assets and entry points recorded.
 - [ ] Each finding has evidence, an affected asset and a severity.
@@ -86,7 +86,3 @@ Fix: load through the signed-in account; the same test now returns 404
 - [ ] A test or check proves each fix and failed before it.
 - [ ] No secret values, live systems or real data were touched.
 - [ ] Actions needed outside the repository are reported.
-
-## Reporting
-
-Report the scope, security verdict or remaining uncertainty, and each finding's severity, reachability and evidence. Include check results for any reviewed fixes and unresolved requirements.

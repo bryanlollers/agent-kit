@@ -1,6 +1,6 @@
 ---
 name: planning-and-task-breakdown
-description: Choose a source-grounded approach and applicable checks for a defined outcome. Use for requested plans, multi-step work and replanning when evidence changes the approach.
+description: Chooses a source-grounded approach and applicable checks for a defined outcome. Use when a plan is requested, the work spans multiple steps or owners, or new evidence invalidates the current approach.
 ---
 
 # Planning and Task Breakdown
@@ -24,7 +24,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 - The current plan still covers the approved outcome, prerequisites and checks.
 
-## Work Procedure
+## Process
 
 1. Establish the approach and applicable checks. For dependent steps, specify order, prerequisites, affected responsibilities and evidence needed before each step can begin.
 2. Replan when new evidence invalidates the plan.
@@ -58,13 +58,9 @@ For a new application, the plan inventories everything the request implies, such
 - A new application plan that omits accounts, contracts or a resource the request implies.
 - Assumptions that affect scope recorded nowhere.
 
-## Completion Checklist
+## Verification
 
 - [ ] The plan fits the authorized outcome and follows current source and contracts.
 - [ ] Steps have observable results and a dependency order without cycles.
 - [ ] Verification covers acceptance criteria and affected consumers.
 - [ ] The next action, blockers and required approvals are clear.
-
-## Reporting
-
-Record the chosen approach, ordered work, checks and next action. Include proposed splits and material assumptions when they affect execution.

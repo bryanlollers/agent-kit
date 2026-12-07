@@ -38,7 +38,7 @@ Guide project work through all six lifecycle stages. Select the skill that owns 
 - Do not perform specialist responsibilities.
 - Gather only the context necessary for scope determination, skill selection and lifecycle assessment.
 
-## Work Procedure
+## Process
 
 1. Identify the requested project outcome and assess the current
    lifecycle stage using available context and evidence.
@@ -118,13 +118,26 @@ Use the condition in the current stage's column to choose a destination. Apply t
 
 Route unexplained failures to **debugging-and-diagnostics**. When a blocking choice is resolved in DEFINE, reassess affected requirements and plans before resuming.
 
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The route is already planned, so returning is redundant | The next action depends on the specialist's actual result |
+| Reading the sources first improves routing | Gather only routing context; the specialist investigates |
+| It is only a quick question | Project-related questions still route to their owning skill |
+| Saying "back to Skill Master" is enough | Only an invocation counts |
+| The tests passed, so the work is complete | Completion requires every applicable gate, review and approval |
+
+## Red Flags
+
+- A specialist invoked directly after another specialist.
+- Skill Master investigating, editing or running checks beyond routing context.
+- A final response given without a completion assessment.
+- Lifecycle stages skipped without stating why.
+
 ## Completion
 
 - [ ] All six stages were assessed and applicable gates met. Any permitted explicit waiver and its effect are disclosed.
 - [ ] Acceptance criteria and prerequisites are satisfied on current evidence. The scoped change is clean, integrated, safe, and documented where applicable.
 - [ ] Required checks and applicable suites passed on current source, subject to the focused test-ahead exception. Required reviews reached conclusions with no unresolved in-scope blockers.
 - [ ] Requested final actions have verified outcomes, and no mandatory check, approval or requirement is outstanding.
-
-## Reporting
-
-Report the actual outcome under AGENTS.md section 6. Distinguish the scoped implementation being in place, successful verification, completed review and final completion. If work is incomplete, state the outstanding requirement and what would allow it to resume. Route remaining independent authorized actions before giving the final report.

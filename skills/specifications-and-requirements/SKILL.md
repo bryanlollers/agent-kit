@@ -1,6 +1,6 @@
 ---
 name: specifications-and-requirements
-description: Establish requirements, acceptance criteria and tooling needs. Use to write a specification, review requirements for gaps, or create or refresh the project profile.
+description: Establishes requirements, acceptance criteria and tooling needs. Use when a specification, a requirements gap review or a project profile is requested, or when the work depends on criteria, constraints or tools not yet established.
 ---
 
 # Specifications and Requirements
@@ -29,7 +29,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 Own requirements discovery, the tool inventory and project profiling. Use the task's existing record and preserve its scope, identity and approval history.
 
-## Work Procedure
+## Process
 
 1. Identify the intended users, outcomes, constraints, non-goals and acceptance criteria. Trace affected workflows, integrations and data ownership where relevant.
 2. Establish project facts from the available sources under Best Practices section 2. Reuse prior facts whose sources are still current.
@@ -51,13 +51,25 @@ Include these observable acceptance criteria in the specification.
 
 Include any agreed contract and unresolved decisions in the specification.
 
-## Completion Checklist
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The request is clear enough to build from | Unstated users, non-goals and criteria return later as rework |
+| "Works correctly" is an acceptance criterion | Criteria must be observable and checkable |
+| The usual stack is probably fine | Record tools and commands with evidence or a decision |
+| Asking will slow things down | An unresolved blocking choice costs more than one round of questions |
+
+## Red Flags
+
+- Acceptance criteria that cannot be observed or checked.
+- Tools, commands or stack stated without a source or decision.
+- Non-goals and exclusions left unstated.
+- Blocking choices silently settled by assumption.
+
+## Verification
 
 - [ ] Requirements and acceptance criteria cover the requested outcome.
 - [ ] Required tools and commands have evidence or a recorded decision.
 - [ ] Any requested project profile preserves confirmed decisions and cites current project evidence.
 - [ ] Blocking choices and the next action are recorded.
-
-## Reporting
-
-Summarize the requirements captured, the tools needed, which project facts were detected or assumed, and any decision that still blocks progress.

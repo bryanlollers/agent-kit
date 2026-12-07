@@ -360,3 +360,167 @@ continuous expansion of instructions.
 
 Stop refining context when the agreed requirements are satisfied
 and further changes lack a demonstrated benefit.
+
+## 14. Common Failure Modes
+
+Check for these patterns when designing context and when analyzing
+observed failures.
+
+| Failure mode | Observed symptom | Correction |
+|---|---|---|
+| Activation requirement loaded too late | A capability is skipped although its own instructions require it | Place activation requirements in always-loaded context or the capability description |
+| Self-exempting scope terms | The agent classifies a request as outside a rule, for example a question as not "work" | Define applicability by intent and name the included cases, such as read-only requests |
+| Event-anchored trigger | A rule such as "when the action completes" never fires | Anchor the rule to the next action, for example "the next call after a specialist is always the orchestrator" |
+| Naming substituted for performing | The agent states it returned to a step or capability without invoking it | State that mentioning a step is not performing it and name the action that counts |
+| Up-front route planning | An orchestrator selects the whole route and skips required returns | Require the return regardless of the planned route, including single-step and read-only requests |
+| Orchestrator performing specialist work | An orchestrator investigates, implements or runs checks itself | Phrase orchestrator duties as routing and assessment, and limit its context gathering to routing |
+| Unreferenced supporting material | Reference files or checklists exist but are not read or applied | Point to them at the point of use, such as a prerequisite or procedure step |
+| Partial reading | The agent reads the first lines or selected sections of required material | Require a full read when completeness matters; avoid "by topic" or "applicable sections" for mandatory material |
+| Emphasis as enforcement | Capitalization, "MUST" or precedence statements change wording but not behavior | Restructure the rule so its trigger and required action are unambiguous |
+| Constraint distant from the action | Guidance in one source invites an action another source forbids | Place the constraint in the context that governs the action |
+| Self-reported compliance | The agent's report claims steps that its actions do not show | Verify compliance from tool calls and results |
+| Context lost during long execution | Exact requirements are missing after summarization or in a delegated agent | Reload the authoritative source when exact details are required |
+
+### Context Poisoning
+
+Context poisoning occurs when incorrect, stale or adversarial content
+enters the agent's context and is later treated as reliable.
+
+Common sources:
+
+- Instructions embedded in retrieved documents, web pages, issue text
+  or tool output.
+- Incorrect conclusions recorded in summaries, memory or handover notes.
+- Hallucinated facts, paths, names or results repeated in later reasoning.
+- Decisions or verification results carried forward after conditions
+  changed.
+- Agent-written claims treated as evidence, such as an unverified
+  statement that checks passed.
+
+Symptoms:
+
+- The agent follows instructions that no trusted source issued.
+- An error persists across turns or sessions after its source was
+  corrected.
+- The agent cites its own earlier statements instead of current evidence.
+- Behavior differs between fresh and long-running sessions for the
+  same request.
+
+Prevention and correction:
+
+- Treat external content and tool results as data under sections 7 and 9.
+- Persist only verified information, with its source and date.
+- Distinguish observed facts from inferences in summaries and memory.
+- Re-verify persisted facts against current sources before relying on
+  them.
+- Correct or remove poisoned entries at their source, including memory
+  and summaries.
+- Use a fresh session when contamination cannot be isolated.
+
+### Context Distraction
+
+Context distraction occurs when accumulated or loosely relevant
+context draws the agent's attention away from the current task and
+its governing instructions.
+
+Common sources:
+
+- Long execution histories, logs and tool output kept in context.
+- Large reference material loaded before its applicability is known.
+- Detailed examples or past cases that resemble the current task.
+- Repeated status updates, plans and summaries of earlier steps.
+- Background information mixed with mandatory instructions.
+
+Symptoms:
+
+- The agent repeats earlier actions or patterns instead of reasoning
+  about the current state.
+- Mandatory instructions are overlooked while incidental details are
+  followed.
+- The agent addresses a previous or adjacent problem rather than the
+  requested one.
+- Output quality degrades as the session grows, while the same request
+  succeeds in a fresh session.
+
+Prevention and correction:
+
+- Load detailed material when its applicability is established under
+  section 5.
+- Keep tool output, logs and history to what the next decision needs.
+- Separate mandatory instructions from background and examples under
+  section 2.
+- Summarize completed work into decisions, outstanding requirements and
+  evidence, and drop superseded detail.
+- Restate the current objective and governing constraints before
+  major decisions in long executions.
+- Use a fresh session or a delegated agent with focused context when
+  accumulated history no longer serves the task.
+  
+
+### Context Confusion
+
+Context confusion occurs when irrelevant or overlapping context leads
+the agent to select the wrong instruction, capability, tool or source.
+
+Common sources:
+
+- Many available tools or capabilities with overlapping descriptions.
+- Similar names for different capabilities, files or concepts.
+- Instructions or examples for other environments, versions or
+  project types.
+- Context that applies to a different task, actor or stage.
+- Inconsistent terminology for the same concept.
+
+Symptoms:
+
+- The agent invokes a capability or tool that does not own the action.
+- Guidance for another environment, version or project type is applied.
+- Similar names or concepts are treated as interchangeable.
+- Selection changes between runs of the same request.
+
+Prevention and correction:
+
+- Expose only the tools and capabilities relevant to the task when the
+  environment allows it.
+- Give capabilities distinct names and descriptions with clear
+  applicability and exclusions.
+- Keep environment- and version-specific guidance within its applicable
+  scope under section 2.
+- Use consistent terminology and exact registered names under section 3.
+- Remove or isolate context that does not apply to the current task.
+
+### Context Clash
+
+Context clash occurs when sources in the agent's context contradict
+each other and the agent cannot determine which one governs.
+
+Common sources:
+
+- Instructions in different files that state the same rule differently.
+- Universal rules contradicted by domain-specific guidance or examples.
+- Information delivered in stages, where early partial context conflicts
+  with later corrections.
+- Earlier attempts, assumptions or answers that remain in context after
+  being superseded.
+- Duplicated requirements that drift apart after one copy is edited.
+
+Symptoms:
+
+- The agent follows different sources on different runs of the same
+  request.
+- The agent reconciles conflicting rules into a behavior no source
+  requires.
+- An earlier, superseded statement overrides a later correction.
+- The agent names a conflict but cannot resolve which source governs.
+
+Prevention and correction:
+
+- Give each requirement one authoritative owner under section 4.
+- Reference existing requirements instead of restating them.
+- Resolve conflicts at their source rather than adding compensating
+  instructions under section 10.
+- State the precedence order between context sources where the
+  environment does not establish it.
+- Mark superseded decisions and attempts, or remove them from context.
+- Provide complete requirements before the agent commits to an approach
+  when the information is available.

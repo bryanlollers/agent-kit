@@ -1,6 +1,6 @@
 ---
 name: question-and-answer
-description: Investigate and answer questions about the project using existing evidence and relevant sources.
+description: Investigates and answers questions about the project from existing evidence and cites the sources. Use when a request asks how the project works, where behavior is implemented or what a change would affect, or when an open choice blocks the next action.
 ---
 
 # Question and Answer
@@ -27,7 +27,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 - The action diagnoses unexpected behavior, gives a review verdict, assesses security risks or measures performance.
 
-## Work Procedure
+## Process
 
 1. Identify whether the next action needs a factual answer or a decision from the user.
 2. For a factual question, inspect the relevant source, cite the evidence and state what remains unknown.
@@ -87,13 +87,9 @@ Request: "build a booking app for a dental clinic with Vue and Django"
 Reply with numbers and letters, or "defaults".
 ```
 
-## Completion Checklist
+## Verification
 
 - [ ] The answer addresses the question asked.
 - [ ] Each claim points to its source.
 - [ ] Every claim is established by the source; unknown points are stated as unknown.
 - [ ] No files were changed, except recording the user's answers to asked choices.
-
-## Reporting
-
-Give the answer first, then the supporting references, then anything unknown and what would settle it.
