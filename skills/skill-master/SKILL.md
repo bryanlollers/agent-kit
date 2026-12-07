@@ -17,7 +17,8 @@ Guide project work through all six lifecycle stages. Select the skill that owns 
 ## When to Use
 
 - A request has arrived or resumed and needs its next applicable action routed.
-- The current action ends, the work reaches a stage boundary or new evidence changes the expected route.
+- A skill has reported and the next owning skill is unclear, or new evidence changes the expected route.
+- The request appears fulfilled and needs a completion assessment.
 - The user names a skill or asks which skill fits.
 
 ### When Not to Use
@@ -46,8 +47,9 @@ Guide project work through all six lifecycle stages. Select the skill that owns 
    the required opening line.
 3. Invoke the selected skill with the relevant scope, constraints
    and available context and evidence.
-4. Assess the skill's outcome and route outstanding work, failures
-   or unmet requirements to the appropriate skill.
+4. When control returns, assess the skill's outcome and route
+   outstanding work, failures or unmet requirements to the
+   appropriate skill.
 5. Confirm applicable stage gates before advancing and assess
    final completion.
 
@@ -122,7 +124,8 @@ Route unexplained failures to **debugging-and-diagnostics**. When a blocking cho
 
 | Rationalization | Reality |
 |---|---|
-| The route is already planned, so returning is redundant | The next action depends on the specialist's actual result |
+| The planned route still holds | Check the next skill against the specialist's actual result. Return when it is unclear |
+| The last skill finished, so the request is done | Only a completion assessment declares the request fulfilled |
 | Reading the sources first improves routing | Gather only routing context; the specialist investigates |
 | It is only a quick question | Project-related questions still route to their owning skill |
 | Saying "back to Skill Master" is enough | Only an invocation counts |
@@ -130,7 +133,7 @@ Route unexplained failures to **debugging-and-diagnostics**. When a blocking cho
 
 ## Red Flags
 
-- A specialist invoked directly after another specialist.
+- A specialist invoked directly when the next owning skill is unclear.
 - Skill Master investigating, editing or running checks beyond routing context.
 - A final response given without a completion assessment.
 - Lifecycle stages skipped without stating why.

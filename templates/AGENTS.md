@@ -64,7 +64,7 @@ Honor the user's verification limits and deferrals. Use isolated test environmen
 
 ## 6. Skills and reporting
 
-- Activate **Skill Master** at the start of every request. For project work, follow **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** in order. Assess every stage and perform its applicable work. **Skill Master** owns routing, stage gates and final completion assessment.
+- Activate **Skill Master** at the start of every request. After each skill reports, invoke the next skill directly when it is clear. Otherwise return to **Skill Master**. Invoke **Skill Master** for the completion assessment before the final response. For project work, follow **DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE** in order. Assess every stage and perform its applicable work. **Skill Master** owns routing, stage gates and final completion assessment.
 - Activate the owning skill before each action. Reactivate it before resuming its responsibilities. Do not act outside the active skill's scope, bypass mandatory instructions, prerequisites or stage gates, or substitute another procedure for the prescribed one. Simplicity, familiarity and convenience do not waive these requirements.
 - Keep specialists independent. Each skill owns its procedure, standards and results. Describe prerequisites as inputs or evidence. Do not require another skill, a task identifier, a persistent lifecycle record or kit-specific state to perform specialist work.
 - Report completed work, material assumptions, findings, actual check and review results, and remaining blockers or approvals. Do not report an unexecuted check as passed, a blocked check as resolved, or work as complete while required evidence or approvals remain outstanding.
