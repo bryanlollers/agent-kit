@@ -36,5 +36,4 @@ Standards for answering questions about the project from its source.
 - Make each question answerable in a word: concrete options, not open-ended prompts. Name the consequence of each option in plain words, without jargon the user may not know.
 - Recommend one option per question and say why in one line.
 - Never ask what the request already answered, and never ask the same question twice.
-- An explicit choice, or the reply "defaults" to the offered option, is an answer: record the chosen or recommended options as `Confirmed`.
-- Treat "sounds good", "whatever you think" or silence as no answer: apply the stated default and record it as `Assumed`, not `Confirmed`.
+- Use **Asking the User** in this skill for recording answers. Leave an unanswered blocking choice open under AGENTS.md section 2. For a non-blocking assumption, record its basis and use `Assumed`.

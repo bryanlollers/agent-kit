@@ -1,0 +1,137 @@
+{
+  "api-and-integration": {
+    "BEST_PRACTICES": "skills/api-and-integration/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/api-and-integration/SKILL.md",
+    "WORKFLOW": "skills/api-and-integration/SKILL.md"
+  },
+  "backend-engineering": {
+    "API_HANDLERS": "skills/backend-engineering/SKILL.md",
+    "BEST_PRACTICES": "skills/backend-engineering/rules/BEST_PRACTICES.md",
+    "DIAGNOSTIC_SIGNALS": "skills/backend-engineering/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/backend-engineering/rules/BEST_PRACTICES.md",
+    "PERSISTENCE_AND_MIGRATIONS": "skills/backend-engineering/rules/BEST_PRACTICES.md",
+    "QUEUES_AND_COMPLETION": "skills/backend-engineering/rules/BEST_PRACTICES.md",
+    "REFACTOR_MODE": "skills/backend-engineering/SKILL.md",
+    "REPORTING": "skills/backend-engineering/SKILL.md",
+    "TECHNOLOGY_SPECIFIC_GUIDANCE": "skills/backend-engineering/rules/BEST_PRACTICES.md",
+    "THE_FIVE_PRINCIPLES": "skills/backend-engineering/rules/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/backend-engineering/SKILL.md"
+  },
+  "backlog-management": {
+    "BACKLOG_INTAKE": "rules/WORKFLOW.md",
+    "BEST_PRACTICES": "skills/backlog-management/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/backlog-management/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/backlog-management/SKILL.md",
+    "WORKFLOW": "skills/backlog-management/SKILL.md"
+  },
+  "code-review-and-quality": {
+    "BEST_PRACTICES": "skills/code-review-and-quality/rules/BEST_PRACTICES.md",
+    "FULL_SUITE_DECISIONS": "skills/code-review-and-quality/SKILL.md",
+    "GUIDANCE": "skills/code-review-and-quality/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/code-review-and-quality/SKILL.md",
+    "REVIEW_LENSES": "skills/code-review-and-quality/SKILL.md",
+    "REVIEW_VERDICT": "skills/code-review-and-quality/SKILL.md",
+    "SHARED_FULL_SUITE_RUNS": "skills/code-review-and-quality/SKILL.md",
+    "THE_FIVE_PRINCIPLES": "skills/code-review-and-quality/rules/BEST_PRACTICES.md",
+    "VERIFICATION_MODE": "skills/code-review-and-quality/SKILL.md",
+    "WORKFLOW": "skills/code-review-and-quality/SKILL.md"
+  },
+  "debugging-and-diagnostics": {
+    "BEST_PRACTICES": "skills/debugging-and-diagnostics/rules/BEST_PRACTICES.md",
+    "DIAGNOSIS_CYCLE": "skills/debugging-and-diagnostics/SKILL.md",
+    "GUIDANCE": "skills/debugging-and-diagnostics/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/debugging-and-diagnostics/SKILL.md",
+    "WORKFLOW": "skills/debugging-and-diagnostics/SKILL.md"
+  },
+  "devops-and-configuration": {
+    "BEST_PRACTICES": "skills/devops-and-configuration/rules/BEST_PRACTICES.md",
+    "DIAGNOSTIC_SIGNALS": "skills/devops-and-configuration/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/devops-and-configuration/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/devops-and-configuration/SKILL.md",
+    "WORKFLOW": "skills/devops-and-configuration/SKILL.md"
+  },
+  "documentation-and-comments": {
+    "BEST_PRACTICES": "skills/documentation-and-comments/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/documentation-and-comments/rules/BEST_PRACTICES.md",
+    "RELEASE_NOTES": "skills/documentation-and-comments/SKILL.md",
+    "REPORTING": "skills/documentation-and-comments/SKILL.md",
+    "THE_FIVE_PRINCIPLES": "skills/documentation-and-comments/rules/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/documentation-and-comments/SKILL.md"
+  },
+  "frontend-ui-engineering": {
+    "API_AND_ROUTING": "skills/frontend-ui-engineering/rules/BEST_PRACTICES.md",
+    "BEST_PRACTICES": "skills/frontend-ui-engineering/rules/BEST_PRACTICES.md",
+    "BROWSER_VERIFICATION": "skills/frontend-ui-engineering/SKILL.md",
+    "DIAGNOSTIC_SIGNALS": "skills/frontend-ui-engineering/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/frontend-ui-engineering/rules/BEST_PRACTICES.md",
+    "REFACTOR_MODE": "skills/frontend-ui-engineering/SKILL.md",
+    "REPORTING": "skills/frontend-ui-engineering/SKILL.md",
+    "TECHNOLOGY_SPECIFIC_GUIDANCE": "skills/frontend-ui-engineering/rules/BEST_PRACTICES.md",
+    "THE_FIVE_PRINCIPLES": "skills/frontend-ui-engineering/rules/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/frontend-ui-engineering/SKILL.md"
+  },
+  "performance-and-optimization": {
+    "BEST_PRACTICES": "skills/performance-and-optimization/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/performance-and-optimization/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/performance-and-optimization/SKILL.md",
+    "THE_FOUR_PRINCIPLES": "skills/performance-and-optimization/rules/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/performance-and-optimization/SKILL.md"
+  },
+  "planning-and-task-breakdown": {
+    "BEST_PRACTICES": "skills/planning-and-task-breakdown/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/planning-and-task-breakdown/rules/BEST_PRACTICES.md",
+    "PLAN_SHAPE": "skills/planning-and-task-breakdown/SKILL.md",
+    "REPORTING": "skills/planning-and-task-breakdown/SKILL.md",
+    "WORKFLOW": "skills/planning-and-task-breakdown/SKILL.md"
+  },
+  "question-and-answer": {
+    "ASKING_THE_USER": "skills/question-and-answer/SKILL.md",
+    "BEST_PRACTICES": "skills/question-and-answer/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/question-and-answer/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/question-and-answer/SKILL.md",
+    "THE_FOUR_PRINCIPLES": "skills/question-and-answer/rules/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/question-and-answer/SKILL.md"
+  },
+  "repository-and-release": {
+    "BEST_PRACTICES": "skills/repository-and-release/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/repository-and-release/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/repository-and-release/SKILL.md",
+    "STATE_CHECKS": "skills/repository-and-release/SKILL.md",
+    "THE_FIVE_PRINCIPLES": "skills/repository-and-release/rules/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/repository-and-release/SKILL.md"
+  },
+  "security-and-hardening": {
+    "BEST_PRACTICES": "skills/security-and-hardening/rules/BEST_PRACTICES.md",
+    "FINDING_FORMAT": "skills/security-and-hardening/SKILL.md",
+    "GUIDANCE": "skills/security-and-hardening/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/security-and-hardening/SKILL.md",
+    "THE_FOUR_PRINCIPLES": "skills/security-and-hardening/rules/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/security-and-hardening/SKILL.md"
+  },
+  "skill-master": {
+    "BEST_PRACTICES": "skills/skill-master/rules/BEST_PRACTICES.md",
+    "EVIDENCE_AND_REPORTING": "rules/WORKFLOW.md",
+    "EVIDENCE_AND_STATUS": "rules/WORKFLOW.md",
+    "EXECUTION_MODES": "rules/WORKFLOW.md",
+    "GUIDANCE": "skills/skill-master/rules/BEST_PRACTICES.md",
+    "HANDOVER": "rules/WORKFLOW.md",
+    "REPORTING": "rules/WORKFLOW.md",
+    "SKILL_ROUTING": "skills/skill-master/SKILL.md",
+    "STAGE_TRANSITIONS": "rules/WORKFLOW.md",
+    "TASK_LIFECYCLE": "rules/WORKFLOW.md",
+    "WORKFLOW": "rules/WORKFLOW.md"
+  },
+  "specifications-and-requirements": {
+    "BEST_PRACTICES": "skills/specifications-and-requirements/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/specifications-and-requirements/SKILL.md",
+    "WORKED_EXAMPLE": "skills/specifications-and-requirements/SKILL.md",
+    "WORKFLOW": "skills/specifications-and-requirements/SKILL.md"
+  },
+  "test-driven": {
+    "BEST_PRACTICES": "skills/test-driven/rules/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/test-driven/rules/BEST_PRACTICES.md",
+    "REPORTING": "skills/test-driven/SKILL.md",
+    "TEST_CYCLE": "skills/test-driven/SKILL.md",
+    "WORKFLOW": "skills/test-driven/SKILL.md"
+  }
+}

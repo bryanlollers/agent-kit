@@ -6,7 +6,8 @@ Standards for repository history, versioning, release preparation, tagging, depl
 
 | Read when | Sections |
 |---|---|
-| Any release task | [1. Versioning](#1-versioning), [2. What goes into a release](#2-what-goes-into-a-release), [3. Tags](#3-tags), [4. Builds and artifacts](#4-builds-and-artifacts), [7. Hotfixes](#7-hotfixes) |
+| Any release task | [1. Versioning](#1-versioning), [2. What goes into a release](#2-what-goes-into-a-release), [3. Tags](#3-tags), [4. Builds and artifacts](#4-builds-and-artifacts) |
+| Preparing a hotfix | [7. Hotfixes](#7-hotfixes) |
 | The release includes deployment | [5. Deployment](#5-deployment) |
 | The project publishes packages or app builds | [6. Publishing packages and apps](#6-publishing-packages-and-apps) |
 | Branches, commits, pull requests or merges | [8. Branches and commits](#8-branches-and-commits), [9. Pull requests and merges](#9-pull-requests-and-merges) |

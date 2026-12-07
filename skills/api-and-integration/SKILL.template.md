@@ -17,7 +17,7 @@ Follow the shared reading requirements in `AGENTS.md`. Read the applicable secti
 
 - The action changes a shared API contract or implements or changes a third-party integration, including provider clients and webhook adapters.
 
-## When Not to Use
+### When Not to Use
 
 - The action implements a first-party handler against an agreed contract or changes its business rules, authorization or persistence.
 - The action consumes an agreed contract in a client feature or changes its user-facing states.

@@ -19,7 +19,7 @@ Follow the shared reading requirements in `AGENTS.md`. Read this skill's [rules/
 - The task adds or corrects focused coverage for established behavior, or writes a regression test for a confirmed defect ahead of the fix.
 - The failure is in a test, fixture or expectation local to one feature, with evidence that the test needs correction.
 
-## When Not to Use
+### When Not to Use
 
 - The action diagnoses an unexpected result whose cause is still unknown.
 - The tests are part of implementing a production behavior change in the same action.
@@ -27,19 +27,21 @@ Follow the shared reading requirements in `AGENTS.md`. Read this skill's [rules/
 
 ## Work Procedure
 
-1. Write or corrects the maintained test that is the deliverable.
-2. Record the result for the kind of test.
-3. Rerun affected checks.
+1. Write or correct the maintained test or fixture against approved behavior.
+2. Establish and record the baseline and test result using **Test Cycle** and Best Practices section 4.
+3. Rerun affected checks and record their results.
 
 ## Test Cycle
 
 ```text
 Write the test -> run it and watch it fail for the expected reason
--> make or confirm the behavior it covers -> run it and watch it pass
+-> once the covered behavior works, run it and watch it pass
 -> rerun the affected checks
 ```
 
-A test that has never failed has not shown it can catch the defect. For coverage of working behavior, confirm the test fails when the asserted outcome is deliberately broken, then restore it.
+For a separately tracked regression test ahead of its fix, use **Test ahead of a fix** in WORKFLOW.md section 1. Record the expected failure for this action and leave the passing regression check to the fix.
+
+For coverage of working behavior, use a reversible probe where practical to confirm the test can fail for the intended reason. Restore the probed behavior and record any limits under Best Practices section 4.
 
 | Avoid | Prefer |
 |---|---|
@@ -60,7 +62,7 @@ A test that has never failed has not shown it can catch the defect. For coverage
 
 ## Red Flags
 
-- A new test that passed on its first run without a failing run.
+- A new test with neither a demonstrated failing baseline nor a recorded limitation.
 - Assertions on calls or internal state instead of observable results.
 - Tests that depend on execution order, shared state or the wall clock.
 - Skipped or deleted tests without a recorded reason.

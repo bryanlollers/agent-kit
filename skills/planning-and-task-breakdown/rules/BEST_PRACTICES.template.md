@@ -1,6 +1,6 @@
 # Planning and Task Breakdown Best Practices
 
-Standards for planning implementation and sequencing verifiable work.
+Standards for choosing an approach and sequencing verifiable work.
 
 ## Navigation
 
@@ -17,7 +17,7 @@ Standards for planning implementation and sequencing verifiable work.
 - Prefer framework-native or existing project mechanisms. Add an abstraction only for a demonstrated need. Document alternatives when their differences affect the outcome or implementation risk.
 - Identify breaking contracts and distinguish server-owned, local, derived and historical data when a plan changes data behavior.
 - Keep plans proportional to the work. Mark assumptions and revise the affected steps when source evidence changes.
-- End each plan with an **Out of scope** list: what the request might suggest but this plan defers, with the reason. Deferred work is listed, never silently dropped.
+- End each implementation plan with an **Out of scope** list: what the request might suggest but this plan defers, with the reason. Deferred work is listed, never silently dropped.
 
 ## 2. Steps and prerequisites
 

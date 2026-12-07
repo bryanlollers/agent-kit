@@ -22,27 +22,24 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The work prepares or performs a branch, commit, push, pull request, merge, conflict resolution, tag or version change.
 - The work verifies a release candidate or prepares or performs a deployment, rollback, restart or scaling action. Apply AGENTS.md section 3 to restricted actions.
 
-## When Not to Use
+### When Not to Use
 
 - The action changes project setup or shared configuration used to build, run, test or operate the project.
 - The action delivers or verifies documentation or code comments.
 
 ## Work Procedure
 
-1. Agree the branch, target and approvals for a repository operation.
-2. Agree the release scope and version.
-3. Create branches and resolves merge conflicts.
-4. Cut the release branch and bumps the version.
-5. Verify the release candidate using its recorded full-suite decision. If the decision is missing or stale, record the gap for routing before running candidate checks.
-6. Verify the merged result.
-7. Prepare each commit, push, pull request, merge, tag, release, deployment, rollback, restart or scaling action for approval.
-8. Carry it out once approved.
+1. Confirm the operation's branch, target and scope. For a release, agree the release scope and version and follow **Order Matters**.
+2. Before each applicable action, run its **State Checks** and confirm authorization under AGENTS.md section 3, including any applicable standing instruction.
+3. Create branches and resolve conflicts as applicable. When preparing a release, cut the release branch and bump the version.
+4. Verify the release candidate using its recorded full-suite decision. If the decision is missing or stale, record the gap for **Skill Master** before running candidate checks.
+5. Verify the merged result after the release merge. Record the outcome and any remaining action or approval.
 
 ## The Five Principles
 
 ### 1. Check State Before Every Outward Step
 
-Before each push, merge, tag or release, fetch and confirm the remote state matches what the step assumes. If it doesn't, stop and report; never proceed on what you were told happened.
+Apply the remote-state check in AGENTS.md section 3 and the action-specific **State Checks** below. Fetch when checking repository state. If the observed state differs from what the action requires, stop that action and report the difference.
 
 ### 2. Order Matters
 
@@ -71,7 +68,7 @@ Published tags and changelog entries stay fixed. Deleting and recreating a wrong
 | Tagging | Release pull request merged; target branch contains the release commit; version files show the new version |
 | Creating release notes | Remote tag points at the intended commit |
 | Merging back | The remote development branch still needs the release changes and the local development branch has no unexpected commits |
-| Resolving conflicts | Both sides' intent is known; the result passes the affected checks |
+| Resolving conflicts | Both sides' intent is known. After resolving, run the affected checks. |
 | Rolling back | The target version and its migration reversibility are recorded |
 
 Report any unexpected local commits before pushing a branch: a push publishes all of them.
@@ -83,7 +80,7 @@ Report any unexpected local commits before pushing a branch: a push publishes al
 | The user said it's merged | Fetch and check; act on the remote state |
 | I'll tag now and fix it later | Published tags are fixed; moving one needs approval and a violation record |
 | Merging back first saves a step | Releases reach the release branch first, unless the user directs otherwise |
-| The commit approval covers the push | Each user-facing step is a separate approval |
+| The commit approval covers the push | Confirm the push is covered under AGENTS.md section 3 |
 | The tests passed on the feature branch | Verify the release branch as it will ship |
 | Take ours to finish the merge | Resolve each conflict from both sides' intent |
 
@@ -103,7 +100,7 @@ Report any unexpected local commits before pushing a branch: a push publishes al
 - [ ] Scope and version agreed with the user.
 - [ ] Version bumped in every version file; changelog entry matches.
 - [ ] Build and tests verified on the release branch, or reported as not executed.
-- [ ] Each commit, push, merge, tag, release and deploy separately approved.
+- [ ] Each restricted action was authorized under AGENTS.md section 3.
 - [ ] Tag confirmed on the remote at the merged release commit.
 - [ ] Release target merged back into the development branch.
 - [ ] Deploy steps reported; deploy run only if asked.

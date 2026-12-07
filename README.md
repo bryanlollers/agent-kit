@@ -29,7 +29,7 @@ The installer adds Markdown files and tool integration files. Your project can u
 
 ## The toolbox
 
-Give the agent the outcome you want or name a skill directly. Each skill describes when to use it, the lifecycle stages it loads in, and the Best Practices for that work. **Skill Master** loads at the start of every request. Its skill map matches each situation to its starting skill, and its common sequences cover tasks such as building a new application or fixing a bug. Its lifecycle sequence shows the full path from intake to release, and its quick reference lists every skill by stage.
+Give the agent the outcome you want or name a skill directly. Each skill describes when to use it and the Best Practices for its work. **Skill Master** checks project relevance at the start of each request. For project work, it uses its Quick Reference to select and invoke a skill by stage and action intent. The invoked skill performs and records the work.
 
 | Work | Skills |
 |---|---|
@@ -68,13 +68,13 @@ The harness records how to resume a task and checks the saved context against Gi
 
 ### Task flow
 
-Follow the task lifecycle in WORKFLOW.md section 1, from DEFINE through FINALIZE.
+Every project-related request goes through DEFINE, PLAN and FINALIZE. Unrelated questions are answered directly. Skill Master routes BUILD, VERIFY and REVIEW in order when required by WORKFLOW.md section 1. For a direct task, **Planning and Task Breakdown** can give a brief approach and applicable checks.
 
 The agent records requested work as `TASK-NNN` and review findings as `REVIEW-NNN`. Each task record carries its scope, authorization, stage, next action and verification evidence. The task scope and evidence determine planning, checks, review and checkpoints. Changing skills keeps the same task ID. Split work into separate entries when the outcomes need separate acceptance or tracking.
 
-For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Skill Master** then routes each piece: **Backend Engineering** and **Frontend UI Engineering** implement them in turn with their tests, slicing work that is too large to verify in one step, and each slice passes its checks before dependent work starts. The agent loads one skill at a time and carries the recorded evidence forward.
+For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Skill Master** then routes each piece: **Backend Engineering** and **Frontend UI Engineering** implement them in turn with their tests, slicing work that is too large to verify in one step, and each slice passes its checks before dependent work starts. Skill Master invokes one work skill per action and carries the recorded evidence forward.
 
-Passing task checks records `Test-verified`. Code Review and Quality decides whether the entry also requires the full test suite, production build and other whole-project checks. One run can cover multiple ready entries when the tested source includes their changes and prerequisites. Eligible entries close once their checks, review and dependencies are satisfied and they meet the definition of done in WORKFLOW.md section 1. The final report includes completed work and any outstanding checks or blockers.
+Passing task checks adds verification evidence to the entry. **Code Review and Quality** returns its verdict, check evidence and full-suite decision to **Skill Master**. One suite run can cover multiple eligible entries when the tested source includes their changes and prerequisites. During FINALIZE, **Skill Master** invokes **Backlog Management**, which checks the closure requirements in WORKFLOW.md section 1, records `Ready for closure` when they are met, and closes the entry. The final report includes completed work and any outstanding checks or blockers.
 
 ### Approvals
 
@@ -90,7 +90,9 @@ The request authorizes the work it names. Remediating a recorded finding, changi
 | `gemini` | Configures Gemini CLI to load `AGENTS.md` through `.gemini/settings.json`. |
 | `all` | Sets up all supported integrations. |
 
-Pass a comma-separated list for multiple tools. Setup refreshes the canonical skills and the selected tool mirrors from the package. It reports manual steps when an existing integration file needs changes.
+Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and `references/` in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
+
+If an existing Claude or Gemini entry point is incompatible, setup reports what to change and stops before writing. Correct the existing file and retry. Setup preserves its other settings.
 
 ## Upgrading
 
@@ -100,15 +102,17 @@ npx @bryanlollers/agent-kit@latest --update --dry-run
 npx @bryanlollers/agent-kit@latest --update
 ```
 
-- `--check` reports the installed version, local changes, and skill-copy drift.
-- Setup and `--update` replace kit-managed `AGENTS.md`, rules, skills, configured tool mirrors, and harness instructions with the packaged versions, including when those files have local edits. Setup refuses to overwrite a newer installed kit. Use `--dry-run` to preview replacements.
+- `--check` reports the installed version and returns a nonzero status when required files are missing, kit-managed instructions differ from their installed hashes, mirrors drift, or a selected tool bridge needs attention. It also flags unexpected instruction entry points in kit skill directories. Retired paths and unrelated custom skills are excluded from that check.
+- Setup and `--update` replace manifest-managed instructions, including local edits. Before writing, setup validates the package inventory, the manifest, and the planned destinations. Setup refuses to downgrade a newer install. Use `--dry-run` to preview replacements and ownership conflicts.
+- Setup preserves a differing, unmanaged `AGENTS.md` or other governing file and stops. Move the file aside or explicitly approve each replacement with `--replace-unmanaged PATH`, using the repository-relative path shown. Identical files can be recorded as managed without rewriting them, including on retry after an interrupted install.
+- If the manifest is invalid, restore a known-good copy from Git or a backup and retry. The installer preserves the existing files and mirrors while ownership is uncertain.
 - Setup archives an unversioned backlog as `BACKLOG.OLD.md` and creates a fresh `BACKLOG.md` with its schema and package versions. Use **Backlog Management** to log recoverable entries in **Recovered backlog entries for review**, then approve the entries you want to carry forward. If an existing archive contains different work, setup keeps both files and reports the collision.
-- Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and WORKFLOW.md if older backlog instructions conflict. Tool selections carry forward on update.
+- Setup preserves edits to a backlog with kit version metadata and to `VIOLATIONS.md` and `PROJECT.md`. Update older entries as you work on them, keeping their IDs, UUIDs, approvals and evidence. Use the installed AGENTS.md and WORKFLOW.md if older backlog instructions conflict. Omitting `--tools` keeps the saved selection on reinstall or upgrade. An explicit selection controls which mirrors setup refreshes. Existing files for deselected tools remain on disk.
 - Setup ignores `BACKLOG.md` by default. To share the backlog through Git, remove its ignore rule and stage the file. Setup and updates respect that choice once Git tracks the file.
-- Backlog guidance lives under **How to use this backlog**. Setup can refresh the previous standard section while preserving task entries. If setup flags customized guidance, merge the relevant changes from the [backlog template](templates/BACKLOG.template.md).
+- Setup refreshes recognized stock backlog guidance and entry examples while preserving task entries. If setup flags customized guidance or examples, merge the relevant changes from the [backlog template](templates/BACKLOG.template.md).
 - For an existing backlog, add **Completed work** at the end and move completion summaries there. Setup preserves existing entries and reports when the section needs to be added.
 - Existing Lite installations upgrade to the same workflow and harness as other installations. Remove `--lite` from setup commands.
-- Setup flags retired skill files and the former `PRINCIPLES.md` for manual cleanup. Applicable engineering standards now live in each skill's Best Practices.
+- When upgrading a development build of 1.5.2, setup restores `.agents/rules/WORKFLOW.md` and each skill's `rules/BEST_PRACTICES.md`, including the standards in selected tool mirrors. Setup flags retired `references/` files and stale references in preserved project records. Review local guidance and update those references before manually removing the retired files. Task entries, checkpoints, and active-task records carry forward.
 - Keep `.agents/kit-manifest` in version control. Use a pinned package version for repeatable installs. See [CHANGELOG.md](CHANGELOG.md) for version changes.
 
 ## Reference
@@ -120,8 +124,8 @@ npx @bryanlollers/agent-kit@latest --update
 | `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
 | `PROJECT.md` | Stack, commands, conventions, ownership, and approved decisions |
 | `BACKLOG.md`, `VIOLATIONS.md` | Outstanding tasks and findings, and the agent's confirmed rule breaches. Both stay local by default |
-| `.agents/rules/WORKFLOW.md` | Lifecycle, skill selection, definition of done, backlog intake and evidence terms |
-| `.agents/skills/<name>/` | When to Use and the Work Procedure in `SKILL.md`, and engineering standards in `rules/BEST_PRACTICES.md` |
+| `.agents/rules/WORKFLOW.md` | Lifecycle, definition of done, backlog intake, and evidence and status rules |
+| `.agents/skills/<name>/` | Skill selection and work procedure in `SKILL.md`, and standards in `rules/BEST_PRACTICES.md` |
 | `.agents/harness/` | Checkpoints and [session recovery](harness/README.md) |
 
 ### Standards add-ons

@@ -46,7 +46,7 @@ Standards for the project's user guides, developer references, README, changelog
 - Docs change in the same task as the behavior they describe, never later "when there's time".
 - Remove documentation for removed features instead of marking it obsolete, unless users of older versions still need it; then label the version it applies to.
 - Keep the README focused on what the project is, how to install and run it, and where to find more.
-- To judge whether a document is stale, compare the last commit that changed it with the last commit that changed the code it describes. Report the result as current, stale or can't tell; never call a document current without that evidence.
+- To judge freshness, compare the document's claims with the current authoritative source, including relevant working-tree changes. Use history to locate changes when helpful. Report whether the claims are current, stale or unverified.
 
 ## 6. Changelog
 

@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: Implement, correct and refactor server-side and other non-client application code, such as first-party API handlers, middleware, validation, authorization, sessions, caching, persistence, migrations, transactions, jobs, queues, business rules, libraries, command-line tools and scripts. Use for first-party handlers, business rules and other non-client application code.
+description: Implement, correct and refactor server-side and other non-client application code, including first-party API handlers, business rules, persistence, jobs, libraries and command-line tools.
 ---
 
 # Backend Engineering
@@ -23,7 +23,7 @@ Follow the shared reading requirements in `AGENTS.md`. Also read:
 - The change affects framework settings that one feature's code depends on, such as authentication, session or CORS settings for sign-in.
 - A failure has a supported cause in non-client application code.
 
-## When Not to Use
+### When Not to Use
 
 - The action changes a shared API contract or implements or changes a third-party integration, including provider clients and webhook adapters.
 

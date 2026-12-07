@@ -1,44 +1,44 @@
 ---
 name: planning-and-task-breakdown
-description: Turn a defined outcome into a source-grounded implementation plan with ordered steps, prerequisites and verification. Use for requested plans, multi-step work and replanning when evidence changes the approach.
+description: Choose a source-grounded approach and applicable checks for a defined outcome. Use for requested plans, multi-step work and replanning when evidence changes the approach.
 ---
 
 # Planning and Task Breakdown
 
 ## Overview
 
-Make the next implementation step clear. Size the plan to the task and connect each step to the approved outcome and evidence needed to verify it.
+Make the next action clear. Size the plan to the task and connect each step to the approved outcome and evidence needed to verify it.
 
 ## Prerequisites
 
-Read the applicable requirements in `AGENTS.md`, the PLAN stage in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Consult the split rules in `WORKFLOW.md` section 2 if parts may need separate entries. Use the task's acceptance criteria, approved scope, known blockers and current source.
+Read the applicable requirements in `AGENTS.md`, the PLAN stage in `WORKFLOW.md`, and this skill's [rules/BEST_PRACTICES.md](rules/BEST_PRACTICES.md). Consult the split rules in `WORKFLOW.md` section 2 if parts may need separate entries. Use the requested outcome, approved scope and applicable evidence, acceptance criteria and blockers.
 
 ## When to Use
 
-- The action orders implementation steps and checks for an established outcome.
+- The action chooses an approach and applicable checks for an established outcome, including a brief plan for a direct request.
 - The user requests a plan, breakdown or comparison of implementation approaches with dependencies and verification.
 - New evidence invalidates part of the current plan and the affected steps need reordering or replacement.
 
-## When Not to Use
+### When Not to Use
 
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 - The current plan still covers the approved outcome, prerequisites and checks.
 
 ## Work Procedure
 
-1. Record the approach, step order, prerequisites and checks.
+1. Establish the approach and applicable checks. For work with dependent steps, specify their order and prerequisites. Record the plan when a task record applies.
 2. Replan when new evidence invalidates the plan.
 
 ## Plan Shape
 
-Each step names its result, the files it adds or changes, the check that proves it and the steps it depends on.
+For a direct request, capture the approach and applicable check. For implementation with dependent steps, name each result, affected files, covering check and prerequisites.
 
 | Avoid | Prefer |
 |---|---|
-| "Build the backend" | "Contacts API: list, create, update and delete routes with request validation; feature tests pass" |
-| "Add auth" | "Sign-in, sign-out and current-user endpoints; protected routes return 401 without a session" |
+| "Build the backend" | Add list, create, update and delete routes for contacts with request validation. Check that the feature tests pass. |
+| "Add auth" | Add sign-in, sign-out and current-user endpoints. Check that protected routes return `401` without a session. |
 | Steps without checks | Each step ends with an observable check |
-| Layer-by-layer order | Contract first, then working paths end to end |
+| Layer-by-layer order | Define the contract first, then deliver working paths end to end. |
 
 For a new application, the plan inventories everything the request implies, such as accounts, each resource and the screens that use them, before ordering any step.
 
