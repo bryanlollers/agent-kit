@@ -52,7 +52,7 @@ The changelog entry is written from verified changes since the last release tag.
 
 ### 5. Published History Is Fixed
 
-Published tags and changelog entries stay fixed. Deleting and recreating a wrong tag requires explicit approval. Append a violation record if the wrong tag resulted from your own confirmed breach.
+Published tags and changelog entries stay fixed. Deleting and recreating a wrong tag requires explicit approval. Disclose it as a violation if the wrong tag resulted from your own confirmed breach.
 
 ## State Checks
 
@@ -75,7 +75,7 @@ Report any unexpected local commits before pushing a branch: a push publishes al
 | Rationalization | Reality |
 |---|---|
 | The user said it's merged | Fetch and check; act on the remote state |
-| I'll tag now and fix it later | Published tags are fixed; moving one needs approval and a violation record |
+| I'll tag now and fix it later | Published tags are fixed; moving one needs approval, and a wrong tag you caused is disclosed as a violation |
 | Merging back first saves a step | Releases reach the release branch first, unless the user directs otherwise |
 | The commit approval covers the push | Confirm the push is covered under AGENTS.md section 3 |
 | The tests passed on the feature branch | Verify the release branch as it will ship |

@@ -55,12 +55,31 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | "Find out why export sometimes stays queued." | **Debugging and Diagnostics** reproduces the symptom and traces it to a cause or records what evidence is still missing. |
 | "Add a regression test for the export bug." | **Test Driven** writes the test ahead of the fix and records its expected failure. |
 | "The cart page is slow." | **Performance and Optimization** measures a baseline, optimizes the measured bottleneck and measures again. |
-| "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings. Authorized fixes follow the workflow loop and return to security review. |
-| "Resume the CSV export change." | Skill Master re-establishes scope and progress from the request, source and available evidence before routing the next action. With backlog tracking enabled, **Backlog Management** first identifies the recorded task; recorded evidence is reassessed against the current source. |
+| "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings. Authorized fixes go through the owning skill and return to security review. |
+| "Resume the CSV export change." | Skill Master re-establishes scope and progress from the request, source and available evidence before routing the next action. With backlog tracking enabled, **Backlog Management** first identifies the recorded task; with a checkpoint, it reconciles the recorded state against Git before work continues. |
 
 ### Task flow
 
 Each project request moves through DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE in order. Skill Master defines the stages and their gates, and each skill satisfies the applicable gates before work advances, including on direct handoffs. For a direct change, the plan can be a brief approach and covering check.
+
+```mermaid
+flowchart TD
+    A[Request] --> B[Skill Master: scope and initial route]
+    B --> C[Specialist skill acts and reports]
+    C --> D{Request fulfilled and every gate met?}
+    D -- Yes --> E[Final response]
+    D -- No --> F{Next skill and prerequisites clear?}
+    F -- Yes --> C
+    F -- No --> B
+    C -. Blocked or needs approval .-> G[Report blocker and return point]
+```
+
+Skills run one at a time: each finishes and reports before the next is invoked. Work moves through the stages in order, and each stage's gates are met before advancing:
+
+```mermaid
+flowchart LR
+    DEFINE --> PLAN --> BUILD --> VERIFY --> REVIEW --> FINALIZE
+```
 
 For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Backend Engineering** and **Frontend UI Engineering** implement their respective responsibilities with covering tests. Each skill reports its outcome and passes the necessary evidence to the next applicable skill. Prerequisites and applicable checks must be satisfied before dependent work starts.
 
@@ -79,29 +98,35 @@ npx @bryanlollers/agent-kit@latest --backlog --dry-run
 npx @bryanlollers/agent-kit@latest --backlog
 ```
 
-`--backlog` creates only `BACKLOG.md` in the root of an existing Git repository. It does not install or update skills, governing files, the manifest or tool integrations. It accepts only `--dry-run` and a target path.
+`--backlog` creates `BACKLOG.md` in the root of an existing Git repository and adds `/.backlog/checkpoints/` to `.gitignore`. It does not install or update skills, governing files, the manifest or tool integrations. It accepts only `--dry-run` and a target path.
 
 | Action | Result |
 |---|---|
-| Enable | Run `--backlog`. An existing `BACKLOG.md` is preserved unchanged. |
+| Enable | Run `--backlog`. An existing `BACKLOG.md` is preserved unchanged; the checkpoint ignore entry is added if missing. |
 | Disable | Move `BACKLOG.md` outside the project root. Records are kept; deletion is not required. |
 | Re-enable | Restore the file to the project root as `BACKLOG.md`. |
 
-The agent does not search for a moved backlog, and setup never creates, overwrites, migrates or restores one. Default installs and `--update` leave existing backlog records byte-for-byte unchanged.
+The agent does not search for a moved backlog, and setup never creates, overwrites, migrates or restores one. Default installs and `--update` leave existing backlog records byte-for-byte unchanged, and restore the checkpoint ignore entry while `BACKLOG.md` exists.
 
-With tracking enabled, the agent registers or identifies a task before tracked work, such as changes and actionable investigations, and reconciles it before the final response. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
+With tracking enabled, the agent registers or identifies a task before tracked work, such as changes and actionable investigations, updates it after each skill reports, and reconciles it before the final response. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
 
 ```mermaid
-flowchart LR
-    subgraph Standalone
-        A[Skill Master] --> B[Specialists] --> C[Code Review and Quality] --> D[Final response]
-    end
-    subgraph Backlog enabled
-        E[Skill Master] --> F[Backlog Management: intake] --> G[Specialists] --> H[Code Review and Quality] --> I[Backlog Management: reconciliation] --> J[Final response]
-    end
+flowchart TD
+    A[Request] --> B[Skill Master: scope and initial route]
+    B --> C[Backlog Management: register the task, or recover it from its checkpoint]
+    C --> D[Specialist skill acts and reports]
+    D --> E[Backlog Management: update the record and checkpoint]
+    E --> F{Request fulfilled and every gate met?}
+    F -- No --> D
+    F -- Yes --> G[Backlog Management: close the task and remove its checkpoint]
+    G --> H[Final response]
 ```
 
-Both flows use the same lifecycle, verification, review and completion requirements. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and UUID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
+The lifecycle, verification, review and completion requirements are the same with or without a backlog. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
+
+### Checkpoint recovery
+
+While a task is In progress or Blocked, **Backlog Management** keeps a local checkpoint at `.backlog/checkpoints/<task ID>.md` and updates it after each skill reports. If a session is interrupted or closed early, the next session reconciles the checkpoint against Git, keeps work already present, and continues from the recorded next step. Checkpoints are Git-ignored, removed when the task closes, and never grant authorization; when a checkpoint and the repository disagree, the repository wins.
 
 ## Tool compatibility
 
@@ -140,11 +165,12 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Installed path | Purpose |
 |---|---|
-| `AGENTS.md` | Required reading, approval boundaries, scope, testing, reporting, and core behaviors |
+| `AGENTS.md` | Required reading, approval boundaries, scope, testing, skills, reporting, core behaviors and backlog management |
 | `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion standards |
-| `.agents/skills/<name>/` | Skill selection and work procedure in `SKILL.md`, and standards in `references/BEST_PRACTICES.md` |
+| `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/kit-manifest` | Installed version, tool selection and file ownership hashes |
 | `BACKLOG.md` | Optional task records, created only by `--backlog` |
+| `.backlog/checkpoints/` | Local, Git-ignored recovery checkpoints, used only when backlog tracking is on |
 
 ### Standards add-ons
 

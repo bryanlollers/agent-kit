@@ -15,6 +15,7 @@ Standards for maintaining accurate, consistent and persistent project task recor
 | Recording unresolved requirements | 7. Blockers |
 | Resuming existing work | 8. Task continuity |
 | Completing or cancelling tasks | 9. Task closure |
+| Writing a checkpoint or recovering an interrupted task | 10. Checkpoints and recovery |
 
 ## 1. Backlog structure
 
@@ -42,7 +43,6 @@ Use the following task record structure:
 ```markdown
 ### TASK-001 — Task title
 
-- UUID: <standard UUID>
 - Status: Pending
 - Priority: Normal
 - Created: YYYY-MM-DD
@@ -81,10 +81,10 @@ Outstanding requirements and conditions for resumption.
 
 ## 2. Record integrity
 
-- Assign each new task a unique sequential ID and standard UUID.
-- Preserve task IDs and UUIDs throughout the task's lifetime.
+- Assign each new task a unique sequential ID.
+- Preserve task IDs throughout the task's lifetime.
 - Determine the next available ID from existing active, completed and cancelled records.
-- Do not reuse IDs or UUIDs.
+- Do not reuse IDs.
 - Preserve creation dates and update modification dates when material changes occur.
 - Preserve unrelated entries, existing metadata and approved requirements.
 - Do not delete task records to simplify the backlog.
@@ -228,3 +228,57 @@ For cancelled tasks:
 Do not perform specialist verification or review to establish missing closure evidence.
 
 Do not use task closure as a substitute for engineering completion requirements.
+
+## 10. Checkpoints and recovery
+
+A checkpoint lets a later session recover tracked work after an interrupted or prematurely closed session. It is recovery evidence, not an execution control.
+
+Store one checkpoint per task at `.backlog/checkpoints/<task ID>.md`. Setup keeps this folder Git-ignored. If `.gitignore` does not list `/.backlog/checkpoints/`, write no checkpoints and report that rerunning `agent-kit --backlog` restores the entry.
+
+```markdown
+# Checkpoint: TASK-001 — Task title
+
+> Recovery evidence only. Grants no authorization. Verify against the repository before acting.
+
+- Updated: <ISO-8601 UTC>
+- Branch / revision: <branch> @ <short SHA, or no commits>
+
+## Approved scope
+
+## Authorizations
+
+<Each approved restricted action: date, exact words and named scope, or None.>
+
+## Completed
+
+## Uncommitted changes
+
+- `path` — change
+
+## Verification
+
+<What ran, its result and what remains unverified.>
+
+## Next step
+
+<One concrete action and the evidence it needs.>
+```
+
+**Writing checkpoints**
+
+- Write the checkpoint when a task enters In progress. Update it each time a skill reports on the task and when the task becomes Blocked. Sessions end without warning, so keep it current at every report.
+- Replace stale content. Record summaries and repository-relative paths, not logs, code or transcripts.
+- Do not record secrets, credentials, environment values or personal data.
+- Remove the checkpoint when the task is Completed or Cancelled. The backlog record holds the outcome.
+
+**Recovering a task**
+
+1. Select the task: the one the user names, or the single In progress or Blocked task with a checkpoint that matches the request. Ask when several match.
+2. Compare the recorded branch with the current branch. If it differs, stop and ask.
+3. Inspect `git log --oneline <revision>..HEAD`, `git status --short --untracked-files=all`, `git diff` and `git diff --cached`.
+4. Reconcile each recorded change with the repository. Treat work already present as done and recorded work that is missing as outstanding. Preserve changes of uncertain ownership and report them.
+5. Write the reconciled state to the checkpoint, with a new Updated time and the current revision, and to the backlog record. Then report the task, its reconciled state and the recorded next step for routing. Do not report a recovery before this write.
+
+- The repository wins when it disagrees with a checkpoint.
+- Do not reconstruct work, run checks or resume specialist work during recovery.
+- Recheck recorded authorizations against the current request before relying on them.

@@ -27,7 +27,7 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## Ownership
 
-Own requirements discovery, the tool inventory and project profiling. Use the task's existing record and preserve its scope, identity and approval history.
+Own requirements discovery, the tool inventory and project profiling.
 
 ## Process
 

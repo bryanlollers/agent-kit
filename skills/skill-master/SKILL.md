@@ -69,12 +69,8 @@ If domain standards conflict, assess the conflict and route the work according t
 
 ## Backlog Routing
 
-Apply the backlog management policy in AGENTS.md to initial routing, direct handoffs and completion.
+When backlog tracking is enabled, Backlog Management registers or recovers the task before tracked work, and is the next skill call after each skill reports on tracked work, through final reconciliation.
 
-- Route required task registration or identification before executing tracked work.
-- Route material record updates when needed to preserve task continuity.
-- Route outstanding blockers and incomplete outcomes for reconciliation before reporting.
-- Route task closure when current evidence satisfies all applicable completion requirements.
 - Route backlog queries and explicitly authorized initialization to Backlog Management.
 - Continue through the applicable lifecycle stages after backlog operations. Use direct handoffs when the next action and prerequisites are clear.
 
@@ -108,14 +104,14 @@ These requirements apply to every transition, including direct handoffs.
 
 ## Quick Reference
 
-Use this mapping to route specialist actions, including direct handoffs. Applicability shows typical use. A skill's own criteria govern activation, and lifecycle gates and prerequisite order govern timing.
+Use this mapping to route specialist actions, including direct handoffs. Applicability shows typical use. A skill's own criteria decide whether it applies, and lifecycle gates and prerequisite order decide when.
 
 | Intent or responsibility | Skill | Applicability |
 |---|---|---|
 | Explain project behavior or clarify a blocking choice | **question-and-answer** | DEFINE, or when a decision blocks progress |
 | Establish requirements, acceptance criteria or tooling needs | **specifications-and-requirements** | DEFINE |
 | Choose and order an approach and its checks | **planning-and-task-breakdown** | PLAN, including replanning |
-| Register, maintain, resume, reconcile or close task records | **backlog-management** | Intake, material record updates, backlog queries and final reconciliation |
+| Register, maintain, recover, reconcile or close task records | **backlog-management** | Intake and recovery, updates after each skill report, backlog queries and final reconciliation |
 | Change project setup or shared configuration | **devops-and-configuration** | BUILD, including CI and shared test infrastructure |
 | Change first-party handlers, domain logic or non-client application code | **backend-engineering** | BUILD and focused verification |
 | Change client behavior or the interface | **frontend-ui-engineering** | BUILD and focused verification |
