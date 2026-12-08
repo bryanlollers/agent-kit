@@ -1,6 +1,6 @@
 # AGENTS.md
 
-These instructions apply to the Agent Kit source repository. The rules installed into other projects come from `templates/AGENTS.template.md`. Keep repository-specific guidance here.
+These instructions govern work in the Agent Kit source repository.
 
 ## Working in this repository
 
@@ -25,25 +25,30 @@ These instructions apply to the Agent Kit source repository. The rules installed
 - Use visuals when they make information easier to understand, such as a table for comparing responsibilities or a diagram for showing workflow transitions.
 - Preserve existing visuals when editing repository content. Update them when the information they depict changes.
 
-## Skill routing in this repository
+## Distributable instruction isolation
 
-Use `templates/WORKFLOW.template.md` and the Quick Reference in `skills/skill-master/SKILL.template.md` as the lifecycle and routing baseline. Confirm each skill's selection criteria and preserve authorization and backtracking rules.
+- Treat Markdown under `templates/` and `skills/` as package source content. Read and edit it when the task requires it.
+- Do not invoke distributable skills or apply distributable AGENTS.md, workflow, or Best Practices as repository governance.
+- Execute distributable instructions only in an explicitly authorized, isolated test environment.
+- Keep distributable skills outside tool discovery directories. Do not configure a development host to discover `skills/`.
 
 ## Template conventions
 
-- Keep the shared lifecycle in `templates/WORKFLOW.template.md`; each skill owns its execution workflow.
-- Keep skill selection, procedures and checklists in each skill's `SKILL.template.md`.
-- Write each Work Procedure as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
+- Keep the standalone lifecycle in Skill Master. Each specialist owns its execution procedure.
+- Keep skill selection, procedures and checklists in each skill's `SKILL.md`.
+- Place each skill in `skills/<name>/SKILL.md` with YAML frontmatter containing `name` and `description`.
+- Start each description with what the skill does, in the third person, followed by its trigger conditions ("Use when...").
+- Give every skill these sections: **Overview**, **When to Use**, **Process**, **Common Rationalizations**, **Red Flags** and **Verification**. Preserve **Constraints** and **Ownership** where present, and preserve Skill Master's other sections.
+- Write each Process as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
 - Keep skill procedures and Best Practices within their own scope. Put selection triggers in **When to Use**, nest **When Not to Use** under it when needed, and list dependencies in **Prerequisites**. Record the scope and next step before starting an authorized task.
 - Keep Best Practices files easy to scan. Use a short scope statement, a **Navigation** table with **Read when** and **Sections** columns, then numbered rules. Write domain standards from the perspective of someone working in that area. Put project-type add-ons under their own heading and preserve existing section numbers and anchors.
 ## Content placement
 
-- Universal execution, activation, reporting and authorization policy: `templates/AGENTS.template.md`.
-- Discovery, selection, invocation, routing and handovers: Skill Master. Keep the routing table and stage transitions in Skill Master, and lifecycle gates, backtracking and evidence rules in the shared workflow. Each invoked skill performs and records its own action.
-- Backlog intake and identity: the shared workflow.
-- Skill execution and standards: each skill's `SKILL.template.md` and `rules/BEST_PRACTICES.template.md`.
-- Keep specialists independent. Express dependencies as required inputs, evidence or outcomes and return outstanding work to Skill Master. Keep specialist-to-specialist instructions and routing out of specialist files.
-- Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Supporting project, backlog, violation and harness records retain their existing roles.
+- Universal execution, activation, reporting and authorization policy: `templates/AGENTS.md`.
+- Skill discovery, uncertain routing, lifecycle standards and final completion assessment: Skill Master. Each invoked skill performs and reports its own action.
+- Skill execution and standards: each skill's `SKILL.md` and `references/BEST_PRACTICES.md`.
+- Keep specialists independent. Express dependencies as required inputs, evidence or outcomes. Allow direct skill handoffs without introducing fixed skill chains or execution dependencies.
+- Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Keep Backlog Management in the package and skill inventory, with backlog tracking optional at the project level. Keep Context Engineering outside both.
 
 ## Markdown and release documentation
 

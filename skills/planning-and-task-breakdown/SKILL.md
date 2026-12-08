@@ -1,0 +1,66 @@
+---
+name: planning-and-task-breakdown
+description: Chooses a source-grounded approach and applicable checks for a defined outcome. Use when a plan is requested, the work spans multiple steps or owners, or new evidence invalidates the current approach.
+---
+
+# Planning and Task Breakdown
+
+## Overview
+
+Make the next action clear. Size the plan to the task and connect each step to the approved outcome and evidence needed to verify it.
+
+## Prerequisites
+
+Read `references/BEST_PRACTICES.md` in full before proceeding.
+
+## When to Use
+
+- The action chooses an approach and applicable checks for an established outcome, including a brief plan for a direct request.
+- The user requests a plan, breakdown or comparison of implementation approaches with dependencies and verification.
+- New evidence invalidates part of the current plan and the affected steps need reordering or replacement.
+
+### When Not to Use
+
+- The action establishes requirements, identifies required tools or creates or refreshes the project profile.
+- The current plan still covers the approved outcome, prerequisites and checks.
+
+## Process
+
+1. Establish the approach and applicable checks. For dependent steps, specify order, prerequisites, affected responsibilities and evidence needed before each step can begin.
+2. Replan when new evidence invalidates the plan.
+
+## Plan Shape
+
+For a direct request, capture the approach and applicable check. For implementation with dependent steps, name each result, affected files, covering check and prerequisites.
+
+| Avoid | Prefer |
+|---|---|
+| "Build the backend" | Add list, create, update and delete routes for contacts with request validation. Check that the feature tests pass. |
+| "Add auth" | Add sign-in, sign-out and current-user endpoints. Check that protected routes return `401` without a session. |
+| Steps without checks | Each step ends with an observable check |
+| Layer-by-layer order | Define the contract first, then deliver working paths end to end. |
+
+For a new application, the plan inventories everything the request implies, such as accounts, each resource and the screens that use them, before ordering any step.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| The task is simple, no plan needed | Size the plan to the dependencies, risks and checks |
+| We'll figure out the details while building | Undecided contracts surface as rework across both sides |
+| The user didn't mention it, so it's out | Record what the request implies and mark assumptions for confirmation |
+| The plan is written, so it stays | Replan when evidence invalidates a step |
+
+## Red Flags
+
+- Steps with no observable result or check.
+- A dependency order with cycles, or steps that need work scheduled later.
+- A new application plan that omits accounts, contracts or a resource the request implies.
+- Assumptions that affect scope recorded nowhere.
+
+## Verification
+
+- [ ] The plan fits the authorized outcome and follows current source and contracts.
+- [ ] Steps have observable results and a dependency order without cycles.
+- [ ] Verification covers acceptance criteria and affected consumers.
+- [ ] The next action, blockers and required approvals are clear.

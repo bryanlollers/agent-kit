@@ -2,9 +2,23 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.6.0
+
+- Installs standalone Agent Kit instructions and skills. Skill Master defines the lifecycle, and specialists use the request, source and available evidence independently.
+- Skill Master sets the initial route and resolves uncertain routing and completion. Skills hand off directly when the next skill and its prerequisites are clear. The skill that fulfills the request gives the final response once every applicable gate is met. Lifecycle gates and verification requirements apply to every transition.
+- Skills run one at a time: each finishes and reports before the next is invoked. This replaces the one-action-at-a-time rule.
+- AGENTS.md splits Skills (section 6) and Reporting (section 7); Core behaviors is now section 8 and Backlog management section 9. Update project references to those sections.
+- Restored **Backlog Management** for optional project-level task tracking. Every install includes the skill; tracking is enabled only while `BACKLOG.md` exists in the project root. Move the file out of the root to disable tracking and restore it to re-enable.
+- Added `--backlog` to create only `BACKLOG.md` and Git-ignore `/.backlog/checkpoints/`. It preserves an existing backlog, supports `--dry-run`, and changes no skills, governing files, manifest or tool integrations. Setup and updates restore the ignore entry while `BACKLOG.md` exists.
+- Backlog Management keeps a local checkpoint per In progress or Blocked task in `.backlog/checkpoints/`, updated after each skill reports. A later session uses it to recover work after an interrupted or prematurely closed session. Recovery reconciles the checkpoint against Git and writes the reconciled checkpoint before reporting or continuing. Checkpoints are recovery evidence only and grant no authorization.
+- Task records use a sequential ID and five statuses: Pending, In progress, Blocked, Completed and Cancelled. Task UUIDs, task classes, session claims and persisted lifecycle stages are removed; UUIDs already in a backlog are kept as existing metadata.
+- With tracking enabled, Backlog Management registers or recovers the task before tracked work, and is the next call after each skill reports, through final reconciliation. Direct skill handoffs continue, and the lifecycle and completion requirements are the same with or without a backlog.
+- Upgrades retire unchanged kit-managed legacy instructions and mirrors when manifest ownership and local Git evidence permit it. Upgrades install the current Backlog Management skill. Existing project records, including `BACKLOG.md`, and harness state are preserved; installs and updates never create, overwrite, migrate or restore a backlog. Setup reports modified or unmanaged conflicts for manual resolution.
+- Preview an upgrade with `npx @bryanlollers/agent-kit@1.6.0 --update --dry-run`, then rerun without `--dry-run` and verify with `--check`.
+
 ## 1.5.2
 
-Unreleased.
+Released 2026-12-07.
 
 - Restored the 1.5.1 instruction templates, shared workflow, skill layout, and harness documentation.
 - Setup refreshes recognized stock backlog guidance and examples while preserving task entries and custom text. Upgrades from development builds flag retired skill references for manual cleanup and preserve project records and harness state.
