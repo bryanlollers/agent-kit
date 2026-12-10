@@ -164,9 +164,11 @@ npx @bryanlollers/agent-kit@latest --update --dry-run
 npx @bryanlollers/agent-kit@latest --update
 ```
 
-- `--check` reports missing or modified managed files, mirror drift, incompatible tool bridges, and obsolete or unexpected instructions. Unrelated custom skills are outside the check.
+- `--check` reports missing or modified managed files, mirror drift, incompatible tool bridges, and obsolete or unexpected instructions. When the installed version matches the running kit, it also flags managed instructions that match the manifest but differ from the kit's contents. Run `--update --dry-run` to preview refreshing those files and their tool copies. Unrelated custom skills are outside the check.
+- For a current-version installation, `--check` also reports a missing `/.agent-docs/` entry in `.gitignore`. Use `--update --dry-run` to preview restoring it.
 - Setup validates inventory, manifest and destinations before writing, and refuses to downgrade a newer install. Use `--dry-run` to preview writes, retirements and conflicts.
-- Setup preserves differing unmanaged or locally modified governing files and stops before writing. Move the file aside, merge the guidance, or explicitly authorize replacement with `--replace-unmanaged PATH`, using the reported repository-relative path. Identical contents can be recorded as managed without rewriting.
+- Keep your project rules and references under `## 10. Project-Specific Rules` in `AGENTS.md`. Upgrades preserve everything below that heading byte for byte. The manifest tracks the kit-managed portion through the heading.
+- Setup stops before writing when proposed changes would replace differing unmanaged or locally modified kit-controlled content. Move the file aside, merge the guidance, or explicitly authorize replacement with `--replace-unmanaged PATH`, using the reported repository-relative path. Identical contents can be recorded as managed without rewriting.
 - If the manifest is invalid, restore a known-good copy from Git or a backup and retry. The installer preserves the existing files and mirrors while ownership is uncertain.
 - Upgrading from 1.5.2 preserves project records, including `BACKLOG.md`, existing harness state and Git ignore settings. Legacy backlogs are not migrated. Setup installs the current Backlog Management skill and retires obsolete instructions, including legacy Backlog Management files and their mirrors, only when the manifest hash matches and Git reports no local changes to those files.
 - Setup preserves obsolete files with unclear ownership or local changes, reports the paths and exits nonzero. Review and move those files outside active instruction paths, then rerun setup and `--check`. Existing project records may still link to retired instructions.
@@ -182,7 +184,7 @@ npx @bryanlollers/agent-kit@latest --update
 | `AGENTS.md` | Required reading and the project profile, approval boundaries, scope, testing, skills, reporting, core behaviors, backlog management and failure modes |
 | `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion standards |
 | `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and standards in `references/BEST_PRACTICES.md` |
-| `.agents/kit-manifest` | Installed version, tool selection and file ownership hashes |
+| `.agents/kit-manifest` | Installed version, tool selection and hashes of kit-managed content |
 | `BACKLOG.md` | Optional task records, created only by `--backlog` |
 | `.backlog/checkpoints/` | Local, Git-ignored recovery checkpoints, used only when backlog tracking is on |
 | `.agent-docs/PROJECT.md` | Local, Git-ignored project profile, created and refreshed by the agent |

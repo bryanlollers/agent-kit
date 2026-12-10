@@ -101,4 +101,3 @@ Use the project's available browser tools in an isolated local environment.
 - [ ] Refactored behavior matches the established baseline.
 - [ ] Covering checks are executed and results recorded.
 - [ ] Applicable browser observations and outstanding checks are recorded.
-
