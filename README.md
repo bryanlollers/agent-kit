@@ -165,7 +165,7 @@ npx @bryanlollers/agent-kit@latest --update
 ```
 
 - `--check` reports missing or modified managed files, mirror drift, incompatible tool bridges, and obsolete or unexpected instructions. When the installed version matches the running kit, it also flags managed instructions that match the manifest but differ from the kit's contents. Run `--update --dry-run` to preview refreshing those files and their tool copies. Unrelated custom skills are outside the check.
-- For a current-version installation, `--check` also reports a missing `/.agent-docs/` entry in `.gitignore`. Use `--update --dry-run` to preview restoring it.
+- For a current-version installation, `--check` verifies that Git ignores the project profile and, when `BACKLOG.md` exists, the recovery checkpoint folder. It reports missing entries, overridden ignore rules, and tracked content. Use `--update --dry-run` to preview restoring `/.agent-docs/` or `--backlog --dry-run` for `/.backlog/checkpoints/`. Resolve overrides and tracked content manually.
 - Setup validates inventory, manifest and destinations before writing, and refuses to downgrade a newer install. Use `--dry-run` to preview writes, retirements and conflicts.
 - Keep your project rules and references under `## 10. Project-Specific Rules` in `AGENTS.md`. Upgrades preserve everything below that heading byte for byte. The manifest tracks the kit-managed portion through the heading.
 - Setup stops before writing when proposed changes would replace differing unmanaged or locally modified kit-controlled content. Move the file aside, merge the guidance, or explicitly authorize replacement with `--replace-unmanaged PATH`, using the reported repository-relative path. Identical contents can be recorded as managed without rewriting.
@@ -181,7 +181,7 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Installed path | Purpose |
 |---|---|
-| `AGENTS.md` | Required reading and the project profile, approval boundaries, scope, testing, skills, reporting, core behaviors, backlog management and failure modes |
+| `AGENTS.md` | Required reading and the project profile, approval boundaries, scope, testing, skills, reporting, core behaviors, backlog management and project-specific rules |
 | `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion standards |
 | `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/kit-manifest` | Installed version, tool selection and hashes of kit-managed content |
