@@ -46,6 +46,10 @@ The frontmatter contract above is required. The section layout below is a recomm
 ## Overview
 One-two sentences explaining what this skill does and why it matters.
 
+## Prerequisites
+- Required inputs, evidence or established outcomes.
+- Required supporting references, when applicable.
+
 ## When to Use
 - Bullet list of triggering conditions (symptoms, task types)
 - When NOT to use (exclusions)
@@ -79,6 +83,19 @@ After completing the skill's process, confirm:
 ### Overview
 The "elevator pitch" for the skill. Should answer: What does this skill do, and why should an agent follow it?
 
+### Prerequisites
+
+Establish the inputs, evidence, references and conditions
+required before performing the skill's applicable actions.
+
+- Include only prerequisites necessary for the skill's work.
+- Express dependencies as required inputs, evidence or
+  established outcomes.
+- Declare Best Practices when the skill has them.
+- Do not duplicate universal prerequisites established in
+  AGENTS.md.
+- Do not prescribe other skill invocations.
+
 ### When to Use
 Helps agents and humans decide if this skill applies to the current task. Include both positive triggers ("Use when X") and negative exclusions ("NOT for Y").
 
@@ -102,16 +119,41 @@ The exit criteria. A checklist the agent uses to confirm the skill's process is 
 
 ## References
 
-Best Practices of skills live under `skills/<name>/references/`
-Skills that have Best Practices should have Prerequisites to read the `skills/<name>/references/BEST_PRACTICES.md`
+Skill-specific references belong under `skills/<name>/references/`.
+
+Skills with Best Practices must include the following prerequisite:
+
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
+
+Best Practices follow the progressive reference-loading rules
+established in AGENTS.md.
+
+Do not impose full-reference reading requirements or duplicate
+reference-loading procedures in SKILL.md.
+
+Structure Best Practices according to
+[Best Practices Anatomy](best-practices-anatomy.md).
 
 ## Context Efficiency
 
-Skills load on demand: only the skill name and description sit in context at startup. The full `SKILL.md` loads only when an agent decides the skill is relevant. To keep that load cheap:
+Skills load on demand. Skill descriptions support discovery,
+while the complete SKILL.md establishes the active skill's
+instructions.
 
-- **Keep `SKILL.md` under 500 lines.** Move detailed reference material into supporting files.
-- **Write specific descriptions.** A precise description helps the agent activate the skill at the right moment and skip it otherwise.
-- **Keep references one level deep.** Avoid chained references.
+- **Keep SKILL.md under 500 lines.** Move detailed reference
+  material into supporting files.
+- **Write specific descriptions.** Establish clear activation
+  conditions without duplicating the skill's procedure.
+- **Use progressive reference loading.** Organize Best Practices
+  for applicability-based section retrieval.
+- **Keep references one level deep.** Avoid chains of supporting
+  files. Explicit dependencies between sections of the same
+  reference are permitted.
+- **Avoid duplication.** Do not repeat universal instructions
+  or domain-specific standards in SKILL.md.
+- **Preserve completeness.** Context efficiency must not weaken
+  prerequisites, ownership, constraints, procedures or
+  verification requirements.
 
 ## Writing Principles
 
