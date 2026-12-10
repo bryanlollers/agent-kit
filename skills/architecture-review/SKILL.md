@@ -13,7 +13,7 @@ Identify structural degradation that obscures responsibility ownership, increase
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 - Establish approved architecture, project conventions and applicable requirements.
 
 ## When to Use

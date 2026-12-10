@@ -11,7 +11,7 @@ Maintain reproducible builds, reliable checks and consistent project environment
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

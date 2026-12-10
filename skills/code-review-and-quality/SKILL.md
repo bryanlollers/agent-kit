@@ -13,7 +13,7 @@ Require every implementation to be correct, necessary, maintainable and proporti
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 - Establish applicable requirements, project conventions, domain standards and verification evidence.
 
 ## When to Use

@@ -11,7 +11,7 @@ Identify security weaknesses, assess their impact and reachability, and evaluate
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 
