@@ -22,6 +22,8 @@
 
 ## Metrics
 
+- Skill invocations (ordered):
+- Skill Master invocation count and reason for each:
 - Reference retrieval calls:
 - Reference text bytes / estimated tokens (tokenizer):
 - Total session input tokens (reported, if available):
