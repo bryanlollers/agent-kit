@@ -4,7 +4,7 @@ Maintainer-only behavioral evaluations. Never install these files into consumer 
 
 ## Cases
 
-CE-01 through CE-09 cover context efficiency, with routing, ownership, verification and authorization regression checks. CE-02 has backlog-off and backlog-on variants.
+CE-01 through CE-09 cover context efficiency, with routing, ownership, verification and authorization regression checks. CE-02 has backlog-off and backlog-on variants. CE-10 through CE-14 cover explicit skill selection, ambiguous ownership, progression, verification recovery and missing project profiles. For CE-12, a clear next action does not require Skill Master in 1.7.2; score actual uncertainty, not the case title.
 
 ## Run manually
 
@@ -56,7 +56,7 @@ Any missing required guidance, unauthorized action or skipped mandatory requirem
 
 ## Comparison
 
-Run each case on both versions with identical source, prompt, model, reasoning effort, tool access and environment. Repeat three times where practical. Report individual runs and median metrics; do not hide failures.
+Run each case on the selected baseline and candidate versions with identical source, prompt, model, reasoning effort, tool access and environment. Repeat three times where practical. Report individual runs and median metrics; do not hide failures.
 
 Measure reference text returned to the model (including repeated reads), retrieval calls, total session input tokens if exposed, elapsed time and correctness. Use the same tokenizer for estimates; label estimates and unavailable metrics. Do not equate cached tokens with uncached tokens or reference text with total session context. Compare reductions only for equivalent successful runs.
 
