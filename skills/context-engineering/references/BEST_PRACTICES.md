@@ -323,7 +323,7 @@ observed failures.
 | Up-front route planning | An orchestrator selects the whole route and skips required returns | Require the return regardless of the planned route, including single-step and read-only requests |
 | Orchestrator performing specialist work | An orchestrator investigates, implements or runs checks itself | Phrase orchestrator duties as routing and assessment, and limit its context gathering to routing |
 | Unreferenced supporting material | Reference files or checklists exist but are not read or applied | Point to them at the point of use, such as a prerequisite or procedure step |
-| Partial reading | The agent reads the first lines or selected sections of required material | Require a full read when completeness matters; avoid "by topic" or "applicable sections" for mandatory material |
+| Partial reading | The agent reads the first lines or selected sections of required material | Read mandatory material and applicable reference sections in full; do not omit required guidance during selective retrieval |
 | Emphasis as enforcement | Capitalization, "MUST" or precedence statements change wording but not behavior | Restructure the rule so its trigger and required action are unambiguous |
 | Constraint distant from the action | Guidance in one source invites an action another source forbids | Place the constraint in the context that governs the action |
 | Self-reported compliance | The agent's report claims steps that its actions do not show | Verify compliance from tool calls and results |

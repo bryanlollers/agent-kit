@@ -6,11 +6,13 @@ Engineering standards for client code: screens, components, client state, stylin
 
 | Read when | Sections |
 |---|---|
-| Any frontend task | [1. Client design](#1-client-design), [2. Client conventions](#2-client-conventions) |
+| Always | [1. Client design](#1-client-design), [2. Client conventions](#2-client-conventions) |
 | Refactoring existing code | [7. Refactoring](#7-refactoring) |
 | Writing or running frontend checks | [8. Testing](#8-testing) |
 | Scaffolding or changing features, components, routes or navigation | [3. Client structure](#3-client-structure) |
-| The affected client areas | [4. State and effects](#4-state-and-effects), [5. Routing, build and UI](#5-routing-build-and-ui), [6. API contracts and security](#6-api-contracts-and-security) |
+| Client state or effects | [4. State and effects](#4-state-and-effects) |
+| Routing, build or UI behavior | [5. Routing |
+| API consumption or client security | build and UI](#5-routing-build-and-ui) |
 | Changing layout, styling or interface states | [9. Interface and design](#9-interface-and-design) |
 | Creating the client in a new project | [10. New-project defaults](#10-new-project-defaults) |
 | Mobile apps | [A4. Mobile apps](#a4-mobile-apps) |

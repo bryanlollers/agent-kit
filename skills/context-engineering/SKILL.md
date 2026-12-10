@@ -11,7 +11,7 @@ Design and maintain relevant, reliable and context-efficient information that su
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

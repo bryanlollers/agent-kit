@@ -11,7 +11,7 @@ Deliver maintainable backend code that preserves authoritative business rules, s
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

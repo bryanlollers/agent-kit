@@ -6,10 +6,16 @@ Engineering standards for server code: routes, validation, use cases, persistenc
 
 | Read when | Sections |
 |---|---|
-| Any backend task | [1. Server design](#1-server-design), [2. Server conventions](#2-server-conventions) |
+| Always | [1. Server design](#1-server-design), [2. Server conventions](#2-server-conventions) |
 | Refactoring existing code | [9. Refactoring](#9-refactoring) |
 | Writing or running backend checks | [10. Testing](#10-testing) |
-| The affected server layers | [3. Server layers](#3-server-layers), [4. Authorization and security](#4-authorization-and-security), [5. Persistence](#5-persistence), [6. Queues and scheduling](#6-queues-and-scheduling), [7. API](#7-api), [8. Containers and configuration](#8-containers-and-configuration), [11. Caching and sessions](#11-caching-and-sessions) |
+| Server structure, handlers or domain logic | [3. Server layers](#3-server-layers) |
+| Authentication, authorization or security controls | [4. Authorization and security](#4-authorization-and-security) |
+| Database access, models or transactions | [5. Persistence](#5-persistence) |
+| Queues, jobs or scheduling | [6. Queues and scheduling](#6-queues-and-scheduling) |
+| API endpoints or contracts | [7. API](#7-api) |
+| Containers or server configuration | [8. Containers and configuration](#8-containers-and-configuration) |
+| Caching or sessions | [11. Caching and sessions](#11-caching-and-sessions) |
 | Creating the server in a new project | [12. New-project defaults](#12-new-project-defaults) |
 | Adding endpoints, jobs or calls to external services | [13. Observability](#13-observability) |
 | Each matching project type, alongside the numbered sections | [A1. Libraries and SDKs](#a1-libraries-and-sdks), [A2. Command-line tools](#a2-command-line-tools), [A3. Data pipelines and batch jobs](#a3-data-pipelines-and-batch-jobs), [A4. Backends for mobile apps](#a4-backends-for-mobile-apps) |
