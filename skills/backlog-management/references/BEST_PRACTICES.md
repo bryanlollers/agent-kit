@@ -38,7 +38,7 @@ Initialize new backlogs using the following structure:
 ## Cancelled Tasks
 ```
 
-Use the following task record structure:
+Use the following record structure for active tasks:
 
 ```markdown
 ### TASK-001 — Task title
@@ -73,7 +73,8 @@ Actual verification and review results.
 Outstanding requirements and conditions for resumption.
 ```
 
-- Include identity, status, priority, dates and scope in every task record.
+- Include identity, status, priority, dates and scope in every active task record.
+- Completed tasks use the compact record structure defined in section 9.
 - Include remaining sections only when applicable.
 - Keep backlog content focused on task data.
 - Do not store execution procedures or lifecycle instructions in task records.
@@ -85,7 +86,9 @@ Outstanding requirements and conditions for resumption.
 - Preserve task IDs throughout the task's lifetime.
 - Determine the next available ID from existing active, completed and cancelled records.
 - Do not reuse IDs.
-- Preserve creation dates and update modification dates when material changes occur.
+- Preserve creation dates for active tasks and update modification
+  dates when material changes occur.
+- Preserve completion dates for completed tasks.
 - Preserve unrelated entries, existing metadata and approved requirements.
 - Do not delete task records to simplify the backlog.
 - Do not silently normalize or restructure existing records outside the requested scope.
@@ -210,11 +213,23 @@ Confirm that:
 
 For completed tasks:
 
-- Set the status to Completed.
-- Record the final outcome and supporting evidence.
-- Update the modification date.
 - Move the record to Completed Tasks.
-- Preserve task identity, scope and material evidence.
+- Replace the detailed task record with a compact two-line entry.
+- Preserve the task ID, title, completion date, final outcome
+  and material verification evidence.
+- Include accepted limitations or exceptions when applicable.
+- Remove obsolete active-task metadata and sections.
+- Keep the summary concise without losing material completion evidence.
+
+Use exactly two non-empty lines per completed task:
+
+```markdown
+### TASK-001 — Task title
+- Completed: YYYY-MM-DD | Outcome: Summary. | Verification: Summary.
+```
+
+The Completed Tasks section and completion date establish the
+task's completed status. Do not retain a separate status field.
 
 For cancelled tasks:
 
