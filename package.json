@@ -32,7 +32,7 @@
     "templates/AGENTS.md",
     "templates/BACKLOG.md",
     "skills/*/SKILL.md",
-    "skills/*/references/BEST_PRACTICES.md",
+    "skills/*/references/*.md",
     "!skills/context-engineering/"
   ],
   "engines": {

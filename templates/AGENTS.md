@@ -7,7 +7,7 @@ These rules govern every agent, subagent and skill working on this project.
 | Read when | Document |
 |---|---|
 | Starting or resuming a request | **skill-master** and `.agent-docs/PROJECT.md`, when present |
-| Before performing a skill action | The active skill, its prerequisites and applicable Best Practices sections |
+| Before performing a skill action | The active skill, its prerequisites and applicable Best Practices |
 | Working in an area with project documentation | Relevant project documentation |
 | Performing a backlog operation | `BACKLOG.md` in the project root, when present |
 
@@ -19,16 +19,12 @@ These rules govern every agent, subagent and skill working on this project.
 
 ### Progressive Reference Loading
 
-When loading Best Practices:
+- Read the owning skill's `references/BEST_PRACTICES.md` in full. It contains either the standards or a Navigation index to topic files.
+- For an index, read all applicable topic files in full, including Always guidance and referenced dependencies, before affected actions.
+- Load additional applicable files as scope changes. Reuse unchanged guidance available in context.
+- When applicability is uncertain, read the potentially applicable files; read all topic files if necessary.
+- Do not load unrelated topic files or omit required guidance for context efficiency.
 
-- Retrieve the Navigation table without loading the entire reference.
-- Identify all sections applicable to the current action, including `Always` sections.
-- Retrieve and read each applicable section in full, including subordinate headings, requirements, exceptions and referenced section dependencies.
-- Load additional sections before performing actions to which they apply.
-- Reuse previously loaded guidance while it remains unchanged and available in context.
-- Read the entire reference when applicability or section boundaries cannot be reliably determined, or targeted retrieval is unavailable.
-
-Do not load unrelated sections when applicable guidance can be reliably retrieved. Do not omit required guidance for context efficiency.
 
 **Project profile.** `.agent-docs/PROJECT.md` records project context. Current source takes precedence over recorded facts. Creating a missing profile and refreshing one contradicted by current evidence are authorized. Do not refresh it otherwise. Only `specifications-and-requirements` owns these writes.
 
