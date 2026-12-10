@@ -7,18 +7,21 @@ description: Writes and checks project documentation and architecture decision r
 
 ## Overview
 
-Keep documentation truthful to the code and record significant decisions where later readers can find them. Documentation describes what is implemented; it never defines or changes behavior.
+Maintain accurate project documentation and preserve the reasoning behind significant architecture and design decisions.
+
+Documentation describes established behavior and decisions. It does not establish new requirements or change behavior.
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
-- The action delivers or verifies documentation.
-- The work writes or updates guides, references, README content, changelog entries or release notes.
-- An architecture or design decision needs a new record, or an accepted record is superseded.
-- A verified change leaves existing documentation inaccurate.
+- Creating, updating or verifying project documentation.
+- Writing guides, references, README content, changelog entries or release notes.
+- Recording significant architecture or design decisions.
+- Superseding an accepted decision record.
+- Reconciling documentation with verified implementation changes.
 
 ### When Not to Use
 
@@ -28,62 +31,58 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## Process
 
-1. Identify the affected documents, intended readers and authoritative sources.
-2. Write or update the requested material against verified behavior. For release notes, follow **Release Notes**. For decision records, follow Best Practices section 8.
-3. Check the result against the source and verify affected links, anchors, examples and commands.
-
-## The Five Principles
-
-### 1. Code Is the Source; Docs Follow
-
-Verify every number, rule and flow against the authoritative source before writing it. Quote values from code, not memory or older docs. If code and docs disagree, report it; do not choose which is correct without confirmation.
-
-### 2. Update What Exists
-
-Change the documents that already describe the affected behavior. Do not create new documents, sections or references to documents that do not exist unless the task asks for them.
-
-### 3. One Place Per Fact
-
-Each fact lives in the document that owns it and is linked elsewhere. Do not copy tables across documents, and do not restate governing rules in non-governing documents.
-
-### 4. Write for the Reader
-
-User guides: plain language, what to do and why it matters, no implementation detail. Developer references: exact paths, symbols, contracts and commands. Keep both concise.
-
-### 5. Preserve Published History
-
-Published changelog entries, tags and accepted decision records are fixed. Follow the existing format. Never rewrite past entries except to fix formatting with authorization; supersede an accepted decision with a new record.
+1. Identify the requested deliverable, intended readers and affected documentation.
+2. Inspect authoritative sources, established decisions and existing documentation conventions.
+3. Identify inaccurate, missing, obsolete or conflicting information. Report unresolved discrepancies without silently choosing an interpretation.
+4. Identify the documents that own the affected information and their dependent references. Update existing documents rather than creating new ones unless requested or required for a decision record.
+5. Write or update the requested material according to applicable Best Practices. For documentation reviews, report findings without modifying files unless requested.
+6. For release notes, follow **Release Notes**. For architecture decision records, follow Best Practices section 8.
+7. Verify changed claims, paths, links, anchors, examples and commands against their authoritative sources. Correct supported documentation defects within scope and repeat affected checks.
+8. Complete applicable **Verification** and report the documents, supporting evidence, discrepancies and outstanding limitations.
 
 ## Release Notes
 
-1. During release preparation, review changes since the last release tag (commits, merged pull requests, documentation diffs, migrations, data changes).
-2. Agree scope and version with the user before writing.
-3. Write the entry from verified changes only, in the changelog's existing format; list required migration, seeding or deploy steps.
-4. After tagging, use the changelog entry from the tagged commit for the hosting platform's release notes.
+1. Identify the previous release tag and intended release scope.
+2. Inspect changes since the previous release, including commits, merged pull requests, documentation, migrations and data changes.
+3. Confirm the release scope and version with the user before writing.
+4. Prepare the changelog entry from verified changes according to Best Practices section 6. Include breaking changes and required migration, seeding or deployment steps.
+5. For release notes associated with an existing tag, use the changelog entry from the tagged commit.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| I remember how this works | Memory drifts from code; verify against source |
-| A new page is cleaner than editing the old one | Two pages on one fact diverge |
-| A comment will explain this code | Code carries no comments; record the reasoning in documentation or a decision record |
-| The decision is obvious, no record needed | The reasoning and rejected alternatives are what later readers lack |
-| Small changelog fixes to old entries are harmless | Published history is fixed |
+| I remember how this works | Verify claims against authoritative sources |
+| A new page is cleaner than editing the old one | Update the document that owns the information |
+| The existing documentation must be correct | Reconcile its claims with current evidence |
+| The example is probably still valid | Verify examples and commands or disclose limitations |
+| A comment will explain this code | Record significant reasoning in the appropriate documentation |
+| The decision is obvious | Preserve the context, alternatives and consequences |
+| Small changes to published history are harmless | Preserve published entries and accepted decision records |
+| The documentation should describe planned behavior | Distinguish established behavior from proposals |
 
 ## Red Flags
 
-- Numbers in docs that cannot be traced to a source file.
+- Claims, numbers or commands without authoritative evidence.
+- Proposed behavior presented as implemented behavior.
+- Duplicated facts or governing rules across documents.
 - References to documents that do not exist.
-- Governing files edited without authorization.
-- Renamed headings that break anchors or cross-links.
+- Broken links, anchors or outdated examples.
+- Unresolved discrepancies between documentation and source.
 - Rewritten published changelog entries or accepted decision records.
+- Governing files changed without authorization.
 - Code comments added as documentation.
 
 ## Verification
 
-- [ ] Every changed statement verified against current source.
-- [ ] Only existing documents changed, unless the task asked for new ones or a decision record.
-- [ ] Links and anchors intact.
+- [ ] The deliverable matches its intended audience and requested scope.
+- [ ] Changed claims are supported by authoritative evidence.
+- [ ] Existing documentation ownership and conventions are preserved.
+- [ ] New documents are justified by the requested outcome.
+- [ ] Links, anchors, paths, examples and commands are verified.
+- [ ] Documentation reflects established behavior and decisions.
+- [ ] Published history and accepted decision records are preserved.
+- [ ] Release notes match verified release scope where applicable.
+- [ ] Decision records capture context, alternatives and consequences where applicable.
 - [ ] No governing files changed without authorization.
-- [ ] Code/docs discrepancies reported rather than silently resolved.
+- [ ] Discrepancies, unverified claims and outstanding limitations are reported.

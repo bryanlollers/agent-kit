@@ -11,7 +11,7 @@ Guide project work through the applicable lifecycle phases. Establish the initia
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
@@ -43,73 +43,63 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## Process
 
-1. Identify the requested outcome and determine whether the request concerns project work, a general question or a backlog operation.
-2. For project work, assess the project profile and route required creation or refresh before dependent work.
-3. Assess backlog applicability under AGENTS.md.
-4. Identify the current phase, completed outcomes and outstanding requirements.
-5. Assess the applicable phase exit gates and determine the next unresolved action.
-6. Select and invoke the owning skill with the relevant scope, constraints and available evidence.
-7. When invoked again, reassess the route using the actual outcomes of completed actions.
-8. Assess completion when no applicable action remains.
+1. Identify the requested outcome, scope and available evidence. Determine whether the request concerns project work, a general question or a backlog operation.
+2. For general questions requiring no project-specific work, conclude routing without applying the engineering lifecycle.
+3. Assess applicable project profile requirements and backlog operations under **Project Profile Routing** and **Backlog Routing**.
+4. Establish or reassess applicable phase outcomes using **Lifecycle Sequence** and **Phase Transitions**. Preserve outcomes supported by current evidence.
+5. Identify the next unresolved action and its prerequisites. Apply the routing standards in Best Practices.
+6. If no applicable action remains, assess **Completion**. If completion cannot be established, identify the outstanding outcome.
+7. Select the owning skill using **Skill Discovery** and confirm its applicability.
+8. Complete applicable **Verification** and invoke the selected skill with the relevant scope, constraints, prerequisites and available evidence, or report the completion assessment.
 
 ## Skill Discovery
 
-Use the following tree to identify candidate skills from the requested outcome or outstanding action.
+Use the requested outcome or outstanding action to identify the owning skill.
 
-```text
-Task arrives
-    │
-    ▼
-skill-master
-    │
-    ├── DEFINE
-    │   ├── Questions or undecided requirements? ───────→ question-and-answer
-    │   └── Establish requirements and criteria? ───────→ specifications-and-requirements
-    │
-    ├── PLAN
-    │   └── Have requirements, need a plan? ────────────→ planning-and-task-breakdown
-    │
-    ├── BUILD
-    │   ├── Project setup or configuration? ────────────→ devops-and-configuration
-    │   ├── Backend work? ──────────────────────────────→ backend-engineering
-    │   ├── Frontend or UI work? ───────────────────────→ frontend-ui-engineering
-    │   └── API or third-party integration? ────────────→ api-and-integration
-    │
-    ├── VERIFY
-    │   ├── Write tests and prove the change works? ────→ test-and-prove
-    │   └── Find and fix why something fails? ───────────→ debugging-and-diagnostics
-    │
-    ├── REVIEW
-    │   ├── Check code quality and overall stability? ──→ code-review-and-quality
-    │   ├── Check how the project is structured? ───────→ architecture-review
-    │   ├── Check for security weaknesses? ─────────────→ security-and-hardening
-    │   └── Check and improve performance? ──────────────→ performance-and-optimization
-    │
-    ├── FINALIZE
-    │   ├── Document changes or design decisions? ──────→ documentation-and-adrs
-    │   └── Commit, release or deploy? ─────────────────→ repository-and-release
-    │
-    ▼
-Completion
-```
+| Phase | Skill | Responsibility |
+|---|---|---|
+| DEFINE | **question-and-answer** | Answers project questions and interviews the user to resolve open decisions |
+| DEFINE | **specifications-and-requirements** | Establishes requirements, acceptance criteria, tooling needs and the project profile |
+| PLAN | **planning-and-task-breakdown** | Chooses and orders the approach and its checks |
+| BUILD | **devops-and-configuration** | Changes project setup and shared configuration |
+| BUILD | **backend-engineering** | Implements server-side handlers, domain logic and non-client code |
+| BUILD | **frontend-ui-engineering** | Implements client behavior and the interface |
+| BUILD | **api-and-integration** | Changes shared API contracts and external integrations |
+| VERIFY | **test-and-prove** | Writes maintained tests and establishes behavioral verification evidence |
+| VERIFY | **debugging-and-diagnostics** | Finds and fixes the root cause of test, build and runtime failures |
+| REVIEW | **code-review-and-quality** | Assesses engineering quality and verification evidence, and performs shared checks |
+| REVIEW | **architecture-review** | Reviews architectural coherence, boundaries and dependency direction |
+| REVIEW | **security-and-hardening** | Assesses security risks and verifies evidence for implemented security fixes |
+| REVIEW | **performance-and-optimization** | Measures and improves performance against a target |
+| FINALIZE | **documentation-and-adrs** | Writes and verifies documentation and architecture decision records |
+| FINALIZE | **repository-and-release** | Manages authorized repository, release and live operations |
+
+### Independent Responsibilities
+
+| Skill | Responsibility |
+|---|---|
+| **skill-master** | Routing, lifecycle guidance and completion assessment |
+| **backlog-management** | Backlog registration, maintenance, recovery, reconciliation and closure |
 
 Confirm candidate skills against their **When to Use** and **When Not to Use** criteria.
 
-The tree identifies responsibilities, not a fixed invocation sequence.
+Transition to the owning skill's assigned phase before invoking it.
+
+The mapping identifies responsibilities, not a fixed invocation sequence.
 
 ## Project Profile Routing
 
-Read `.agent-docs/PROJECT.md` directly by its established path. Treat it as missing only when that read establishes its absence.
+Apply the project profile requirements in `AGENTS.md` section 1.
 
-When the profile is missing or available evidence contradicts it, route its creation or refresh to **specifications-and-requirements**.
+Route required profile creation or refresh to `specifications-and-requirements` before dependent work.
 
 Do not investigate project source solely to validate the profile during routing.
 
 ## Backlog Routing
 
-Apply AGENTS.md section 9 to determine when **backlog-management** must be invoked.
+Apply `AGENTS.md` section 9 to determine when `backlog-management` must be invoked.
 
-Backlog Management operates independently of the engineering lifecycle phases. Backlog operations do not change the current phase or replace its exit gates.
+`backlog-management` operates independently of the engineering lifecycle phases. Backlog operations do not change the current phase or replace its exit gates.
 
 ## Lifecycle Sequence
 
@@ -138,35 +128,6 @@ For each phase, determine whether its outcome is already established, requires f
 
 A completed phase remains satisfied while its supporting evidence remains valid.
 
-## Quick Reference
-
-Each specialist belongs to its assigned phase. Transition to that phase before invoking the skill. A skill's own criteria determine its applicability.
-
-| Phase | Skill | Responsibility |
-|---|---|---|
-| DEFINE | **question-and-answer** | Answers project questions and interviews the user to resolve open decisions |
-| DEFINE | **specifications-and-requirements** | Establishes requirements, acceptance criteria, tooling needs and the project profile |
-| PLAN | **planning-and-task-breakdown** | Chooses and orders the approach and its checks |
-| BUILD | **devops-and-configuration** | Changes project setup and shared configuration |
-| BUILD | **backend-engineering** | Implements server-side handlers, domain logic and non-client code |
-| BUILD | **frontend-ui-engineering** | Implements client behavior and the interface |
-| BUILD | **api-and-integration** | Changes shared API contracts and external integrations |
-| VERIFY | **test-and-prove** | Writes maintained tests and proves that the requested change works |
-| VERIFY | **debugging-and-diagnostics** | Finds and fixes the root cause of test, build and runtime failures |
-| REVIEW | **code-review-and-quality** | Reviews code quality and checks that the rest of the project still works |
-| REVIEW | **architecture-review** | Reviews architectural coherence, boundaries and dependency direction |
-| REVIEW | **security-and-hardening** | Assesses reachable security risks and reviews security-sensitive changes |
-| REVIEW | **performance-and-optimization** | Measures and improves performance against a target |
-| FINALIZE | **documentation-and-adrs** | Writes and verifies documentation and architecture decision records |
-| FINALIZE | **repository-and-release** | Verifies release candidates and runs authorized repository, release and live operations |
-
-### Independent Responsibilities
-
-| Skill | Responsibility |
-|---|---|
-| **skill-master** | Routing, lifecycle guidance and completion assessment |
-| **backlog-management** | Backlog registration, recovery, reconciliation and closure |
-
 ## Phase Transitions
 
 When a problem is discovered, transition to the phase that owns its resolution.
@@ -190,11 +151,13 @@ After resolving the problem, reassess affected phase outcomes. Resume from the e
 
 Preserve unaffected outcomes and reuse evidence that remains applicable.
 
+When a skill modifies source within its authorized responsibilities, reassess affected phase outcomes and supporting evidence. Do not repeat implementation work solely because the modification occurred outside BUILD.
+
 ### When User Clarification Is Required
 
-Return to DEFINE and invoke **question-and-answer** to resolve the outstanding decision.
+Resolve the outstanding decision in DEFINE.
 
-Reassess affected requirements through **specifications-and-requirements** and revise the approach through **planning-and-task-breakdown** when necessary.
+Reassess affected requirements and the approach before continuing dependent work.
 
 ### When Verification or Review Exposes a Problem
 
@@ -226,13 +189,15 @@ Use each reviewing skill's applicability criteria to determine which additional 
 - Routing based solely on keywords or a named skill.
 - Selecting a specialist without assessing its applicability criteria.
 - Invoking a specialist in a phase other than its assigned phase.
-- Treating the discovery tree as a fixed invocation sequence.
+- Treating the skill mapping as a fixed invocation sequence.
 - Routing a problem according to where it was discovered instead of who owns its resolution.
 - Continuing an established route after a skill's outcome invalidates it.
 - Repeating completed actions without a change in scope, evidence or prerequisites.
 - Returning to an earlier phase without identifying the outcome that requires reassessment.
 - Routing an architecture review before the engineering verdict.
 - Treating backlog operations as engineering lifecycle phases.
+- Applying the engineering lifecycle to unrelated general questions.
+- Repeating implementation work already completed within another skill's authorized responsibilities.
 
 ## Completion
 
@@ -244,3 +209,16 @@ Determine whether the requested outcome and all applicable phase exit gates are 
 - [ ] No unresolved action requires further routing.
 
 If completion cannot be established, identify the outstanding outcome and its owning phase.
+
+## Verification
+
+- [ ] The request and applicable responsibilities are correctly classified.
+- [ ] Applicable project profile and backlog requirements are assessed.
+- [ ] Applicable phase outcomes and outstanding requirements are identified.
+- [ ] The next unresolved action and its prerequisites are established.
+- [ ] The selected skill owns the action and satisfies its applicability criteria.
+- [ ] Routing decisions are supported by available evidence.
+- [ ] Unaffected outcomes and valid evidence are preserved.
+- [ ] Applicable blockers and unresolved decisions are identified.
+- [ ] Completion is established only when its applicable requirements are satisfied.
+- [ ] No specialist responsibilities were performed.

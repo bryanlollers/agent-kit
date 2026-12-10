@@ -2,20 +2,17 @@
 
 These instructions govern work in the Agent Kit source repository.
 
-> **Not for your project.** This file governs maintenance of the kit itself. Do not copy it into your own project. To use Agent Kit, install it with `npx @bryanlollers/agent-kit@latest`, which adds the distributable `AGENTS.md` from `templates/` and the skills. See the README for options.
+> **Not for your project.** This file governs maintenance of the kit itself. Do not copy it into your own project.
 
-## Working in this repository
+## Working in This Repository
 
-- Inspect the current files and Git diff before editing. Preserve existing work, including staged changes. Keep edits within the request and leave unrelated work on hold when asked.
-- Read the affected section and the source that owns the rule before editing. Reuse unchanged sections already read. Widen the read when ownership, dependencies, approvals, or verification change.
-- For a findings-only review or a proposal, report concrete issues and their locations. When asked to fix an issue, check whether it comes from the installer, the installed instructions, or both, and change it at the source.
-- Commit, push, tag, and publish only when the user explicitly requests the action. Report when a requested edit is unstaged and the rest of the work is already staged.
-
-## Working with Skills
-
-- Read `references/skill-anatomy.md`, this takes precedence over [Template  conventions](#template-conventions)
-- Read `references/best-practices-anatomy.md` before creating or modifying skill Best Practices.
-- Best Practices Anatomy takes precedence over the Best Practices formatting conventions below.
+- Inspect current files and Git changes before editing. Preserve existing work, including staged and unstaged changes.
+- Keep changes within the requested scope. Leave unrelated work on hold when asked.
+- Read the affected instructions and their authoritative sources before editing. Reuse unchanged instructions already read. Widen the read when ownership, dependencies, authorization or verification requirements change.
+- For findings-only reviews and proposals, report concrete issues and their locations without modifying files.
+- When correcting an issue, determine whether it originates from the installer, distributable instructions or both. Correct it at its source.
+- Commit, push, tag and publish only when the user explicitly requests the action.
+- Report when requested changes are unstaged while other work is already staged.
 
 ## Context design principles (DO NOT CHANGE)
 
@@ -28,50 +25,96 @@ These instructions govern work in the Agent Kit source repository.
 - Progressive detail — Present essential instructions first, followed by supporting details where necessary.
 - Avoid redundancy — Do not repeat the same instruction in different forms across multiple files.
 
-## Tables, diagrams, and other illustrations
+## Required Maintainer References
 
-- Use visuals when they make information easier to understand, such as a table for comparing responsibilities or a diagram for showing workflow transitions.
-- Preserve existing visuals when editing repository content. Update them when the information they depict changes.
+| When changing | Read in full |
+|---|---|
+| Skill instructions | `references/skill-anatomy.md` |
+| Skill Best Practices | `references/best-practices-anatomy.md` |
+| Skill ownership or constraints | `references/skill-ownership-and-constraints.md` |
+| Routing, lifecycle, ownership, backlog or activation rules | `references/orchestration-patterns.md` |
 
-## Distributable instruction isolation
+Apply every relevant reference before editing.
 
-- Treat Markdown under `templates/` and `skills/` as package source content. Read and edit it when the task requires it.
-- Do not invoke distributable skills or apply distributable AGENTS.md, workflow, or Best Practices as repository governance.
+Keep changes consistent with the established orchestration patterns. Update the catalog in the same change when an authorized design change modifies those patterns.
+
+## Content Ownership
+
+| Content | Authoritative location |
+|---|---|
+| Repository maintenance policies | Root `AGENTS.md` |
+| Universal execution, activation, reporting and authorization policies | `templates/AGENTS.md` |
+| Skill discovery, routing, lifecycle standards and completion assessment | `skills/skill-master/SKILL.md` |
+| Specialist ownership, applicability, procedures, constraints and verification | Each skill's `SKILL.md` |
+| Domain-specific standards and engineering practices | Each skill's `references/BEST_PRACTICES.md` |
+| Skill structure and writing standards | `references/skill-anatomy.md` |
+| Best Practices structure and writing standards | `references/best-practices-anatomy.md` |
+| Orchestration design patterns and anti-patterns | `references/orchestration-patterns.md` |
+| Technology-specific implementation and version-dependent behavior | Applicable official documentation |
+
+- Preserve requirements, exceptions and authorization gates when relocating instructions.
+- Update affected references when their authoritative source changes.
+- Do not duplicate authoritative rules across files.
+
+## Governing Template
+
+`templates/AGENTS.md` is the always-loaded governing document for installed projects.
+
+- Keep universal policies concise, explicit and enforceable.
+- Keep activation requirements in always-loaded instructions or skill descriptions.
+- Keep routing decisions and lifecycle exit gates with `skill-master`.
+- Keep specialist procedures and domain standards outside the governing template.
+- Preserve sequential execution, authorization boundaries, mandatory verification, review and completion requirements.
+- Preserve direct skill handoffs without introducing unnecessary routing calls.
+- Maintain a dedicated Project-Specific Rules section for user-defined instructions and references.
+- Preserve user-defined project rules during installation and updates.
+- Check references to numbered governing sections before changing their numbering or responsibilities.
+
+## Skills and Best Practices
+
+- Follow Skill Anatomy when creating or modifying skill instructions.
+- Follow Best Practices Anatomy when creating or modifying domain standards.
+- Preserve each skill's established responsibilities and constraints unless an authorized change modifies them.
+- Keep specialists independent of lifecycle phases, routing mechanisms, other skills and kit-specific state.
+- Express dependencies as required inputs, evidence or established outcomes.
+- Do not introduce fixed skill chains or execution dependencies between specialists.
+- Refer to applicable official documentation instead of maintaining technology-specific implementation guides.
+- Keep Backlog Management in the package and skill inventory, with backlog tracking optional at the project level.
+- Keep Context Engineering outside the package and skill inventory.
+
+## Distributable Instruction Isolation
+
+- Treat Markdown under `templates/` and `skills/` as distributable package source.
+- Read and edit distributable instructions when the task requires it, but do not apply them as repository governance.
+- Do not invoke distributable skills while maintaining the repository.
 - Execute distributable instructions only in an explicitly authorized, isolated test environment.
 - Keep distributable skills outside tool discovery directories. Do not configure a development host to discover `skills/`.
-- `references/` at the repository root holds maintainer references. It is not package content and is never installed.
+- Keep root `references/` as maintainer-only content. Do not include it in installed packages.
 
-## Template conventions
+## Markdown Conventions
 
-- Before changing routing, lifecycle, ownership, backlog or activation text in `templates/` or `skills/`, read `references/orchestration-patterns.md` in full. Keep changes consistent with its patterns, or update the catalog in the same change.
-- Keep the standalone lifecycle in Skill Master. Each specialist owns its execution procedure.
-- Keep skill selection, procedures and checklists in each skill's `SKILL.md`.
-- Place each skill in `skills/<name>/SKILL.md` with YAML frontmatter containing `name` and `description`.
-- Start each description with what the skill does, in the third person, followed by its trigger conditions ("Use when...").
-- Give every skill these sections: **Overview**, **When to Use**, **Process**, **Common Rationalizations**, **Red Flags** and **Verification**. Preserve **Constraints** and **Ownership** where present, and preserve Skill Master's other sections.
-- Write each Process as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
-- Keep skill procedures and Best Practices within their own scope. Put selection triggers in **When to Use**, nest **When Not to Use** under it when needed, and list dependencies in **Prerequisites**. Record the scope and next step before starting an authorized task.
-- Keep Best Practices files easy to scan. Use a short scope statement, a **Navigation** table with **Read when** and **Sections** columns, then numbered rules. Write domain standards from the perspective of someone working in that area. Put project-type add-ons under their own heading and preserve existing section numbers and anchors.
-- Specialist skills should remain independent of lifecycle phases, routing mechanisms, other skills. They define their own responsibilities, inputs, processes, constraints and outcomes.
+- Use short paragraphs, bullets for unordered guidance, numbered lists for sequences and tables for comparisons.
+- Reference skills in prose using their exact directory names enclosed in backticks. Tables, diagrams and code blocks are exempt.
+- Use tables, diagrams and other illustrations when they improve comprehension.
+- Preserve useful existing illustrations and update them when the information they represent changes.
+- Keep template navigation local to the document. Add links between Markdown templates only when requested. The README may link to other documents.
+- Check affected links and anchors when moving, renaming or removing sections.
 
-## Content placement
+## Project Documentation and Releases
 
-- Universal execution, activation, reporting and authorization policy: `templates/AGENTS.md`.
-- Skill discovery, uncertain routing, lifecycle standards and final completion assessment: Skill Master. Each invoked skill performs and reports its own action.
-- Skill execution and standards: each skill's `SKILL.md` and `references/BEST_PRACTICES.md`.
-- Keep specialists independent. Express dependencies as required inputs, evidence or outcomes. Allow direct skill handoffs without introducing fixed skill chains or execution dependencies.
-- Preserve exceptions and approval gates when moving rules. Update references and avoid duplicate authoritative rules. Keep Backlog Management in the package and skill inventory, with backlog tracking optional at the project level. Keep Context Engineering outside both.
-
-## Markdown and release documentation
-
-- Use short paragraphs, bullets for unordered guidance, tables for comparisons, and numbered lists for sequences. Format named specialists as bold role names in prose.
-- Keep template navigation local to the document. Add links between Markdown templates only when requested. The README can link to other documents. Check existing links and anchors after moving sections.
-- Keep the README focused on installation, use, modes, updates, and reference. Update the glossary when shared terms change. For a release changelog update, describe the shipped changes and upgrade steps under the matching package version and preserve earlier release entries.
+- Keep the README focused on installation, usage, modes, updates and reference information.
+- Update the glossary when shared terminology changes.
+- For release changelog updates, document shipped changes and applicable upgrade steps under the matching package version.
+- Preserve earlier release entries.
 
 ## Verification
 
-- Check changed documents against the current installer and governing templates. Verify links, anchors, section order, numbering, and retained approval gates where applicable. Run `git diff --check`.
-- For changes to instruction text in `templates/` or `skills/`, check the diff against the anti-patterns in section 6 of `references/orchestration-patterns.md`.
-- For installation or compatibility changes, exercise `node bin/agent-kit.js` in a temporary Git repository. Check fresh installs and upgrades where affected. Use `--dry-run` for previews and inspect actual installed files when validating their contents or paths.
-- For harness changes, distinguish installation from agent-driven recovery. Use a temporary Git fixture to check staged, unstaged, and untracked changes when recovery behavior is affected.
-- Report what you checked and what remains unverified. Distinguish walkthroughs and token estimates from observed agent runs.
+- Check changed instructions against their authoritative references, governing templates and affected installer behavior.
+- Verify affected links, anchors, section order, numbering, ownership boundaries, exceptions and authorization gates.
+- For instruction changes under `templates/` or `skills/`, check the diff against the anti-patterns in `references/orchestration-patterns.md`.
+- For installation or compatibility changes, exercise `node bin/agent-kit.js` in a temporary Git repository. Test fresh installations and upgrades where affected.
+- Use `--dry-run` for previews. Inspect actual installed files when validating their contents or paths.
+- For recovery changes, distinguish installer behavior from agent-driven recovery. Use temporary Git fixtures covering staged, unstaged and untracked changes where applicable.
+- Verify preservation of user-defined project rules when installation or update behavior is affected.
+- Run `git diff --check`.
+- Report completed checks and remaining verification gaps. Distinguish static reviews, walkthroughs and token estimates from observed agent execution.

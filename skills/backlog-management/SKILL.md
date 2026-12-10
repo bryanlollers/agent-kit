@@ -7,11 +7,15 @@ description: Maintains persistent project task records and recovery checkpoints 
 
 ## Overview
 
-Maintain accurate and consistent task records that support
-project continuity, prioritization and completion tracking.
-Keep local checkpoints that let a later session recover
-tracked work after an interrupted or prematurely closed
-session.
+Maintain accurate task records and recovery checkpoints that support project continuity, prioritization and completion tracking.
+
+Preserve established requirements, decisions and evidence across sessions without assuming ownership of task execution.
+
+## Prerequisites
+
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read the existing `BACKLOG.md` directly from the project root,
+  when present.
 
 ## When to Use
 
@@ -31,12 +35,6 @@ session.
 - Answering questions unrelated to backlog records.
 - Establishing project requirements or implementation plans.
 - Implementing, testing or reviewing project changes.
-
-## Prerequisites
-
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
-- Read the existing `BACKLOG.md` directly from the project root,
-  when present.
 
 ## Ownership
 
@@ -65,30 +63,65 @@ of their execution.
 
 ## Process
 
-1. Establish the requested backlog operation and inspect the
-   applicable records.
-2. For initialization, create the standard backlog structure
-   only when explicitly authorized.
-3. For registration, check for In progress or Blocked tasks
-   with a checkpoint. Recover a matching task under Best
-   Practices section 10 and report any other one. Then match
-   existing tasks before creating a new entry with a unique ID.
-4. For task updates, preserve identity and approved scope.
-   Record material changes to progress, priorities,
-   dependencies, evidence or blockers. Write the task's
-   checkpoint under Best Practices section 10 when the task
-   enters In progress and when it becomes Blocked.
-5. For resumption, identify recorded progress, outstanding
-   requirements and available evidence. When the task has a
-   checkpoint, recover it under Best Practices section 10.
-   Write the reconciled checkpoint before reporting. A recovery
-   report without that write is incomplete. Report what
-   remains necessary to continue.
-6. For closure, confirm that current evidence satisfies all
-   applicable completion requirements. Record the final
-   outcome, preserve the task record and remove its checkpoint.
-7. Verify record integrity and report the outcome, outstanding
-   requirements and limitations.
+1. Establish the requested backlog operation, affected task records and applicable authorization.
+2. Inspect existing records, relevant checkpoints and available evidence.
+3. For initialization, create the standard backlog structure according to Best Practices section 1 only when explicitly authorized.
+4. For registration or task identification, follow **Task Registration**.
+5. For scope, priority, dependency, status, progress, blocker or task-splitting operations, follow **Task Updates**.
+6. For resumption, reconciliation or interrupted work, follow **Task Recovery**.
+7. For completion or cancellation, follow **Task Closure**.
+8. For questions about recorded tasks, report the requested information from existing records. Distinguish recorded evidence from current verified outcomes.
+9. Complete applicable **Verification** and report the resulting record state, outstanding requirements and limitations.
+
+## Task Registration
+
+1. Inspect In progress and Blocked tasks with checkpoints. Recover a matching task according to **Task Recovery** and report any other such tasks.
+2. Match existing records against the requested outcome, scope and supporting evidence according to Best Practices section 3.
+3. Resume or update a matching task rather than registering a duplicate.
+4. When no matching task exists, assign a unique sequential task ID according to Best Practices section 2.
+5. Record established scope, requirements, applicable acceptance criteria, priority and dependencies.
+6. Establish the task's status according to Best Practices section 5.
+7. Write the required checkpoint when the task enters In progress or Blocked according to Best Practices section 10.
+
+## Task Updates
+
+1. Identify the affected task and inspect its current record, status and supporting evidence.
+2. Confirm the requested update preserves task identity and approved scope.
+3. For scope, priority, dependency or task-splitting changes, apply Best Practices section 4. Preserve relationships between original and resulting tasks.
+4. Record material progress, decisions, verification and review outcomes according to Best Practices section 6.
+5. For blockers, record the unresolved condition, its effect, outstanding requirements and resumption conditions according to Best Practices section 7.
+6. Apply permitted status transitions according to Best Practices section 5.
+7. Write or update the checkpoint when the task enters In progress or becomes Blocked according to Best Practices section 10.
+8. Verify that the updated record and applicable checkpoint reflect the established evidence.
+
+Do not update records or checkpoints after every specialist report. Record material outcomes at the applicable tracking points.
+
+## Task Recovery
+
+1. Identify the task using its stable ID, requested outcome, recorded scope and available evidence.
+2. Inspect recorded progress, outstanding requirements, dependencies, blockers and applicable authorizations.
+3. When a checkpoint exists, perform recovery according to Best Practices section 10.
+4. Reconcile recorded work and verification evidence against the current repository state. Preserve changes of uncertain ownership and report discrepancies.
+5. Identify completed work, outstanding requirements, stale evidence and the recorded return point.
+6. Write the reconciled state to the backlog record and applicable checkpoint before reporting.
+7. Report the recovered task, reconciled state, remaining requirements and next recorded action.
+
+A recovery report without the required reconciled checkpoint write is incomplete.
+
+Do not reconstruct missing work, execute specialist actions or assume that recorded authorizations remain applicable.
+
+## Task Closure
+
+1. Identify the task, requested closure outcome and current supporting evidence.
+2. For completion, confirm that all applicable closure requirements in Best Practices section 9 are satisfied.
+3. If mandatory requirements, verification, reviews, approvals or final actions remain outstanding, preserve the incomplete status and report what prevents closure.
+4. For cancellation, confirm authorization and record the reason, partial outcomes and remaining work.
+5. Apply the appropriate status transition and move the record to the corresponding backlog section according to Best Practices sections 5 and 9.
+6. Record the final outcome, material evidence and modification date.
+7. Remove the task's checkpoint according to Best Practices section 10.
+8. Verify the final record and checkpoint state before reporting closure.
+
+Do not perform missing engineering verification or review to establish closure evidence.
 
 ## Common Rationalizations
 
@@ -96,38 +129,56 @@ of their execution.
 |---|---|
 | This task is too small to register | Tracking follows project policy, not task size |
 | The task already exists, so the work is authorized | Records do not grant authorization |
+| Registering a new task is easier | Match existing outcomes before creating records |
 | Tests passed, so the task is complete | Completion requires all applicable requirements |
-| The previous session verified it | Recorded evidence may no longer be current |
+| The previous session verified it | Assess whether recorded evidence remains current |
 | Renumbering keeps the backlog tidy | Task identities must remain stable |
-| Every action needs a progress entry | Record material progress, not activity logs |
-| The checkpoint says it was done | Checkpoints are evidence; the repository wins |
-| Update the record after every skill report | Update at blockers and closure; recovery reconciles progress from Git |
+| Splitting every step improves tracking | Track independently meaningful outcomes |
+| Every action needs a progress entry | Record material outcomes, not activity logs |
+| The checkpoint says it was done | Reconcile recorded evidence against the repository |
+| Update the record after every skill report | Update at applicable tracking points |
+| The blocker has been documented | Documentation does not resolve a blocker |
+| Close the task and finish the rest later | Mandatory outstanding requirements prevent completion |
+| The checkpoint can be removed now | Remove it only when the task is Completed or Cancelled |
 
 ## Red Flags
 
+- Backlog initialized without explicit authorization.
 - Duplicate tasks representing the same outcome.
 - Missing, reused or modified task identities.
+- Task scope changed without authorization.
+- Invalid status transitions.
 - Status inconsistent with recorded evidence.
-- Completion recorded with unresolved blockers.
+- Missing or circular task dependencies.
+- Completion recorded with unresolved mandatory requirements.
+- Historical verification treated as current without assessment.
 - Unrelated task records modified.
-- Recorded evidence treated as current without assessment.
-- Backlog records used to bypass authorization.
-- Checkpoint missing for an In progress or Blocked task.
-- Blocked task whose checkpoint does not record the blocker.
-- Work resumed from a checkpoint without checking Git.
-- Recovery reported before the reconciled checkpoint was written.
+- Backlog records or checkpoints treated as authorization.
+- Missing checkpoints for In progress or Blocked tasks.
+- Blocked task checkpoints without recorded blockers.
+- Checkpoints written outside the Git-ignored location.
+- Work recovered without reconciliation against Git.
+- Recovery reported before the reconciled state was written.
+- Checkpoints retained after task closure.
+- Specialist work performed during backlog management.
 
 ## Verification
 
 - [ ] Records follow the established backlog structure.
 - [ ] Task IDs are unique and preserved.
-- [ ] Scope, priorities and dependencies are accurate.
-- [ ] Status reflects actual progress and evidence.
-- [ ] Blockers identify outstanding requirements.
+- [ ] Existing task records were matched before registration.
+- [ ] Approved scope and material decisions are preserved.
+- [ ] Priorities and dependencies reflect established requirements.
+- [ ] Status transitions reflect actual progress and evidence.
+- [ ] Historical and current verification evidence are distinguished.
+- [ ] Blockers identify outstanding requirements and resumption conditions.
+- [ ] Applicable checkpoint requirements are satisfied.
+- [ ] Each In progress or Blocked task has a checkpoint, and each Blocked task's checkpoint records the blocker.
+- [ ] Recovered tasks were reconciled against Git, and the reconciled state was written before reporting.
 - [ ] Completed tasks satisfy applicable completion requirements.
+- [ ] Cancelled tasks have recorded authorization and reasons.
+- [ ] Closed task records are preserved and their checkpoints removed.
 - [ ] Existing records and unrelated entries are preserved.
-- [ ] Each In progress or Blocked task has a checkpoint, and each
-      Blocked task's checkpoint records the blocker.
-- [ ] Recovered tasks were reconciled against Git, and the reconciled
-      checkpoint was written before reporting.
-- [ ] Reported outcomes match the actual backlog changes.
+- [ ] Reported outcomes match actual backlog and checkpoint changes.
+- [ ] Outstanding requirements, blockers and limitations are disclosed.
+- [ ] No specialist work was performed.

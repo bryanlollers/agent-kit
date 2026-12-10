@@ -7,17 +7,18 @@ description: Measures and improves performance against a recorded baseline and t
 
 ## Overview
 
-Make the system measurably faster or lighter without changing what it does. Every claim starts from a recorded baseline, targets a recorded goal and ends with a measurement taken the same way.
+Measure performance, identify bottlenecks and achieve measurable improvements while preserving established behavior and contracts.
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
-- The task's primary goal is to measure or improve a performance target.
-- The work needs a baseline for reported slowness, a regression investigation, an optimization or a benchmark or budget to guard a metric.
-- The optimization can be evaluated against the same workload and existing behavior.
+- Measuring performance or establishing a baseline.
+- Investigating reported slowness or performance regressions.
+- Improving performance against an established target.
+- Establishing benchmarks, performance budgets or regression guards.
 
 ### When Not to Use
 
@@ -26,51 +27,56 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## Process
 
-1. Measure the baseline and record the target and measurement method.
-2. Profile the affected path and record the measured bottleneck. For an analysis-only request, report the findings and stop here.
-3. Make the in-scope optimization and add the benchmark or budget check that guards it.
-4. Repeat the measurement with the same method and run the task checks.
-5. Record the comparison and any remaining gap to the target.
-
-## The Four Principles
-
-### 1. Measure Before Changing
-
-No optimization starts without a baseline measured on the current source. A change justified only by reasoning is a hypothesis.
-
-### 2. One Method, Both Sides
-
-Measure before and after with the same inputs, environment, warm-up and run count. Results from different methods are not comparable.
-
-### 3. Behavior Stays the Same
-
-An optimization preserves outputs, contracts and error handling. Existing task checks must pass unchanged.
-
-### 4. Optimize the Measured Bottleneck
-
-Change the path the profile shows is costly. Leave code the measurement doesn't implicate.
+1. Establish the performance objective, affected workload, metrics, target and behavior that must be preserved.
+2. Inspect the affected execution path, available measurement tools, existing benchmarks and environment constraints.
+3. Establish the measurement method and record the baseline on the current source according to Best Practices section 1. Report measurement limitations and stop optimization if a reliable baseline cannot be established.
+4. Profile the affected workload and identify measured bottlenecks according to Best Practices section 2. For measurement or analysis-only requests, complete applicable **Verification** and report the findings without implementing changes.
+5. Select an optimization supported by the measured bottleneck. Identify affected contracts, consumers and relevant trade-offs.
+6. Implement the scoped optimization according to Best Practices section 3.
+7. Repeat the measurement using the baseline method and run the affected behavioral checks. Compare the results and retain or revert the attempt according to Best Practices section 1.
+8. If further optimization is needed, reassess the remaining bottlenecks before repeating steps 5–7. Preserve evidence from previous attempts.
+9. Establish or update applicable regression guards according to Best Practices section 4. Verify that they protect the measured improvement or established performance budget.
+10. Complete applicable **Verification** and report the baseline, final measurements, trade-offs, target attainment and remaining limitations.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| This is obviously the slow part | Profiles routinely contradict intuition; measure |
-| One run is enough | Variance hides or invents gains; repeat the runs |
-| A small behavior change is fine for the speedup | Behavior changes need their own approval |
-| Cache it and move on | A cache without an invalidation rule serves stale data |
+| This is obviously the slow part | Establish the bottleneck through measurement |
+| One run is enough | Account for measurement variance |
+| The new benchmark shows an improvement | Before and after must use comparable methods |
+| The improvement is too small to measure | An unmeasured improvement is a hypothesis |
+| A small behavior change is fine for the speedup | Behavior changes require separate authorization |
+| Cache it and move on | Caching requires correctness and invalidation guarantees |
+| Optimize nearby code while we are here | Keep changes within measured bottlenecks and authorized scope |
+| The optimization should work in production | Report only conclusions supported by the measured environment |
+| The target is nearly reached | Report the actual result and remaining gap |
 
 ## Red Flags
 
-- An optimization with no recorded baseline.
-- Before and after measured differently.
-- Changes to code the profile doesn't implicate.
-- Task checks changed to make an optimization pass.
-- A gain with no benchmark or budget guarding it.
+- Optimization started without a recorded baseline.
+- Performance targets or metrics left undefined.
+- Before and after measured using different methods.
+- Improvements smaller than measurement variance presented as gains.
+- Changes unsupported by profiling evidence.
+- Unapproved changes to behavior or contracts.
+- Behavioral checks weakened to make an optimization pass.
+- Neutral or worse optimization attempts retained.
+- Caching introduced without an invalidation rule.
+- Measured improvements left without applicable regression guards.
+- Unauthorized measurements against live environments.
 
 ## Verification
 
-- [ ] Baseline, target and measuring method recorded before any change.
-- [ ] The change addresses a bottleneck shown by the profile.
-- [ ] Behavior and contracts unchanged; task checks pass.
-- [ ] Before and after measured with the same method.
-- [ ] A benchmark, budget or load check guards the gain.
+- [ ] Performance objective, workload, metrics and target are established.
+- [ ] Baseline and measurement method are recorded.
+- [ ] Measurement limitations and variance are accounted for.
+- [ ] Bottleneck conclusions are supported by profiling evidence where applicable.
+- [ ] Optimization changes address measured bottlenecks.
+- [ ] Established behavior and contracts are preserved.
+- [ ] Affected behavioral checks pass.
+- [ ] Before and after measurements are comparable.
+- [ ] Optimization attempts and their outcomes are recorded.
+- [ ] Applicable benchmarks, budgets or regression guards are verified.
+- [ ] Target attainment, trade-offs and remaining gaps are reported.
+- [ ] Unexecuted checks, blockers and limitations are disclosed.

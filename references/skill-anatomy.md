@@ -158,4 +158,4 @@ Recommended:
 
 ## Optional Sections
 
-- Preserve **Ownership** and **Constraints** where present. They establish boundaries and prevent overlapping responsibilities.
+Ownership and Constraints are optional sections. Establish or refine them according to `skill-ownership-and-constraints.md`.

@@ -7,7 +7,9 @@ description: Reviews code, tests and verification evidence against strict correc
 
 ## Overview
 
-Evaluate changes and verification evidence against approved requirements and strict engineering standards. Require clear ownership, justified complexity, predictable behavior and maintainable structure. Identify unnecessary, redundant and speculative code, and record confirmed violations regardless of their immediate functional impact.
+Evaluate code, tests and verification evidence against approved requirements and strict engineering standards.
+
+Require every implementation to be correct, necessary, maintainable and proportionate to its intended responsibility. Reject confirmed violations regardless of their immediate functional impact.
 
 ## Prerequisites
 
@@ -43,85 +45,107 @@ Evaluate changes and verification evidence against approved requirements and str
 
 ## Process
 
-1. Establish the review or verification scope, approved requirements, governing standards and current evidence. Identify missing evidence.
-2. Trace affected responsibilities, dependencies, contracts, consumers and execution paths, including other domains' layers.
-3. Assess the change or requested source against every applicable Best Practices section, in the order of Best Practices section 2.
-4. Record each confirmed violation under Best Practices section 8. Separate introduced violations, pre-existing issues and unconfirmed observations. Use existing assessment findings on current source as evidence; do not record them again.
-5. When the user requests shared checks or covering evidence is missing or stale, apply **Shared Check Mode**.
-6. Report findings, the verdict, actual check results and any outstanding checks or evidence.
-7. When invoked again, reassess earlier findings and affected responsibilities against current source.
-
-## Review Lenses
-
-| Domain rules | Backend | Frontend | DevOps | Docs |
-|---|---|---|---|---|
-| Single authoritative rule source | Layer and domain ownership | Feature boundaries and dependency direction | Reproducible builds, pinned versions | Statements traceable to source |
-| Determinism and evaluation order | Validation and owner-scoped authorization | State ownership and derived values | Checks no weaker than before | Terminology consistent across docs |
-| Approved values unchanged unless authorized | Transactions, constraints and lock order | Effect dependencies and cleanup | No secret values in files or logs | Links and anchors |
-| Rule versioning and snapshot integrity | Queue retries and completion idempotency | Stale requests and invalidation | Deterministic shared test setup | Governing files untouched without approval |
-| Catalog-derived seeders | Migrations (every driver, rollback) | Type safety, API contracts, routing, accessibility | Real environments untouched without approval | Changelog history preserved |
+1. Establish the requested review scope, approved requirements, applicable standards and review baseline.
+2. Inspect the complete affected change or requested source, existing verification evidence and relevant prior findings. Identify missing or stale evidence.
+3. Trace affected responsibilities, authoritative sources, dependencies, contracts, consumers and execution paths across applicable boundaries.
+4. Assess the reviewed source against every applicable Best Practices section in the order established by section 2. Apply the relevant project and domain standards.
+5. Evaluate the necessity of added or changed code, abstractions, dependencies, configuration, tests and supporting artifacts. Identify unnecessary complexity, duplicated responsibilities, speculative behavior and incomplete replacements.
+6. Assess test coverage and verification evidence against established requirements according to Best Practices sections 4–6.
+7. Record confirmed violations according to Best Practices sections 3, 7 and 8. Distinguish introduced or worsened violations, pre-existing issues, potential risks and observations. Reuse current assessment evidence without duplicating findings.
+8. Reassess applicable prior findings against current source according to Best Practices section 9. Preserve unresolved findings and identify any remaining verification gaps.
+9. When shared checks are requested or covering evidence is missing or stale, apply **Shared Check Mode**. Assess the resulting evidence and update affected findings.
+10. Determine the applicable **Review Verdict** from the current findings and available evidence.
+11. Complete applicable **Verification** and report findings, verdict, actual check results, review coverage, blockers and outstanding evidence according to Best Practices section 10.
 
 ## Shared Check Mode
 
-Confirm the covering checks cover the change. Run shared checks under the applicable verification limits when the user requests them or covering evidence is missing or stale. When a needed check is blocked, assess the available evidence and report the remaining verification gap separately from the verdict.
+1. Identify the project's existing check commands and the behavior or standards each check covers.
+2. Establish whether existing results apply to the current source, environment and reviewed scope.
+3. Run requested or necessary checks under applicable verification limits, using the project's established commands for tests, formatting, type checks and production builds.
+4. Assess failed, inconsistent or blocked results without modifying implementation or tests.
+5. Record actual results, coverage and outstanding verification gaps according to Best Practices sections 4 and 10.
 
-Use the project's existing commands for:
+Run affected tests before broader test suites where supported.
 
-- tests (filter to affected tests first);
-- format checks (report; do not auto-fix unless authorized);
-- type checks;
-- production build.
-
-Apply Best Practices section 4 to each run and report it under section 10.
+Report formatting violations without automatically correcting them.
 
 ## Review Verdict
 
-| Verdict | Meaning |
-|---|---|
-| Changes required | Confirmed in-scope violations remain, at any severity |
-| Blocked | Missing evidence, authorization or prerequisites prevent a conclusion |
-| No blocking static findings | Every applicable standard is satisfied within the inspected scope; not proof of functional correctness |
+Determine the verdict in the following order:
 
-Report observations, pre-existing issues and verification gaps alongside the verdict. A verdict covers only the reviewed scope and evidence, and does not replace required verification.
+| Verdict | Condition |
+|---|---|
+| Changes required | One or more confirmed in-scope violations remain, regardless of severity |
+| Blocked | No confirmed in-scope violations remain, but missing evidence, authorization or prerequisites prevent a review conclusion |
+| No blocking static findings | Every applicable static review standard is satisfied within the inspected scope |
+
+A confirmed violation takes precedence over a review blocker. Report both when they coexist.
+
+Report pre-existing issues, observations, potential risks and verification gaps separately from confirmed in-scope violations.
+
+A verdict applies only to the reviewed scope and available evidence. No blocking static findings does not establish functional correctness or replace required verification.
+
+For shared-check-only requests, report actual check results without issuing an engineering review verdict unless a review was also performed.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| The specialist says it works | Independently inspect the evidence |
-| It works, or the tests passed | Correctness does not excuse unnecessary or unmaintainable code |
+| The implementation report says it works | Independently inspect the evidence |
+| It works, or the tests passed | Functional correctness does not excuse engineering violations |
 | Existing code does the same thing | Existing violations do not justify new ones |
-| It is only a small change or a minor violation | Confirmed violations remain findings regardless of size or severity |
-| It may be useful later, or it is more flexible | Speculative requirements do not justify implementation |
+| It is only a small change or minor violation | Confirmed violations remain findings regardless of size or severity |
+| It may be useful later | Speculative requirements do not justify implementation |
+| It makes the implementation more flexible | Flexibility must serve an established need |
 | More safeguards are always better | Safeguards must address reachable conditions |
-| More abstraction improves maintainability | Abstractions need demonstrated value |
+| More abstraction improves maintainability | Abstractions require demonstrated value |
+| The framework does not provide this exact pattern | Establish whether existing capabilities satisfy the requirement |
 | We can refactor it later | Unapproved technical debt is not an acceptable outcome |
-| Both files contain similar code | Establish whether they own the same responsibility |
-| The pattern looks unfamiliar | Verify framework and project conventions |
-| I can fix this while reviewing | Record the evidence and a concrete correction |
-| No findings means insufficient review | Zero findings is a valid result; state review coverage |
+| Both files contain similar code | Establish whether they duplicate responsibility |
+| The pattern looks unfamiliar | Verify applicable framework and project conventions |
+| This was generated by AI | Apply the same engineering standards regardless of authorship |
+| I can fix this while reviewing | Record the evidence and corrective outcome |
+| No findings means insufficient review | Zero findings is valid when supported by review coverage |
+| The remaining checks probably pass | Report only actual verification evidence |
 
 ## Red Flags
 
-- Findings without source evidence or applicable requirements, or based on personal preference.
-- Multiple authoritative sources for the same responsibility, or business rules spread across unrelated components.
-- Abstractions, wrappers, fallbacks or compatibility paths without demonstrated need.
-- Unrequested functionality, placeholder code or unused feature flags.
-- Silent failures and fallbacks that conceal defects.
+- Findings without supporting evidence or applicable standards.
+- Review conclusions based on personal preferences.
+- Multiple authoritative sources for the same responsibility.
+- Business rules distributed across unrelated components.
+- Abstractions, wrappers, adapters or indirection without demonstrated need.
+- Custom implementations duplicating established framework capabilities.
+- Speculative functionality, placeholders or unused extension points.
+- Unnecessary files, dependencies, configuration or intermediate transformations.
+- Superseded implementations or obsolete compatibility paths left behind.
+- Guards, retries or fallbacks that conceal defects or invalid state.
+- Unnecessary complexity where a simpler equivalent satisfies the requirements.
 - Added code comments, generated narration or commented-out code.
-- Weakened tests, tests coupled to implementation details or assertions without behavioral evidence.
-- Missing baseline, partial diff or unexamined consumers.
-- Review work modifying implementation, tests or governing files.
-- Treating an inferred failure as reproduced behavior, or live operational checks as isolated verification.
-- Confirmed findings dismissed because they do not affect functionality.
+- Weakened tests, redundant coverage or assertions without behavioral evidence.
+- Missing review baselines, partial diffs or unexamined consumers.
+- Verification claims unsupported by actual results.
+- Inferred failures presented as reproduced behavior.
+- Live operational observations presented as isolated verification.
+- Implementation, tests or governing files modified during review.
+- Confirmed violations dismissed because functionality is unaffected.
 
 ## Verification
 
-- [ ] Requirements, governing standards and review baseline identified.
-- [ ] Every applicable Best Practices section assessed; affected responsibilities, dependencies and consumers traced.
-- [ ] Findings supported by current source evidence, with proportionate severity.
-- [ ] Root causes distinguished from symptoms; introduced and pre-existing issues distinguished.
+- [ ] Review scope, baseline, requirements and governing standards are established.
+- [ ] The complete affected change or requested source is inspected.
+- [ ] Every applicable Best Practices section is assessed.
+- [ ] Affected responsibilities, dependencies, contracts and consumers are traced.
+- [ ] Added or changed code and supporting artifacts have demonstrated necessity.
+- [ ] Complexity, abstractions and dependencies are justified by established requirements.
+- [ ] Test coverage and verification evidence are assessed.
+- [ ] Findings are supported by current evidence and applicable standards.
+- [ ] Root causes are distinguished from symptoms.
+- [ ] Introduced or worsened violations are distinguished from pre-existing issues.
+- [ ] Confirmed violations are distinguished from potential risks and observations.
 - [ ] Corrective outcomes preserve approved behavior and contracts.
-- [ ] Earlier findings reassessed against current source.
-- [ ] Verdict reflects unresolved findings; coverage, blockers and verification gaps disclosed.
-- [ ] No unauthorized source changes made.
+- [ ] Applicable prior findings are reassessed against current source.
+- [ ] The verdict reflects unresolved confirmed violations and available evidence.
+- [ ] Actual check results are reported separately from the review verdict.
+- [ ] Review coverage, blockers and verification gaps are disclosed.
+- [ ] No unauthorized source or test changes were made.

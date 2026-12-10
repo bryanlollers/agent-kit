@@ -7,11 +7,11 @@ description: Proves that behavior meets established requirements through maintai
 
 ## Overview
 
-Produce evidence that behavior meets its requirements. Write and maintain tests when they are the deliverable, and verify implementations against their acceptance criteria. Tie every test and result to an established requirement, an observable outcome and the project's normal entry points.
+Establish reproducible evidence that behavior meets approved requirements through observable outcomes, appropriate test boundaries and traceable results.
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
@@ -49,59 +49,91 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## Process
 
-1. Identify the requirements or acceptance criteria under test and the observable outcome for each, under Best Practices section 1.
-2. Choose the boundary for each case under Best Practices section 2: unit, integration, smoke, end-to-end or a controlled experiment.
-3. Write, correct or select the tests, fixtures or scenarios.
-4. Establish the baseline and result using **Test Cycle** and Best Practices section 4.
-5. Rerun the affected checks and confirm the results reproduce under Best Practices section 3.
-6. Record which test or result covers each criterion under Best Practices section 7, and report uncovered criteria, actual results and limits.
+1. Establish the requested testing objective, applicable requirements, acceptance criteria and observable outcomes.
+2. Inspect the affected source, contracts, existing coverage, fixtures, test commands and execution environment.
+3. Identify coverage gaps and select the appropriate test boundaries according to Best Practices sections 1 and 2.
+4. Establish the applicable cases, inputs, starting conditions and expected outcomes. For controlled experiments or simulations, establish the hypothesis and measurement conditions according to Best Practices section 6.
+5. Write, correct or select the tests, fixtures or scenarios. Apply Best Practices section 5 when correcting existing tests.
+6. Establish applicable baseline evidence according to **Baseline Verification** and Best Practices section 4.
+7. Execute the selected checks or experiments through the project's normal entry points. Record actual results and distinguish expected failures from unexpected failures.
+8. For inconsistent or order-dependent results, investigate the source of variation according to Best Practices section 3. Correct supported test or fixture defects within scope.
+9. Rerun affected checks after test corrections and establish reproducibility. Report unexpected failures, production defects and unresolved causes without changing production behavior.
+10. Map each acceptance criterion to its covering test or result according to Best Practices section 7.
+11. Complete applicable **Verification** and report actual results, coverage, uncovered criteria, limitations and outstanding work.
 
-## Test Cycle
+## Baseline Verification
 
-```text
-Write the test -> run it and watch it fail for the expected reason
--> once the covered behavior works, run it and watch it pass
--> rerun the affected checks
-```
+Apply the baseline procedure appropriate to the testing objective.
 
-When a regression test is the deliverable ahead of a separate fix, confirm and report that it fails for the intended reason. This satisfies the focused test-writing check. Report the result as an expected failure and keep it distinct from passing checks. The subsequent fix must demonstrate the regression test passing.
+### Regression Coverage Before a Fix
 
-For coverage of working behavior, use a reversible probe where practical to confirm the test can fail for the intended reason. Restore the probed behavior and record any limits under Best Practices section 4.
+- Establish that the regression test fails against the vulnerable or defective behavior for the intended reason.
+- Report the result as an expected failure, separate from passing checks.
+- Treat the demonstrated expected failure as completion of the focused test-writing objective, not proof that the defect is resolved.
+- Identify the passing result required after the correction.
 
-| Avoid | Prefer |
-|---|---|
-| Asserting that a mock was called | Asserting the stored record, response or output |
-| One test covering several behaviors | One behavior per test, named after it |
-| Shared fixtures that tests modify | Fresh data built inside each test |
-| `sleep` or real time in tests | A controlled clock |
+### Regression Coverage After a Fix
+
+- Establish the failing baseline against the previous behavior where practical.
+- Confirm that the same regression case passes against the corrected behavior.
+- Preserve the active working copy and existing user changes.
+
+### Coverage of Working Behavior
+
+- Establish that new or corrected tests detect violations of the behavior they cover.
+- Use an isolated, reversible probe where practical to demonstrate the intended failure.
+- Remove temporary probes and confirm the tests pass against the established behavior.
+- Record limitations when a failing baseline cannot be demonstrated.
+
+### Existing Acceptance Checks
+
+- Execute the checks against the current source and established criteria.
+- Record actual outcomes and coverage gaps.
+- Do not introduce artificial failures solely to repeat an already established baseline.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| The test passes, so it works | A test that never failed may not exercise the behavior |
-| Update the expected value so the test passes | First establish whether approved behavior changed |
-| Mocking everything is faster | Mocks hide the integration the test should prove |
-| The unit tests pass, so the feature works | Acceptance needs evidence at the boundary the user sees |
-| It passed once, so it's proven | A result that does not reproduce is not evidence |
-| This test is flaky, skip it | A flaky test is a defect in the test or the code; record it |
-| It's only a prototype | Untested prototypes become the production baseline |
+| The test passes, so it works | Confirm that the test exercises the intended behavior |
+| Update the expected value so the test passes | Establish whether the expectation contradicts approved requirements |
+| Mocking everything is faster | Preserve the interactions the test is intended to prove |
+| The unit tests pass, so the feature works | Verify behavior at the appropriate acceptance boundary |
+| It passed once, so it is proven | Establish reproducibility appropriate to the check |
+| This test is flaky, skip it | Investigate the source of variation |
+| The test was written, so the criterion is covered | Unexecuted tests do not establish verification evidence |
+| The regression test fails, so the task failed | An intended failing baseline can satisfy a test-writing objective |
+| Fix the production code while testing | Keep changes within the authorized testing scope |
+| It is only a prototype | Apply verification proportional to the intended behavior |
 
 ## Red Flags
 
-- A new test with neither a demonstrated failing baseline nor a recorded limitation.
-- Assertions on calls or internal state instead of observable results.
-- Tests that depend on execution order, shared state or the wall clock.
-- Skipped or deleted tests without a recorded reason.
-- An acceptance criterion reported as verified with no test or result covering it.
-- An experiment without a stated hypothesis, control or fixed conditions.
-- Production code changed by a task whose deliverable is the test.
+- Expected behavior unsupported by established requirements.
+- New or corrected tests without applicable failing baseline evidence or recorded limitations.
+- Assertions that do not establish the intended observable outcome.
+- Excessive mocking that bypasses the behavior under test.
+- Tests dependent on execution order, shared state or uncontrolled timing.
+- Repeated retries used to obtain passing results.
+- Tests weakened, skipped or removed to make checks pass.
+- Expected failures reported as passing checks.
+- Acceptance criteria reported as verified without covering results.
+- Experiments without a stated hypothesis, controlled conditions or reproducible evidence.
+- Temporary test probes left in the source.
+- Production code changed by a task whose deliverable is testing or verification evidence.
 
 ## Verification
 
-- [ ] Each test asserts established behavior through an observable result.
-- [ ] The chosen boundary covers the acceptance criteria and affected interactions.
-- [ ] Existing coverage is preserved and fixtures use isolated test data.
-- [ ] Baseline and post-change results, or their limitations, are recorded.
-- [ ] Results reproduce, and flaky or environment-dependent results are reported as such.
-- [ ] Each criterion maps to its covering test or result, and uncovered criteria are reported.
+- [ ] Testing objectives and applicable requirements are established.
+- [ ] Cases assert established behavior through observable outcomes.
+- [ ] Test boundaries cover the intended behavior and affected interactions.
+- [ ] Existing coverage and approved expectations are preserved.
+- [ ] Fixtures and execution environments satisfy isolation requirements.
+- [ ] Applicable baseline evidence or its limitations are recorded.
+- [ ] Expected and unexpected failures are distinguished.
+- [ ] Test corrections are supported by requirements or demonstrated setup defects.
+- [ ] Results reproduce, or inconsistent results and their limitations are reported.
+- [ ] Experiments record their conditions, observations and variation where applicable.
+- [ ] Temporary probes are removed.
+- [ ] Acceptance criteria map to actual covering results.
+- [ ] Uncovered criteria, unexecuted checks, blockers and limitations are reported.
+- [ ] Production code remains unchanged.

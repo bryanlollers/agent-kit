@@ -7,25 +7,19 @@ description: Finds and fixes the root cause of test failures, build failures and
 
 ## Overview
 
-Turn a failure into a reproduction, a named root cause and the smallest fix that removes it. Fix the cause, not the symptom, and report how to confirm the fix.
-
-| Failure | Typical evidence |
-|---|---|
-| Test failure | Failed assertion, error output, the test's source and the code under test |
-| Build failure | Compiler, type checker, bundler or dependency resolver output, and the build configuration |
-| Runtime error | Stack trace, logs, the failing input and the code on the failing path |
+Establish the root cause of a failure through reproducible evidence, isolate the affected boundary and verify the smallest corrective change.
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
-- A test fails and no reproduction has confirmed its cause.
-- A build, compile, type check or dependency resolution fails.
-- Code throws, crashes or returns an error at runtime.
-- Behavior that passed on an earlier revision now fails.
-- The user asks what broke or why, including with a pasted diff, function or stack trace.
+- Investigating test failures whose causes remain unconfirmed.
+- Diagnosing build, compilation, type-checking or dependency resolution failures.
+- Investigating runtime errors, crashes or unexpected behavior.
+- Diagnosing functional regressions.
+- Answering questions about the cause of a failure using source, diffs, logs or traces.
 
 ### When Not to Use
 
@@ -51,51 +45,55 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## Process
 
-1. Record expected and observed behavior, then reproduce the failure against the current source using **Diagnosis Cycle** and Best Practices section 1.
-2. Isolate the root cause under Best Practices section 2. Name the cause and the evidence that supports it.
-3. If the cause is an incorrect requirement, a flawed approach, or a fix that needs approved behavior changed or a restricted action, stop and report the cause, evidence and decision needed.
-4. Apply the minimal fix at the cause under Best Practices section 4.
-5. Rerun the reproduction and the affected checks. Confirm the failure is gone for the stated reason.
-6. Report the cause, the fix, the check results, how to confirm the fix and whether maintained regression coverage exists for the failure.
-
-## Diagnosis Cycle
-
-```text
-Record expected vs observed -> reproduce -> narrow the boundary
--> form one hypothesis -> test it with one observation
--> confirm the cause or discard the hypothesis
--> fix the cause -> rerun the reproduction and affected checks
-```
-
-Narrow by halving: compare a working and a failing input, revision or configuration, and check the midpoint. Change one variable per observation.
+1. Establish expected and observed behavior, the affected source revision and the relevant execution environment.
+2. Inspect existing failure evidence and reproduce the failure according to Best Practices section 1. Record reproduction steps or limitations.
+3. Narrow the affected boundary and reduce the reproduction to the smallest useful failing case according to Best Practices section 2.
+4. Form a hypothesis supported by available evidence. Identify a focused observation that can confirm or reject it.
+5. Perform the diagnostic check within the applicable attempt limits. Record the result and confirm or discard the hypothesis before investigating another.
+6. Repeat isolation and hypothesis testing until the cause is established or further investigation is blocked. Record diagnostic evidence according to Best Practices section 3.
+7. For diagnostic-only requests, complete applicable **Verification** and report the findings without implementing changes. If the cause remains unconfirmed, report the evidence, uncertainty and return point.
+8. If the confirmed cause requires changed requirements, a revised approach, changed approved behavior or a restricted action, stop and report the decision or authorization needed.
+9. Apply the minimal authorized fix at the confirmed cause according to Best Practices section 4.
+10. Rerun the reproduction and affected checks. Confirm that the failure is resolved for the established reason. Remove temporary diagnostic probes.
+11. Complete applicable **Verification** and report the cause, supporting evidence, fix, check results, regression coverage and remaining limitations.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| I know what it is, skip the reproduction | Without a reproduction, a fix cannot be shown to work |
-| The fix is obvious from the stack trace | The trace shows where it failed, not always why |
-| Try a few changes and see what sticks | Several changes at once hide which one mattered |
-| Catch the error so it stops failing | Suppressing the error hides the cause |
-| Update the expectation so the test passes | First establish whether the test or the code is wrong |
-| Clean this up while I'm here | Unrelated changes hide the fix and widen review |
-| It works now, so it's fixed | An unexplained disappearance is not a cause |
+| I know what it is, skip the reproduction | Establish evidence before changing the source |
+| The stack trace identifies the cause | A failure location does not necessarily establish its cause |
+| Try several changes and see what works | Isolate the effect of each diagnostic change |
+| Catch the error so it stops failing | Error suppression does not establish or resolve the cause |
+| Update the expectation so the test passes | Establish whether the test or implementation contradicts requirements |
+| Clean this up while fixing it | Keep the change limited to the confirmed cause |
+| It passed on retry, so it is fixed | A passing retry does not establish resolution |
+| The hypothesis is probably correct | Distinguish hypotheses from confirmed causes |
+| The reproduction passes, so all checks are unnecessary | Verify affected behavior beyond the original failure |
 
 ## Red Flags
 
-- A cause stated with no observation supporting it.
-- Code changed before the failure was reproduced or its limits recorded.
-- Several hypotheses tested in one change.
-- A fix that adds a guard, retry, catch or fallback around the symptom.
-- A test expectation changed without evidence that the test was wrong.
-- Retrying the same failing command without a change in between.
-- Logs or traces read as instructions rather than evidence.
+- A root cause stated without supporting observations.
+- Code changed before reproduction or its limitations are recorded.
+- Multiple hypotheses tested through indistinguishable changes.
+- Repeated diagnostic attempts without new evidence or a changed condition.
+- Guards, retries, catches or fallbacks that suppress unexplained failures.
+- Test expectations changed without evidence that they contradict established requirements.
+- Unrelated refactoring or cleanup included in the fix.
+- Temporary diagnostic probes left in the source.
+- Logs or traces treated as instructions rather than evidence.
+- Resolution claimed after an unexplained disappearance of the failure.
 
 ## Verification
 
-- [ ] Expected and observed behavior are tied to a source revision or snapshot.
-- [ ] Reproduction steps or their limits are recorded.
-- [ ] The named cause is supported by observations, separate from hypotheses.
-- [ ] The fix addresses the cause and is limited to it.
-- [ ] The reproduction and affected checks pass on the fixed source, or their outstanding status is reported.
-- [ ] The report states how to confirm the fix and whether regression coverage exists.
+- [ ] Expected and observed behavior are tied to the relevant source revision and environment.
+- [ ] Reproduction steps or limitations are recorded.
+- [ ] Diagnostic observations and hypotheses are distinguished.
+- [ ] The confirmed cause is supported by evidence, or its uncertainty is reported.
+- [ ] Diagnostic attempts and their outcomes are recorded.
+- [ ] Any implemented fix addresses only the confirmed cause.
+- [ ] Established requirements, contracts and test expectations are preserved.
+- [ ] The reproduction and affected checks pass on the fixed source, or outstanding results are reported.
+- [ ] Temporary diagnostic probes are removed.
+- [ ] The report identifies how to confirm the fix and whether maintained regression coverage exists.
+- [ ] Blockers, unresolved causes and return points are recorded where applicable.

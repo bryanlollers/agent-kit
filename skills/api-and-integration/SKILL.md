@@ -11,11 +11,13 @@ Keep service contracts consistent across producers and consumers. Keep provider-
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
-- The action changes a shared API contract or implements or changes a third-party integration, including provider clients and webhook adapters.
+- Creating or changing shared API contracts.
+- Implementing or changing third-party integrations.
+- Implementing or changing provider clients or webhook adapters.
 
 ### When Not to Use
 
@@ -28,10 +30,14 @@ Own shared request and response schemas, wire formats, version compatibility, pr
 
 ## Process
 
-1. Compare the agreed interface requirements with current implementation and check evidence. Trace affected producers, consumers and supported versions. Surface discrepancies and resolve blocking contract decisions before changing dependent behavior.
-2. Update the authoritative contract artifacts and third-party adapters in scope. Apply the relevant Best Practices to the contract and adapters.
-3. Check the contract and adapters at the affected boundary. Exercise applicable success and failure cases through the normal entry point, including invalid signatures and duplicate webhook deliveries. Identify the environment or substitute used and any consumer checks still needed.
-4. Report the authoritative contract and adapter locations, compatibility implications, actual results and unresolved prerequisites.
+1. Inspect affected contracts, producers, consumers, adapters and supported versions.
+2. Confirm interface requirements and compatibility expectations. Resolve blocking contract decisions before implementation.
+3. For third-party integrations, verify applicable behavior against official provider documentation for the version in use.
+4. Identify affected contract artifacts, adapters and consumers.
+5. Write covering tests where needed, then implement the contract or integration changes according to Best Practices.
+6. Run covering checks through the affected boundaries. Exercise applicable success, failure, retry, duplicate delivery and invalid-signature cases.
+7. Correct supported in-scope defects and rerun affected checks.
+8. Complete **Verification** and report authoritative contract and adapter locations, compatibility implications, provider sources, test environments, actual results and remaining gaps.
 
 ## Common Rationalizations
 
@@ -51,6 +57,10 @@ Own shared request and response schemas, wire formats, version compatibility, pr
 
 ## Verification
 
-- [ ] The shared contract and affected producers and consumers agree.
-- [ ] Supported versions and any approved breaking changes are accounted for.
-- [ ] Applicable provider failure and webhook delivery cases have covering evidence.
+- [ ] Authoritative contract artifacts and adapter locations are identified.
+- [ ] Shared contracts and affected producers and consumers agree.
+- [ ] Supported versions and approved breaking changes are accounted for.
+- [ ] Applicable provider behavior is confirmed by official version-specific sources.
+- [ ] Applicable success, failure, retry and webhook delivery cases have covering evidence.
+- [ ] Covering checks are executed and results recorded.
+- [ ] Test environments, substitutes and outstanding consumer checks are recorded.
