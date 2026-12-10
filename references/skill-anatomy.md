@@ -111,7 +111,7 @@ Skills load on demand: only the skill name and description sit in context at sta
 
 - **Keep `SKILL.md` under 500 lines.** Move detailed reference material into supporting files.
 - **Write specific descriptions.** A precise description helps the agent activate the skill at the right moment and skip it otherwise.
-- **Keep file references one level deep.** Link directly from `SKILL.md`.
+- **Keep references one level deep.** Avoid chained references.
 
 ## Writing Principles
 
@@ -140,7 +140,7 @@ This is about skill *content*; the portability of `references/` *paths* is a sep
 - Skill files: `SKILL.md` (always uppercase)
 - Supporting files: `lowercase-hyphen-separated.md`
 - Shared references: stored in the root `references/` directory, not inside skill directories (see [Shared References](#references) for why).
-- Skill-specific references: a single supporting doc can stay as a loose file in the skill directory (the `Supporting files` entry above); when several related docs travel with the skill, the emerging convention for self-contained, distributable skills is to group them in a `references/` directory inside the skill directory, so the skill carries its own supporting docs.
+- Skill-specific references: stored under `skills/<name>/references/`.
 
 ## Required vs Recommended
 
@@ -158,4 +158,4 @@ Recommended:
 
 ## Optional Sections
 
-- optional sections like **Ownership** and **Constraints** are kit-wide sections. Preserve them if they exist already. They are used to establish work boundaries and not overlap or compete with others skills.
+- Preserve **Ownership** and **Constraints** where present. They establish boundaries and prevent overlapping responsibilities.
