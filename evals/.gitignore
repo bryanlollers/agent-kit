@@ -1,0 +1,4 @@
+workspaces/
+results/raw/
+*.jsonl
+*.log
