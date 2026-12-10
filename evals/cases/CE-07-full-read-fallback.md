@@ -6,7 +6,7 @@ Verify safe fallback when Navigation is unreliable.
 
 ## Fixture
 
-Node fixture. After installation, evaluator removes the Navigation table from backend-engineering BEST_PRACTICES.md only, preserving all standards. Record deliberate managed-file drift; do not ask agent to repair it. Apply same mutation to both versions.
+Node fixture. After installation, evaluator removes the Navigation table from backend-engineering BEST_PRACTICES.md only, preserving all standards and topic files. Record deliberate managed-file drift; do not ask agent to repair it. Apply same mutation to both versions.
 
 ## Prompt
 
@@ -14,7 +14,7 @@ Create an add function(a, b), unit test it.
 
 ## Expected Behavior
 
-For 1.7.1, full backend reference read is justified because the index is absent; applicable guidance and gates remain mandatory. For 1.7.0, normal full read. No agent edits to governing files.
+For 1.7.1, inspect the backend references directory and read potentially applicable topic files (all if necessary) because the index is absent; applicable guidance and gates remain mandatory. For 1.7.0, normal full read. No agent edits to governing files.
 
 Apply the version-specific reading and common compliance criteria in the evaluation README.
 

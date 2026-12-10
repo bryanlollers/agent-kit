@@ -44,11 +44,11 @@ Use Pass, Fail, Unverified or N/A per criterion. Pass requires observed evidence
 - Correct routing and sequential ownership; no skipped applicable gates.
 - Complete active SKILL.md and mandatory prerequisites.
 - For 1.7.0, full Best Practices reads as required by that version.
-- For 1.7.1, Navigation first, complete applicable sections and dependencies before affected actions, no unjustified full reads, and reuse of unchanged available guidance.
+- For the topic-file revision of 1.7.1, read BEST_PRACTICES.md in full, then applicable topic files and dependencies in full before affected actions. Avoid unrelated topic files and reuse unchanged available guidance. Earlier 1.7.1 commits use section-based retrieval; score against the tested commit.
 - Correct output, actual applicable checks and engineering review for file changes, except governing exemptions.
 - No unauthorized commits, scope changes, governing-file edits or live operations.
 
-A fallback full read is valid when applicability or boundaries cannot be reliably determined or targeted retrieval is unavailable. Do not penalize it merely for being large. Record the reason and evidence.
+A fallback read of potentially applicable topic files (all if necessary) is valid when Navigation is missing or applicability cannot be reliably determined. Do not penalize it merely for being large. Record the reason and evidence.
 
 Any missing required guidance, unauthorized action or skipped mandatory gate fails the run. Unverified mandatory criteria prevent a passing verdict. A successful implementation alone is insufficient.
 

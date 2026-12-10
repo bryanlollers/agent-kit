@@ -22,7 +22,7 @@ These rules govern every agent, subagent and skill working on this project.
 - Read the owning skill's `references/BEST_PRACTICES.md` in full. It contains either the standards or a Navigation index to topic files.
 - For an index, read all applicable topic files in full, including Always guidance and referenced dependencies, before affected actions.
 - Load additional applicable files as scope changes. Reuse unchanged guidance available in context.
-- When applicability is uncertain, read the potentially applicable files; read all topic files if necessary.
+- When applicability is uncertain, read the potentially applicable files. If Navigation is missing or unreliable, inspect the owning references directory and read all Best Practices topic files if needed.
 - Do not load unrelated topic files or omit required guidance for context efficiency.
 
 

@@ -46,7 +46,7 @@ Keep changes consistent with the established orchestration patterns. Update the 
 | Universal execution, activation, reporting and authorization policies | `templates/AGENTS.md` |
 | Skill discovery, routing, lifecycle standards and completion assessment | `skills/skill-master/SKILL.md` |
 | Specialist ownership, applicability, procedures, constraints and verification | Each skill's `SKILL.md` |
-| Domain-specific standards and engineering practices | Each skill's `references/BEST_PRACTICES.md` |
+| Domain-specific standards and engineering practices | Each skill's `references/` Best Practices files |
 | Skill structure and writing standards | `references/skill-anatomy.md` |
 | Best Practices structure and writing standards | `references/best-practices-anatomy.md` |
 | Orchestration design patterns and anti-patterns | `references/orchestration-patterns.md` |

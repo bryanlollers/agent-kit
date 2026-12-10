@@ -20,6 +20,8 @@ skills/
         └── BEST_PRACTICES.md
 ```
 
+For larger references, keep `BEST_PRACTICES.md` as a Navigation index and place cohesive topic files alongside it in `references/`. Smaller references may contain their standards directly. Keep numbered headings stable when moving standards; index links identify their new files.
+
 Best Practices are optional. Create them only when the skill requires domain-specific standards beyond its execution procedure.
 
 ## Standard Structure
@@ -71,7 +73,7 @@ Do not repeat the skill's overview, activation conditions or ownership.
 
 Provide a table mapping applicability conditions to reference sections.
 
-Navigation serves as the retrieval index for progressive reference loading.
+Navigation serves as the retrieval index for progressive reference loading. For split references, link directly to topic files and list the section numbers they contain. Read each applicable file in full.
 
 - Place Navigation immediately after the introduction.
 - Include every independently applicable section.
@@ -79,8 +81,7 @@ Navigation serves as the retrieval index for progressive reference loading.
   requiring the section to be read first.
 - Group sections only when they share the same applicability.
 - Identify universally applicable sections explicitly.
-- Use valid section anchors and keep them synchronized with
-  the document.
+- Use valid relative file links or local section anchors and keep them synchronized with the content.
 - Include all conditions that make a section applicable.
 
 Multiple conditions may apply to the same action.
@@ -114,7 +115,7 @@ Include the requirements, conditions and exceptions necessary
 to apply their standards correctly.
 
 When a section depends on guidance from another section,
-identify that dependency explicitly using a section reference.
+identify that dependency explicitly using a section number or file reference resolvable through Navigation.
 
 ### Section Boundaries
 
@@ -252,7 +253,7 @@ reducing its completeness or applicability.
 
 - Keep Navigation concise and precise.
 - Keep related standards together.
-- Make independently applicable guidance independently retrievable.
+- Separate independently applicable guidance into topic files when doing so meaningfully reduces retrieval. Keep small references together.
 - Make dependencies between sections explicit.
 - Remove redundant explanations.
 - Avoid unnecessary examples and supporting sections.

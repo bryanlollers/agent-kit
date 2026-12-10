@@ -128,8 +128,7 @@ Skills with Best Practices must include the following prerequisite:
 Best Practices follow the progressive reference-loading rules
 established in AGENTS.md.
 
-Do not impose full-reference reading requirements or duplicate
-reference-loading procedures in SKILL.md.
+Do not duplicate reference-loading procedures in SKILL.md. BEST_PRACTICES.md may contain standards directly or index sibling topic files.
 
 Structure Best Practices according to
 [Best Practices Anatomy](best-practices-anatomy.md).
@@ -145,10 +144,9 @@ instructions.
 - **Write specific descriptions.** Establish clear activation
   conditions without duplicating the skill's procedure.
 - **Use progressive reference loading.** Organize Best Practices
-  for applicability-based section retrieval.
+  for applicability-based topic-file retrieval; keep small references together.
 - **Keep references one level deep.** Avoid chains of supporting
-  files. Explicit dependencies between sections of the same
-  reference are permitted.
+  files. Explicit dependencies between sibling topic files are permitted.
 - **Avoid duplication.** Do not repeat universal instructions
   or domain-specific standards in SKILL.md.
 - **Preserve completeness.** Context efficiency must not weaken

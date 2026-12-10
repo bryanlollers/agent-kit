@@ -268,7 +268,7 @@ Distinguish successful routing, successful specialist execution and overall requ
 | Universal governing policies | `templates/AGENTS.md` |
 | Routing and lifecycle standards | `skills/skill-master/SKILL.md` |
 | Specialist procedures and constraints | Owning `SKILL.md` |
-| Domain standards | Owning `references/BEST_PRACTICES.md` |
+| Domain standards | Owning Best Practices reference files |
 | Technology-specific implementation | Applicable official documentation |
 | Instruction structure and writing standards | Maintainer anatomy references |
 
@@ -549,7 +549,7 @@ Routing decision -> Owning specialist -> Execution outcome
 Universal policy -> Governing template
 Routing standards -> skill-master
 Execution procedure -> SKILL.md
-Domain standards -> BEST_PRACTICES.md
+Domain standards -> BEST_PRACTICES.md or indexed topic files
 Technology details -> Official documentation
 ```
 
