@@ -4,7 +4,11 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 
 ## 1.7.1
 
-unreleased
+- Skills now load Best Practices progressively. Agents read the owning skill’s `BEST_PRACTICES.md` in full, then follow its index to read applicable topics, required foundations, and dependencies. They reuse guidance already in context, reassess it when scope changes, and fall back to a broader read when the index is missing or unreliable.
+- Split the Best Practices for `architecture-review`, `backend-engineering`, `code-review-and-quality`, and `frontend-ui-engineering` into indexed topic files. Setup installs and tracks those files alongside the indexes in `.agents/skills/` and applicable tool mirrors.
+- Progress updates identify the active skill and report its actions, outcomes, blockers, material decisions, and required approvals.
+- `backlog-management` now records newly completed tasks as compact two-line entries that retain the task ID, title, completion date, outcome, and material verification evidence.
+- Preview the upgrade with `npx @bryanlollers/agent-kit@1.7.1 --update --dry-run`, then rerun without `--dry-run` and verify with `--check`.
 
 ## 1.7.0
 
