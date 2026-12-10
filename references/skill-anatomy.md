@@ -99,21 +99,11 @@ Observable signs that the skill is being violated. Useful during code review and
 ### Verification
 The exit criteria. A checklist the agent uses to confirm the skill's process is complete. Every checkbox should be verifiable with evidence (test output, build result, screenshot, etc.).
 
-## Supporting Files
-
-Create supporting files only when:
-- Reference material exceeds 100 lines (keep the main SKILL.md focused)
-- Code tools or scripts are needed
-- Checklists are long enough to justify separate files
-
-Keep patterns and principles inline when under 50 lines.
-
-If a skill does not need runnable helpers, do not create an empty `scripts/` directory just to mirror other skills. Empty directories add noise without changing how the skill works.
 
 ## References
 
 Best Practices of skills live under `skills/<name>/references/`
-Keep Best Practices content relevant to what the skill actually does. Independent and it should never refer or points outside or other skills.
+Skills that have Best Practices should have Prerequisites to read the `skills/<name>/references/BEST_PRACTICES.md`
 
 ## Context Efficiency
 
@@ -121,9 +111,7 @@ Skills load on demand: only the skill name and description sit in context at sta
 
 - **Keep `SKILL.md` under 500 lines.** Move detailed reference material into supporting files.
 - **Write specific descriptions.** A precise description helps the agent activate the skill at the right moment and skip it otherwise.
-- **Use progressive disclosure.** Reference supporting files that are read only when the workflow reaches them.
-- **Prefer scripts over inline code.** Executing a script consumes no context; only its output does. Inline code blocks are paid for on every load.
-- **Keep file references one level deep.** Link directly from `SKILL.md` to supporting files rather than chaining through intermediate documents.
+- **Keep file references one level deep.** Link directly from `SKILL.md`.
 
 ## Writing Principles
 
@@ -151,19 +139,8 @@ This is about skill *content*; the portability of `references/` *paths* is a sep
 - Skill directories: `lowercase-hyphen-separated`
 - Skill files: `SKILL.md` (always uppercase)
 - Supporting files: `lowercase-hyphen-separated.md`
-- Shared references: stored in the root `references/` directory, not inside skill directories (see [Shared References](#shared-references) for why).
+- Shared references: stored in the root `references/` directory, not inside skill directories (see [Shared References](#references) for why).
 - Skill-specific references: a single supporting doc can stay as a loose file in the skill directory (the `Supporting files` entry above); when several related docs travel with the skill, the emerging convention for self-contained, distributable skills is to group them in a `references/` directory inside the skill directory, so the skill carries its own supporting docs.
-
-## Cross-Skill References
-
-Reference other skills by name:
-
-```markdown
-Follow the `test-driven-development` skill for writing tests.
-If the build breaks, use the `debugging-and-error-recovery` skill.
-```
-
-Don't duplicate content between skills — reference and link instead.
 
 ## Required vs Recommended
 
@@ -178,3 +155,7 @@ Recommended:
 - The standard section flow shown above
 - Equivalent headings such as `How It Works`, `Core Process`, or `Workflow` when they read more naturally for the skill
 - Supporting files only when they keep the main `SKILL.md` focused
+
+## Optional Sections
+
+- optional sections like **Ownership** and **Constraints** are kit-wide sections. Preserve them if they exist already. They are used to establish work boundaries and not overlap or compete with others skills.
