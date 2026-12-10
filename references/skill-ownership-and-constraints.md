@@ -129,7 +129,8 @@ Ineffective:
 | Indicators of incorrect execution | Red Flags |
 | Evidence required to establish successful execution | Verification |
 | Universal authorization and behavioral policies | Governing AGENTS.md |
-| Cross-skill routing and lifecycle decisions | skill-master |
+| Universal routing, progression and completion requirements | templates/AGENTS.md |
+| Uncertain routing, prerequisites, progression or completion | skill-master |
 
 Place each requirement with its authoritative owner.
 
