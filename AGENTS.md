@@ -13,7 +13,9 @@ These instructions govern work in the Agent Kit source repository.
 
 ## Working with Skills
 
-- read `references/skill-anatomy.md`, this takes precedence over [Template  conventions](#template-conventions)
+- Read `references/skill-anatomy.md`, this takes precedence over [Template  conventions](#template-conventions)
+- Read `references/best-practices-anatomy.md` before creating or modifying skill Best Practices.
+- Best Practices Anatomy takes precedence over the Best Practices formatting conventions below.
 
 ## Context design principles (DO NOT CHANGE)
 
