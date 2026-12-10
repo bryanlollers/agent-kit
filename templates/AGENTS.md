@@ -25,7 +25,14 @@ These rules govern every agent, subagent and skill working on this project.
 - When applicability is uncertain, read the potentially applicable files. If Navigation is missing or unreliable, inspect the owning references directory and read all Best Practices topic files if needed.
 - Do not load unrelated topic files or omit required guidance for context efficiency.
 
-**Project profile.** `.agent-docs/PROJECT.md` records project context. Current source takes precedence over recorded facts. Creating a missing profile and refreshing one contradicted by current evidence are authorized. Do not refresh it otherwise. Only `specifications-and-requirements` owns these writes. Resolve required profile creation or refresh before dependent work.
+**Project profile.** `.agent-docs/PROJECT.md` records project context.
+Before performing project changes or actionable investigations,
+check whether the profile exists. Create it when missing and
+refresh it when contradicted by current evidence. Current source
+takes precedence over recorded facts. Only
+`specifications-and-requirements` owns these writes.
+Resolve required profile creation or refresh before dependent work.
+Do not create or refresh the profile otherwise.
 
 ## 2. Priority and Authorization
 
@@ -116,7 +123,9 @@ Routine baseline security controls are assessed through applicable checks and en
 - Assess the request and available evidence to identify applicable skills.
 - Answer general questions directly when no skill applies.
 - Invoke the owning skill directly when the applicable action, ownership and prerequisites are clear.
-- Invoke `skill-master` when request relevance, skill applicability, ownership, progression or completion is uncertain, or when explicitly requested.
+- Invoke `skill-master` when request relevance, skill applicability,
+  ownership, progression or completion is uncertain, when the user
+  asks which skill applies, or when explicitly requested.
 - Confirm skill applicability against its instructions before performing its responsibilities.
 - Reassess routing when new evidence, outcomes or requirements affect the next action.
 
