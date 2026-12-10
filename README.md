@@ -2,7 +2,7 @@
 
 Agent Kit is a toolbox for your coding agent. It equips one agent to plan changes, diagnose failures, write tests, implement fixes, tune performance, harden security, review code, and manage the repository and releases. The agent picks the skill that fits its next action and keeps the same task context as it works.
 
-Install it in a Git repository to give the agent universal instructions, lifecycle orchestration, and independent specialist skills.
+Install it in a Git repository to give the agent universal instructions, adaptive skill routing, and independent specialist skills.
 
 [Quick start](#quick-start) | [The toolbox](#the-toolbox) | [Day-to-day usage](#day-to-day-usage) | [Backlog tracking](#backlog-tracking) | [Tool compatibility](#tool-compatibility) | [Upgrading](#upgrading) | [Reference](#reference)
 
@@ -28,11 +28,11 @@ The installer adds Markdown files and tool integration files. Your project can u
 
 ## The toolbox
 
-Give the agent the outcome you want or name a skill directly. Each skill describes when to use it and the Best Practices for its work. **Skill Master** establishes the initial route. Each invoked skill performs and reports its own work. The agent invokes the next applicable skill directly when the route is clear, returning to Skill Master when routing or completion is uncertain. The skill that fulfills the request gives the final response once every applicable gate is met.
+Give the agent the outcome you want or name a skill directly. The agent selects the owning skill when its applicability and prerequisites are clear. **Skill Master** resolves uncertainty in routing, progression or completion, or acts when explicitly requested. Each invoked skill performs and reports its own work. General questions with no applicable skill are answered directly.
 
 | Work | Skills |
 |---|---|
-| Initial routing, uncertain routing and completion standards | [Skill Master](skills/skill-master/SKILL.md) |
+| Uncertain routing, prerequisites, progression and completion | [Skill Master](skills/skill-master/SKILL.md) |
 | Planning | [Planning and Task Breakdown](skills/planning-and-task-breakdown/SKILL.md) |
 | Requirements, tooling and project profiles | [Specifications and Requirements](skills/specifications-and-requirements/SKILL.md) |
 | Failure fixes, tests and verification evidence | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.md), [Test and Prove](skills/test-and-prove/SKILL.md) |
@@ -56,34 +56,29 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | "Add a regression test for the export bug." | **Test and Prove** writes the test ahead of the fix and records its expected failure. |
 | "The cart page is slow." | **Performance and Optimization** measures a baseline, optimizes the measured bottleneck and measures again. |
 | "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings. Authorized fixes go through the owning skill and return to security review. |
-| "Resume the CSV export change." | Skill Master re-establishes scope and progress from the request, source and available evidence before routing the next action. With backlog tracking enabled, **Backlog Management** first identifies the recorded task; with a checkpoint, it reconciles the recorded state against Git before work continues. |
+| "Resume the CSV export change." | The agent re-establishes scope and progress from the request, source and available evidence. Skill Master assists when the next action is uncertain. With backlog tracking enabled, **Backlog Management** first identifies the recorded task; with a checkpoint, it reconciles the recorded state against Git before work continues. |
 
 ### Task flow
 
-Each project request moves through DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE in order. Skill Master defines the phases and their gates, and each skill satisfies the applicable gates before work advances, including on direct handoffs. For a direct change, the plan can be a brief approach and covering check.
+Agent Kit uses adaptive skill routing and outcome-driven progression. Skills run one at a time, report their outcomes and establish the next applicable action from current evidence.
 
 ```mermaid
 flowchart TD
-    A[Request] --> B[Skill Master: scope and initial route]
-    B --> C[Specialist skill acts and reports]
-    C --> D{Request fulfilled and every gate met?}
+    A[Request or skill outcome] --> B{Applicable action clear?}
+    B -- No --> C[Skill Master resolves uncertainty]
+    C --> B
+    B -- Yes --> D{Request complete?}
     D -- Yes --> E[Final response]
-    D -- No --> F{Next skill and prerequisites clear?}
-    F -- Yes --> C
-    F -- No --> B
-    C -. Blocked or needs approval .-> G[Report blocker and return point]
+    D -- No --> F[Owning skill acts and reports]
+    F --> A
+    F -. Blocked .-> G[Report blocker and return point]
 ```
 
-Skills run one at a time: each finishes and reports before the next is invoked. Work moves through the phases in order, and each phase's gates are met before advancing:
+DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE organizes engineering responsibilities conceptually. It is not a mandatory sequence or a set of exit gates.
 
-```mermaid
-flowchart LR
-    DEFINE --> PLAN --> BUILD --> VERIFY --> REVIEW --> FINALIZE
-```
+For example, a background CSV export might require planning, backend and frontend implementation, and covering checks. Establish shared contracts and prerequisite evidence before dependent work. Obtain the engineering verdict and all separately applicable reviews.
 
-For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Backend Engineering** and **Frontend UI Engineering** implement their respective responsibilities with covering checks. Each skill reports its outcome and passes the necessary evidence to the next applicable skill. Prerequisites and applicable checks must be satisfied before dependent work starts.
-
-**Code Review and Quality** reports the engineering verdict and check evidence separately. Every final response meets Skill Master's completion criteria: current evidence, required reviews and no outstanding checks or blockers. **Skill Master** assesses completion when it is uncertain. Specialists can also perform their own responsibilities with the necessary inputs in the current request.
+**Code Review and Quality** reports its verdict and check evidence separately. Overall completion requires the requested outcome, current verification, required reviews, documentation, approvals and applicable backlog reconciliation. Skill Master assesses completion only when uncertain or explicitly requested.
 
 ### Approvals
 
@@ -91,7 +86,7 @@ The request authorizes the work it names. Remediating a recorded finding, changi
 
 ## Project profile
 
-At the start of every request the agent reads `.agent-docs/PROJECT.md`: the project's stack, tools, commands, directory structure and conventions. When the file is missing, **Specifications and Requirements** creates it from the project's manifests, configuration and source. It is refreshed only when current evidence contradicts it.
+When starting or resuming project work the agent reads `.agent-docs/PROJECT.md`: the project's stack, tools, commands, directory structure and conventions. When the file is missing, **Specifications and Requirements** creates it from the project's manifests, configuration and source. It is refreshed only when current evidence contradicts it.
 
 Setup adds `/.agent-docs/` to `.gitignore`, so each working copy keeps its own profile. The profile is context, not permission. When it and the source disagree, the source wins.
 
@@ -120,19 +115,17 @@ With tracking enabled, the agent registers or identifies a task before tracked w
 
 ```mermaid
 flowchart TD
-    A[Request] --> B[Skill Master: scope and initial route]
-    B --> C[Backlog Management: register the task, or recover it from its checkpoint]
-    C --> D[Specialist skill acts and reports]
-    D --> E{Blocked?}
-    E -- Yes --> F[Backlog Management: record the blocker in the record and checkpoint]
-    F --> H
-    E -- No --> G{Request fulfilled and every gate met?}
-    G -- No --> D
-    G -- Yes --> I[Backlog Management: close the task and remove its checkpoint]
-    I --> H[Final response]
+    A[Tracked request] --> B[Backlog Management registers or recovers]
+    B --> C[Applicable skill acts and reports]
+    C --> D{Blocker or final review outcome?}
+    D -- Yes --> E[Backlog Management reconciles evidence]
+    D -- No --> F{More applicable work?}
+    E --> F
+    F -- Yes --> C
+    F -- No --> G[Reconcile backlog before final response]
 ```
 
-The lifecycle, verification, review and completion requirements are the same with or without a backlog. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
+Skill execution, verification, review and completion requirements are the same with or without a backlog. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
 
 ### Checkpoint recovery
 
@@ -150,7 +143,7 @@ While a task is In progress or Blocked, **Backlog Management** keeps a local che
 | `gemini` | Configures Gemini CLI to load `AGENTS.md` through `.gemini/settings.json`. |
 | `all` | Sets up all supported integrations. |
 
-Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and `references/BEST_PRACTICES.md` in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
+Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and Best Practices reference files in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
 
 > **Edit skills in `.agents/skills/` only.** Setup refreshes the tool mirrors, such as `.claude/skills/`, from that folder. A mirror edited by hand stops the next update until you move it aside or approve its replacement.
 
@@ -182,7 +175,7 @@ npx @bryanlollers/agent-kit@latest --update
 | Installed path | Purpose |
 |---|---|
 | `AGENTS.md` | Required reading and the project profile, approval boundaries, scope, testing, skills, reporting, core behaviors, backlog management and project-specific rules |
-| `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion standards |
+| `.agents/skills/skill-master/` | Skill discovery and uncertainty resolution |
 | `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/kit-manifest` | Installed version, tool selection and hashes of kit-managed content |
 | `BACKLOG.md` | Optional task records, created only by `--backlog` |
@@ -193,10 +186,10 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Project type | Rules |
 |---|---|
-| Libraries and SDKs | [Backend A1](skills/backend-engineering/references/BEST_PRACTICES.md#a1-libraries-and-sdks) |
-| Command-line tools | [Backend A2](skills/backend-engineering/references/BEST_PRACTICES.md#a2-command-line-tools) |
-| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/references/BEST_PRACTICES.md#a3-data-pipelines-and-batch-jobs) |
-| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/references/BEST_PRACTICES.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/references/BEST_PRACTICES.md#a4-backends-for-mobile-apps) |
+| Libraries and SDKs | [Backend A1](skills/backend-engineering/references/project-type-add-ons.md#a1-libraries-and-sdks) |
+| Command-line tools | [Backend A2](skills/backend-engineering/references/project-type-add-ons.md#a2-command-line-tools) |
+| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/references/project-type-add-ons.md#a3-data-pipelines-and-batch-jobs) |
+| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/references/mobile-apps.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/references/project-type-add-ons.md#a4-backends-for-mobile-apps) |
 
 Each matching add-on applies alongside the numbered rules. For other project types, start with the applicable skill standards.
 
