@@ -104,6 +104,14 @@ Do not duplicate authoritative rules across documents.
 
 Best Practices may define technical verification standards, but the skill owns when and how verification is performed.
 
+### SKILL.md Authority
+
+- Treat the established `SKILL.md` as authoritative for the skill's responsibilities, applicability, prerequisites, procedures, constraints and verification.
+- Do not modify `SKILL.md` when creating, reviewing or revising `BEST_PRACTICES.md`.
+- Resolve conflicts by adjusting `BEST_PRACTICES.md` to align with the established `SKILL.md`.
+- Do not introduce standards that redefine, expand or contradict the skill's established responsibilities or procedures.
+- If a defect originates from `SKILL.md` and cannot be resolved within Best Practices, report it separately without modifying `SKILL.md`.
+
 ## Official Documentation
 
 Consult official documentation for the applicable project type, technology and version.
@@ -252,3 +260,6 @@ When updating Best Practices:
 - [ ] Applicable exceptions are explicit.
 - [ ] Navigation, section numbers and anchors are consistent.
 - [ ] Content remains proportional and model-neutral.
+- [ ] Best Practices align with the established `SKILL.md`.
+- [ ] No changes were made to `SKILL.md` during Best Practices revision.
+- [ ] Conflicts were resolved within Best Practices or reported separately when they require changes to `SKILL.md`.

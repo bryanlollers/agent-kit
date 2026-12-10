@@ -34,7 +34,7 @@ Standards for choosing an approach and sequencing verifiable work.
 
 ## 4. Feature map
 
-Before ordering steps for a new application, or for a request spanning several independently testable features, map the features first.
+For a new application or a request spanning several independently testable features, base the implementation order on a feature map.
 
 | Feature | Depends on | Delivers | Check |
 |---|---|---|---|

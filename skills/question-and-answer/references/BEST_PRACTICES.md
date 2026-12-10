@@ -52,14 +52,8 @@ Standards for factual investigation, adaptive user interviews, requirements disc
 
 ## 5. Interview progression
 
-- Wait for the current answer before asking a dependent question.
-- Evaluate each answer against established decisions and requirements.
-- Resolve ambiguous answers before treating them as confirmed.
-- Identify new questions introduced by earlier answers.
-- Revisit previous decisions when new information creates a conflict.
-- Preserve confirmed decisions across interview rounds.
-- Reassess completeness after each resolved question.
-- Continue until sufficient information exists or a blocker prevents progression.
+- Dependent questions reflect the latest answers, established decisions and requirements.
+- Confirmed decisions are unambiguous and remain in the record across interview rounds. New conflicts and information gaps remain explicit until resolved.
 
 ## 6. Recommendations
 

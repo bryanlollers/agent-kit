@@ -50,7 +50,7 @@ Standards for writing maintained tests and producing reproducible, traceable evi
 
 - Keep smoke tests short and focused on whether the system starts and its critical paths respond.
 - Write end-to-end scenarios as user-visible steps with an observable result for each, run against an isolated local or CI environment.
-- For a controlled experiment or simulation, state the hypothesis, the variable under test, the fixed conditions and the expected observation before running it. Change one variable at a time and repeat enough runs to separate the effect from run-to-run variation.
+- A controlled experiment or simulation states its hypothesis, variable under test, fixed conditions and expected observation before execution. Evidence isolates one variable at a time and includes enough runs to distinguish the effect from run-to-run variation.
 - Report experiment results with their conditions, run count and variation. Do not present a single run as proof.
 
 ## 7. Traceability

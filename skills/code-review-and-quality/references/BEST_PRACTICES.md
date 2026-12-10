@@ -55,9 +55,7 @@ Match depth to risk: migrations, authorization, money, concurrency and deletions
 
 ## 4. Verification
 
-Run checks under AGENTS.md section 5. Use isolated test environments with synthetic or test-generated data. Record needed checks that depend on a live service or real data as outstanding. Live operational observations are separate release evidence.
-
-- Use the project's existing commands for tests, formatting, type checks and production builds. Filter to affected tests first, then widen.
+Review evidence identifies the project's checks, the source tested, the affected behavior and the isolated environment with synthetic or test-generated data. Record needed checks that depend on a live service or real data as outstanding. Live operational observations are separate release evidence.
 - Make sure the environment runs the current source; a container built from an image may not see working-tree changes.
 - Show that a new regression test fails without the fix where practical.
 - Report formatting problems; don't auto-fix them unless authorized.

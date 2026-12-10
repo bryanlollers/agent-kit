@@ -172,8 +172,7 @@ Standards for assessing architectural coherence, responsibility ownership, struc
 ## 17. Assessment acceptance
 
 - Require applicable architectural standards to be assessed within the authorized scope.
-- Do not accept passing tests or clean individual implementations as proof of architectural integrity.
-- Do not accept directory organization as proof of modularity.
+- Architectural evidence establishes boundaries, responsibilities and dependencies across modules. Passing tests, clean individual implementations and directory layout alone are insufficient.
 - Do not accept unresolved blocking architectural findings.
 - Preserve explicitly approved architectural decisions and exceptions.
 - Do not demand unrelated restructuring to satisfy a scoped assessment.

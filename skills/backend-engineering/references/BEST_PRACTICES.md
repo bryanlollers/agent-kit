@@ -51,7 +51,6 @@ No repositories that only wrap the ORM, and no generic "manager" classes. Non-tr
 ## 4. Authorization and security
 
 - An application with user accounts or per-user data, has authentication from its first build: sign-in, sign-out and current-user endpoints built on the framework's authentication facility, with registration or invited accounts as the request describes. Every other route sits behind it.
-- Every authenticated route sits behind the authentication layer.
 - Where records have an owner (user, account, tenant), load them through it so foreign IDs return 404. Add explicit policies when authorization depends on more than ownership.
 - Enforce business eligibility on the server; client guards and disabled buttons are not security.
 - No mass assignment of untrusted input; bound parameters for raw SQL.
@@ -123,7 +122,7 @@ Use these when the request and the stack's own conventions leave a choice open. 
 | Concern | Default |
 |---|---|
 | API shape | Use the agreed API contract |
-| Authentication | Built in the first slice with the framework's facility, as in section 4. For a browser client on the same site, cookie sessions with CSRF protection, such as Laravel Sanctum's SPA mode; for mobile or third-party clients, revocable tokens |
+| Authentication | Built in the first slice with the framework's facility, as in section 4. For a browser client on the same site, cookie sessions with CSRF protection; for mobile or third-party clients, revocable tokens |
 | Accounts | Sign-in, sign-out and current user. Self-registration only when the request describes public sign-up; otherwise seeded or invited accounts |
 | Data ownership | As the request or the user's answer sets it: per user, per team or account, or shared across the application. Never assume one; when the request leaves it open, it is a choice to ask the user |
 | Lists | Paginated from the first version, with stable ordering |

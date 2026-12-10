@@ -64,7 +64,7 @@ Standards for repository history, versioning, release preparation, tagging, depl
 - Name branches in the project's convention and base them on an up-to-date remote branch.
 - Each commit holds one logical change with a message in the project's format. Keep generated files, local configuration and secrets out.
 - Where the project has no message format, use a type prefix such as `feat`, `fix`, `refactor`, `test`, `docs` or `chore`, a short summary, and a body explaining why.
-- Before committing, read the staged diff and check staged files and content for secrets, keys and environment files.
+- A staged commit contains no secrets, keys or local environment files.
 - Never commit to the release or default branch directly unless the project's workflow does so.
 
 ## 9. Pull requests and merges
@@ -76,5 +76,5 @@ Standards for repository history, versioning, release preparation, tagging, depl
 ## 10. Rollback
 
 - Roll back through the project's established deploy path to a recorded previous version.
-- Check migration reversibility first. A migration that can't be reversed needs a forward fix instead.
+- A rollback must account for all applied migrations. Use a forward fix when an applied migration cannot be reversed.
 - Record what was rolled back, where, when and why, and open a task for the cause.

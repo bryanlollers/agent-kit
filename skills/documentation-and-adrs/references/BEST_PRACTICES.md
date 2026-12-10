@@ -56,7 +56,7 @@ Standards for the project's user guides, developer references, README, changelog
 
 ## 7. API and schema documentation
 
-- For each endpoint, document the method and path, purpose, authentication, request and response fields with types, status and error codes, idempotency, and an example request and response. Verify the details against the code.
+- For each endpoint, document the method and path, purpose, authentication, request and response fields with types, status and error codes, idempotency, and an example request and response consistent with the implementation.
 - Schema docs: tables or collections, key fields, constraints and relationships, from the current migrations.
 - Prefer documentation generated from a maintained specification, such as an OpenAPI file, where the project already generates it; edit the specification, not the output.
 

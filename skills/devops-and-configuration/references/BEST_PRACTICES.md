@@ -67,7 +67,7 @@ Standards for build, test and delivery infrastructure and the configuration the 
 
 ## 9. New-project setup
 
-Set these up in the first slice of a new project, before feature code:
+A new-project setup provides the following foundation before feature code:
 
 - A `.gitignore` covering dependency folders, build output, local environment files, logs and key files such as `*.pem`.
 - A committed example environment file listing every key with a safe placeholder, and no real values.

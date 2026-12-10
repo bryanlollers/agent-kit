@@ -1,4 +1,18 @@
-# Context Engineering — Best Practices
+# Context Engineering Best Practices
+
+Standards for context architecture, instruction quality, delivery, retrieval and validation.
+
+## Navigation
+
+| Read when | Sections |
+|---|---|
+| Defining context needs and structure | [1. Context Requirements](#1-context-requirements), [2. Context Architecture](#2-context-architecture) |
+| Writing instructions and assigning authority | [3. Instruction Design](#3-instruction-design), [4. Authority and Responsibility Boundaries](#4-authority-and-responsibility-boundaries) |
+| Designing delivery and controlling context size | [5. Context Visibility and Delivery](#5-context-visibility-and-delivery), [6. Context Selection and Efficiency](#6-context-selection-and-efficiency) |
+| Retrieving evidence or maintaining continuity | [7. Retrieval and Grounding](#7-retrieval-and-grounding), [8. Memory and Context Continuity](#8-memory-and-context-continuity) |
+| Protecting context or making changes | [9. Context Security and Privacy](#9-context-security-and-privacy), [10. Context Change Management](#10-context-change-management) |
+| Validating context quality and behavior | [11. Context Validation](#11-context-validation) |
+| Investigating failures or evaluating improvements | [12. Context Failure Analysis](#12-context-failure-analysis), [13. Evidence-Based Improvement](#13-evidence-based-improvement), [14. Common Failure Modes](#14-common-failure-modes) |
 
 ## 1. Context Requirements
 
@@ -245,97 +259,31 @@ requirements remain discoverable and applicable.
 
 ## 11. Context Validation
 
-Validate context changes against their intended purpose.
+Validation evidence addresses the intended behavior and the risks of the change. Distinguish structural checks from observed behavior.
 
 ### Structural Validation
 
-Check applicable context sources for:
-
-- Missing or broken references.
-- Incorrect names and identifiers.
-- Conflicting or duplicated requirements.
-- Unclear ownership and responsibility boundaries.
-- Missing prerequisites or applicability criteria.
-- Requirements unavailable at the point of use.
-- Lost or unintentionally weakened requirements.
-
-Confirm that the target environment can discover and load the
-affected context as intended.
+- References and identifiers resolve to their intended sources.
+- Instructions preserve requirements, prerequisites, applicability criteria and ownership boundaries without conflicts or duplication.
+- The target environment discovers and loads required context before the decisions it governs.
 
 ### Behavioral Validation
 
-Use representative scenarios that exercise the changed behavior.
-
-Where applicable, observe:
-
-- Context discovery and loading.
-- Instruction applicability and selection.
-- Prerequisite compliance.
-- Responsibility boundaries.
-- Authorization and safety requirements.
-- Decision-making and execution order.
-- Verification and reporting behavior.
-- Expected outcomes and unintended side effects.
-
-Inspect actual actions, tool calls and results when available.
-Do not rely solely on the agent's description of its behavior.
-
-Use fresh sessions when validating behavior that must not depend
-on previous conversation context.
-
-Confirm that the tested environment contains the intended context
-version before interpreting results.
-
-Repeat scenarios when inconsistent behavior or significant risk
-justifies additional evidence.
-
-Do not require exhaustive benchmarks or large test matrices for
-routine context changes.
+- Representative scenarios cover relevant context loading, selection, prerequisites, ownership boundaries, authorization and safety, execution order, verification and reporting. Evidence records expected outcomes and unintended side effects.
+- Evidence identifies the context version tested and records actual actions, tool calls and outcomes when available. Agent self-reports alone are insufficient.
+- Evidence for behavior independent of prior context comes from fresh sessions. Inconsistent results or significant risk warrant repeated observations. Routine changes need only the scenarios that address affected behavior.
 
 ### Regression Validation
 
-Check previously established behavior that may be affected by the
-context change.
-
-Include applicable and non-applicable scenarios when modifying
-activation, selection or applicability requirements.
-
-Distinguish structural validation from observed behavioral
-validation. Passing one does not establish the other.
+- Regression evidence covers established behavior affected by the change.
+- Changes to activation, selection or applicability have both applicable and non-applicable scenarios.
 
 ## 12. Context Failure Analysis
 
-Investigate observed failures before changing instructions.
-
-Distinguish between:
-
-- Missing context.
-- Incorrect or stale context.
-- Context discovery or delivery failures.
-- Ambiguous or conflicting instructions.
-- Incorrect responsibility assignment.
-- Unavailable environment capabilities.
-- Model-compliance failures.
-
-Determine which instructions were actually available when the
-incorrect decision or action occurred.
-
-Inspect observed behavior and compare it with the applicable
-requirements.
-
-Distinguish confirmed violations from inferred causes.
-
-Do not assume that every failure indicates defective instructions.
-Clear instructions may still be followed inconsistently.
-
-Correct the responsible context source when a design or delivery
-problem is established.
-
-When the cause remains uncertain, use focused validation to
-distinguish plausible explanations.
-
-Avoid repeatedly modifying otherwise correct instructions in
-response to isolated or inconsistent model behavior.
+- A supported diagnosis identifies the context available at the point of failure and compares observed actions with applicable requirements.
+- Distinguish missing, stale, ambiguous or conflicting context from discovery or delivery failures, unclear ownership, unavailable capabilities and execution noncompliance.
+- Separate confirmed violations from inferred causes. Use focused evidence to distinguish plausible explanations.
+- Correct a demonstrated design or delivery defect at its authoritative source. Preserve clear requirements when evidence shows an isolated execution failure.
 
 ## 13. Evidence-Based Improvement
 

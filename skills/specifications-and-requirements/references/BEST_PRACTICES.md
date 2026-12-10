@@ -62,6 +62,6 @@ Standards for requirements discovery, tool selection and project profiling.
 
 - Record facts from section 2 sources. Mark assumptions and unknowns as such.
 - Refresh only the sections current evidence contradicts, then update the Updated time and revision. Preserve confirmed decisions and report conflicts with them.
-- When refreshing, record observed paths as facts and keep recorded conventions unchanged. Do not judge or qualify whether the source follows them; that assessment belongs to the reviewing skill.
+- A refreshed profile records observed paths as facts and preserves recorded conventions. Compliance assessments stay outside the profile.
 - Do not record secrets, credentials, environment values or personal data.
 - Keep it short: summaries and repository-relative paths, not file listings or logs.
