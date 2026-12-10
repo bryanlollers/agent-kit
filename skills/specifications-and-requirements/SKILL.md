@@ -1,6 +1,6 @@
 ---
 name: specifications-and-requirements
-description: Establishes requirements, acceptance criteria and tooling needs. Use when a specification, a requirements gap review or a project profile is requested, or when the work depends on criteria, constraints or tools not yet established.
+description: Establishes requirements, acceptance criteria, tooling needs and project context. Use when a specification or requirements gap review is requested, project profile creation or refresh is required, or work depends on criteria, constraints or tools not yet established.
 ---
 
 # Specifications and Requirements

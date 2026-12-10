@@ -1,6 +1,6 @@
 ---
 name: planning-and-task-breakdown
-description: Chooses a source-grounded approach and applicable checks for a defined outcome. Use when a plan is requested, the work spans multiple steps or owners, or new evidence invalidates the current approach.
+description: Chooses a source-grounded approach and applicable checks for a defined outcome. Use when a plan is requested, implementation requires establishing an approach or dependency order, or new evidence invalidates the current approach.
 ---
 
 # Planning and Task Breakdown
@@ -23,6 +23,7 @@ Produce proportional, source-grounded plans with clear implementation steps, dep
 
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 - The current plan still covers the approved outcome, prerequisites and checks.
+- The applicable actions, approach and dependency order are already established and no plan is requested.
 
 ## Process
 

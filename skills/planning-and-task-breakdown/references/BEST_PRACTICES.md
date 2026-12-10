@@ -22,7 +22,7 @@ Standards for choosing an approach and sequencing verifiable work.
 ## 2. Steps and prerequisites
 
 - Put changes to authoritative sources before dependent consumers. State what result or check allows dependent work to start.
-- Size each implementation step around an observable result. Keep related steps under one task when they share an outcome.
+- Size each implementation step around an observable result and leave the source coherent. Keep related steps under one task when they share an outcome.
 - Write each step with: what it delivers, its acceptance criteria, the command that checks it, the steps it depends on, and the files it likely touches.
 - Split work by independently verifiable outcomes, distinct prerequisites or scheduling needs. Keep related changes together when they serve one coherent outcome. Specify individual and combined verification where applicable.
 

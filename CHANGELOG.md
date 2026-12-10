@@ -2,6 +2,10 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.7.2
+
+in development
+
 ## 1.7.1
 
 - Skills now load Best Practices progressively. Agents read the owning skill’s `BEST_PRACTICES.md` in full, then follow its index to read applicable topics, required foundations, and dependencies. They reuse guidance already in context, reassess it when scope changes, and fall back to a broader read when the index is missing or unreliable.
