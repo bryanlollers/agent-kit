@@ -11,7 +11,7 @@ Maintain repository integrity, release consistency and operational safety throug
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

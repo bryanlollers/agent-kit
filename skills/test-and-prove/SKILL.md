@@ -11,7 +11,7 @@ Establish reproducible evidence that behavior meets approved requirements throug
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

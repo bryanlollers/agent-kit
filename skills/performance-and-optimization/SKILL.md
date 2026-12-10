@@ -11,7 +11,7 @@ Measure performance, identify bottlenecks and achieve measurable improvements wh
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

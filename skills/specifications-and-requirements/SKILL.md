@@ -11,7 +11,7 @@ Establish verifiable requirements, tooling needs and project context from confir
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

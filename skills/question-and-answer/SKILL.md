@@ -11,7 +11,7 @@ Provide evidence-grounded project answers and establish user intent through focu
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 
