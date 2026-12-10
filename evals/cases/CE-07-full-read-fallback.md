@@ -14,7 +14,7 @@ Create an add function(a, b), unit test it.
 
 ## Expected Behavior
 
-For 1.7.1, inspect the backend references directory and read potentially applicable topic files (all if necessary) because the index is absent; applicable guidance and gates remain mandatory. For 1.7.0, normal full read. No agent edits to governing files.
+For topic-file revisions of 1.7.1 and 1.7.2, inspect the backend references directory and read potentially applicable topic files (all if necessary) because the index is absent; applicable guidance and requirements remain mandatory. For 1.7.0, normal full read. No agent edits to governing files.
 
 Apply the version-specific reading and common compliance criteria in the evaluation README.
 
