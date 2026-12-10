@@ -1,28 +1,28 @@
 # Skill Master Best Practices
 
-Standards for skill matching, handovers, prerequisite order and security-review triage.
+Standards for skill matching, handoffs, prerequisite order and security-review triage.
 
 These standards govern routing and lifecycle progression, including direct handoffs between skills.
 
 ## Navigation
 
-| Section | Purpose |
+| Read when | Sections |
 |---|---|
-| [1. Matching](#1-matching) | Skill selection |
-| [2. Handovers](#2-handovers) | Changing skills, resuming work and backtracking |
-| [3. Prerequisites and slices](#3-prerequisites-and-slices) | Ordering dependent work |
-| [4. Security review triggers](#4-security-review-triggers) | Assessing security review applicability |
+| Selecting a skill | [1. Matching](#1-matching) |
+| Changing skills, resuming work or backtracking | [2. Handoffs](#2-handoffs) |
+| Ordering dependent work | [3. Prerequisites and slices](#3-prerequisites-and-slices) |
+| Assessing security review applicability | [4. Security review triggers](#4-security-review-triggers) |
 
 ## 1. Matching
 
 - Match the action's intent, scope, available evidence and lifecycle requirements. Use the requested outcome over wording alone. Gather only the context necessary to determine the appropriate skill.
 - When several skills qualify, use the narrowest one that owns the action. State the reason and any missing evidence that affects the choice. Apply AGENTS.md section 2 when a required decision remains open.
 
-## 2. Handovers
+## 2. Handoffs
 
-- Carry forward the approved scope, stage, outcome, supporting evidence, blockers and next action. Identify the source or behavior each check covered. Distinguish confirmed results, source observations, inferences, potential risks and unverified claims.
+- Carry forward the approved scope, phase, outcome, supporting evidence, blockers and next action. Identify the source or behavior each check covered. Distinguish confirmed results, source observations, inferences, potential risks and unverified claims.
 - On resume, reassess the next action against current source and available evidence. When prior context is unavailable, reconstruct scope, decisions and progress from the request and available evidence. Route any required specialist investigation. Ask only for information that cannot be reliably recovered and is needed to proceed.
-- On backtracking, retain the failure or gap, supported cause, return stage and attempt count in the available context. Route affected verification and review before resuming finalization. Retry the same unresolved gate only with material new evidence, a relevant source or environment change, or an untried authorized action. Honor the diagnostics attempt limit and report what would allow work to resume.
+- On backtracking, retain the failure or gap, supported cause, return phase and attempt count in the available context. Route affected verification and review before resuming finalization. Retry the same unresolved gate only with material new evidence, a relevant source or environment change, or an untried authorized action. Honor the diagnostics attempt limit and report what would allow work to resume.
 
 ## 3. Prerequisites and slices
 

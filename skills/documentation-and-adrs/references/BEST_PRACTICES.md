@@ -1,6 +1,6 @@
-# Documentation and Comments Best Practices
+# Documentation and ADRs Best Practices
 
-Standards for the project's user guides, developer references, README, changelog and code comments.
+Standards for the project's user guides, developer references, README, changelog and architecture decision records.
 
 ## Navigation
 
@@ -9,8 +9,7 @@ Standards for the project's user guides, developer references, README, changelog
 | Any documentation task | [1. Accuracy](#1-accuracy), [2. Structure](#2-structure), [3. Writing](#3-writing), [4. Examples and visuals](#4-examples-and-visuals), [5. Maintenance](#5-maintenance) |
 | The project keeps a changelog | [6. Changelog](#6-changelog) |
 | The project documents an API or schema | [7. API and schema documentation](#7-api-and-schema-documentation) |
-| Writing doc comments or code comments | [8. Code comments](#8-code-comments) |
-| Recording an architecture or design decision | [9. Decision records](#9-decision-records) |
+| Recording an architecture or design decision | [8. Architecture decision records](#8-architecture-decision-records) |
 
 ## 1. Accuracy
 
@@ -59,19 +58,13 @@ Standards for the project's user guides, developer references, README, changelog
 
 - For each endpoint, document the method and path, purpose, authentication, request and response fields with types, status and error codes, idempotency, and an example request and response. Verify the details against the code.
 - Schema docs: tables or collections, key fields, constraints and relationships, from the current migrations.
-- Prefer documentation generated from the source (OpenAPI, docstrings) where the project already generates it; edit the source, not the output.
+- Prefer documentation generated from a maintained specification, such as an OpenAPI file, where the project already generates it; edit the specification, not the output.
 
-## 8. Code comments
+## 8. Architecture decision records
 
-- Explain why the code does something, its constraints and its non-obvious decisions. Don't restate what the code says.
-- Write doc comments in the language's standard format, such as JSDoc, docstrings or PHPDoc. Describe the purpose, parameters, return value, errors and side effects of public symbols.
-- Keep type annotations in doc comments consistent with the code. Where the build checks them, the change also needs the code's checks to pass.
-- Update or remove comments that no longer match the code. A wrong comment is worse than none.
-- Never leave commented-out code or comments that hold secrets, personal data or task chatter.
-
-## 9. Decision records
-
+- Record a decision when it is costly to reverse or shapes later work: architecture and module boundaries, data models and storage, frameworks and major dependencies, cross-cutting patterns, and integration contracts.
 - Follow the project's existing decision record convention for location, numbering and headings.
-- Where none exists and the user asks for one, use: title, status, date, context, decision, alternatives considered with the reason each was rejected, and consequences.
-- Status moves from proposed to accepted, then to superseded or deprecated. Never delete or rewrite an accepted record; a new record supersedes it and links back.
-- Point code comments at the record when the code follows a non-obvious decision.
+- Where none exists and the user asks for one, use `docs/adr/NNNN-short-title.md` with a four-digit sequence, and these headings: title, status, date, context, decision, alternatives considered with the reason each was rejected, and consequences.
+- Write the context and consequences from evidence: the constraints, requirements and trade-offs that applied at the time. Keep one decision per record.
+- Status moves from proposed to accepted, then to superseded or deprecated. Never delete or rewrite an accepted record; a new record supersedes it, and each links to the other.
+- Reference the record from the documentation that describes the affected area, not from code.

@@ -150,7 +150,7 @@ Apply status transitions according to actual task conditions:
 | Blocked | Cancelled | Cancellation is authorized. |
 
 - Keep status aligned with actual progress and evidence.
-- Do not use engineering lifecycle stages as task statuses.
+- Do not use engineering lifecycle phases as task statuses.
 - Do not mark work completed solely because implementation or testing has finished.
 - Do not silently reopen completed or cancelled tasks.
 - Keep pending, in-progress and blocked tasks under Active Tasks.
@@ -266,7 +266,7 @@ Store one checkpoint per task at `.backlog/checkpoints/<task ID>.md`. Setup keep
 
 **Writing checkpoints**
 
-- Write the checkpoint when a task enters In progress. Update it each time a skill reports on the task and when the task becomes Blocked. Sessions end without warning, so keep it current at every report.
+- Write the checkpoint when a task enters In progress, and update it when the task becomes Blocked. Do not update it after other skill reports; recovery reconciles progress from Git.
 - Replace stale content. Record summaries and repository-relative paths, not logs, code or transcripts.
 - Do not record secrets, credentials, environment values or personal data.
 - Remove the checkpoint when the task is Completed or Cancelled. The backlog record holds the outcome.

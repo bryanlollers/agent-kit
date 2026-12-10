@@ -2,6 +2,8 @@
 
 These instructions govern work in the Agent Kit source repository.
 
+> **Not for your project.** This file governs maintenance of the kit itself. Do not copy it into your own project. To use Agent Kit, install it with `npx @bryanlollers/agent-kit@latest`, which adds the distributable `AGENTS.md` from `templates/` and the skills. See the README for options.
+
 ## Working in this repository
 
 - Inspect the current files and Git diff before editing. Preserve existing work, including staged changes. Keep edits within the request and leave unrelated work on hold when asked.
@@ -31,9 +33,11 @@ These instructions govern work in the Agent Kit source repository.
 - Do not invoke distributable skills or apply distributable AGENTS.md, workflow, or Best Practices as repository governance.
 - Execute distributable instructions only in an explicitly authorized, isolated test environment.
 - Keep distributable skills outside tool discovery directories. Do not configure a development host to discover `skills/`.
+- `references/` at the repository root holds maintainer references. It is not package content and is never installed.
 
 ## Template conventions
 
+- Before changing routing, lifecycle, ownership, backlog or activation text in `templates/` or `skills/`, read `references/orchestration-patterns.md` in full. Keep changes consistent with its patterns, or update the catalog in the same change.
 - Keep the standalone lifecycle in Skill Master. Each specialist owns its execution procedure.
 - Keep skill selection, procedures and checklists in each skill's `SKILL.md`.
 - Place each skill in `skills/<name>/SKILL.md` with YAML frontmatter containing `name` and `description`.
@@ -42,6 +46,8 @@ These instructions govern work in the Agent Kit source repository.
 - Write each Process as flat, chronological numbered steps. Group constraints and skill changes with the actions they govern. Keep tables and reference material outside the steps.
 - Keep skill procedures and Best Practices within their own scope. Put selection triggers in **When to Use**, nest **When Not to Use** under it when needed, and list dependencies in **Prerequisites**. Record the scope and next step before starting an authorized task.
 - Keep Best Practices files easy to scan. Use a short scope statement, a **Navigation** table with **Read when** and **Sections** columns, then numbered rules. Write domain standards from the perspective of someone working in that area. Put project-type add-ons under their own heading and preserve existing section numbers and anchors.
+- Specialist skills should remain independent of lifecycle phases, routing mechanisms, other skills. They define their own responsibilities, inputs, processes, constraints and outcomes.
+
 ## Content placement
 
 - Universal execution, activation, reporting and authorization policy: `templates/AGENTS.md`.
@@ -59,6 +65,7 @@ These instructions govern work in the Agent Kit source repository.
 ## Verification
 
 - Check changed documents against the current installer and governing templates. Verify links, anchors, section order, numbering, and retained approval gates where applicable. Run `git diff --check`.
+- For changes to instruction text in `templates/` or `skills/`, check the diff against the anti-patterns in section 6 of `references/orchestration-patterns.md`.
 - For installation or compatibility changes, exercise `node bin/agent-kit.js` in a temporary Git repository. Check fresh installs and upgrades where affected. Use `--dry-run` for previews and inspect actual installed files when validating their contents or paths.
 - For harness changes, distinguish installation from agent-driven recovery. Use a temporary Git fixture to check staged, unstaged, and untracked changes when recovery behavior is affected.
 - Report what you checked and what remains unverified. Distinguish walkthroughs and token estimates from observed agent runs.

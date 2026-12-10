@@ -1,13 +1,13 @@
 ---
-name: documentation-and-comments
-description: Writes and checks documentation and code comments so they match the implemented system, including user guides, developer references, the README, changelog, release notes, doc comments and docstrings. Use when the writing itself is the deliverable or documentation needs checking against the code.
+name: documentation-and-adrs
+description: Writes and checks project documentation and architecture decision records so they match the implemented system, including user guides, developer references, the README, changelog, release notes and ADRs. Use when the writing itself is the deliverable, an architecture or design decision needs recording, or documentation needs checking against the code.
 ---
 
-# Documentation and Comments
+# Documentation and ADRs
 
 ## Overview
 
-Keep documentation and code comments truthful to the code. Both describe what is implemented; they never define or change behavior.
+Keep documentation truthful to the code and record significant decisions where later readers can find them. Documentation describes what is implemented; it never defines or changes behavior.
 
 ## Prerequisites
 
@@ -15,19 +15,21 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
-- The action delivers or verifies documentation or code comments.
-- The work writes or updates guides, references, README content, changelog entries, release notes, doc comments or docstrings.
-- A verified change leaves existing documentation or comments inaccurate.
+- The action delivers or verifies documentation.
+- The work writes or updates guides, references, README content, changelog entries or release notes.
+- An architecture or design decision needs a new record, or an accepted record is superseded.
+- A verified change leaves existing documentation inaccurate.
 
 ### When Not to Use
 
+- The action adds or edits code comments, doc comments or docstrings.
 - The action operates on repository state, cuts a release or changes a live environment.
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 
 ## Process
 
 1. Identify the affected documents, intended readers and authoritative sources.
-2. Write or update the requested material against verified behavior. For release notes, follow **Release Notes**.
+2. Write or update the requested material against verified behavior. For release notes, follow **Release Notes**. For decision records, follow Best Practices section 8.
 3. Check the result against the source and verify affected links, anchors, examples and commands.
 
 ## The Five Principles
@@ -50,7 +52,7 @@ User guides: plain language, what to do and why it matters, no implementation de
 
 ### 5. Preserve Published History
 
-Published changelog entries and tags are fixed. Follow the changelog's existing format. Never rewrite past entries except to fix formatting with authorization.
+Published changelog entries, tags and accepted decision records are fixed. Follow the existing format. Never rewrite past entries except to fix formatting with authorization; supersede an accepted decision with a new record.
 
 ## Release Notes
 
@@ -65,7 +67,8 @@ Published changelog entries and tags are fixed. Follow the changelog's existing 
 |---|---|
 | I remember how this works | Memory drifts from code; verify against source |
 | A new page is cleaner than editing the old one | Two pages on one fact diverge |
-| The comment explains what the code does | Comments explain why; the code already says what |
+| A comment will explain this code | Code carries no comments; record the reasoning in documentation or a decision record |
+| The decision is obvious, no record needed | The reasoning and rejected alternatives are what later readers lack |
 | Small changelog fixes to old entries are harmless | Published history is fixed |
 
 ## Red Flags
@@ -74,12 +77,13 @@ Published changelog entries and tags are fixed. Follow the changelog's existing 
 - References to documents that do not exist.
 - Governing files edited without authorization.
 - Renamed headings that break anchors or cross-links.
-- Rewritten published changelog entries.
+- Rewritten published changelog entries or accepted decision records.
+- Code comments added as documentation.
 
 ## Verification
 
 - [ ] Every changed statement verified against current source.
-- [ ] Only existing documents changed, unless the task asked for new ones.
+- [ ] Only existing documents changed, unless the task asked for new ones or a decision record.
 - [ ] Links and anchors intact.
 - [ ] No governing files changed without authorization.
 - [ ] Code/docs discrepancies reported rather than silently resolved.

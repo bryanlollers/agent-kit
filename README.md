@@ -35,12 +35,12 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | Initial routing, uncertain routing and completion standards | [Skill Master](skills/skill-master/SKILL.md) |
 | Planning | [Planning and Task Breakdown](skills/planning-and-task-breakdown/SKILL.md) |
 | Requirements, tooling and project profiles | [Specifications and Requirements](skills/specifications-and-requirements/SKILL.md) |
-| Failure investigation and tests as deliverables | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.md), [Test Driven](skills/test-driven/SKILL.md) |
+| Failure fixes, tests and verification evidence | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.md), [Test and Prove](skills/test-and-prove/SKILL.md) |
 | Application code and business rules | [Backend Engineering](skills/backend-engineering/SKILL.md), [Frontend UI Engineering](skills/frontend-ui-engineering/SKILL.md) |
 | Shared API contracts and third-party integrations | [API and Integration](skills/api-and-integration/SKILL.md) |
 | Performance and security | [Performance and Optimization](skills/performance-and-optimization/SKILL.md), [Security and Hardening](skills/security-and-hardening/SKILL.md) |
-| Setup, configuration and documentation | [DevOps and Configuration](skills/devops-and-configuration/SKILL.md), [Documentation and Comments](skills/documentation-and-comments/SKILL.md) |
-| Separate review and shared verification | [Code Review and Quality](skills/code-review-and-quality/SKILL.md) |
+| Setup, configuration, documentation and decision records | [DevOps and Configuration](skills/devops-and-configuration/SKILL.md), [Documentation and ADRs](skills/documentation-and-adrs/SKILL.md) |
+| Separate review and shared verification | [Code Review and Quality](skills/code-review-and-quality/SKILL.md), [Architecture Review](skills/architecture-review/SKILL.md) |
 | Questions about the project | [Question and Answer](skills/question-and-answer/SKILL.md) |
 | Repository operations, releases and deployments | [Repository and Release](skills/repository-and-release/SKILL.md) |
 | Persistent task records, when backlog tracking is enabled | [Backlog Management](skills/backlog-management/SKILL.md) |
@@ -52,15 +52,15 @@ Give the agent the outcome you want or name a skill directly. Each skill describ
 | "Build a CRM using React and Laravel, with MySQL in Docker." | **Planning and Task Breakdown** maps the features the request implies, including accounts, setup and each resource, with their build order and an out-of-scope list. **DevOps and Configuration** sets up the project, containers and CI first; then the REST API contract and authentication; then each resource end to end. Defaults the request leaves open are recorded as assumptions. |
 | "Fix the typo on the settings page." | The agent makes the targeted edit, runs the applicable checks and obtains the required review. |
 | "Review the export flow for correctness." | **Code Review and Quality** reports its verdict and evidence-backed findings. |
-| "Find out why export sometimes stays queued." | **Debugging and Diagnostics** reproduces the symptom and traces it to a cause or records what evidence is still missing. |
-| "Add a regression test for the export bug." | **Test Driven** writes the test ahead of the fix and records its expected failure. |
+| "Find out why export sometimes stays queued." | **Debugging and Diagnostics** reproduces the symptom, names the root cause, applies the minimal fix and reruns the reproduction, or records what evidence is still missing. |
+| "Add a regression test for the export bug." | **Test and Prove** writes the test ahead of the fix and records its expected failure. |
 | "The cart page is slow." | **Performance and Optimization** measures a baseline, optimizes the measured bottleneck and measures again. |
 | "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings. Authorized fixes go through the owning skill and return to security review. |
 | "Resume the CSV export change." | Skill Master re-establishes scope and progress from the request, source and available evidence before routing the next action. With backlog tracking enabled, **Backlog Management** first identifies the recorded task; with a checkpoint, it reconciles the recorded state against Git before work continues. |
 
 ### Task flow
 
-Each project request moves through DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE in order. Skill Master defines the stages and their gates, and each skill satisfies the applicable gates before work advances, including on direct handoffs. For a direct change, the plan can be a brief approach and covering check.
+Each project request moves through DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE in order. Skill Master defines the phases and their gates, and each skill satisfies the applicable gates before work advances, including on direct handoffs. For a direct change, the plan can be a brief approach and covering check.
 
 ```mermaid
 flowchart TD
@@ -74,20 +74,26 @@ flowchart TD
     C -. Blocked or needs approval .-> G[Report blocker and return point]
 ```
 
-Skills run one at a time: each finishes and reports before the next is invoked. Work moves through the stages in order, and each stage's gates are met before advancing:
+Skills run one at a time: each finishes and reports before the next is invoked. Work moves through the phases in order, and each phase's gates are met before advancing:
 
 ```mermaid
 flowchart LR
     DEFINE --> PLAN --> BUILD --> VERIFY --> REVIEW --> FINALIZE
 ```
 
-For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Backend Engineering** and **Frontend UI Engineering** implement their respective responsibilities with covering tests. Each skill reports its outcome and passes the necessary evidence to the next applicable skill. Prerequisites and applicable checks must be satisfied before dependent work starts.
+For example, a background CSV export might use **Planning and Task Breakdown** to order the server and client work. **Backend Engineering** and **Frontend UI Engineering** implement their respective responsibilities with covering checks. Each skill reports its outcome and passes the necessary evidence to the next applicable skill. Prerequisites and applicable checks must be satisfied before dependent work starts.
 
-**Code Review and Quality** reports the engineering verdict, check evidence and full-suite decision separately. Every final response meets Skill Master's completion criteria: current evidence, required reviews and no outstanding checks or blockers. **Skill Master** assesses completion when it is uncertain. Specialists can also perform their own responsibilities with the necessary inputs in the current request.
+**Code Review and Quality** reports the engineering verdict and check evidence separately. Every final response meets Skill Master's completion criteria: current evidence, required reviews and no outstanding checks or blockers. **Skill Master** assesses completion when it is uncertain. Specialists can also perform their own responsibilities with the necessary inputs in the current request.
 
 ### Approvals
 
 The request authorizes the work it names. Remediating a recorded finding, changing approved behavior or architecture, and expanding scope require authorization. Commits, pushes, merges, tags, releases, deployments, and operations against real services or data have explicit approval gates. The kit provides written instructions. Tool permissions and repository protections govern what actions can run.
+
+## Project profile
+
+At the start of every request the agent reads `.agent-docs/PROJECT.md`: the project's stack, tools, commands, directory structure and conventions. When the file is missing, **Specifications and Requirements** creates it from the project's manifests, configuration and source. It is refreshed only when current evidence contradicts it.
+
+Setup adds `/.agent-docs/` to `.gitignore`, so each working copy keeps its own profile. The profile is context, not permission. When it and the source disagree, the source wins.
 
 ## Backlog tracking
 
@@ -106,27 +112,33 @@ npx @bryanlollers/agent-kit@latest --backlog
 | Disable | Move `BACKLOG.md` outside the project root. Records are kept; deletion is not required. |
 | Re-enable | Restore the file to the project root as `BACKLOG.md`. |
 
-The agent does not search for a moved backlog, and setup never creates, overwrites, migrates or restores one. Default installs and `--update` leave existing backlog records byte-for-byte unchanged, and restore the checkpoint ignore entry while `BACKLOG.md` exists.
+> **Your records are safe.** Setup never creates, overwrites, migrates or restores a backlog. Default installs and `--update` leave existing backlog records byte-for-byte unchanged, and restore the checkpoint ignore entry while `BACKLOG.md` exists.
 
-With tracking enabled, the agent registers or identifies a task before tracked work, such as changes and actionable investigations, updates it after each skill reports, and reconciles it before the final response. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
+The agent does not search for a moved backlog.
+
+With tracking enabled, the agent registers or identifies a task before tracked work, such as changes and actionable investigations, updates it when work is blocked, and reconciles and closes it before the final response. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
 
 ```mermaid
 flowchart TD
     A[Request] --> B[Skill Master: scope and initial route]
     B --> C[Backlog Management: register the task, or recover it from its checkpoint]
     C --> D[Specialist skill acts and reports]
-    D --> E[Backlog Management: update the record and checkpoint]
-    E --> F{Request fulfilled and every gate met?}
-    F -- No --> D
-    F -- Yes --> G[Backlog Management: close the task and remove its checkpoint]
-    G --> H[Final response]
+    D --> E{Blocked?}
+    E -- Yes --> F[Backlog Management: record the blocker in the record and checkpoint]
+    F --> H
+    E -- No --> G{Request fulfilled and every gate met?}
+    G -- No --> D
+    G -- Yes --> I[Backlog Management: close the task and remove its checkpoint]
+    I --> H[Final response]
 ```
 
 The lifecycle, verification, review and completion requirements are the same with or without a backlog. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
 
 ### Checkpoint recovery
 
-While a task is In progress or Blocked, **Backlog Management** keeps a local checkpoint at `.backlog/checkpoints/<task ID>.md` and updates it after each skill reports. If a session is interrupted or closed early, the next session reconciles the checkpoint against Git, keeps work already present, and continues from the recorded next step. Checkpoints are Git-ignored, removed when the task closes, and never grant authorization; when a checkpoint and the repository disagree, the repository wins.
+While a task is In progress or Blocked, **Backlog Management** keeps a local checkpoint at `.backlog/checkpoints/<task ID>.md`, written when the task starts and updated when it becomes Blocked. If a session is interrupted or closed early, the next session reconciles the checkpoint against Git, treats work already present as done, and routes the next action from the reconciled state. Checkpoints are Git-ignored and removed when the task closes.
+
+> **Checkpoints are evidence, not permission.** A checkpoint never grants authorization. When a checkpoint and the repository disagree, the repository wins.
 
 ## Tool compatibility
 
@@ -139,6 +151,8 @@ While a task is In progress or Blocked, **Backlog Management** keeps a local che
 | `all` | Sets up all supported integrations. |
 
 Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and `references/BEST_PRACTICES.md` in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
+
+> **Edit skills in `.agents/skills/` only.** Setup refreshes the tool mirrors, such as `.claude/skills/`, from that folder. A mirror edited by hand stops the next update until you move it aside or approve its replacement.
 
 If an existing Claude or Gemini entry point is incompatible, setup reports what to change and stops before writing. Correct the existing file and retry. Setup preserves its other settings.
 
@@ -165,12 +179,13 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Installed path | Purpose |
 |---|---|
-| `AGENTS.md` | Required reading, approval boundaries, scope, testing, skills, reporting, core behaviors and backlog management |
+| `AGENTS.md` | Required reading and the project profile, approval boundaries, scope, testing, skills, reporting, core behaviors, backlog management and failure modes |
 | `.agents/skills/skill-master/` | Skill mapping, lifecycle gates and completion standards |
 | `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and standards in `references/BEST_PRACTICES.md` |
 | `.agents/kit-manifest` | Installed version, tool selection and file ownership hashes |
 | `BACKLOG.md` | Optional task records, created only by `--backlog` |
 | `.backlog/checkpoints/` | Local, Git-ignored recovery checkpoints, used only when backlog tracking is on |
+| `.agent-docs/PROJECT.md` | Local, Git-ignored project profile, created and refreshed by the agent |
 
 ### Standards add-ons
 

@@ -18,7 +18,7 @@ Engineering standards for server code: routes, validation, use cases, persistenc
 
 ## 1. Server design
 
-- Keep server responsibilities separate. Use focused functions, descriptive names, guard clauses and comments that explain constraints. Extract shared behavior when it has one responsibility. Keep independent domains separate even when their code looks alike.
+- Keep server responsibilities separate. Use focused functions, descriptive names and guard clauses so the code explains itself without comments. Extract shared behavior when it has one responsibility. Keep independent domains separate even when their code looks alike.
 - Give data definitions, rules and contracts one authoritative source. Shape API responses from that source. Resolve defects at their cause and preserve validation and error reporting.
 
 ## 2. Server conventions
@@ -155,7 +155,7 @@ Code that other projects depend on. The public API is a contract with users you 
 - **No global side effects:** importing the library must not change global state, read configuration files, open connections or write output. Users configure behavior explicitly.
 - **Errors users can handle:** throw or return documented error types, never exit the process, never print to standard output or error unless that is the library's purpose; leave logging to the caller.
 - **Support matrix:** state the supported language and runtime versions, and test against the oldest and newest of them.
-- **Documented API:** every public symbol has a docstring or comment with parameters, return value, errors and an example where useful; changes to the public API update the docs and the changelog in the same change.
+- **Documented API:** every public symbol is covered in the reference documentation with parameters, return value, errors and an example where useful; changes to the public API update the docs and the changelog in the same change.
 - **Tests at the boundary:** test through the public API as a user would; tests that import internals are allowed but must not be the only coverage.
 
 ### A2. Command-line tools

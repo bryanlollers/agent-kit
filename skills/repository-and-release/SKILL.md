@@ -22,14 +22,14 @@ Read `references/BEST_PRACTICES.md` in full before proceeding.
 ### When Not to Use
 
 - The action changes project setup or shared configuration used to build, run, test or operate the project.
-- The action delivers or verifies documentation or code comments.
+- The action delivers or verifies documentation or decision records.
 
 ## Process
 
 1. Confirm the operation's branch, target and scope. For a release, agree the release scope and version and follow **Order Matters**.
 2. Before each applicable action, run its **State Checks** and confirm authorization under AGENTS.md section 3, including any applicable standing instruction.
 3. Create branches and resolve conflicts as applicable. When preparing a release, cut the release branch and bump the version.
-4. Verify the release candidate using a current full-suite decision and its rationale as inputs. If the decision is missing or stale, report it as a prerequisite before running candidate checks.
+4. Verify the release candidate with the project's checks on the candidate source.
 5. Verify the merged result after the release merge. Record the outcome and any remaining action or approval.
 
 ## The Five Principles

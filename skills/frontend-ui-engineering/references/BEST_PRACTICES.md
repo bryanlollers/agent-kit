@@ -21,7 +21,7 @@ A UI component library published for other projects treats its public API as a c
 
 ## 1. Client design
 
-- Keep feature responsibilities separate. Use descriptive names, focused components and hooks, guard clauses and comments that explain constraints. Extract reusable behavior when its purpose and consumers are clear.
+- Keep feature responsibilities separate. Use descriptive names, focused components and hooks, and guard clauses so the code explains itself without comments. Extract reusable behavior when its purpose and consumers are clear.
 - Use one authoritative source for each value or contract. Fix defects at the affected state, event or contract boundary. Preserve error handling instead of hiding mismatches with exceptions or fallback values.
 
 ## 2. Client conventions

@@ -19,8 +19,8 @@ session.
 - Registering or identifying tasks for tracking.
 - Updating task scope, priority or dependencies.
 - Splitting tasks into independently trackable outcomes.
-- Recording material progress, verification or blockers.
-- Updating the checkpoint after a skill reports on tracked work.
+- Recording blockers on tracked work.
+- Recording progress or verification when requested.
 - Resuming, recovering or reconciling existing tasks.
 - Closing completed or cancelled tasks.
 - Answering questions about recorded tasks.
@@ -75,9 +75,9 @@ of their execution.
    existing tasks before creating a new entry with a unique ID.
 4. For task updates, preserve identity and approved scope.
    Record material changes to progress, priorities,
-   dependencies, evidence or blockers. Write or update the
-   task's checkpoint under Best Practices section 10 whenever
-   the task is In progress or Blocked.
+   dependencies, evidence or blockers. Write the task's
+   checkpoint under Best Practices section 10 when the task
+   enters In progress and when it becomes Blocked.
 5. For resumption, identify recorded progress, outstanding
    requirements and available evidence. When the task has a
    checkpoint, recover it under Best Practices section 10.
@@ -101,7 +101,7 @@ of their execution.
 | Renumbering keeps the backlog tidy | Task identities must remain stable |
 | Every action needs a progress entry | Record material progress, not activity logs |
 | The checkpoint says it was done | Checkpoints are evidence; the repository wins |
-| The session is ending, so save the checkpoint now | Sessions end without warning; keep it current after every skill report |
+| Update the record after every skill report | Update at blockers and closure; recovery reconciles progress from Git |
 
 ## Red Flags
 
@@ -112,7 +112,8 @@ of their execution.
 - Unrelated task records modified.
 - Recorded evidence treated as current without assessment.
 - Backlog records used to bypass authorization.
-- Checkpoint missing or stale for an In progress task.
+- Checkpoint missing for an In progress or Blocked task.
+- Blocked task whose checkpoint does not record the blocker.
 - Work resumed from a checkpoint without checking Git.
 - Recovery reported before the reconciled checkpoint was written.
 
@@ -125,7 +126,8 @@ of their execution.
 - [ ] Blockers identify outstanding requirements.
 - [ ] Completed tasks satisfy applicable completion requirements.
 - [ ] Existing records and unrelated entries are preserved.
-- [ ] Each In progress or Blocked task has a current checkpoint.
+- [ ] Each In progress or Blocked task has a checkpoint, and each
+      Blocked task's checkpoint records the blocker.
 - [ ] Recovered tasks were reconciled against Git, and the reconciled
       checkpoint was written before reporting.
 - [ ] Reported outcomes match the actual backlog changes.
