@@ -33,25 +33,31 @@ A short description of the standards covered by this reference.
 
 | Read when | Sections |
 |---|---|
-| [Applicable condition] | [1. Section name](#1-section-name) |
+| Always | [1. Foundational standards](#1-foundational-standards) |
+| [Specific condition] | [2. Domain-specific standards](#2-domain-specific-standards) |
+| [Specific condition] | [3. Additional standards](#3-additional-standards) |
 
-## 1. [Foundational Standards]
-
-- [Standard]
-- [Standard]
-
-## 2. [Domain-Specific Standards]
+## 1. Foundational standards
 
 - [Standard]
 - [Standard]
 
-## 3. [Additional Standards]
+## 2. Domain-specific standards
+
+- [Standard]
+- [Standard]
+
+## 3. Additional standards
 
 - [Standard]
 - [Standard]
 ```
 
-The section layout is a recommended pattern, not a rigid template. Include only sections that serve the skill's responsibilities.
+The section layout is a recommended pattern, not a rigid template.
+Include only sections that serve the skill's responsibilities.
+
+Use an `Always` condition only when the referenced standards
+apply to every invocation of the skill.
 
 ## Section Purposes
 
@@ -63,24 +69,68 @@ Do not repeat the skill's overview, activation conditions or ownership.
 
 ### Navigation
 
-Provide a table mapping applicable conditions to numbered sections.
+Provide a table mapping applicability conditions to reference sections.
 
-- Use descriptive conditions and valid section anchors.
-- Group sections by applicability.
-- Keep navigation aligned with the document.
-- Navigation identifies applicable standards; it does not override reading prerequisites.
+Navigation serves as the retrieval index for progressive reference loading.
+
+- Place Navigation immediately after the introduction.
+- Include every independently applicable section.
+- Use specific conditions that identify applicability without
+  requiring the section to be read first.
+- Group sections only when they share the same applicability.
+- Identify universally applicable sections explicitly.
+- Use valid section anchors and keep them synchronized with
+  the document.
+- Include all conditions that make a section applicable.
+
+Multiple conditions may apply to the same action.
+
+Navigation identifies applicable standards; it does not override
+established reading prerequisites.
 
 ### Foundational Standards
 
-Establish standards that apply broadly across the skill's responsibilities.
+Establish standards that apply broadly across the skill's
+responsibilities.
 
 Place general domain standards before specialized standards.
 
+Identify universally applicable standards in Navigation using
+an `Always` condition.
+
+Include foundational standards only when necessary. Not every
+Best Practices reference requires universally applicable sections.
+
 ### Domain-Specific Standards
 
-Group related standards by responsibility, technical concern or applicable context.
+Group related standards by responsibility, technical concern
+or applicable context.
 
-Each section should establish clear expectations that guide implementation or evaluation.
+Each section should establish clear expectations that guide
+implementation or evaluation.
+
+Keep sections independently understandable and retrievable.
+Include the requirements, conditions and exceptions necessary
+to apply their standards correctly.
+
+When a section depends on guidance from another section,
+identify that dependency explicitly using a section reference.
+
+### Section Boundaries
+
+Use descriptive, uniquely identifiable headings for independently
+retrievable sections.
+
+- Keep related standards and their exceptions within the same
+  section.
+- Use nested headings for guidance belonging to a parent section.
+- Identify independently applicable subsections in Navigation.
+- Distinguish actual section headings from headings inside
+  fenced examples.
+- Do not use fixed line numbers as section references.
+
+A complete section includes its content and subordinate headings
+until the next heading of equal or higher level.
 
 ## Content Boundaries
 
@@ -197,11 +247,22 @@ Do not introduce procedural mechanics solely to compensate for a particular mode
 
 Every standard must justify its inclusion.
 
+Organize guidance for progressive reference loading without
+reducing its completeness or applicability.
+
+- Keep Navigation concise and precise.
 - Keep related standards together.
+- Make independently applicable guidance independently retrievable.
+- Make dependencies between sections explicit.
 - Remove redundant explanations.
 - Avoid unnecessary examples and supporting sections.
 - Use tables when they clarify comparisons or responsibilities.
 - Do not repeat a standard in multiple sections.
+- Do not fragment closely related guidance solely to reduce
+  section size.
+
+Context efficiency must not compromise correctness, required
+standards or applicable exceptions.
 
 ## Technical Examples
 
@@ -239,12 +300,17 @@ Best Practices remain within the owning skill's domain.
 When updating Best Practices:
 
 - Preserve existing section numbers and anchors where practical.
-- Keep navigation synchronized with the document.
+- Keep Navigation synchronized with the document.
+- Verify applicability conditions against section content.
+- Verify section dependencies and references.
 - Consolidate overlapping standards at their authoritative location.
-- Preserve existing requirements and exceptions unless their change is intentional.
+- Preserve existing requirements and exceptions unless their
+  change is intentional.
 - Check affected skill instructions for inconsistencies.
-- Replace duplicated technical documentation with references to authoritative sources.
-- Remove standards only when they are redundant, obsolete or outside the owning domain.
+- Replace duplicated technical documentation with references
+  to authoritative sources.
+- Remove standards only when they are redundant, obsolete or
+  outside the owning domain.
 
 ## Verification
 
@@ -263,3 +329,10 @@ When updating Best Practices:
 - [ ] Best Practices align with the established `SKILL.md`.
 - [ ] No changes were made to `SKILL.md` during Best Practices revision.
 - [ ] Conflicts were resolved within Best Practices or reported separately when they require changes to `SKILL.md`.
+- [ ] Navigation covers all independently applicable sections.
+- [ ] Applicability conditions are specific and accurate.
+- [ ] Universally applicable standards are explicitly identified.
+- [ ] Sections are independently retrievable.
+- [ ] Section dependencies are explicit and valid.
+- [ ] Section boundaries preserve related guidance and exceptions.
+- [ ] Selective retrieval does not compromise required standards.
