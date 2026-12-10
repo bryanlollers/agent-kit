@@ -7,14 +7,14 @@ Standards for maintaining accurate, consistent and persistent project task recor
 | Read when | Sections |
 |---|---|
 | Initializing a backlog | [1. Backlog structure](#1-backlog-structure) |
-| Creating or modifying records | [2. Record integrity](#2-record-integrity) |
+| Always | [2. Record integrity](#2-record-integrity) |
 | Registering or matching tasks | [3. Task registration](#3-task-registration) |
 | Managing scope, priorities or dependencies | [4. Scope and dependencies](#4-scope-and-dependencies) |
 | Updating task status | [5. Status management](#5-status-management) |
 | Recording progress or verification | [6. Progress and evidence](#6-progress-and-evidence) |
 | Recording unresolved requirements | [7. Blockers](#7-blockers) |
 | Resuming existing work | [8. Task continuity](#8-task-continuity) |
-| Completing or cancelling tasks | [9. Task closure](#9-task-closure) |
+| Completing, cancelling or reconciling tasks | [9. Task closure](#9-task-closure) |
 | Writing a checkpoint or recovering an interrupted task | [10. Checkpoints and recovery](#10-checkpoints-and-recovery) |
 
 ## 1. Backlog structure

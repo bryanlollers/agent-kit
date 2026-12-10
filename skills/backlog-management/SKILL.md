@@ -13,7 +13,7 @@ Preserve established requirements, decisions and evidence across sessions withou
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 - Read the existing `BACKLOG.md` directly from the project root,
   when present.
 

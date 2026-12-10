@@ -11,7 +11,7 @@ Keep service contracts consistent across producers and consumers. Keep provider-
 
 ## Prerequisites
 
-- Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read applicable guidance from `references/BEST_PRACTICES.md`.
 
 ## When to Use
 

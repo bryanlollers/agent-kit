@@ -6,10 +6,10 @@ Standards for routing decisions, handoff evidence, dependency readiness and secu
 
 | Read when | Sections |
 |---|---|
-| Selecting a skill | [1. Matching](#1-matching) |
-| Changing skills, resuming work or backtracking | [2. Handoffs](#2-handoffs) |
-| Ordering dependent work | [3. Prerequisites and slices](#3-prerequisites-and-slices) |
-| Assessing security review applicability | [4. Security review triggers](#4-security-review-triggers) |
+| Selecting the owning skill | [1. Matching](#1-matching) |
+| Handing off work, resuming, backtracking, assessing blockers or finalization readiness | [2. Handoffs](#2-handoffs) |
+| Assessing prerequisite readiness, dependent work, shared API contract changes or implementation slices | [3. Prerequisites and slices](#3-prerequisites-and-slices) |
+| Assessing project changes for required security review | [4. Security review triggers](#4-security-review-triggers) |
 
 ## 1. Matching
 
