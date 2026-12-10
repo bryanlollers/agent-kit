@@ -9,7 +9,7 @@ This document guides maintenance of the kit. Governing policies, routing standar
 | Read when | Sections |
 |---|---|
 | Changing request routing or skill handoffs | 1. Routing Patterns |
-| Changing lifecycle phases, gates or completion | 2. Lifecycle Patterns |
+| Changing conceptual lifecycle, progression or completion | 2. Lifecycle Patterns |
 | Changing responsibilities, dependencies or authority | 3. Ownership Patterns |
 | Changing backlog tracking, recovery or project context | 4. State and Recovery Patterns |
 | Creating or modifying agent instructions | 5. Instruction-Writing Patterns |
@@ -17,32 +17,26 @@ This document guides maintenance of the kit. Governing policies, routing standar
 
 ## 1. Routing Patterns
 
-### 1.1 Single Entry Router
+### 1.1 Adaptive Skill Routing
 
 ```text
-Request
-    |
-    v
-skill-master
-    |
-    +-- General question -> Direct answer
-    |
-    +-- Project work -> Applicable lifecycle action
-    |
-    +-- Backlog operation -> backlog-management
+Request -> Assess applicability and evidence
+    +-- No applicable skill -> Direct answer
+    +-- Clear owner and prerequisites -> Owning skill
+    +-- Uncertainty or explicit request -> skill-master
 ```
 
-- **Pattern:** Every request starts with `skill-master`. It classifies the request, assesses applicable requirements and establishes the initial route. General questions requiring no project-specific work do not enter the engineering lifecycle.
-- **Why:** A single entry point establishes consistent routing without imposing engineering procedures on unrelated questions.
-- **Owner:** `templates/AGENTS.md` section 6 and `skill-master` Process.
+- **Pattern:** Invoke the owning skill directly when the applicable action, ownership and prerequisites are clear. Invoke `skill-master` when relevance, applicability, ownership, progression or completion is uncertain, or when explicitly requested.
+- **Why:** Avoid unnecessary routing calls while preserving criteria-confirmed ownership.
+- **Owner:** `templates/AGENTS.md` section 6 and `skill-master` applicability.
 
 ### 1.2 Direct Handoff
 
 ```text
-skill-master -> Specialist A -> Specialist B
+Specialist A -> Specialist B
 ```
 
-- **Pattern:** After a skill resolves its applicable action and reports, the next owning skill is invoked directly when the route and prerequisites are established. Return to `skill-master` when routing or completion is uncertain.
+- **Pattern:** After a skill resolves its applicable action and reports, the next owning skill is invoked directly when the route and prerequisites are established. Invoke `skill-master` when routing or completion is uncertain.
 - **Why:** Direct handoffs reduce unnecessary routing calls while preserving evidence-based execution.
 - **Owner:** `templates/AGENTS.md` section 6.
 
@@ -82,9 +76,9 @@ Applicability criteria
 Confirmed owner
 ```
 
-- **Pattern:** Skill Discovery identifies candidate owners. Each skill's applicability criteria confirm whether it owns the requested action, including when the user names a skill.
+- **Pattern:** Discoverable skill descriptions identify candidate owners; Skill Discovery assists when ownership is uncertain. Each skill's applicability criteria confirm whether it owns the requested action, including when the user names a skill.
 - **Why:** Responsibility mappings identify candidates but cannot replace the owning skill's applicability criteria.
-- **Owner:** `skill-master` Skill Discovery and each skill's When to Use section.
+- **Owner:** `templates/AGENTS.md` section 6 and each skill's When to Use section.
 
 ### 1.5 Direct Final Response
 
@@ -92,7 +86,7 @@ Confirmed owner
 Skill outcome
     |
     v
-Request fulfilled and applicable gates met?
+Request fulfilled and applicable requirements satisfied?
     |
     +-- Yes -> Final response
     |
@@ -101,42 +95,35 @@ Request fulfilled and applicable gates met?
     +-- Uncertain -> skill-master
 ```
 
-- **Pattern:** A final response does not require a mandatory closing invocation of `skill-master`. Completion may be established directly when the requested outcome and all applicable gates are satisfied.
+- **Pattern:** A final response does not require a mandatory closing invocation of `skill-master`. Completion may be established directly when the requested outcome and all applicable responsibilities are fulfilled.
 - **Why:** Avoids unnecessary closing calls without weakening completion requirements.
-- **Owner:** `templates/AGENTS.md` section 6 and `skill-master` Completion.
+- **Owner:** `templates/AGENTS.md` section 6.
 
 ## 2. Lifecycle Patterns
 
-### 2.1 Outcome-Based Lifecycle
+### 2.1 Outcome-Driven Progression
 
 ```text
-DEFINE -> PLAN -> BUILD -> VERIFY -> REVIEW -> FINALIZE
+Applicable responsibility -> Action -> Outcome and evidence
+    -> Reassess outstanding requirements -> Next action or completion
 ```
 
-- **Pattern:** Assess every lifecycle phase for project work. Perform additional work only when an applicable phase outcome is not established or its supporting evidence is insufficient.
-- **Why:** Lifecycle discipline ensures required outcomes are established without forcing unnecessary planning, implementation, testing or documentation.
-- **Owner:** `templates/AGENTS.md` section 6 and `skill-master` Lifecycle Sequence.
+- **Pattern:** Conclude each skill action when its applicable responsibilities and verification requirements are satisfied or further progress is blocked. Established outcomes and unresolved requirements determine progression.
+- **Why:** Preserve required engineering outcomes without mandatory phase assessment or unnecessary execution.
+- **Owner:** `templates/AGENTS.md` section 6.
 
-A phase may be satisfied by existing evidence, require further work or be not applicable. Phase assignments identify ownership, not mandatory skill chains.
+DEFINE, PLAN, BUILD, VERIFY, REVIEW and FINALIZE are conceptual responsibility groups, not execution stages, exit gates or persistent state.
 
-### 2.2 Cause-Based Backtracking
+### 2.2 Cause-Based Recovery
 
 ```text
-Problem discovered
-    |
-    +-- Requirements or decisions -> DEFINE
-    +-- Approach or dependencies -> PLAN
-    +-- Confirmed implementation defect -> BUILD
-    +-- Coverage or unexplained failure -> VERIFY
-    +-- Review or performance issue -> REVIEW
-    +-- Documentation or final operation -> FINALIZE
+Unresolved requirement or failure -> Establish cause
+    -> Identify owning responsibility -> Resolve and reassess evidence
 ```
 
-- **Pattern:** Route a problem according to its cause and the responsibility required to resolve it, rather than the phase in which it was discovered. Reassess affected outcomes and resume from the earliest phase whose outcome is no longer established.
-- **Why:** Correcting symptoms or continuing an invalid route leaves underlying requirements, implementation or evidence unresolved.
-- **Owner:** `skill-master` Phase Transitions.
-
-Preserve unaffected outcomes and evidence that remain valid.
+- **Pattern:** Resolve failures and unmet requirements according to their cause. Reassess affected outcomes and preserve unaffected evidence. Invoke `skill-master` only when progression is uncertain or explicitly requested.
+- **Why:** Correcting symptoms or repeating valid work wastes effort and leaves causes unresolved.
+- **Owner:** `templates/AGENTS.md` sections 5 and 6, applicable specialist standards and `skill-master` Best Practices for uncertainty.
 
 ### 2.3 Source Changes Outside BUILD
 
@@ -160,7 +147,7 @@ REVIEW: performance-and-optimization
 
 - **Pattern:** A skill may modify source within its established responsibilities and authorization boundaries, even when assigned outside BUILD. Reassess affected implementation, verification and review outcomes after the change.
 - **Why:** Phase assignments organize responsibilities; they do not prohibit legitimate specialist actions or require another skill to repeat completed implementation work.
-- **Owner:** `skill-master` Phase Transitions and the applicable specialist instructions.
+- **Owner:** `templates/AGENTS.md` sections 5 and 6 and the applicable specialist instructions.
 
 ### 2.4 Separate Engineering Review
 
@@ -185,7 +172,7 @@ Applicable architecture review
 
 - **Pattern:** Obtain the engineering verdict before an applicable architecture review. Determine additional review requirements using each reviewing skill's applicability criteria.
 - **Why:** Engineering quality and architectural coherence have distinct responsibilities. Established ordering allows later reviews to reuse existing findings without duplicating them.
-- **Owner:** `skill-master` Review Order and the applicable reviewing skills.
+- **Owner:** `templates/AGENTS.md` section 5 and the applicable reviewing skills.
 
 Do not duplicate specialist activation criteria in the router or this catalog.
 
@@ -200,7 +187,7 @@ Do not duplicate specialist activation criteria in the router or this catalog.
 
 - **Pattern:** Route each requested audit concern to its owning specialist. Multi-domain audits may require multiple specialists, invoked sequentially according to applicable responsibilities and review ordering.
 - **Why:** Broad audit terminology should not cause overlapping responsibilities, duplicate findings or unnecessary specialist execution.
-- **Owner:** `skill-master` Skill Discovery and each reviewing skill's applicability criteria.
+- **Owner:** `templates/AGENTS.md` sections 5 and 6 and each reviewing skill's applicability criteria.
 
 Reuse established findings and evidence. Report additional findings only when they establish a distinct violation or consequence within the active skill's responsibility.
 
@@ -218,7 +205,7 @@ Current evidence
 
 - **Pattern:** Establish evidence that the requested outcome satisfies applicable acceptance criteria. Route missing or inadequate behavioral evidence to `test-and-prove` when its responsibilities apply.
 - **Why:** Successful execution alone does not establish that the requested behavior is correct.
-- **Owner:** `skill-master` Phase Exit Gates and `test-and-prove`.
+- **Owner:** `templates/AGENTS.md` section 5 and `test-and-prove`.
 
 Acceptance evidence does not require a separate persistent specification or task record. Existing evidence may satisfy the requirement when it remains applicable.
 
@@ -235,16 +222,16 @@ Existing documentation or decision record
     +-- Missing or inaccurate -> documentation-and-adrs
 ```
 
-- **Pattern:** FINALIZE establishes applicable documentation and decision-record outcomes. Route missing or inaccurate documentation according to the requested scope, project conventions and the owning skill's applicability criteria.
+- **Pattern:** Establish applicable documentation and decision-record outcomes before completion. Route missing or inaccurate documentation according to the requested scope, project conventions and the owning skill's applicability criteria.
 - **Why:** Documentation should reflect the implemented system without creating unnecessary artifacts.
-- **Owner:** `skill-master` Phase Exit Gates, Phase Transitions and `documentation-and-adrs`.
+- **Owner:** `templates/AGENTS.md` section 6 and `documentation-and-adrs`.
 
 ### 2.9 Evidence-Based Completion
 
 ```text
 Requested outcome
     +
-Applicable phase outcomes
+Applicable responsibilities fulfilled
     +
 Current verification and review evidence
     +
@@ -253,9 +240,9 @@ Required approvals
 Completion
 ```
 
-- **Pattern:** Completion requires the requested outcome, applicable gates, valid supporting evidence and required approvals to be satisfied. A completed skill action does not necessarily establish overall request completion.
+- **Pattern:** Completion requires the requested outcome, applicable responsibilities, valid supporting evidence and required approvals to be satisfied. A completed skill action does not necessarily establish overall request completion.
 - **Why:** The last action finishing, an output existing or tests passing can leave other requirements unresolved.
-- **Owner:** `skill-master` Completion and `templates/AGENTS.md` section 7.
+- **Owner:** `templates/AGENTS.md` sections 2, 5 and 6.
 
 Distinguish successful routing, successful specialist execution and overall request completion. Outstanding requirements must remain visible.
 
@@ -266,7 +253,8 @@ Distinguish successful routing, successful specialist execution and overall requ
 | Responsibility | Authoritative location |
 |---|---|
 | Universal governing policies | `templates/AGENTS.md` |
-| Routing and lifecycle standards | `skills/skill-master/SKILL.md` |
+| Routing, conceptual lifecycle, progression and completion | `templates/AGENTS.md` |
+| Uncertainty resolution and skill discovery | `skills/skill-master/SKILL.md` and its Best Practices |
 | Specialist procedures and constraints | Owning `SKILL.md` |
 | Domain standards | Owning Best Practices reference files |
 | Technology-specific implementation | Applicable official documentation |
@@ -325,7 +313,7 @@ Owning specialist
 Outcome
 ```
 
-- **Pattern:** `skill-master` gathers only the context needed to establish scope, applicability, lifecycle outcomes and routing. Specialists perform the investigation and execution they own.
+- **Pattern:** `skill-master` gathers only the context needed to resolve the specific uncertainty in applicability, ownership, prerequisites, progression or completion. Specialists perform the investigation and execution they own.
 - **Why:** Router-led implementation duplicates specialist work, increases context consumption and weakens ownership boundaries.
 - **Owner:** `skill-master` Ownership and Constraints.
 
@@ -348,9 +336,6 @@ User instructions and project-specific rules
     |
     v
 Kit governing policies
-    |
-    v
-Routing and lifecycle standards
     |
     v
 Project conventions
@@ -407,9 +392,9 @@ Reconciliation before final response
 
 - **Pattern:** When tracking applies, `backlog-management` registers or recovers the task before tracked work. It is the mandatory next skill call after a blocker or final review outcome. Tracked records are reconciled before the final response.
 - **Why:** Anchoring bookkeeping to specific execution boundaries prevents skipped updates and closure without requiring a backlog write after every skill report.
-- **Owner:** `templates/AGENTS.md` section 9 and `skill-master` Backlog Routing.
+- **Owner:** `templates/AGENTS.md` section 9.
 
-Backlog operations remain independent of engineering lifecycle phases and do not satisfy their exit gates.
+Backlog operations remain independent of engineering responsibilities and do not substitute for their outcomes.
 
 ### 4.3 Evidence-Based Checkpoint Recovery
 
@@ -452,21 +437,21 @@ Current evidence
 
 - **Pattern:** `.agent-docs/PROJECT.md` provides reusable project context. Create it when missing and refresh it only when current evidence contradicts it. Current source takes precedence over recorded facts.
 - **Why:** Reusable context reduces repeated project discovery without allowing stale records to override actual implementation.
-- **Owner:** `templates/AGENTS.md` section 1, `skill-master` Project Profile Routing and `specifications-and-requirements`.
+- **Owner:** `templates/AGENTS.md` section 1 and `specifications-and-requirements`.
 
-The router does not investigate project source solely to validate the profile. The profile provides context, not permission or a specialist execution dependency.
+The profile provides context, not permission or a specialist execution dependency.
 
 ### 4.5 Standalone Equivalence
 
 ```text
 With backlog:
-    Tracking + Engineering lifecycle
+    Tracking + Engineering work
 
 Without backlog:
-    Engineering lifecycle
+    Engineering work
 ```
 
-- **Pattern:** Backlog availability changes persistent tracking and recovery behavior, not engineering standards, lifecycle gates, verification or completion requirements.
+- **Pattern:** Backlog availability changes persistent tracking and recovery behavior, not engineering standards, skill execution, verification or completion requirements.
 - **Why:** Optional state must not determine the quality or completeness of specialist work.
 - **Owner:** `templates/AGENTS.md` sections 6 and 9.
 
@@ -547,7 +532,8 @@ Routing decision -> Owning specialist -> Execution outcome
 
 ```text
 Universal policy -> Governing template
-Routing standards -> skill-master
+Routing and progression -> templates/AGENTS.md
+Uncertainty resolution -> skill-master
 Execution procedure -> SKILL.md
 Domain standards -> BEST_PRACTICES.md or indexed topic files
 Technology details -> Official documentation
@@ -588,24 +574,25 @@ Compliance assessment
 
 | Anti-pattern | What goes wrong | Use instead |
 |---|---|---|
-| Skipping initial routing | Work starts without establishing applicability or ownership | 1.1 Single Entry Router |
-| Applying the lifecycle to unrelated questions | Unnecessary specialist execution and context consumption | 1.1 Single Entry Router |
+| Skipping applicability assessment | Work starts without establishing applicability or ownership | 1.1 Adaptive Skill Routing |
+| Invoking skills for unrelated questions | Unnecessary specialist execution and context consumption | 1.1 Adaptive Skill Routing |
+| Mandatory initial router call | Unnecessary Skill Master invocation when routing is clear | 1.1 Adaptive Skill Routing |
 | Router round trip after every action | Unnecessary calls and centralized orchestration | 1.2 Direct Handoff |
 | Parallel skills | Conflicting changes and missing dependency outcomes | 1.3 Sequential Execution |
 | Advancing with an unresolved action | Later work depends on incomplete or invalid outcomes | 1.3 Sequential Execution |
 | Keyword-only skill selection | Responsibilities are assigned without confirming applicability | 1.4 Criteria-Confirmed Selection |
 | Mandatory closing router call | Adds an unnecessary invocation after completion is established | 1.5 Direct Final Response |
-| Mandatory execution of every phase | Unnecessary planning, implementation or verification | 2.1 Outcome-Based Lifecycle |
-| Treating phase assignments as fixed skill chains | Skills run even when their responsibilities do not apply | 2.1 Outcome-Based Lifecycle |
-| Routing by discovery phase | Symptoms are addressed instead of their cause | 2.2 Cause-Based Backtracking |
-| Restarting the entire lifecycle after a correction | Valid outcomes and evidence are discarded | 2.2 Cause-Based Backtracking |
+| Mandatory assessment or execution of every phase | Unnecessary planning, implementation or verification | 2.1 Outcome-Driven Progression |
+| Treating phase assignments as fixed skill chains | Skills run even when their responsibilities do not apply | 2.1 Outcome-Driven Progression |
+| Routing by discovery phase rather than cause | Symptoms are addressed instead of their cause | 2.2 Cause-Based Recovery |
+| Repeating unaffected work after a correction | Valid outcomes and evidence are discarded | 2.2 Cause-Based Recovery |
 | Repeating implementation after specialist corrections | Completed work is duplicated | 2.3 Source Changes Outside BUILD |
 | Implementation self-review | Mandatory engineering review is bypassed | 2.4 Separate Engineering Review |
 | Architecture review before the engineering verdict | Review ordering and evidence reuse are lost | 2.5 Applicable Review Ordering |
 | Duplicated review findings | Responsibilities overlap and reports become inconsistent | 2.6 Responsibility-Based Audits |
 | Unproven acceptance criteria | Successful execution is mistaken for correct behavior | 2.7 Acceptance Evidence |
 | Unnecessary documentation artifacts | Maintenance cost increases without a demonstrated need | 2.8 Documentation and Decision Records |
-| Tests passed, therefore complete | Reviews, approvals or other gates remain outstanding | 2.9 Evidence-Based Completion |
+| Tests passed, therefore complete | Reviews, approvals or other requirements remain outstanding | 2.9 Evidence-Based Completion |
 | Duplicate authoritative rules | Instructions drift and compete | 3.1 One Authoritative Owner |
 | Fixed specialist dependencies | Skills cannot operate independently | 3.2 Independent Specialists |
 | Router-led investigation or implementation | Specialist work is duplicated or bypassed | 3.3 Router Stays a Router |
