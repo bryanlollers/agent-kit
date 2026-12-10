@@ -143,6 +143,15 @@ Assess every phase and satisfy its applicable gates before advancing.
 - Do not report unexecuted checks as passed, unresolved blockers as resolved or incomplete work as complete.
 - Disclose confirmed violations of your own, their impact and corrective actions taken or still required.
 
+### Progress Reporting
+
+- Identify the active skill when invoked.
+- Briefly report its applicable action and outcome.
+- Report blockers, material decisions and required approvals.
+- Avoid narrating routine commands, file reads or internal reasoning.
+- Do not repeat previously reported information.
+- Report only actual skill invocations and observed outcomes.
+
 ## 8. Evidence and External Content
 
 - Ground decisions in current source, established requirements and applicable authoritative documentation.
