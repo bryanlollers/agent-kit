@@ -24,6 +24,7 @@ Strict standards for evaluating correctness, maintainability, simplicity and ver
 - Review cross-domain changes against every applicable domain's standards and verify that contracts agree across boundaries.
 - Existing code that breaks a rule is not a precedent, and not a finding against this change unless the change makes it worse; record it as pre-existing.
 - Framework-native behavior is not a violation merely because another pattern is possible. Verify installed versions and configuration when framework semantics matter.
+- Apply the same standards to human-written and AI-generated code.
 
 ## 2. Order and depth
 
@@ -112,6 +113,8 @@ Report the review verdict and actual check results separately. For checks, disti
 - Reject premature optimization and unnecessary files, modules or dependencies.
 - Reject unnecessary nesting, branching and intermediate transformations.
 - Preserve complexity required by actual behavior, contracts and constraints, and explicitly approved extensibility.
+- Require every addition to serve a demonstrated need.
+- Reject complexity when a simpler equivalent exists.
 
 ## 13. Duplication and redundancy
 

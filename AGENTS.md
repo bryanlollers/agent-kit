@@ -11,6 +11,10 @@ These instructions govern work in the Agent Kit source repository.
 - For a findings-only review or a proposal, report concrete issues and their locations. When asked to fix an issue, check whether it comes from the installer, the installed instructions, or both, and change it at the source.
 - Commit, push, tag, and publish only when the user explicitly requests the action. Report when a requested edit is unstaged and the rest of the work is already staged.
 
+## Working with Skills
+
+- read `references/skill-anatomy.md`, this takes precedence over [Template  conventions](#template-conventions)
+
 ## Context design principles (DO NOT CHANGE)
 
 - Conciseness — Use the fewest words necessary without weakening requirements.
