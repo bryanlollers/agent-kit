@@ -12,7 +12,7 @@ Standards for writing maintained tests and producing reproducible, traceable evi
 | Proving a regression is covered | [4. Baseline and rerun](#4-baseline-and-rerun) |
 | Correcting an existing test | [5. Test corrections](#5-test-corrections) |
 | Running smoke tests, end-to-end scenarios or experiments | [6. Smoke, end-to-end and experiments](#6-smoke-end-to-end-and-experiments) |
-| Reporting what is proven | [7. Traceability](#7-traceability) |
+| Reporting or assessing verification evidence | [7. Traceability](#7-traceability) |
 
 ## 1. Acceptance cases
 

@@ -6,7 +6,7 @@ Standards for build, test and delivery infrastructure and the configuration the 
 
 | Read when | Sections |
 |---|---|
-| Any DevOps task | [1. Reproducibility](#1-reproducibility), [2. Checks](#2-checks), [3. Secrets and configuration](#3-secrets-and-configuration) |
+| Always | [1. Reproducibility](#1-reproducibility), [2. Checks](#2-checks), [3. Secrets and configuration](#3-secrets-and-configuration) |
 | Changing shared test fixtures or runners | [4. Shared test setup](#4-shared-test-setup) |
 | Changing infrastructure or deployment configuration | [5. Infrastructure and deployment](#5-infrastructure-and-deployment) |
 | Upgrading dependencies | [6. Dependency upgrades](#6-dependency-upgrades) |

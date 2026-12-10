@@ -6,7 +6,7 @@ Standards for assessing architectural coherence, responsibility ownership, struc
 
 | Read when | Sections |
 |---|---|
-| Establishing architecture | [1. Architectural baseline](#1-architectural-baseline), [2. Structural coherence](#2-structural-coherence) |
+| Establishing or assessing the architectural baseline and structural coherence | [1. Architectural baseline](#1-architectural-baseline), [2. Structural coherence](#2-structural-coherence) |
 | Assessing ownership and boundaries | [3. Responsibility ownership](#3-responsibility-ownership), [4. Module boundaries](#4-module-boundaries), [5. Dependency direction](#5-dependency-direction) |
 | Assessing project organization | [6. Project organization](#6-project-organization), [7. Shared infrastructure](#7-shared-infrastructure), [8. Architectural complexity](#8-architectural-complexity) |
 | Assessing system interactions | [9. Contracts and communication](#9-contracts-and-communication), [10. State and data ownership](#10-state-and-data-ownership) |

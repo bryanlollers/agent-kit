@@ -11,7 +11,7 @@ Standards for finding, fixing and preventing security weaknesses.
 | Reviewing stored or transmitted data | [3. Sensitive data](#3-sensitive-data) |
 | Reviewing packages, configuration and defaults | [4. Dependencies and configuration](#4-dependencies-and-configuration) |
 | Recording findings and proving fixes | [5. Findings and proof](#5-findings-and-proof) |
-| Starting an audit or securing a new feature | [6. Threat model](#6-threat-model) |
+| Establishing or reassessing threat scope, starting an audit or securing a new feature | [6. Threat model](#6-threat-model) |
 
 ## 1. Input and output
 

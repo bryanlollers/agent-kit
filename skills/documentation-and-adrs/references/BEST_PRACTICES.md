@@ -6,7 +6,7 @@ Standards for the project's user guides, developer references, README, changelog
 
 | Read when | Sections |
 |---|---|
-| Any documentation task | [1. Accuracy](#1-accuracy), [2. Structure](#2-structure), [3. Writing](#3-writing), [4. Examples and visuals](#4-examples-and-visuals), [5. Maintenance](#5-maintenance) |
+| Always | [1. Accuracy](#1-accuracy), [2. Structure](#2-structure), [3. Writing](#3-writing), [4. Examples and visuals](#4-examples-and-visuals), [5. Maintenance](#5-maintenance) |
 | The project keeps a changelog | [6. Changelog](#6-changelog) |
 | The project documents an API or schema | [7. API and schema documentation](#7-api-and-schema-documentation) |
 | Recording an architecture or design decision | [8. Architecture decision records](#8-architecture-decision-records) |

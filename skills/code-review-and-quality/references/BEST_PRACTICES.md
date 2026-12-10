@@ -6,7 +6,7 @@ Strict standards for evaluating correctness, maintainability, simplicity and ver
 
 | Read when | Sections |
 |---|---|
-| Reviewing a change | [1. Review against the owner's standards](#1-review-against-the-owners-standards), [2. Order and depth](#2-order-and-depth), [3. Findings](#3-findings) |
+| Reviewing any change | [1. Review against the owner's standards](#1-review-against-the-owners-standards), [2. Order and depth](#2-order-and-depth), [3. Findings](#3-findings) |
 | Running or confirming authorized checks | [4. Verification](#4-verification) |
 | Reviewing tests | [5. Tests under review](#5-tests-under-review) |
 | Labeling evidence or severity | [6. Evidence](#6-evidence), [7. Severity](#7-severity) |
@@ -14,8 +14,8 @@ Strict standards for evaluating correctness, maintainability, simplicity and ver
 | Following up on findings | [9. Finding follow-up](#9-finding-follow-up) |
 | Reporting results | [10. Reporting status](#10-reporting-status) |
 | Assessing structure and ownership | [11. Responsibility and coupling](#11-responsibility-and-coupling), [12. Simplicity](#12-simplicity), [13. Duplication and redundancy](#13-duplication-and-redundancy) |
-| Assessing behavior | [14. Contracts, state and data integrity](#14-contracts-state-and-data-integrity), [15. Error handling and defensive code](#15-error-handling-and-defensive-code) |
-| Assessing readability and framework usage | [16. Naming and readability](#16-naming-and-readability), [17. Framework and dependency usage](#17-framework-and-dependency-usage), [18. Performance](#18-performance) |
+| Assessing contracts, state, data integrity, error handling or defensive code | [14. Contracts, state and data integrity](#14-contracts-state-and-data-integrity), [15. Error handling and defensive code](#15-error-handling-and-defensive-code) |
+| Assessing naming, readability, framework usage, dependencies or performance | [16. Naming and readability](#16-naming-and-readability), [17. Framework and dependency usage](#17-framework-and-dependency-usage), [18. Performance](#18-performance) |
 | Assessing comments, documentation and debt | [19. Comments and documentation](#19-comments-and-documentation), [20. Technical debt](#20-technical-debt) |
 
 ## 1. Review against the owner's standards
