@@ -2,8 +2,6 @@
 
 Engineering standards for client code: screens, components, client state, styling and client build configuration.
 
-A UI component library published for other projects treats its public API as a contract: define it explicitly, version it semantically and deprecate before removing.
-
 ## Navigation
 
 | Read when | Sections |
@@ -21,10 +19,12 @@ A UI component library published for other projects treats its public API as a c
 
 ## 1. Client design
 
-- Keep feature responsibilities separate. Use descriptive names, focused components and hooks, guard clauses and comments that explain constraints. Extract reusable behavior when its purpose and consumers are clear.
+- Keep feature responsibilities separate. Use descriptive names, focused components and hooks, and guard clauses so the code explains itself without comments. Extract reusable behavior when its purpose and consumers are clear.
 - Use one authoritative source for each value or contract. Fix defects at the affected state, event or contract boundary. Preserve error handling instead of hiding mismatches with exceptions or fallback values.
 
 ## 2. Client conventions
+
+Published UI component libraries define their public API explicitly, version it semantically and deprecate public APIs before removal.
 
 For unspecified or uncertain client behavior, check official framework or web platform documentation. Verify compatibility across the project's supported browsers when behavior depends on a browser API or CSS feature.
 
@@ -98,17 +98,17 @@ Use these when the request and the stack's own conventions leave a choice open. 
 
 | Concern | Default |
 |---|---|
-| Language and build | TypeScript in strict mode, with the stack's standard build tool, such as Vite for React |
+| Language and build | TypeScript in strict mode, with the stack's standard build tool |
 | Structure | The layout in section 3: bootstrap entry, `app` shell, `features/<domain>`, `shared` |
-| Routing | The stack's standard router, such as React Router, with one route module per feature |
-| Server data | Calls through the shared HTTP client in section 3. For lists, caching or refetching, the stack's standard data-fetching library, such as TanStack Query |
+| Routing | The stack's standard router, with one route module per feature |
+| Server data | Calls through the shared HTTP client in section 3. For lists, caching or refetching, the stack's standard data-fetching library |
 | Client state | Component state first; a global store only for state several features share |
 | Forms | Controlled forms that show the server's validation errors per field |
 | Styling | The project's design system if one exists; otherwise CSS modules or the stack's standard utility CSS, with design tokens for color, spacing and type |
 | Authentication | The server's session or token design. For a same-site SPA, cookie sessions with CSRF handled by the shared client; no tokens in browser storage |
 | States | Loading, empty, error and success states for every data view (section 4) |
 | Accessibility | WCAG 2.2 AA (section 9) |
-| Tests | The stack's standard unit and component test runner, such as Vitest with Testing Library, with the network mocked at the HTTP boundary |
+| Tests | The stack's standard unit and component test runner, with the network mocked at the HTTP boundary |
 | Checks | Formatter, linter and type check wired into the project's commands and CI |
 
 ## Add-ons by project type
@@ -121,7 +121,7 @@ Apps installed on phones and tablets, released through app stores.
 - **Offline and poor networks:** assume requests fail, stall or arrive out of order. Cache what users need, queue writes for retry with idempotency keys, show clear offline and retry states, and never lose user input.
 - **Lifecycle:** the operating system can pause or kill the app at any time. Save state before backgrounding, restore it on return, and don't rely on in-memory state surviving.
 - **Permissions:** request each permission only when its feature is used, explain why, and handle refusal gracefully.
-- **Secure storage:** store tokens and secrets in the platform's secure storage (Keychain, Keystore), never in plain preferences or files; never embed server secrets in the app, since the binary can be inspected.
+- **Secure storage:** store tokens and secrets in the platform's documented secure storage, never in plain preferences or files; never embed server secrets in the app, since the binary can be inspected.
 - **Performance and battery:** keep work off the main thread, avoid unnecessary background activity and polling, and size images for the device.
 - **Platform conventions and accessibility:** follow each platform's navigation, gesture and design guidelines; support dynamic text sizes, screen readers and sufficient contrast (section 5).
 - **Store releases are slow and permanent.** Use feature flags and staged rollouts for risky changes because a shipped version can't be recalled.

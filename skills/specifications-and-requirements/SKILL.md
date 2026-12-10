@@ -7,69 +7,97 @@ description: Establishes requirements, acceptance criteria and tooling needs. Us
 
 ## Overview
 
-Turn the request and project evidence into a verifiable specification or a project profile in the requested format.
+Establish verifiable requirements, tooling needs and project context from confirmed decisions and current evidence.
 
 ## Prerequisites
 
-Read `references/BEST_PRACTICES.md` in full before proceeding.
+- Read `references/BEST_PRACTICES.md` in full before proceeding.
 
 ## When to Use
 
-- The action establishes requirements, identifies required tools or creates or refreshes the project profile.
-- The requested result is a specification, a review of requirements for gaps, or a project profile.
-- The work depends on acceptance criteria, constraints, ownership or tooling that the request and available records have yet to establish.
+- Establishing requirements, constraints or acceptance criteria.
+- Reviewing existing requirements for gaps.
+- Identifying required tools and project capabilities.
+- Creating or refreshing the project profile.
 
 ### When Not to Use
 
 - The action changes project setup or shared configuration used to build, run, test or operate the project.
 - The action orders implementation steps and checks for an established outcome.
 - The action answers a factual project question from existing evidence.
+- The action interviews the user to resolve intent, constraints or open decisions.
 
 ## Ownership
 
-Own requirements discovery, the tool inventory and project profiling.
+Own requirements discovery, the tool inventory, project profiling and `.agent-docs/PROJECT.md`.
 
 ## Process
 
-1. Identify the intended users, outcomes, constraints, non-goals and acceptance criteria. Trace affected workflows, integrations and data ownership where relevant.
-2. Establish project facts from the available sources under Best Practices section 2. Reuse prior facts whose sources are still current.
-3. Identify the tools needed to build, run and verify the work. Record the required runtime, dependencies, services and commands where applicable, with their purpose and source.
-4. For a new project, use the request, confirmed choices and any applicable project standards supplied with the work. Identify missing decisions and what each blocks.
-5. Deliver the requirements and acceptance criteria using Best Practices section 1. Include relevant stack, commands, ownership and conventions, with their evidence, assumptions and remaining prerequisites.
+1. Identify the intended deliverable, scope and established decisions.
+2. Inspect relevant project evidence using Best Practices section 2. Reuse prior evidence when it remains current.
+3. Identify missing information, contradictions and blocking decisions. Report what each unresolved decision prevents.
+4. For specifications or requirements reviews, apply **Requirements and Acceptance Criteria**.
+5. For tooling requirements, apply **Tool Inventory**.
+6. For project profile creation or refresh, apply **Project Profile**.
+7. Reconcile the applicable results with confirmed decisions and current evidence.
+8. Complete applicable **Verification** and report the deliverable, evidence, assumptions, blockers and next action.
 
-## Worked Example
+## Requirements and Acceptance Criteria
 
-An internal CRM uses shared team-owned contacts. A signed-in team member can edit a contact's display name. Other teams cannot read or edit that contact. Contact imports, bulk editing and ownership transfers are outside this slice.
+- Establish intended users, outcomes, constraints and exclusions.
+- Trace affected workflows, integrations, data ownership and consumers.
+- Identify independently verifiable capabilities.
+- Define observable acceptance criteria according to Best Practices section 1.
+- For requirements reviews, identify missing, conflicting or unverifiable requirements.
+- Keep unresolved material decisions open.
 
-Include these observable acceptance criteria in the specification.
+## Tool Inventory
 
-| Scenario | Observable acceptance criterion |
-|---|---|
-| A signed-in team member submits a valid display name. | The edit saves and the list shows the new name without a manual reload. |
-| A signed-in team member submits an empty display name. | The field shows feedback and the stored name and list stay unchanged. |
-| A caller from another team tries to read or edit the contact. | The caller cannot retrieve or change the record. |
+- Inspect existing runtimes, dependencies, services, tools and commands.
+- Identify capabilities required by the intended outcome.
+- Establish which capabilities are available and which require setup.
+- Record required additions, their purpose and supporting evidence.
+- For new projects, use confirmed choices and applicable project standards.
 
-Include any agreed contract and unresolved decisions in the specification.
+## Project Profile
+
+- Establish project facts using Best Practices section 2.
+- Create `.agent-docs/PROJECT.md` when missing, following Best Practices section 3.
+- Refresh only sections contradicted by current evidence.
+- Preserve confirmed decisions and report conflicts.
+- Write nothing if `.gitignore` does not list `/.agent-docs/`. Report that rerunning `agent-kit --update` restores the entry.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| The request is clear enough to build from | Unstated users, non-goals and criteria return later as rework |
-| "Works correctly" is an acceptance criterion | Criteria must be observable and checkable |
-| The usual stack is probably fine | Record tools and commands with evidence or a decision |
-| Asking will slow things down | An unresolved blocking choice costs more than one round of questions |
+| The request is clear enough to build from | Establish observable outcomes, constraints and exclusions |
+| Works correctly is an acceptance criterion | Criteria must be observable and checkable |
+| The usual stack is probably fine | Establish tooling from evidence or confirmed decisions |
+| Asking will slow things down | Keep material unresolved decisions open |
+| Refresh the profile every session | Refresh only when current evidence contradicts it |
+| The specification should include every implementation detail | Include only choices that constrain the outcome |
+| The documentation says so | Reconcile recorded information with current evidence |
 
 ## Red Flags
 
+- Requirements unsupported by evidence or confirmed decisions.
 - Acceptance criteria that cannot be observed or checked.
-- Tools, commands or stack stated without a source or decision.
-- Non-goals and exclusions left unstated.
-- Blocking choices silently settled by assumption.
+- Missing users, consumers, constraints or exclusions.
+- Tools or commands stated without a source or decision.
+- Blocking choices silently resolved through assumptions.
+- Unnecessary tooling requirements.
+- Project profile facts contradicted by current evidence.
+- Secrets, credentials or environment values recorded in the project profile.
 
 ## Verification
 
-- [ ] Requirements and acceptance criteria cover the requested outcome.
-- [ ] Required tools and commands have evidence or a recorded decision.
-- [ ] Any requested project profile preserves confirmed decisions and cites current project evidence.
-- [ ] Blocking choices and the next action are recorded.
+- [ ] The deliverable matches the requested outcome and scope.
+- [ ] Relevant project evidence and confirmed decisions are accounted for.
+- [ ] Applicable requirements and acceptance criteria are observable and complete.
+- [ ] Applicable tooling requirements have evidence or a recorded decision.
+- [ ] Available capabilities are distinguished from required setup.
+- [ ] Project profile changes follow Best Practices section 3 where applicable.
+- [ ] Confirmed decisions are preserved and contradictions reported.
+- [ ] Assumptions, unresolved decisions and blockers are recorded.
+- [ ] The next action is clear.

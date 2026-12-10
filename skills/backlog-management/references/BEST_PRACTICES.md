@@ -6,16 +6,16 @@ Standards for maintaining accurate, consistent and persistent project task recor
 
 | Read when | Sections |
 |---|---|
-| Initializing a backlog | 1. Backlog structure |
-| Creating or modifying records | 2. Record integrity |
-| Registering or matching tasks | 3. Task registration |
-| Managing scope, priorities or dependencies | 4. Scope and dependencies |
-| Updating task status | 5. Status management |
-| Recording progress or verification | 6. Progress and evidence |
-| Recording unresolved requirements | 7. Blockers |
-| Resuming existing work | 8. Task continuity |
-| Completing or cancelling tasks | 9. Task closure |
-| Writing a checkpoint or recovering an interrupted task | 10. Checkpoints and recovery |
+| Initializing a backlog | [1. Backlog structure](#1-backlog-structure) |
+| Creating or modifying records | [2. Record integrity](#2-record-integrity) |
+| Registering or matching tasks | [3. Task registration](#3-task-registration) |
+| Managing scope, priorities or dependencies | [4. Scope and dependencies](#4-scope-and-dependencies) |
+| Updating task status | [5. Status management](#5-status-management) |
+| Recording progress or verification | [6. Progress and evidence](#6-progress-and-evidence) |
+| Recording unresolved requirements | [7. Blockers](#7-blockers) |
+| Resuming existing work | [8. Task continuity](#8-task-continuity) |
+| Completing or cancelling tasks | [9. Task closure](#9-task-closure) |
+| Writing a checkpoint or recovering an interrupted task | [10. Checkpoints and recovery](#10-checkpoints-and-recovery) |
 
 ## 1. Backlog structure
 
@@ -150,7 +150,7 @@ Apply status transitions according to actual task conditions:
 | Blocked | Cancelled | Cancellation is authorized. |
 
 - Keep status aligned with actual progress and evidence.
-- Do not use engineering lifecycle stages as task statuses.
+- Do not use engineering lifecycle phases as task statuses.
 - Do not mark work completed solely because implementation or testing has finished.
 - Do not silently reopen completed or cancelled tasks.
 - Keep pending, in-progress and blocked tasks under Active Tasks.
@@ -266,19 +266,14 @@ Store one checkpoint per task at `.backlog/checkpoints/<task ID>.md`. Setup keep
 
 **Writing checkpoints**
 
-- Write the checkpoint when a task enters In progress. Update it each time a skill reports on the task and when the task becomes Blocked. Sessions end without warning, so keep it current at every report.
+- Write the checkpoint when a task enters In progress, and update it when the task becomes Blocked. Do not update it after other skill reports; recovery reconciles progress from Git.
 - Replace stale content. Record summaries and repository-relative paths, not logs, code or transcripts.
 - Do not record secrets, credentials, environment values or personal data.
 - Remove the checkpoint when the task is Completed or Cancelled. The backlog record holds the outcome.
 
-**Recovering a task**
+**Recovery evidence**
 
-1. Select the task: the one the user names, or the single In progress or Blocked task with a checkpoint that matches the request. Ask when several match.
-2. Compare the recorded branch with the current branch. If it differs, stop and ask.
-3. Inspect `git log --oneline <revision>..HEAD`, `git status --short --untracked-files=all`, `git diff` and `git diff --cached`.
-4. Reconcile each recorded change with the repository. Treat work already present as done and recorded work that is missing as outstanding. Preserve changes of uncertain ownership and report them.
-5. Write the reconciled state to the checkpoint, with a new Updated time and the current revision, and to the backlog record. Then report the task, its reconciled state and the recorded next step for routing. Do not report a recovery before this write.
-
-- The repository wins when it disagrees with a checkpoint.
-- Do not reconstruct work, run checks or resume specialist work during recovery.
-- Recheck recorded authorizations against the current request before relying on them.
+- Recovery requires a uniquely identified task. If the user has not named one, the record must match the request and be In progress or Blocked with a checkpoint. Ambiguous matches and a branch that differs from the checkpoint require user clarification.
+- Reconciliation uses committed changes since the recorded revision and current staged, unstaged and untracked changes. Work present in the repository counts as done, and recorded work missing from the repository remains outstanding. Preserve changes of uncertain ownership and record discrepancies.
+- The backlog and checkpoint agree before recovery is reported. A reconciled checkpoint identifies the current revision, update time and recorded next action. Verify that recorded authorizations still apply.
+- Recovery evidence comes from the existing records and repository state. Project checks, reconstruction of missing work and resumed specialist work are outside recovery.

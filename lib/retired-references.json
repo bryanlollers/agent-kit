@@ -51,12 +51,12 @@
     "WORKFLOW": "skills/devops-and-configuration/SKILL.md"
   },
   "documentation-and-comments": {
-    "BEST_PRACTICES": "skills/documentation-and-comments/references/BEST_PRACTICES.md",
-    "GUIDANCE": "skills/documentation-and-comments/references/BEST_PRACTICES.md",
-    "RELEASE_NOTES": "skills/documentation-and-comments/SKILL.md",
-    "REPORTING": "skills/documentation-and-comments/SKILL.md",
-    "THE_FIVE_PRINCIPLES": "skills/documentation-and-comments/references/BEST_PRACTICES.md",
-    "WORKFLOW": "skills/documentation-and-comments/SKILL.md"
+    "BEST_PRACTICES": "skills/documentation-and-adrs/references/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/documentation-and-adrs/references/BEST_PRACTICES.md",
+    "RELEASE_NOTES": "skills/documentation-and-adrs/SKILL.md",
+    "REPORTING": "skills/documentation-and-adrs/SKILL.md",
+    "THE_FIVE_PRINCIPLES": "skills/documentation-and-adrs/references/BEST_PRACTICES.md",
+    "WORKFLOW": "skills/documentation-and-adrs/SKILL.md"
   },
   "frontend-ui-engineering": {
     "API_AND_ROUTING": "skills/frontend-ui-engineering/references/BEST_PRACTICES.md",
@@ -128,10 +128,10 @@
     "WORKFLOW": "skills/specifications-and-requirements/SKILL.md"
   },
   "test-driven": {
-    "BEST_PRACTICES": "skills/test-driven/references/BEST_PRACTICES.md",
-    "GUIDANCE": "skills/test-driven/references/BEST_PRACTICES.md",
-    "REPORTING": "skills/test-driven/SKILL.md",
-    "TEST_CYCLE": "skills/test-driven/SKILL.md",
-    "WORKFLOW": "skills/test-driven/SKILL.md"
+    "BEST_PRACTICES": "skills/test-and-prove/references/BEST_PRACTICES.md",
+    "GUIDANCE": "skills/test-and-prove/references/BEST_PRACTICES.md",
+    "REPORTING": "skills/test-and-prove/SKILL.md",
+    "TEST_CYCLE": "skills/test-and-prove/SKILL.md",
+    "WORKFLOW": "skills/test-and-prove/SKILL.md"
   }
 }

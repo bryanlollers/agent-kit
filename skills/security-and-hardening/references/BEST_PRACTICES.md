@@ -56,11 +56,11 @@ Standards for finding, fixing and preventing security weaknesses.
 
 ## 6. Threat model
 
-Before an audit, or when a feature adds an entry point, record:
+An audit or a feature that adds an entry point requires a threat model covering the following.
 
-1. **Trust boundaries:** where data crosses from less to more trusted, such as browser to server, server to database, third-party callbacks, files, command-line input and model output.
-2. **Assets:** what an attacker wants, such as accounts, personal data, money, secrets and availability.
-3. **Threats per boundary:**
+- **Trust boundaries.** Identify where data crosses from less trusted to more trusted contexts, such as from a browser to a server or from a third-party callback into the application.
+- **Assets.** Identify what needs protection, such as accounts, personal data, money, secrets and availability.
+- **Threats per boundary.** Describe applicable threats and controls.
 
 | Threat | Question | Typical control |
 |---|---|---|
@@ -71,4 +71,4 @@ Before an audit, or when a feature adds an entry point, record:
 | Denial of service | Can the service be exhausted? | Rate limits, size limits, timeouts, pagination |
 | Elevation of privilege | Can a user gain rights they lack? | Deny by default, server-side role checks |
 
-Scope the audit to the boundaries and threats the model shows, and record those left unexamined.
+Audit coverage identifies which modeled boundaries and threats were examined and which remain unexamined.

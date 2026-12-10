@@ -1,34 +1,32 @@
 # Skill Master Best Practices
 
-Standards for skill matching, handovers, prerequisite order and security-review triage.
-
-These standards govern routing and lifecycle progression, including direct handoffs between skills.
+Standards for routing decisions, handoff evidence, dependency readiness and security-review applicability.
 
 ## Navigation
 
-| Section | Purpose |
+| Read when | Sections |
 |---|---|
-| [1. Matching](#1-matching) | Skill selection |
-| [2. Handovers](#2-handovers) | Changing skills, resuming work and backtracking |
-| [3. Prerequisites and slices](#3-prerequisites-and-slices) | Ordering dependent work |
-| [4. Security review triggers](#4-security-review-triggers) | Assessing security review applicability |
+| Selecting a skill | [1. Matching](#1-matching) |
+| Changing skills, resuming work or backtracking | [2. Handoffs](#2-handoffs) |
+| Ordering dependent work | [3. Prerequisites and slices](#3-prerequisites-and-slices) |
+| Assessing security review applicability | [4. Security review triggers](#4-security-review-triggers) |
 
 ## 1. Matching
 
-- Match the action's intent, scope, available evidence and lifecycle requirements. Use the requested outcome over wording alone. Gather only the context necessary to determine the appropriate skill.
-- When several skills qualify, use the narrowest one that owns the action. State the reason and any missing evidence that affects the choice. Apply AGENTS.md section 2 when a required decision remains open.
+- A routing decision identifies the narrowest applicable owner based on the requested outcome, scope, evidence and lifecycle requirements. Record the reason and missing evidence that affects the choice. Gather only the context needed to establish the route.
 
-## 2. Handovers
+## 2. Handoffs
 
-- Carry forward the approved scope, stage, outcome, supporting evidence, blockers and next action. Identify the source or behavior each check covered. Distinguish confirmed results, source observations, inferences, potential risks and unverified claims.
-- On resume, reassess the next action against current source and available evidence. When prior context is unavailable, reconstruct scope, decisions and progress from the request and available evidence. Route any required specialist investigation. Ask only for information that cannot be reliably recovered and is needed to proceed.
-- On backtracking, retain the failure or gap, supported cause, return stage and attempt count in the available context. Route affected verification and review before resuming finalization. Retry the same unresolved gate only with material new evidence, a relevant source or environment change, or an untried authorized action. Honor the diagnostics attempt limit and report what would allow work to resume.
+- Handoff evidence identifies approved scope, current phase, outcome, supporting evidence, blockers and next action. Identify the source or behavior each check covered and distinguish confirmed results, source observations, inferences, potential risks and unverified claims.
+- Resumed work relies on scope, decisions and progress supported by the request, current source and available evidence. User clarification addresses required information that cannot be recovered from those sources.
+- Backtracking evidence records the failure or gap, supported cause, return phase and attempt count. Reassessment of an unresolved gate requires material new evidence, a relevant source or environment change, or an untried authorized action. Applicable diagnostic attempt limits still apply.
+- Finalization requires current verification and review evidence for affected work. A blocked handoff identifies what would allow work to resume.
 
 ## 3. Prerequisites and slices
 
-- Confirm that new or changed shared API contracts are established before dependent work. Confirm that applicable methods, paths, request and response shapes, errors, authentication and access requirements are accounted for.
-- For work too large to verify in one step, route the preparation of coherent slices with observable boundary checks to the owning skill. Route prerequisite implementation and verification before dependent work, regardless of routing table order. Confirm that the source remains coherent between slices.
-- Confirm scoped code and tests are ready before routing slice verification. Confirm its boundary criteria and applicable diff review requirements are satisfied before dependent work. Pause dependents when a required check is blocked or deferred. Route verification of interactions across slices before concluding integrated verification.
+- A changed shared API contract establishes applicable methods, paths, request and response shapes, errors, authentication and access requirements before dependent work.
+- A slice leaves the source coherent and has observable boundary criteria. Slice verification requires the scoped code and tests to be ready. Dependent work requires applicable prerequisite implementation, verification and diff review evidence. Blocked or deferred required checks leave that dependency unresolved.
+- Integrated verification covers interactions across slices.
 
 ## 4. Security review triggers
 
@@ -41,4 +39,4 @@ Require security review when the scope adds or changes:
 
 Routine baseline controls, such as input validation, bound queries, framework filtering or sorting, escaped output, secure session cookies and secrets from configuration, are assessed through normal checks and engineering review.
 
-Confirm that applicable security requirements are addressed and reported risks are routed to the appropriate skill. Assess security review applicability against the current scope and available evidence, including when later slices will add protections. Apply AGENTS.md section 2 immediately to reported Critical risks.
+Assess applicability from current scope and evidence, including protections planned for later slices. Review evidence accounts for applicable security requirements and identifies the owner of reported risks. Apply the governing stop conditions immediately to reported Critical risks.

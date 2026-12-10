@@ -40,7 +40,7 @@ DELETE /api/v1/contacts/{id}    204 | 404
 
 ## 2. Official provider sources
 
-Before implementing or changing a third-party integration, consult the provider's official API reference, integration guides, or changelog for the API version in use. Verify the behavior the change depends on, such as authentication, payloads, rate limits, retry rules, or webhook signatures.
+Support version-dependent integration behavior with the provider's official API reference, integration guides or changelog for the version in use. Evidence covers the assumptions the change depends on, such as authentication, payloads, rate limits, retry rules or webhook signatures.
 
 Record the API version, direct links to the relevant official pages, and what each source confirms.
 

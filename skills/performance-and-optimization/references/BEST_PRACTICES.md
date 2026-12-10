@@ -38,5 +38,5 @@ Standards for measuring and improving performance without changing behavior.
 
 ## 4. Regression guards
 
-- Add a benchmark, size budget or load check that fails when the gain is lost. Set its threshold from the measured result with a recorded margin.
+- A benchmark, size budget or load check detects loss of the measured gain. Base the threshold on the measured result and record the margin.
 - Keep guards deterministic enough to run in the project's normal checks, or record where and how often they run.

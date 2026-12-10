@@ -18,7 +18,7 @@ Engineering standards for server code: routes, validation, use cases, persistenc
 
 ## 1. Server design
 
-- Keep server responsibilities separate. Use focused functions, descriptive names, guard clauses and comments that explain constraints. Extract shared behavior when it has one responsibility. Keep independent domains separate even when their code looks alike.
+- Keep server responsibilities separate. Use focused functions, descriptive names and guard clauses so the code explains itself without comments. Extract shared behavior when it has one responsibility. Keep independent domains separate even when their code looks alike.
 - Give data definitions, rules and contracts one authoritative source. Shape API responses from that source. Resolve defects at their cause and preserve validation and error reporting.
 
 ## 2. Server conventions
@@ -51,7 +51,6 @@ No repositories that only wrap the ORM, and no generic "manager" classes. Non-tr
 ## 4. Authorization and security
 
 - An application with user accounts or per-user data, has authentication from its first build: sign-in, sign-out and current-user endpoints built on the framework's authentication facility, with registration or invited accounts as the request describes. Every other route sits behind it.
-- Every authenticated route sits behind the authentication layer.
 - Where records have an owner (user, account, tenant), load them through it so foreign IDs return 404. Add explicit policies when authorization depends on more than ownership.
 - Enforce business eligibility on the server; client guards and disabled buttons are not security.
 - No mass assignment of untrusted input; bound parameters for raw SQL.
@@ -123,7 +122,7 @@ Use these when the request and the stack's own conventions leave a choice open. 
 | Concern | Default |
 |---|---|
 | API shape | Use the agreed API contract |
-| Authentication | Built in the first slice with the framework's facility, as in section 4. For a browser client on the same site, cookie sessions with CSRF protection, such as Laravel Sanctum's SPA mode; for mobile or third-party clients, revocable tokens |
+| Authentication | Built in the first slice with the framework's facility, as in section 4. For a browser client on the same site, cookie sessions with CSRF protection; for mobile or third-party clients, revocable tokens |
 | Accounts | Sign-in, sign-out and current user. Self-registration only when the request describes public sign-up; otherwise seeded or invited accounts |
 | Data ownership | As the request or the user's answer sets it: per user, per team or account, or shared across the application. Never assume one; when the request leaves it open, it is a choice to ask the user |
 | Lists | Paginated from the first version, with stable ordering |
@@ -155,7 +154,7 @@ Code that other projects depend on. The public API is a contract with users you 
 - **No global side effects:** importing the library must not change global state, read configuration files, open connections or write output. Users configure behavior explicitly.
 - **Errors users can handle:** throw or return documented error types, never exit the process, never print to standard output or error unless that is the library's purpose; leave logging to the caller.
 - **Support matrix:** state the supported language and runtime versions, and test against the oldest and newest of them.
-- **Documented API:** every public symbol has a docstring or comment with parameters, return value, errors and an example where useful; changes to the public API update the docs and the changelog in the same change.
+- **Documented API:** every public symbol is covered in the reference documentation with parameters, return value, errors and an example where useful; changes to the public API update the docs and the changelog in the same change.
 - **Tests at the boundary:** test through the public API as a user would; tests that import internals are allowed but must not be the only coverage.
 
 ### A2. Command-line tools

@@ -2,6 +2,24 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.7.0
+
+- Setup preserves the contents of the Project-Specific Rules section in `AGENTS.md` during upgrades. The manifest and `--check` track the kit-managed portion through the section heading.
+- Revised the installed Best Practices references to align with their owning skill instructions. Navigation tables link to the applicable standards, with existing section numbers retained.
+- `--check` now reports outdated managed instructions and tool copies when their contents match the installed manifest but differ from the kit at the same version. `--update` refreshes those files under the existing ownership checks.
+- Setup validates `.gitignore` before modifying installed instructions. For current-version installations, `--check` detects missing or overridden ignore rules and tracked files for the project profile and enabled backlog checkpoints.
+- **Code Review and Quality** now applies strict standards to every review: maintainability, simplicity, technical debt and unnecessary or speculative code, such as AI-generated slop. Any confirmed in-scope violation requires changes, whatever its severity. Code audits route to it alone. Full-suite decisions and grouped full-suite runs are removed: each specialist runs the checks that cover its work, and **Repository and Release** runs the project's checks on a release candidate.
+- Added **Architecture Review**. In REVIEW, after the engineering verdict, Skill Master routes it when the change adds, removes or moves a module, or makes a module start or stop importing another. An architecture audit routes it alone; a codebase audit routes Code Review and Quality and then Architecture Review, which uses the verdict's findings as evidence.
+- **Debugging and Diagnostics** now finds and fixes the root cause of test failures, build failures and runtime errors: it reproduces the failure, names the cause, applies the minimal fix and reruns the reproduction and affected checks.
+- Renamed **Test Driven** to **Test and Prove**. It owns maintained tests and fixtures, test corrections backed by established requirements, regression baselines, acceptance, smoke and end-to-end verification, controlled experiments, requirement-to-evidence traceability and flaky tests.
+- Renamed **Documentation and Comments** to **Documentation and ADRs**. It covers documentation and architecture decision records, and no longer writes code comments.
+- AGENTS.md section 4 forbids adding code comments, including doc comments, docstrings and commented-out code. Tool directives such as a shebang or linter pragma are allowed. Backend and Frontend standards no longer ask for comments.
+- The lifecycle's DEFINE to FINALIZE steps are now called phases instead of stages.
+- **Question and Answer** now runs adaptive interviews, one focused question at a time, and records decisions as `Confirmed` or `Assumed`. The single "defaults" reply and five-question rounds are removed. **Specifications and Requirements** turns the confirmed decisions into requirements and acceptance criteria.
+- AGENTS.md section 3 requires confirmation that a named database is disposable before migrating, seeding or resetting it, without a fixed question round.
+- Upgrades retire unchanged `test-driven` and `documentation-and-comments` skill files and tool copies. Update project references to `.agents/skills/test-and-prove/` and `.agents/skills/documentation-and-adrs/`.
+- Upgrade with `npx @bryanlollers/agent-kit@1.7.0 --update --dry-run`, then rerun without `--dry-run` and verify with `--check`.
+
 ## 1.6.0
 
 - Installs standalone Agent Kit instructions and skills. Skill Master defines the lifecycle, and specialists use the request, source and available evidence independently.

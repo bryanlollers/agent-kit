@@ -1,11 +1,12 @@
 [
   "api-and-integration",
+  "architecture-review",
   "backend-engineering",
   "backlog-management",
   "code-review-and-quality",
   "debugging-and-diagnostics",
   "devops-and-configuration",
-  "documentation-and-comments",
+  "documentation-and-adrs",
   "frontend-ui-engineering",
   "performance-and-optimization",
   "planning-and-task-breakdown",
@@ -14,5 +15,5 @@
   "security-and-hardening",
   "skill-master",
   "specifications-and-requirements",
-  "test-driven"
+  "test-and-prove"
 ]
