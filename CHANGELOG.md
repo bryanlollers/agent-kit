@@ -2,6 +2,10 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.7.1
+
+unreleased
+
 ## 1.7.0
 
 - Setup preserves the contents of the Project-Specific Rules section in `AGENTS.md` during upgrades. The manifest and `--check` track the kit-managed portion through the section heading.

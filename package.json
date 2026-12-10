@@ -1,6 +1,6 @@
 {
   "name": "@bryanlollers/agent-kit",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Standalone skill orchestration and project instructions for AI coding agents, installed into a Git repository.",
   "keywords": [
     "agents",
