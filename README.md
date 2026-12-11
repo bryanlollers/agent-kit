@@ -36,7 +36,7 @@ Give the agent the outcome you want or name a skill directly. The agent selects 
 | Planning | [Planning and Task Breakdown](skills/planning-and-task-breakdown/SKILL.md) |
 | Requirements, tooling and project profiles | [Specifications and Requirements](skills/specifications-and-requirements/SKILL.md) |
 | Failure fixes, tests and verification evidence | [Debugging and Diagnostics](skills/debugging-and-diagnostics/SKILL.md), [Test and Prove](skills/test-and-prove/SKILL.md) |
-| Application code and business rules | [Backend Engineering](skills/backend-engineering/SKILL.md), [Frontend UI Engineering](skills/frontend-ui-engineering/SKILL.md) |
+| Application code, business rules, and implementation checks | [Backend Engineering](skills/backend-engineering/SKILL.md), [Frontend UI Engineering](skills/frontend-ui-engineering/SKILL.md) |
 | Shared API contracts and third-party integrations | [API and Integration](skills/api-and-integration/SKILL.md) |
 | Performance and security | [Performance and Optimization](skills/performance-and-optimization/SKILL.md), [Security and Hardening](skills/security-and-hardening/SKILL.md) |
 | Setup, configuration, documentation and decision records | [DevOps and Configuration](skills/devops-and-configuration/SKILL.md), [Documentation and ADRs](skills/documentation-and-adrs/SKILL.md) |
@@ -53,7 +53,8 @@ Give the agent the outcome you want or name a skill directly. The agent selects 
 | "Fix the typo on the settings page." | The agent makes the targeted edit, runs the applicable checks and obtains the required review. |
 | "Review the export flow for correctness." | **Code Review and Quality** reports its verdict and evidence-backed findings. |
 | "Find out why export sometimes stays queued." | **Debugging and Diagnostics** reproduces the symptom, names the root cause, applies the minimal fix and reruns the reproduction, or records what evidence is still missing. |
-| "Add a regression test for the export bug." | **Test and Prove** writes the test ahead of the fix and records its expected failure. |
+| "Add a regression test for the export bug." | **Test and Prove** owns the standalone test and records its expected failure before the fix. |
+| "Add pagination to the export endpoint and test it." | **Backend Engineering** implements the change and writes and runs its covering tests before handing off for engineering review. |
 | "The cart page is slow." | **Performance and Optimization** measures a baseline, optimizes the measured bottleneck and measures again. |
 | "Check the login flow for security issues." | **Security and Hardening** records evidence-backed findings. Authorized fixes go through the owning skill and return to security review. |
 | "Resume the CSV export change." | The agent re-establishes scope and progress from the request, source and available evidence. Skill Master assists when the next action is uncertain. With backlog tracking enabled, **Backlog Management** first identifies the recorded task; with a checkpoint, it reconciles the recorded state against Git before work continues. |
@@ -78,7 +79,9 @@ DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE organizes engineeri
 
 For example, a background CSV export might require planning, backend and frontend implementation, and covering checks. Establish shared contracts and prerequisite evidence before dependent work. Obtain the engineering verdict and all separately applicable reviews.
 
-**Code Review and Quality** reports its verdict and check evidence separately. Overall completion requires the requested outcome, current verification, required reviews, documentation, approvals and applicable backlog reconciliation. Skill Master assesses completion only when uncertain or explicitly requested.
+**Frontend UI Engineering** owns browser checks for changed client flows and records the results or a concrete blocker before handing off. **Code Review and Quality** assesses the available verification evidence, runs applicable shared project checks, and reports its verdict and check evidence separately.
+
+Overall completion requires the requested outcome, current verification, required reviews, documentation, approvals and applicable backlog reconciliation. Skill Master assesses completion only when uncertain or explicitly requested.
 
 ### Approvals
 
@@ -159,7 +162,7 @@ npx @bryanlollers/agent-kit@latest --update
 
 - `--check` reports missing or modified managed files, mirror drift, incompatible tool bridges, and obsolete or unexpected instructions. When the installed version matches the running kit, it also flags managed instructions that match the manifest but differ from the kit's contents. Run `--update --dry-run` to preview refreshing those files and their tool copies. Unrelated custom skills are outside the check.
 - For a current-version installation, `--check` verifies that Git ignores the project profile and, when `BACKLOG.md` exists, the recovery checkpoint folder. It reports missing entries, overridden ignore rules, and tracked content. Use `--update --dry-run` to preview restoring `/.agent-docs/` or `--backlog --dry-run` for `/.backlog/checkpoints/`. Resolve overrides and tracked content manually.
-- Setup validates inventory, manifest and destinations before writing, and refuses to downgrade a newer install. Use `--dry-run` to preview writes, retirements and conflicts.
+- `--update` refreshes managed instructions and selected tool copies, including revised skill files from a build with the same version number. Setup validates inventory, manifest and destinations before writing, and refuses to downgrade a newer install. Use `--dry-run` to preview writes, retirements and conflicts.
 - Keep your project rules and references under `## 10. Project-Specific Rules` in `AGENTS.md`. Upgrades preserve everything below that heading byte for byte. The manifest tracks the kit-managed portion through the heading.
 - Setup stops before writing when proposed changes would replace differing unmanaged or locally modified kit-controlled content. Move the file aside, merge the guidance, or explicitly authorize replacement with `--replace-unmanaged PATH`, using the reported repository-relative path. Identical contents can be recorded as managed without rewriting.
 - If the manifest is invalid, restore a known-good copy from Git or a backup and retry. The installer preserves the existing files and mirrors while ownership is uncertain.
