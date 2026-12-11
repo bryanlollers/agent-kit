@@ -1,6 +1,6 @@
 ---
 name: test-and-prove
-description: Proves that behavior meets established requirements through maintained tests and fixtures, regression baselines, acceptance, smoke and end-to-end checks, and controlled experiments, with traceable and reproducible evidence. Use when tests or fixtures are the deliverable, a test needs correcting to match established requirements, a confirmed defect lacks regression coverage, or an implementation needs evidence against its acceptance criteria.
+description: Proves that behavior meets established requirements through maintained tests and fixtures, regression baselines, acceptance, smoke and end-to-end checks, and controlled experiments, with traceable and reproducible evidence. Use when tests, fixtures or behavioral verification are a separate deliverable, a test needs correcting to match established requirements, or a confirmed defect lacks regression coverage.
 ---
 
 # Test and Prove
@@ -18,7 +18,7 @@ Establish reproducible evidence that behavior meets approved requirements throug
 - The deliverable is a maintained test, fixture, smoke test or end-to-end scenario.
 - An existing test contradicts established requirements and needs correcting.
 - A confirmed defect needs a regression test, before or after its fix.
-- An implementation needs behavioral or acceptance verification against its criteria.
+- Behavioral or acceptance verification against established criteria is a separate deliverable.
 - The task needs a controlled experiment or simulation to show how the system behaves.
 - Acceptance criteria need tracing to the tests and results that cover them.
 - A test passes and fails on the same source, or its result depends on execution order.
@@ -26,7 +26,6 @@ Establish reproducible evidence that behavior meets approved requirements throug
 ### When Not to Use
 
 - A test, build or runtime failure has no reproduction confirming its cause.
-- The tests are part of implementing a production behavior change in the same action.
 - The change is to shared test infrastructure, runners or CI.
 - The action gives an engineering review verdict, or runs shared whole-project checks.
 
@@ -35,13 +34,14 @@ Establish reproducible evidence that behavior meets approved requirements throug
 - Standalone maintained tests and fixtures.
 - Test corrections supported by established requirements.
 - Regression coverage and failing baselines.
-- Behavioral, acceptance, smoke and end-to-end verification.
+- Independently scoped behavioral verification, including acceptance, smoke and end-to-end checks.
 - Controlled experiments and simulations.
 - Requirement-to-evidence traceability.
 - Test reliability and reproducibility.
 
 ## Constraints
 
+- Do not take over tests or checks that cover a production behavior change while the implementation owner is still delivering that change.
 - Do not change production code in a task whose deliverable is a test or verification evidence.
 - Do not change an expectation without an approved behavior change or evidence that the test contradicts established requirements.
 - Do not weaken, skip or remove tests to make a check pass.

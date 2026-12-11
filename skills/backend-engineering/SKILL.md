@@ -29,6 +29,10 @@ Deliver maintainable backend code that preserves authoritative business rules, s
 - Delivering maintained tests or fixtures as a standalone result.
 - Assessing security risks or measuring performance.
 
+## Ownership
+
+- Backend changes and their covering tests, including writing and running those tests and recording results or blockers.
+
 ## Process
 
 1. Inspect affected entry points, owning layers, authoritative rules, dependencies and consumers.
