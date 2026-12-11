@@ -53,6 +53,7 @@ Standards for finding, fixing and preventing security weaknesses.
 - Set urgency by reachability. Verify authorized fixes on reachable application paths and record the security verification evidence. Record findings outside the authorized scope or confined to development tooling, tests or unused code, and explain why any remaining work is deferred.
 - Prove each fix with a test or check that fails against the vulnerable version. Keep the proof in the project's normal checks.
 - Never demonstrate a vulnerability against live systems, real accounts or real data.
+- Identify the affected responsibility and owner of each reported security risk. Do not treat planned or deferred security controls as established protections.
 
 ## 6. Threat model
 

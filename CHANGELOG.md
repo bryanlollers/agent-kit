@@ -2,6 +2,16 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.7.2
+
+- Route directly to the owning skill when the action, ownership and prerequisites are clear. Answer general questions directly when no skill applies. Invoke `skill-master` for uncertainty or when requested, in place of the mandatory initial call in 1.7.1.
+- Use the lifecycle as a map of responsibilities. Choose the next action from current evidence and outstanding requirements. Resolve failures at their cause, preserve valid evidence, and verify interactions across implementation slices. Plan when requested or when the approach or dependency order needs to be established.
+- Create or refresh the project profile through `specifications-and-requirements` before dependent work when project changes or actionable investigations require it.
+- Keep covering tests with `backend-engineering` during backend implementation. Use `test-and-prove` for standalone tests, test corrections and independently scoped verification. `frontend-ui-engineering` owns browser checks for changed flows and records results or a concrete blocker before handing off. `code-review-and-quality` assesses that evidence and runs applicable shared project checks.
+- Specify security review triggers in the governing template and require the engineering verdict before any applicable architecture review. Reassess verification and review evidence when the source, requirements or environment changes.
+- Clarify when to load existing topic files in the architecture, backend, frontend and engineering review Navigation tables. Keep the progressive reference-loading rules from 1.7.1.
+- Clarify the installer help for `--update` and `--check`. To upgrade a 1.7.1 installation from this checkout, preview with `node bin/agent-kit.js --update --dry-run <target-repo>`, apply the update, then verify with `--check`.
+
 ## 1.7.1
 
 - Skills now load Best Practices progressively. Agents read the owning skill’s `BEST_PRACTICES.md` in full, then follow its index to read applicable topics, required foundations, and dependencies. They reuse guidance already in context, reassess it when scope changes, and fall back to a broader read when the index is missing or unreliable.

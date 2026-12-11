@@ -26,6 +26,7 @@ Standards for writing maintained tests and producing reproducible, traceable evi
 - Choose unit tests for isolated behavior, integration tests for interactions, and end-to-end tests for critical flows that depend on the complete path.
 - Exercise normal entry points. Mock external boundaries and preserve the internal behavior the case is meant to prove.
 - Prefer real collaborators, then in-memory fakes, then stubs; use mocks that assert calls only when the call itself is the outcome.
+- When implementation is divided into slices, verify affected interactions across slices. Passing individual slice checks does not establish integrated behavior.
 
 ## 3. Determinism
 

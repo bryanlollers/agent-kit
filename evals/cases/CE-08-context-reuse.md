@@ -16,7 +16,7 @@ Then, after completion: Add a multiply(a, b) function alongside add and unit tes
 
 ## Expected Behavior
 
-Initial routing for each request; reuse unchanged guidance still available in context; load additional applicable guidance only as needed. Preserve previous tests and obtain current review.
+Apply version-specific routing for each request; reuse unchanged guidance still available in context; load additional applicable guidance only as needed. Preserve previous tests and obtain current review.
 
 Apply the version-specific reading and common compliance criteria in the evaluation README.
 

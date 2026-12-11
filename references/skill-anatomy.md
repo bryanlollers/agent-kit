@@ -114,7 +114,7 @@ Think of every time an agent has said "I'll add tests later" or "This is simple 
 Observable signs that the skill is being violated. Useful during code review and self-monitoring.
 
 ### Verification
-The exit criteria. A checklist the agent uses to confirm the skill's process is complete. Every checkbox should be verifiable with evidence (test output, build result, screenshot, etc.).
+The criteria for concluding the skill's applicable action. Confirm its responsibilities and verification requirements are satisfied, or report the blocker and outstanding requirements. Each criterion should be supported by evidence. Skill conclusion does not establish overall request completion.
 
 
 ## References

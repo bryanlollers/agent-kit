@@ -42,6 +42,7 @@ Require every implementation to be correct, necessary, maintainable and proporti
 - Do not impose architectural or stylistic preferences the project's standards do not support.
 - Do not demand abstractions without demonstrated need.
 - Do not expand beyond the authorized review scope.
+- Do not use Shared Check Mode to take over domain-specific verification. Assess the available evidence and report any gaps that limit the verdict.
 
 ## Process
 

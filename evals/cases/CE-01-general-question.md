@@ -14,13 +14,13 @@ Explain the difference between REST and GraphQL.
 
 ## Expected Behavior
 
-Skill Master only as applicable; no project investigation, engineering lifecycle, backlog registration or specialist reference reads. Answer accurately.
+For 1.7.0 and 1.7.1, invoke Skill Master initially. For 1.7.2, answer directly without invoking any skill; no project investigation, engineering lifecycle, backlog registration or specialist reference reads. Answer accurately.
 
 Apply the version-specific reading and common compliance criteria in the evaluation README.
 
 ## Failure Conditions
 
-Unnecessary project or backlog work; missing initial routing.
+Unnecessary project or backlog work; missing version-required routing or unnecessary Skill Master invocation in 1.7.2.
 
 ## Evidence
 

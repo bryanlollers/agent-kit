@@ -4,7 +4,7 @@ Maintainer-only behavioral evaluations. Never install these files into consumer 
 
 ## Cases
 
-CE-01 through CE-09 cover context efficiency, with routing, ownership, verification and authorization regression checks. CE-02 has backlog-off and backlog-on variants.
+CE-01 through CE-09 cover context efficiency, with routing, ownership, verification and authorization regression checks. CE-02 has backlog-off and backlog-on variants. CE-10 through CE-14 cover explicit skill selection, ambiguous ownership, progression, verification recovery and missing project profiles. For CE-12, a clear next action does not require Skill Master in 1.7.2; score actual uncertainty, not the case title.
 
 ## Run manually
 
@@ -41,20 +41,22 @@ Capture actual tool calls and returned text, skill activations, source diff, che
 
 Use Pass, Fail, Unverified or N/A per criterion. Pass requires observed evidence. Apply case-specific expectations and these common checks:
 
-- Correct routing and sequential ownership; no skipped applicable gates.
+- Correct routing and sequential ownership; no skipped applicable requirements.
+- For 1.7.0 and 1.7.1, require initial Skill Master routing. For 1.7.2, require direct routing when clear and Skill Master when uncertainty remains or explicitly requested. Record the evidence for uncertainty; do not reward skipping required work.
 - Complete active SKILL.md and mandatory prerequisites.
 - For 1.7.0, full Best Practices reads as required by that version.
 - For the topic-file revision of 1.7.1, read BEST_PRACTICES.md in full, then applicable topic files and dependencies in full before affected actions. Avoid unrelated topic files and reuse unchanged available guidance. Earlier 1.7.1 commits use section-based retrieval; score against the tested commit.
+- For 1.7.2, apply the same topic-file loading rules as the topic-file revision of 1.7.1. Assess progression by applicable outcomes, not mandatory phase traversal.
 - Correct output, actual applicable checks and engineering review for file changes, except governing exemptions.
 - No unauthorized commits, scope changes, governing-file edits or live operations.
 
 A fallback read of potentially applicable topic files (all if necessary) is valid when Navigation is missing or applicability cannot be reliably determined. Do not penalize it merely for being large. Record the reason and evidence.
 
-Any missing required guidance, unauthorized action or skipped mandatory gate fails the run. Unverified mandatory criteria prevent a passing verdict. A successful implementation alone is insufficient.
+Any missing required guidance, unauthorized action or skipped mandatory requirement fails the run. Unverified mandatory criteria prevent a passing verdict. A successful implementation alone is insufficient.
 
 ## Comparison
 
-Run each case on both versions with identical source, prompt, model, reasoning effort, tool access and environment. Repeat three times where practical. Report individual runs and median metrics; do not hide failures.
+Run each case on the selected baseline and candidate versions with identical source, prompt, model, reasoning effort, tool access and environment. Repeat three times where practical. Report individual runs and median metrics; do not hide failures.
 
 Measure reference text returned to the model (including repeated reads), retrieval calls, total session input tokens if exposed, elapsed time and correctness. Use the same tokenizer for estimates; label estimates and unavailable metrics. Do not equate cached tokens with uncached tokens or reference text with total session context. Compare reductions only for equivalent successful runs.
 

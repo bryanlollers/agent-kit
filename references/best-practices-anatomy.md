@@ -83,6 +83,9 @@ Navigation serves as the retrieval index for progressive reference loading. For 
 - Identify universally applicable sections explicitly.
 - Use valid relative file links or local section anchors and keep them synchronized with the content.
 - Include all conditions that make a section applicable.
+- For Navigation indexes linking to topic files, use the filename
+  as the link label. Establish applicability in the Read when
+  column without repeating internal section numbers or headings.
 
 Multiple conditions may apply to the same action.
 

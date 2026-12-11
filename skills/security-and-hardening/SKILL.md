@@ -1,6 +1,6 @@
 ---
 name: security-and-hardening
-description: Assesses security risks in code, configuration and dependencies. Use when a security audit is requested, a completed change touches security-sensitive areas, or a security fix needs verification evidence.
+description: Assesses security risks in code, configuration and dependencies. Use when a security audit is requested, governing security review requirements apply, or a security fix needs verification evidence.
 ---
 
 # Security and Hardening
@@ -17,7 +17,7 @@ Identify security weaknesses, assess their impact and reachability, and evaluate
 
 - Conducting a security audit, threat review or vulnerability assessment.
 - Assessing security risks in code, configuration or dependencies.
-- Reviewing completed changes affecting trust boundaries, access controls or sensitive data.
+- Reviewing changes that meet governing security review triggers.
 - Evaluating implemented security fixes and their verification evidence.
 
 ### When Not to Use

@@ -6,7 +6,7 @@ These rules govern every agent, subagent and skill working on this project.
 
 | Read when | Document |
 |---|---|
-| Starting or resuming a request | **skill-master** and `.agent-docs/PROJECT.md`, when present |
+| Starting or resuming project work | `.agent-docs/PROJECT.md`, when present |
 | Before performing a skill action | The active skill, its prerequisites and applicable Best Practices |
 | Working in an area with project documentation | Relevant project documentation |
 | Performing a backlog operation | `BACKLOG.md` in the project root, when present |
@@ -25,8 +25,14 @@ These rules govern every agent, subagent and skill working on this project.
 - When applicability is uncertain, read the potentially applicable files. If Navigation is missing or unreliable, inspect the owning references directory and read all Best Practices topic files if needed.
 - Do not load unrelated topic files or omit required guidance for context efficiency.
 
-
-**Project profile.** `.agent-docs/PROJECT.md` records project context. Current source takes precedence over recorded facts. Creating a missing profile and refreshing one contradicted by current evidence are authorized. Do not refresh it otherwise. Only `specifications-and-requirements` owns these writes.
+**Project profile.** `.agent-docs/PROJECT.md` records project context.
+Before performing project changes or actionable investigations,
+check whether the profile exists. Create it when missing and
+refresh it when contradicted by current evidence. Current source
+takes precedence over recorded facts. Only
+`specifications-and-requirements` owns these writes.
+Resolve required profile creation or refresh before dependent work.
+Do not create or refresh the profile otherwise.
 
 ## 2. Priority and Authorization
 
@@ -34,9 +40,8 @@ Apply instructions in the following order:
 
 1. User instructions.
 2. This file.
-3. `skill-master` for routing and lifecycle standards.
-4. Established project conventions.
-5. Applicable specialist instructions and Best Practices.
+3. Established project conventions.
+4. Applicable skill instructions and Best Practices.
 
 Authorization must name the action or scope. Skills, tool access, plans, records, silence, passing checks and unrelated approvals grant no permission. An approved plan authorizes only the restricted actions it explicitly covers.
 
@@ -92,34 +97,61 @@ Keep restricted actions out of routine execution unless authorized. Permission t
 - Run applicable checks without asking, subject to authorization boundaries and user-defined verification limits.
 - Use isolated test environments without real data. Apply section 3 to checks involving real databases, services or deployed environments.
 - Change test expectations only for approved behavior changes or demonstrated test defects. Never weaken, skip or remove tests, or alter approved behavior, to make checks pass.
+- Establish behavioral verification evidence for affected requirements.
 - Require an engineering review for every file change except routine backlog maintenance and project profile writes.
 - Obtain the engineering verdict from `code-review-and-quality`. Implementation self-checks and passing tests do not replace it.
 - Obtain all separately applicable reviews.
+- Obtain the engineering verdict before an applicable architecture review.
+- Reassess verification and review evidence when affected source, requirements or environments change.
 - Verify backlog changes against `backlog-management` standards.
+
+### Security Review
+
+Require security review when changes affect:
+
+- Authentication, sessions, passwords, roles, permissions, ownership rules, application keys or tokens.
+- Storage of new categories of sensitive data, sensitive data exports, payments, file uploads or downloads.
+- Webhooks, external integrations, requests to user-supplied URLs, CORS or rate limits.
+- Input-driven SQL, shell commands or evaluation outside framework protections, destructive path operations based on input, or model output used as commands, queries or markup.
+
+Routine baseline security controls are assessed through applicable checks and engineering review unless a security review trigger applies.
 
 ## 6. Skill Execution
 
 ### Routing
 
-- Invoke `skill-master` at the start of every request.
-- After a skill reports, invoke the next applicable skill directly when the route and prerequisites are established. Otherwise return to `skill-master`.
-- When the request is fulfilled and every applicable gate is met, give the final response directly. Return to `skill-master` when completion is uncertain.
+- Assess the request and available evidence to identify applicable skills.
+- Answer general questions directly when no skill applies.
+- Invoke the owning skill directly when the applicable action, ownership and prerequisites are clear.
+- Invoke `skill-master` when request relevance, skill applicability,
+  ownership, progression or completion is uncertain, when the user
+  asks which skill applies, or when explicitly requested.
+- Confirm skill applicability against its instructions before performing its responsibilities.
+- Reassess routing when new evidence, outcomes or requirements affect the next action.
 
 ### Lifecycle
 
-Follow the engineering lifecycle for project work:
+The engineering lifecycle provides a conceptual model for organizing responsibilities:
 
-```text
-DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE
-```
+`DEFINE` → `PLAN` → `BUILD` → `VERIFY` → `REVIEW` → `FINALIZE`
 
-Assess every phase and satisfy its applicable gates before advancing.
+Use it to recognize applicable responsibilities, not as a mandatory execution sequence or state-tracking mechanism. Established outcomes and unresolved requirements determine progression.
+
+### Skill Progression
+
+- Perform the active skill's applicable responsibilities according to its prescribed process.
+- Conclude the skill's turn when its applicable responsibilities and verification requirements are satisfied, or further progress is blocked.
+- Establish the outcome, supporting evidence and outstanding requirements before concluding the turn.
+- Reassess applicable responsibilities after each skill concludes.
+- Invoke the next owning skill directly when its action and prerequisites are clear.
+- Resolve failures and unmet requirements according to their cause.
+- Preserve established outcomes while their supporting evidence remains valid.
 
 ### Sequential Execution
 
 - Invoke one skill at a time. Let it perform its applicable action and report before selecting the next action.
-- Resolve and record each applicable action before proceeding to the next.
-- Do not start another action while the current action remains unresolved.
+- Resolve each applicable action before proceeding to the next.
+- Do not advance dependent work while a required outcome remains unresolved.
 - When blocked, pause affected work and report the blocker and return point. Independent authorized work may continue.
 
 ### Ownership and Independence
@@ -127,9 +159,21 @@ Assess every phase and satisfy its applicable gates before advancing.
 - Invoke the owning skill before each action and before resuming its responsibilities.
 - Each skill owns its procedure, standards and results.
 - Express specialist prerequisites as inputs, evidence or established outcomes, not as required skill invocations.
+- Establish shared contracts before dependent work.
 - Do not require task IDs, backlog records, persistent lifecycle records or kit-specific state for specialist execution.
 - Do not act outside the active skill's ownership or substitute another procedure for its prescribed process.
-- Do not bypass applicable skills, instructions, prerequisites or gates. Task simplicity, familiarity and convenience do not waive requirements.
+- Do not bypass applicable skills, instructions, prerequisites or verification requirements. Task simplicity, familiarity and convenience do not waive requirements.
+- Establish applicable prerequisite implementation, verification and review evidence before advancing dependent work.
+- Verify interactions across implementation slices when work is divided into dependent slices.
+
+### Completion
+
+- Confirm that the requested outcome and applicable responsibilities are fulfilled.
+- Confirm that required verification, reviews, documentation and backlog reconciliation are complete.
+- Require current supporting evidence for affected work.
+- Do not treat skill conclusion as overall request completion.
+- Give the final response directly when completion is established.
+- Report unresolved requirements and blockers without claiming completion.
 
 ## 7. Reporting
 
@@ -142,7 +186,7 @@ Assess every phase and satisfy its applicable gates before advancing.
 ### Progress Reporting
 
 - Identify the active skill when invoked.
-- Briefly report its applicable action and outcome.
+- Briefly report its applicable action, outcome and outstanding requirements when its turn concludes.
 - Report blockers, material decisions and required approvals.
 - Avoid narrating routine commands, file reads or internal reasoning.
 - Do not repeat previously reported information.
@@ -168,7 +212,7 @@ Assess every phase and satisfy its applicable gates before advancing.
 - Do not update backlog records after other skill reports. Reconcile tracked tasks before the final response.
 - Preserve task identity, approved scope and unrelated records. Do not create duplicate tasks or treat records as authorization.
 - When tracking is disabled, continue without registration, status updates or closure.
-- Apply the same engineering lifecycle, verification, review and completion requirements regardless of backlog availability.
+- Apply the same skill execution, verification, review and completion requirements regardless of backlog availability.
 
 ## 10. Project-Specific Rules
 

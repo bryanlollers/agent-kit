@@ -328,6 +328,8 @@ observed failures.
 | Constraint distant from the action | Guidance in one source invites an action another source forbids | Place the constraint in the context that governs the action |
 | Self-reported compliance | The agent's report claims steps that its actions do not show | Verify compliance from tool calls and results |
 | Context lost during long execution | Exact requirements are missing after summarization or in a delegated agent | Reload the authoritative source when exact details are required |
+| Event-anchored trigger | A required action is skipped because its trigger is ambiguous | Define the trigger using observable conditions and the action required when they are met |
+| Up-front route planning | The agent follows a predetermined route despite changed evidence or unmet prerequisites | Reassess the next applicable action against current outcomes, evidence and outstanding requirements |
 
 ### Context Poisoning
 

@@ -13,6 +13,8 @@ Use these standards for shared API contracts and third-party integration boundar
 
 ## 1. API contracts
 
+Before dependent implementation, establish the applicable methods, paths, request and response shapes, error responses, authentication and access requirements. Resolve conflicting contract expectations before dependent work proceeds.
+
 When a separate client, such as a single-page app or mobile app, consumes the server, the server is a REST API: JSON requests and responses, including errors, under a versioned prefix such as `/api/v1`, with no server-rendered pages.
 
 Use resource-oriented, versioned paths with correct verbs and status codes (`409` for state conflicts, `422` for validation). Use UTC ISO-8601 timestamps and expose server time where the client shows countdowns. Keep maintained API documentation aligned with the verified contract.

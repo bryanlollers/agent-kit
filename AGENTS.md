@@ -43,8 +43,8 @@ Keep changes consistent with the established orchestration patterns. Update the 
 | Content | Authoritative location |
 |---|---|
 | Repository maintenance policies | Root `AGENTS.md` |
-| Universal execution, activation, reporting and authorization policies | `templates/AGENTS.md` |
-| Skill discovery, routing, lifecycle standards and completion assessment | `skills/skill-master/SKILL.md` |
+| Universal routing, conceptual lifecycle, progression, completion, activation, reporting and authorization policies | `templates/AGENTS.md` |
+| Skill discovery and resolution of routing, prerequisite, progression and completion uncertainty | `skills/skill-master/SKILL.md` and its Best Practices |
 | Specialist ownership, applicability, procedures, constraints and verification | Each skill's `SKILL.md` |
 | Domain-specific standards and engineering practices | Each skill's `references/` Best Practices files |
 | Skill structure and writing standards | `references/skill-anatomy.md` |
@@ -62,7 +62,8 @@ Keep changes consistent with the established orchestration patterns. Update the 
 
 - Keep universal policies concise, explicit and enforceable.
 - Keep activation requirements in always-loaded instructions or skill descriptions.
-- Keep routing decisions and lifecycle exit gates with `skill-master`.
+- Keep universal routing, outcome-driven progression and completion requirements in the governing template. Keep uncertainty resolution and skill discovery with `skill-master`.
+- Treat lifecycle groupings as conceptual, not mandatory execution stages or exit gates.
 - Keep specialist procedures and domain standards outside the governing template.
 - Preserve sequential execution, authorization boundaries, mandatory verification, review and completion requirements.
 - Preserve direct skill handoffs without introducing unnecessary routing calls.

@@ -26,6 +26,14 @@ Deliver maintainable client code and accessible interfaces that preserve feature
 - Changing server-side or client-server shared code.
 - Delivering maintained tests or fixtures as a standalone result.
 
+## Ownership
+
+- Browser verification of changed client interactions and interface states.
+
+## Constraints
+
+- Do not conclude work on a changed browser flow until applicable browser checks have current results or a concrete blocker is recorded with the checks still outstanding.
+
 ## Process
 
 1. Inspect affected features, components, interactions, dependencies and state ownership.
