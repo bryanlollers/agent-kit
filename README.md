@@ -77,7 +77,7 @@ flowchart TD
     G --> H
 ```
 
-Independent actions can overlap where the host supports it. Dependent actions wait for the required inputs, decisions or evidence. Completion uses current checks, applicable review verdicts, documentation and backlog reconciliation.
+Independent actions can overlap where the host supports it. Dependent actions wait for the required inputs, decisions or evidence. For applicable file changes, the final report gives an engineering verdict separately from test results. Security-sensitive changes also require a security assessment. Completion depends on current evidence and any applicable documentation and backlog reconciliation.
 
 ### Approvals
 
@@ -133,6 +133,8 @@ While a task is In progress or Blocked, **Backlog Management** keeps a local che
 Pass a comma-separated list for multiple tools. Setup installs each skill in `.agents/skills/` and refreshes selected mirrors.
 
 Skill selection depends on the host. Skill instructions apply when loaded. Use host permissions or repository protections for safeguards that must apply before a skill loads.
+
+The 1.8.0 installer and skill mirrors were checked with all tool options. Behavioral evaluations were run on Codex CLI 0.172.0 on Windows. The evaluations observed multiple skills contributing to one task. Retention of multiple skills in later model context and agent behavior on other hosts remain unverified.
 
 ## Upgrading
 

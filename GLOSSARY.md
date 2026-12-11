@@ -19,7 +19,7 @@ Native discovery identifies candidate skills through their descriptions. Depende
 | **Skill conclusion** | The active skill's applicable responsibilities and verification are satisfied, or progress is blocked. Report its outcome, evidence and outstanding requirements; this does not establish overall completion. |
 | **Applicable skill** | The skill that owns the current action, such as reviewing a diff or changing an API. |
 | **Dependency order** | Satisfy applicable prerequisites before dependent work. Preserve the evidence needed for subsequent actions. |
-| **Direct handoff** | Invoking the next owning skill directly when the action and prerequisites are clear. Skills run one at a time and applicable verification requirements remain mandatory. |
+| **Direct handoff** | Proceeding with the applicable owner once the action and prerequisites are clear. Multiple skills can stay loaded while their actions follow the required dependency order. |
 | **Lifecycle Sequence** | DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE: conceptual responsibility groups, not a mandatory execution sequence or state-tracking mechanism. |
 | **Lifecycle phases** | DEFINE establishes the outcome, acceptance criteria, scope and affected owners. PLAN sets the approach, checks, approvals and risks. BUILD completes the scoped implementation and its tests. VERIFY produces task and covering check results. REVIEW obtains engineering and security verdicts. FINALIZE verifies documentation and deliverables, completes authorized repository, release or deployment actions, and assesses completion. |
 | **Implementation slice** | A coherent part of a change with an observable boundary check. Dependent slices wait for prerequisite evidence. |

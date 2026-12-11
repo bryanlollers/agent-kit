@@ -6,6 +6,7 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 
 - Install independently discoverable skills with support for loading multiple applicable skills. Dependencies govern actions through required inputs and evidence.
 - Use Skill Master to resolve uncertainty. Specialists own domain safeguards and verification.
+- Report an engineering verdict on the final diff for applicable file changes. Report a distinct security assessment for security-sensitive changes and identify any unverified trust assumptions.
 - Stop generating root instructions and Claude or Gemini context bridges. Gemini receives a skill mirror. Preview with `agent-kit --update --dry-run` and review legacy routing rules in preserved project files.
 
 ## 1.7.2
