@@ -1,6 +1,6 @@
 ---
 name: backlog-management
-description: Maintains persistent project task records and recovery checkpoints from registration through closure. Use when initializing, registering, prioritizing, splitting, updating, checkpointing, resuming, recovering, reconciling or closing backlog entries, or answering questions about recorded tasks.
+description: Maintains project backlog records and recovery checkpoints. Use when explicitly asked to initialize a backlog, or when registering, splitting, prioritizing, updating, recovering, reconciling or closing tracked tasks, recording blockers and progress, or answering questions about existing backlog entries.
 ---
 
 # Backlog Management
@@ -13,7 +13,7 @@ Preserve established requirements, decisions and evidence across sessions withou
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 - Read the existing `BACKLOG.md` directly from the project root,
   when present.
 
@@ -164,21 +164,6 @@ Do not perform missing engineering verification or review to establish closure e
 
 ## Verification
 
-- [ ] Records follow the established backlog structure.
-- [ ] Task IDs are unique and preserved.
-- [ ] Existing task records were matched before registration.
-- [ ] Approved scope and material decisions are preserved.
-- [ ] Priorities and dependencies reflect established requirements.
-- [ ] Status transitions reflect actual progress and evidence.
-- [ ] Historical and current verification evidence are distinguished.
-- [ ] Blockers identify outstanding requirements and resumption conditions.
-- [ ] Applicable checkpoint requirements are satisfied.
-- [ ] Each In progress or Blocked task has a checkpoint, and each Blocked task's checkpoint records the blocker.
-- [ ] Recovered tasks were reconciled against Git, and the reconciled state was written before reporting.
-- [ ] Completed tasks satisfy applicable completion requirements.
-- [ ] Cancelled tasks have recorded authorization and reasons.
-- [ ] Closed task records are preserved and their checkpoints removed.
-- [ ] Existing records and unrelated entries are preserved.
-- [ ] Reported outcomes match actual backlog and checkpoint changes.
-- [ ] Outstanding requirements, blockers and limitations are disclosed.
-- [ ] No specialist work was performed.
+- [ ] Check the answer or operation against the relevant saved records and checkpoints. For changes, confirm the persisted result follows the established structure and preserves IDs, unrelated entries, approved scope and decisions.
+- [ ] Verify the evidence that supports each affected status, priority and dependency. Apply the record matching, recovery, checkpoint and closure checks relevant to the operation, including authorization for cancellation and distinguishing current evidence from history.
+- [ ] Report the verified result, outstanding requirements and any blocker with its resumption condition. Confirm the work stayed within backlog ownership.

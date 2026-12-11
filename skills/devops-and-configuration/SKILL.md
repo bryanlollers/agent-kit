@@ -1,6 +1,6 @@
 ---
 name: devops-and-configuration
-description: Implements and changes project setup and shared configuration. Use when changing toolchains, dependencies, containers, CI, environments, infrastructure, shared test setup or operational configuration.
+description: Changes shared project setup, build and test infrastructure, and operational configuration. Use when updating toolchains, dependencies, lockfiles, package scripts, containers, CI, infrastructure as code, shared test setup, observability or environment settings, including fixes with a known setup or CI cause.
 ---
 
 # DevOps and Configuration
@@ -11,7 +11,7 @@ Maintain reproducible builds, reliable checks and consistent project environment
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -75,11 +75,6 @@ Maintain reproducible builds, reliable checks and consistent project environment
 
 ## Verification
 
-- [ ] Affected setup, configuration and dependency consumers are identified and checked.
-- [ ] Applicable version and compatibility requirements are verified.
-- [ ] Configuration keys and environment definitions are aligned.
-- [ ] Build and test setup remains reproducible.
-- [ ] No unauthorized check weakening or secret exposure.
-- [ ] Applicable infrastructure plans and rollback paths are verified.
-- [ ] Affected builds, pipeline steps and checks are executed and results recorded.
-- [ ] Outstanding checks and blockers are recorded.
+- [ ] Verify the requested setup or configuration outcome in the affected environments. Check affected consumers, compatibility, configuration alignment and build and test reproducibility.
+- [ ] Run affected build, pipeline and verification steps. Verify applicable infrastructure plans and rollback paths, and check that authorized controls and secret handling are preserved.
+- [ ] Record actual results, outstanding checks and blockers.

@@ -1,6 +1,6 @@
 ---
 name: planning-and-task-breakdown
-description: Chooses a source-grounded approach and applicable checks for a defined outcome. Use when a plan is requested, implementation requires establishing an approach or dependency order, or new evidence invalidates the current approach.
+description: Turns a defined outcome into an implementation approach with ordered work and verification checks. Use when asked for a plan, task breakdown or comparison of approaches, when dependency order needs establishing, or when new evidence invalidates the current plan.
 ---
 
 # Planning and Task Breakdown
@@ -11,7 +11,7 @@ Produce proportional, source-grounded plans with clear implementation steps, dep
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -82,10 +82,6 @@ Include applicable assumptions, blockers, approval boundaries and out-of-scope w
 
 ## Verification
 
-- [ ] The approach follows the defined outcome, authorized scope and current evidence.
-- [ ] Applicable features, authoritative sources and affected consumers are accounted for.
-- [ ] Steps have observable results and a valid dependency order.
-- [ ] Acceptance criteria map to covering checks.
-- [ ] Assumptions and out-of-scope work are recorded.
-- [ ] Prerequisites, blockers and approval boundaries are identified.
-- [ ] The first authorized action and applicable return points are clear.
+- [ ] Check that the plan covers the defined outcome within authorized scope and reflects current sources, affected features and consumers.
+- [ ] Confirm each step has an observable result and valid dependency order, and each applicable acceptance criterion has a covering check.
+- [ ] Identify the first authorized action, prerequisites, assumptions, exclusions, blockers, approval boundaries and applicable return points.

@@ -1,6 +1,6 @@
 ---
 name: security-and-hardening
-description: Assesses security risks in code, configuration and dependencies. Use when a security audit is requested, governing security review requirements apply, or a security fix needs verification evidence.
+description: Assesses security risks and evaluates verification evidence for implemented security fixes. Use when a security audit, threat review or vulnerability assessment is requested, a change meets governing security review triggers, or an implemented security fix needs reassessment.
 ---
 
 # Security and Hardening
@@ -11,7 +11,7 @@ Identify security weaknesses, assess their impact and reachability, and evaluate
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -95,15 +95,6 @@ Distinguish observed evidence from inferred exposure. Mark findings without demo
 
 ## Verification
 
-- [ ] Assessment scope, assets, entry points and trust boundaries are recorded.
-- [ ] Applicable threats and security standards are assessed.
-- [ ] Findings identify evidence, affected assets, reachability and severity.
-- [ ] Demonstrated vulnerabilities are distinguished from potential risks.
-- [ ] Paths sharing identified weaknesses are accounted for.
-- [ ] Corrective outcomes and required verification are identified.
-- [ ] For implemented fixes, affected paths and verification evidence are assessed.
-- [ ] For implemented fixes, remaining weaknesses and verification gaps are reported.
-- [ ] Unexamined areas, assumptions, blockers and limitations are disclosed.
-- [ ] No corrective changes were implemented during the assessment.
-- [ ] No live secrets, accounts, systems or production data were accessed to demonstrate vulnerabilities.
-- [ ] Required external actions are reported.
+- [ ] Confirm the assessment or fix evaluation addresses the requested scope and applicable standards. Identify affected assets, entry points, trust boundaries and related paths.
+- [ ] Ground findings in evidence of reachability, impact and severity. Distinguish demonstrated weaknesses from potential risks. Identify corrective outcomes and applicable verification, and assess the available evidence for implemented fixes.
+- [ ] Confirm the assessment respected its read-only and environment constraints. Report remaining weaknesses, unexamined areas, assumptions, verification gaps, blockers and required external actions.

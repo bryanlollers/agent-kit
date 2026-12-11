@@ -1,6 +1,6 @@
 ---
 name: debugging-and-diagnostics
-description: Finds and fixes the root cause of test failures, build failures and runtime errors through reproduction, isolation, a minimal fix and a confirming check. Use when a test fails, a build breaks, code throws or previously working behavior regresses, and no reproduction has confirmed the cause.
+description: Diagnoses functional failures with an unconfirmed cause and verifies minimal fixes for confirmed causes it isolates. Use when a test, build, compilation or dependency resolution fails, an application crashes or behaves unexpectedly, or a functional regression needs root-cause analysis.
 ---
 
 # Debugging and Diagnostics
@@ -11,7 +11,7 @@ Establish the root cause of a failure through reproducible evidence, isolate the
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -86,14 +86,6 @@ Establish the root cause of a failure through reproducible evidence, isolate the
 
 ## Verification
 
-- [ ] Expected and observed behavior are tied to the relevant source revision and environment.
-- [ ] Reproduction steps or limitations are recorded.
-- [ ] Diagnostic observations and hypotheses are distinguished.
-- [ ] The confirmed cause is supported by evidence, or its uncertainty is reported.
-- [ ] Diagnostic attempts and their outcomes are recorded.
-- [ ] Any implemented fix addresses only the confirmed cause.
-- [ ] Established requirements, contracts and test expectations are preserved.
-- [ ] The reproduction and affected checks pass on the fixed source, or outstanding results are reported.
-- [ ] Temporary diagnostic probes are removed.
-- [ ] The report identifies how to confirm the fix and whether maintained regression coverage exists.
-- [ ] Blockers, unresolved causes and return points are recorded where applicable.
+- [ ] Tie the expected behavior, observed failure and diagnostic attempts to the relevant source revision and environment. Record reproduction steps or limits and distinguish observations from hypotheses.
+- [ ] Support the identified cause and affected boundary with evidence. For a fix, confirm it addresses only the confirmed cause, preserves established requirements and contracts, passes the reproduction and affected checks, and leaves temporary probes removed.
+- [ ] Report how to confirm the fix and whether maintained regression coverage exists, where applicable. Identify unresolved causes, outstanding checks, blockers and return points.

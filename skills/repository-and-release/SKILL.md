@@ -1,6 +1,6 @@
 ---
 name: repository-and-release
-description: Manages the repository and its releases, such as branches, commits, pull requests, merges, conflicts, tags, versions, hotfixes, deployments, rollbacks, restarts and scaling, with a state check before every outward step. Use when an action operates on the repository, a release or a live environment.
+description: Prepares and carries out Git, release and live operations. Use when working on branches, commits, pushes, pull requests, merges or conflicts, preparing or publishing versions, releases, tags or hotfixes, or preparing or performing deployments, rollbacks, restarts or scaling.
 ---
 
 # Repository and Release
@@ -11,7 +11,7 @@ Maintain repository integrity, release consistency and operational safety throug
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -123,16 +123,6 @@ Apply Best Practices sections 5 and 10 where relevant. Report live observations 
 
 ## Verification
 
-- [ ] The requested operation, scope and target are established.
-- [ ] Applicable state checks were completed before each operation.
-- [ ] Restricted operations were authorized.
-- [ ] Repository changes contain only intended content.
-- [ ] Conflict resolutions preserve established intent and pass affected checks where applicable.
-- [ ] Release scope, version, changelog and tag agree where applicable.
-- [ ] Release candidate and merged-result checks are recorded where applicable.
-- [ ] Remote branches and tags match their intended state where applicable.
-- [ ] Release artifacts match their intended commit and version where applicable.
-- [ ] Release changes are merged back where applicable.
-- [ ] Deployment requirements and rollback feasibility are established where applicable.
-- [ ] Live operational results are verified where applicable.
-- [ ] Unexecuted checks, blockers, deviations and remaining actions are reported.
+- [ ] Verify the requested preparation deliverable or resulting repository, release or live state against the intended target and scope. Confirm authorization and applicable state checks before each operation.
+- [ ] Inspect affected changes and verify applicable conflict resolutions, release consistency, candidate and merged results, remote state, artifacts and merge-back. For deployment work, check applicable prerequisites, rollback feasibility and observed operational results.
+- [ ] Record actual results, unexecuted checks, deviations, blockers and remaining actions.

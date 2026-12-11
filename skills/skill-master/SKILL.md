@@ -1,6 +1,6 @@
 ---
 name: skill-master
-description: Resolves uncertainty in request relevance, skill applicability, ownership, progression, prerequisite readiness and completion. Use when the next applicable action cannot be reliably established or when explicitly requested.
+description: Resolves uncertainty about which skill applies, who owns the work, what is ready or next, and whether completion is established. Use when request relevance, applicability, ownership, prerequisites, progression or completion are unclear, or when asked which skill to use or to invoke Skill Master.
 ---
 
 # Skill Master
@@ -11,7 +11,7 @@ Resolve orchestration uncertainty and establish the next applicable action or co
 
 ## Prerequisites
 
-- Read applicable guidance in `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 - Use the current request, established outcomes, available evidence and unresolved requirements.
 
 ## When to Use
@@ -76,10 +76,6 @@ The following groups organize skills by their primary engineering responsibiliti
 
 ## Verification
 
-- The specific uncertainty has been identified.
-- The resolution is supported by available evidence.
-- Applicable ownership and prerequisite readiness are established.
-- Outstanding requirements and blockers are identified.
-- Established outcomes remain valid or affected evidence is identified for reassessment.
-- The next applicable action or completion assessment is clear.
-- Any remaining uncertainty is reported.
+- [ ] Resolve the identified uncertainty using available evidence about applicability, ownership, prerequisites, progression or completion.
+- [ ] Confirm which established outcomes remain supported and identify evidence that needs reassessment.
+- [ ] State the next applicable action or completion assessment and disclose remaining uncertainty, outstanding requirements and blockers.

@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: Implements, corrects and refactors non-client application code. Use when changing first-party API handlers, business rules, persistence, jobs, libraries, application scripts or shared client-server code.
+description: Implements and refactors server-side and shared client-server application code. Use when changing first-party endpoints against agreed contracts, middleware, business rules, data pipelines, persistence, schema migrations, background jobs, application scripts or feature-specific framework settings.
 ---
 
 # Backend Engineering
@@ -11,7 +11,7 @@ Deliver maintainable backend code that preserves authoritative business rules, s
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -132,13 +132,7 @@ Preserve durable recovery paths and verify duplicate delivery.
 
 ## Verification
 
-- [ ] Diff follows established layer and feature ownership.
-- [ ] Planned resources, routes and authentication endpoints exist where applicable.
-- [ ] Authoritative rules, contracts and affected consumers are aligned.
-- [ ] Validation, authentication and authorization are verified.
-- [ ] Persistence, transactions, locking and retries preserve invariants.
-- [ ] Approved behavior and historical record semantics are preserved.
-- [ ] Migration and rollback behavior are verified where applicable.
-- [ ] Superseded implementations within scope are removed.
-- [ ] Covering checks are executed and results recorded.
-- [ ] Outstanding verification and blockers are recorded.
+- [ ] Confirm the delivered behavior meets the applicable acceptance criteria through affected entry points and respects established layer and feature ownership. Check that planned endpoints exist and affected contracts, consumers and business rules agree.
+- [ ] Verify affected validation, authentication, authorization and failure paths. Check that affected data operations preserve invariants and historical semantics, including migration and rollback where applicable.
+- [ ] Confirm superseded implementations within scope are removed and affected callers use the intended implementation.
+- [ ] Run the applicable covering checks and record their results, outstanding checks and blockers.

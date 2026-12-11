@@ -1,6 +1,6 @@
 ---
 name: performance-and-optimization
-description: Measures and improves performance against a recorded baseline and target, such as latency, throughput, memory, bundle size, query cost, build and CI time, and resource use. Use when the goal of the work is a performance target, a performance regression or slowness to measure.
+description: Measures performance, diagnoses bottlenecks and verifies improvements against a baseline. Use when investigating slowness or a performance regression, targeting latency, throughput, memory, bundle size, query cost or build time, or establishing benchmarks, budgets or regression guards.
 ---
 
 # Performance and Optimization
@@ -11,7 +11,7 @@ Measure performance, identify bottlenecks and achieve measurable improvements wh
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -68,15 +68,6 @@ Measure performance, identify bottlenecks and achieve measurable improvements wh
 
 ## Verification
 
-- [ ] Performance objective, workload, metrics and target are established.
-- [ ] Baseline and measurement method are recorded.
-- [ ] Measurement limitations and variance are accounted for.
-- [ ] Bottleneck conclusions are supported by profiling evidence where applicable.
-- [ ] Optimization changes address measured bottlenecks.
-- [ ] Established behavior and contracts are preserved.
-- [ ] Affected behavioral checks pass.
-- [ ] Before and after measurements are comparable.
-- [ ] Optimization attempts and their outcomes are recorded.
-- [ ] Applicable benchmarks, budgets or regression guards are verified.
-- [ ] Target attainment, trade-offs and remaining gaps are reported.
-- [ ] Unexecuted checks, blockers and limitations are disclosed.
+- [ ] Evaluate the requested performance objective using an established workload, metrics, target and comparable evidence. Record the baseline, measurement method, variance and limitations.
+- [ ] Support bottleneck conclusions with applicable profiling evidence. When optimizing, confirm changes address measured bottlenecks, preserve approved behavior and contracts, and pass affected behavioral checks. Record attempts and verify applicable benchmarks, budgets or regression guards.
+- [ ] Report measured results, target attainment, trade-offs, unexecuted checks and blockers.

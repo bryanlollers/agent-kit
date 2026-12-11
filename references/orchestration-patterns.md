@@ -535,7 +535,7 @@ Universal policy -> Governing template
 Routing and progression -> templates/AGENTS.md
 Uncertainty resolution -> skill-master
 Execution procedure -> SKILL.md
-Domain standards -> BEST_PRACTICES.md or indexed topic files
+Domain standards -> the owning skill's references/best-practices.md
 Technology details -> Official documentation
 ```
 

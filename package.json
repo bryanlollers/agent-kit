@@ -1,6 +1,6 @@
 {
   "name": "@bryanlollers/agent-kit",
-  "version": "1.7.2",
+  "version": "1.8.0",
   "description": "Standalone skill orchestration and project instructions for AI coding agents, installed into a Git repository.",
   "keywords": [
     "agents",
@@ -32,7 +32,7 @@
     "templates/AGENTS.md",
     "templates/BACKLOG.md",
     "skills/*/SKILL.md",
-    "skills/*/references/*.md",
+    "skills/*/references/best-practices.md",
     "!skills/context-engineering/"
   ],
   "engines": {

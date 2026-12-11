@@ -1,6 +1,6 @@
 ---
 name: question-and-answer
-description: Answers factual project questions from evidence and interviews the user to resolve intent, constraints and open decisions. Use when a factual project answer is requested or when progress depends on information only the user can provide.
+description: Answers factual project questions and interviews users to clarify intent. Use when asked how the project works, when developing or refining an idea through an interview, or when a material requirement, constraint or decision depends on user input.
 ---
 
 # Question and Answer
@@ -11,7 +11,7 @@ Provide evidence-grounded project answers and establish user intent through focu
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -81,12 +81,6 @@ Provide evidence-grounded project answers and establish user intent through focu
 
 ## Verification
 
-- [ ] User objective and intended outcome are established.
-- [ ] Relevant project evidence and existing decisions are inspected.
-- [ ] Factual claims cite their sources and distinguish unknowns.
-- [ ] For interviews, material information gaps are assessed.
-- [ ] For interviews, confirmed decisions and assumptions are distinguished.
-- [ ] For interviews, applicable contradictions are resolved.
-- [ ] For completed interviews, consolidated decisions are confirmed by the user.
-- [ ] Remaining questions, blockers and limitations are disclosed.
-- [ ] No project files changed and no unauthorized implementation performed.
+- [ ] Confirm the answer addresses the user’s intended outcome and grounds factual claims in cited sources, relevant project evidence and established decisions. Identify unknowns.
+- [ ] For interviews, assess material gaps, resolve applicable contradictions and distinguish assumptions from confirmed decisions. Obtain user confirmation of consolidated decisions before concluding a completed interview.
+- [ ] Report remaining questions, limitations and blockers. Confirm the inquiry left project files untouched and stayed within its authorization.

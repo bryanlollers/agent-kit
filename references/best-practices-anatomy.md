@@ -10,17 +10,17 @@ They define what acceptable work looks like, not the procedure for executing the
 
 ## File Location
 
-Best Practices belong to their owning skill.
+Keep the owning skill's standards in one lowercase `references/best-practices.md`.
 
 ```text
 skills/
 └── skill-name/
     ├── SKILL.md
     └── references/
-        └── BEST_PRACTICES.md
+        └── best-practices.md
 ```
 
-For larger references, keep `BEST_PRACTICES.md` as a Navigation index and place cohesive topic files alongside it in `references/`. Smaller references may contain their standards directly. Keep numbered headings stable when moving standards; index links identify their new files.
+Limit the file to 500 lines, including blank lines and examples. Do not add a navigation section or split the standards into topic files.
 
 Best Practices are optional. Create them only when the skill requires domain-specific standards beyond its execution procedure.
 
@@ -30,14 +30,6 @@ Best Practices are optional. Create them only when the skill requires domain-spe
 # [Skill Name] Best Practices
 
 A short description of the standards covered by this reference.
-
-## Navigation
-
-| Read when | Sections |
-|---|---|
-| Always | [1. Foundational standards](#1-foundational-standards) |
-| [Specific condition] | [2. Domain-specific standards](#2-domain-specific-standards) |
-| [Specific condition] | [3. Additional standards](#3-additional-standards) |
 
 ## 1. Foundational standards
 
@@ -58,9 +50,6 @@ A short description of the standards covered by this reference.
 The section layout is a recommended pattern, not a rigid template.
 Include only sections that serve the skill's responsibilities.
 
-Use an `Always` condition only when the referenced standards
-apply to every invocation of the skill.
-
 ## Section Purposes
 
 ### Introduction
@@ -69,38 +58,12 @@ State the domain and scope of the standards in one or two sentences.
 
 Do not repeat the skill's overview, activation conditions or ownership.
 
-### Navigation
-
-Provide a table mapping applicability conditions to reference sections.
-
-Navigation serves as the retrieval index for progressive reference loading. For split references, link directly to topic files and list the section numbers they contain. Read each applicable file in full.
-
-- Place Navigation immediately after the introduction.
-- Include every independently applicable section.
-- Use specific conditions that identify applicability without
-  requiring the section to be read first.
-- Group sections only when they share the same applicability.
-- Identify universally applicable sections explicitly.
-- Use valid relative file links or local section anchors and keep them synchronized with the content.
-- Include all conditions that make a section applicable.
-- For Navigation indexes linking to topic files, use the filename
-  as the link label. Establish applicability in the Read when
-  column without repeating internal section numbers or headings.
-
-Multiple conditions may apply to the same action.
-
-Navigation identifies applicable standards; it does not override
-established reading prerequisites.
-
 ### Foundational Standards
 
 Establish standards that apply broadly across the skill's
 responsibilities.
 
 Place general domain standards before specialized standards.
-
-Identify universally applicable standards in Navigation using
-an `Always` condition.
 
 Include foundational standards only when necessary. Not every
 Best Practices reference requires universally applicable sections.
@@ -113,22 +76,19 @@ or applicable context.
 Each section should establish clear expectations that guide
 implementation or evaluation.
 
-Keep sections independently understandable and retrievable.
+Keep sections independently understandable.
 Include the requirements, conditions and exceptions necessary
 to apply their standards correctly.
 
-When a section depends on guidance from another section,
-identify that dependency explicitly using a section number or file reference resolvable through Navigation.
+Express dependencies as the required input, contract or evidence. Omit inline references to section numbers.
 
 ### Section Boundaries
 
-Use descriptive, uniquely identifiable headings for independently
-retrievable sections.
+Use descriptive, unique headings for sections.
 
 - Keep related standards and their exceptions within the same
   section.
 - Use nested headings for guidance belonging to a parent section.
-- Identify independently applicable subsections in Navigation.
 - Distinguish actual section headings from headings inside
   fenced examples.
 - Do not use fixed line numbers as section references.
@@ -144,9 +104,9 @@ until the next heading of equal or higher level.
 | Skill activation and selection | SKILL.md |
 | Ownership and constraints | SKILL.md |
 | Execution procedure | SKILL.md |
-| Domain-specific standards | BEST_PRACTICES.md |
-| Engineering conventions and patterns | BEST_PRACTICES.md |
-| Domain-specific defaults | BEST_PRACTICES.md |
+| Domain-specific standards | best-practices.md |
+| Engineering conventions and patterns | best-practices.md |
+| Domain-specific defaults | best-practices.md |
 | Common rationalizations | SKILL.md |
 | Red flags | SKILL.md |
 | Completion verification | SKILL.md |
@@ -161,8 +121,8 @@ Best Practices may define technical verification standards, but the skill owns w
 ### SKILL.md Authority
 
 - Treat the established `SKILL.md` as authoritative for the skill's responsibilities, applicability, prerequisites, procedures, constraints and verification.
-- Do not modify `SKILL.md` when creating, reviewing or revising `BEST_PRACTICES.md`.
-- Resolve conflicts by adjusting `BEST_PRACTICES.md` to align with the established `SKILL.md`.
+- Keep `SKILL.md` unchanged when revising standards alone. When migrating the reference layout, update its path and any affected section references as part of that migration.
+- Resolve conflicts by adjusting `best-practices.md` to align with the established `SKILL.md`.
 - Do not introduce standards that redefine, expand or contradict the skill's established responsibilities or procedures.
 - If a defect originates from `SKILL.md` and cannot be resolved within Best Practices, report it separately without modifying `SKILL.md`.
 
@@ -251,28 +211,21 @@ Do not introduce procedural mechanics solely to compensate for a particular mode
 
 Every standard must justify its inclusion.
 
-Organize guidance for progressive reference loading without
-reducing its completeness or applicability.
-
-- Keep Navigation concise and precise.
 - Keep related standards together.
-- Separate independently applicable guidance into topic files when doing so meaningfully reduces retrieval. Keep small references together.
-- Make dependencies between sections explicit.
 - Remove redundant explanations.
 - Avoid unnecessary examples and supporting sections.
-- Use tables when they clarify comparisons or responsibilities.
 - Do not repeat a standard in multiple sections.
-- Do not fragment closely related guidance solely to reduce
-  section size.
 
 Context efficiency must not compromise correctness, required
 standards or applicable exceptions.
 
-## Technical Examples
+## Examples and Tables
 
 Use examples when they clarify a standard that prose alone may leave ambiguous.
 
 - Keep examples minimal, representative and technology-neutral where practical.
+- Use a fenced code block when syntax, record layout or sample evidence is clearer in context.
+- Use a table when readers need to compare cases or match a condition to an expected result, owner or source of evidence.
 - Distinguish illustrative examples from mandatory implementation patterns.
 - Do not imply that an example is the only acceptable implementation.
 - Avoid examples that duplicate an established standard without adding clarity.
@@ -293,6 +246,7 @@ Do not silently override established project decisions.
 
 Best Practices remain within the owning skill's domain.
 
+- State the boundary where a standard could be read as assigning adjacent work. For review standards, identify the evidence to assess and the verdict to support. Leave implementation and specialist verification to their established owners.
 - Do not prescribe another skill's procedure.
 - Do not impose skill invocation or routing requirements.
 - Do not depend on lifecycle phases or task tracking.
@@ -304,9 +258,8 @@ Best Practices remain within the owning skill's domain.
 When updating Best Practices:
 
 - Preserve existing section numbers and anchors where practical.
-- Keep Navigation synchronized with the document.
 - Verify applicability conditions against section content.
-- Verify section dependencies and references.
+- Verify that affected links and section references still resolve.
 - Consolidate overlapping standards at their authoritative location.
 - Preserve existing requirements and exceptions unless their
   change is intentional.
@@ -328,15 +281,11 @@ When updating Best Practices:
 - [ ] No duplicated or version-dependent technical documentation.
 - [ ] Examples clarify rather than prescribe unnecessary implementations.
 - [ ] Applicable exceptions are explicit.
-- [ ] Navigation, section numbers and anchors are consistent.
+- [ ] The owning skill has one lowercase `references/best-practices.md` with at most 500 lines.
+- [ ] The reference omits navigation and inline section-number pointers.
 - [ ] Content remains proportional and model-neutral.
 - [ ] Best Practices align with the established `SKILL.md`.
-- [ ] No changes were made to `SKILL.md` during Best Practices revision.
+- [ ] The owning skill's responsibilities and procedures are preserved.
 - [ ] Conflicts were resolved within Best Practices or reported separately when they require changes to `SKILL.md`.
-- [ ] Navigation covers all independently applicable sections.
 - [ ] Applicability conditions are specific and accurate.
-- [ ] Universally applicable standards are explicitly identified.
-- [ ] Sections are independently retrievable.
-- [ ] Section dependencies are explicit and valid.
 - [ ] Section boundaries preserve related guidance and exceptions.
-- [ ] Selective retrieval does not compromise required standards.

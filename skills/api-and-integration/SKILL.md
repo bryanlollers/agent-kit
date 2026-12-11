@@ -1,6 +1,6 @@
 ---
 name: api-and-integration
-description: Implements shared API contracts and third-party integrations, including versioned schemas, provider clients and webhook adapters. Use when an action changes a shared API contract or adds or changes a third-party integration.
+description: Defines shared API contracts and implements third-party integrations. Use when changing request or response schemas, wire formats or API versions shared by producers and consumers, or when building or changing an external provider client or webhook adapter.
 ---
 
 # API and Integration
@@ -11,7 +11,7 @@ Keep service contracts consistent across producers and consumers. Keep provider-
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -57,10 +57,6 @@ Own shared request and response schemas, wire formats, version compatibility, pr
 
 ## Verification
 
-- [ ] Authoritative contract artifacts and adapter locations are identified.
-- [ ] Shared contracts and affected producers and consumers agree.
-- [ ] Supported versions and approved breaking changes are accounted for.
-- [ ] Applicable provider behavior is confirmed by official version-specific sources.
-- [ ] Applicable success, failure, retry and webhook delivery cases have covering evidence.
-- [ ] Covering checks are executed and results recorded.
-- [ ] Test environments, substitutes and outstanding consumer checks are recorded.
+- [ ] Confirm the delivered contract or integration satisfies the requested behavior and agrees with the authoritative artifacts and affected producers and consumers, including applicable version requirements and approved breaking changes.
+- [ ] Verify affected adapter paths and applicable success, failure, retry and delivery behavior. Confirm provider assumptions against official version-specific sources.
+- [ ] Record covering check results, test environments and substitutes. Identify outstanding consumer checks and blockers.

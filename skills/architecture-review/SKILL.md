@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Reviews architecture for degradation, fragmented responsibilities, inconsistent structural patterns and unjustified system complexity. Use when a change adds, removes or moves a source module or makes a module start or stop importing another module, or when an architecture or codebase audit or a reassessment of earlier findings is requested.
+description: Reviews architecture across modules for structural drift, coupling and fragmented responsibilities. Use when a change adds, removes or moves a source module, starts or stops imports between modules, or requires an architecture, structure or codebase audit or follow-up on architectural findings.
 ---
 
 # Architecture Review
@@ -13,7 +13,7 @@ Identify structural degradation that obscures responsibility ownership, increase
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 - Establish approved architecture, project conventions and applicable requirements.
 
 ## When to Use
@@ -116,19 +116,6 @@ The verdict applies only to the assessed architectural scope and available evide
 
 ## Verification
 
-- [ ] Assessment scope, requirements and applicable architectural standards are established.
-- [ ] Intended and actual architecture are supported by evidence.
-- [ ] Affected modules, boundaries, dependencies and responsibilities are traced.
-- [ ] Architectural changes are compared against their previous state where applicable.
-- [ ] Every applicable Best Practices section is assessed.
-- [ ] Structural consequences are demonstrated through dependencies, consumers or change paths.
-- [ ] Findings are supported by current source evidence.
-- [ ] Architectural root causes are distinguished from localized implementation defects.
-- [ ] Introduced or worsened degradation is distinguished from pre-existing problems.
-- [ ] Confirmed findings are distinguished from potential risks and observations.
-- [ ] Approved architectural decisions and exceptions are preserved.
-- [ ] Corrective outcomes preserve approved behavior and contracts.
-- [ ] Applicable prior findings are reassessed against current architecture.
-- [ ] The verdict reflects unresolved findings and available evidence.
-- [ ] Assessment coverage, limitations, blockers and outstanding evidence are disclosed.
-- [ ] No project source, configuration or tests were modified.
+- [ ] Compare the intended and observed architecture across the requested scope, including affected boundaries, responsibilities and dependencies. Apply every relevant Best Practices section and use the prior state where applicable.
+- [ ] Ground findings and reassessments in current source and trace their consequences. Distinguish structural causes, local defects, pre-existing issues and potential risks. Check affected decisions, exceptions, behavior and contracts.
+- [ ] Issue a verdict supported by the assessed scope, evidence and unresolved findings. Disclose coverage limits and blockers. Confirm the review left project source, configuration and tests untouched.

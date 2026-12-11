@@ -1,6 +1,6 @@
 ---
 name: specifications-and-requirements
-description: Establishes requirements, acceptance criteria, tooling needs and project context. Use when a specification or requirements gap review is requested, project profile creation or refresh is required, or work depends on criteria, constraints or tools not yet established.
+description: Defines requirements, acceptance criteria, tooling needs and the project profile. Use when writing a specification, reviewing requirements for gaps, turning established decisions into verifiable criteria, determining required tools and capabilities, or creating or refreshing project context.
 ---
 
 # Specifications and Requirements
@@ -11,7 +11,7 @@ Establish verifiable requirements, tooling needs and project context from confir
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -92,12 +92,6 @@ Own requirements discovery, the tool inventory, project profiling and `.agent-do
 
 ## Verification
 
-- [ ] The deliverable matches the requested outcome and scope.
-- [ ] Relevant project evidence and confirmed decisions are accounted for.
-- [ ] Applicable requirements and acceptance criteria are observable and complete.
-- [ ] Applicable tooling requirements have evidence or a recorded decision.
-- [ ] Available capabilities are distinguished from required setup.
-- [ ] Project profile changes follow Best Practices section 3 where applicable.
-- [ ] Confirmed decisions are preserved and contradictions reported.
-- [ ] Assumptions, unresolved decisions and blockers are recorded.
-- [ ] The next action is clear.
+- [ ] Confirm the deliverable satisfies the requested outcome and scope. Check that applicable requirements and acceptance criteria are complete and observable.
+- [ ] Trace requirements and tooling needs to current evidence or confirmed decisions. Distinguish available capabilities from required setup and verify profile changes against the applicable Best Practices.
+- [ ] Preserve confirmed decisions and report contradictions, assumptions, unresolved decisions and blockers. Identify the next action.

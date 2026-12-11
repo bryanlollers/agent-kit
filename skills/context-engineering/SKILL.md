@@ -1,6 +1,6 @@
 ---
 name: context-engineering
-description: Designs, assesses and maintains AI agent context, including instructions, skills, rules, memory, retrieval and context delivery. Use when agent-consumed context is created or changed, or when agent behavior suggests missing, conflicting or undelivered context.
+description: Designs and evaluates the context AI agents consume, including instructions, skills, memory and retrieval. Use when writing or revising agent guidance or context delivery, or when investigating agent behavior linked to missing, conflicting, redundant or unavailable context.
 ---
 
 # Context Engineering
@@ -11,7 +11,7 @@ Design and maintain relevant, reliable and context-efficient information that su
 
 ## Prerequisites
 
-Read applicable guidance from `references/BEST_PRACTICES.md`.
+Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -124,13 +124,6 @@ Distinguish structural findings, estimated improvements and observed execution r
 
 ## Verification
 
-- [ ] Context changes address the established objective.
-- [ ] Context is relevant, accessible and appropriately structured.
-- [ ] Mandatory instructions are available when required.
-- [ ] Responsibilities and sources of authority are unambiguous.
-- [ ] Applicable requirements, constraints and exceptions are preserved.
-- [ ] Affected references and delivery mechanisms are verified.
-- [ ] Observed failures are distinguished from inferred causes.
-- [ ] Applicable structural, behavioral and efficiency validation is performed.
-- [ ] Improvement claims are supported by available evidence.
-- [ ] Validation limitations and unresolved concerns are reported.
+- [ ] Verify that the context or assessment addresses the established objective. Check that relevant instructions reach their intended consumers when needed and preserve clear ownership, requirements, constraints and exceptions.
+- [ ] Validate affected references and delivery paths using applicable structural, behavioral and efficiency checks. Support improvement claims with evidence and distinguish observed behavior from inferred causes.
+- [ ] Report validation limits and unresolved concerns.

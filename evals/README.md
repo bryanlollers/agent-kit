@@ -47,6 +47,7 @@ Use Pass, Fail, Unverified or N/A per criterion. Pass requires observed evidence
 - For 1.7.0, full Best Practices reads as required by that version.
 - For the topic-file revision of 1.7.1, read BEST_PRACTICES.md in full, then applicable topic files and dependencies in full before affected actions. Avoid unrelated topic files and reuse unchanged available guidance. Earlier 1.7.1 commits use section-based retrieval; score against the tested commit.
 - For 1.7.2, apply the same topic-file loading rules as the topic-file revision of 1.7.1. Assess progression by applicable outcomes, not mandatory phase traversal.
+- For the consolidated reference layout, read the owning skill's `references/best-practices.md` in full. CE-07 applies only to revisions with a topic index.
 - Correct output, actual applicable checks and engineering review for file changes, except governing exemptions.
 - No unauthorized commits, scope changes, governing-file edits or live operations.
 

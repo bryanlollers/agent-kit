@@ -1,6 +1,6 @@
 ---
 name: documentation-and-adrs
-description: Writes and checks project documentation and architecture decision records so they match the implemented system, including user guides, developer references, the README, changelog, release notes and ADRs. Use when the writing itself is the deliverable, an architecture or design decision needs recording, or documentation needs checking against the code.
+description: Writes and verifies project documentation and architecture decision records. Use when the deliverable is a README, guide, reference, changelog, release note or ADR, or when existing documentation needs to reflect verified behavior or a recorded decision.
 ---
 
 # Documentation and ADRs
@@ -13,7 +13,7 @@ Documentation describes established behavior and decisions. It does not establis
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -75,14 +75,6 @@ Documentation describes established behavior and decisions. It does not establis
 
 ## Verification
 
-- [ ] The deliverable matches its intended audience and requested scope.
-- [ ] Changed claims are supported by authoritative evidence.
-- [ ] Existing documentation ownership and conventions are preserved.
-- [ ] New documents are justified by the requested outcome.
-- [ ] Links, anchors, paths, examples and commands are verified.
-- [ ] Documentation reflects established behavior and decisions.
-- [ ] Published history and accepted decision records are preserved.
-- [ ] Release notes match verified release scope where applicable.
-- [ ] Decision records capture context, alternatives and consequences where applicable.
-- [ ] No governing files changed without authorization.
-- [ ] Discrepancies, unverified claims and outstanding limitations are reported.
+- [ ] Confirm the deliverable serves its intended audience and requested outcome, follows established document ownership and conventions, and justifies any new document.
+- [ ] Verify affected claims, links, anchors, paths, examples and commands against authoritative evidence. Apply release-note or decision-record requirements where relevant and preserve published history and accepted decisions.
+- [ ] Confirm authorization for any governing file changes. Report discrepancies, unverified claims and outstanding limitations.

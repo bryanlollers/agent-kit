@@ -1,6 +1,6 @@
 ---
 name: frontend-ui-engineering
-description: Implements, corrects and refactors client application code and interfaces. Use when changing screens, components, forms, client state, routing, styling, accessibility or client behavior.
+description: Implements and refactors client application code and user interfaces. Use when changing screens, components, forms, interactions, client state or routing, styling, accessibility, or how a client feature consumes an agreed service contract.
 ---
 
 # Frontend UI Engineering
@@ -11,7 +11,7 @@ Deliver maintainable client code and accessible interfaces that preserve feature
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -102,10 +102,6 @@ Use the project's available browser tools in an isolated local environment.
 
 ## Verification
 
-- [ ] Diff follows established feature ownership.
-- [ ] Affected service contracts and consumers are aligned.
-- [ ] State, effects and asynchronous behavior are verified.
-- [ ] Interface structure, layout and accessibility meet requirements.
-- [ ] Refactored behavior matches the established baseline.
-- [ ] Covering checks are executed and results recorded.
-- [ ] Applicable browser observations and outstanding checks are recorded.
+- [ ] Confirm the delivered change meets the applicable acceptance criteria and follows established feature ownership. Compare affected behavior with the baseline for refactors.
+- [ ] Verify affected behavior through the relevant user paths and consumers, including applicable interface structure, layout, accessibility, state, effects, asynchronous behavior and service contracts.
+- [ ] Run applicable covering checks, including those in Browser Verification, and record results and observations. Identify outstanding checks and concrete blockers.

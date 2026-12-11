@@ -11,19 +11,11 @@ These rules govern every agent, subagent and skill working on this project.
 | Working in an area with project documentation | Relevant project documentation |
 | Performing a backlog operation | `BACKLOG.md` in the project root, when present |
 
-- Read governing instructions, skill instructions and required prerequisites in full, except Best Practices, which follow progressive reference loading.
+- Read governing instructions, skill instructions and required prerequisites in full, including the active skill's `references/best-practices.md` when required.
 - Read governing documents directly, even when summaries are available.
 - Reuse unchanged instructions already available in context.
 - Reassess applicable instructions when scope, risk, ownership or verification requirements change.
 - Check established paths before declaring files missing. Stop affected work and report missing required instructions.
-
-### Progressive Reference Loading
-
-- Read the owning skill's `references/BEST_PRACTICES.md` in full. It contains either the standards or a Navigation index to topic files.
-- For an index, read all applicable topic files in full, including Always guidance and referenced dependencies, before affected actions.
-- Load additional applicable files as scope changes. Reuse unchanged guidance available in context.
-- When applicability is uncertain, read the potentially applicable files. If Navigation is missing or unreliable, inspect the owning references directory and read all Best Practices topic files if needed.
-- Do not load unrelated topic files or omit required guidance for context efficiency.
 
 **Project profile.** `.agent-docs/PROJECT.md` records project context.
 Before performing project changes or actionable investigations,

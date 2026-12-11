@@ -1,6 +1,6 @@
 ---
 name: test-and-prove
-description: Proves that behavior meets established requirements through maintained tests and fixtures, regression baselines, acceptance, smoke and end-to-end checks, and controlled experiments, with traceable and reproducible evidence. Use when tests, fixtures or behavioral verification are a separate deliverable, a test needs correcting to match established requirements, or a confirmed defect lacks regression coverage.
+description: Delivers standalone tests, fixtures and reproducible behavioral evidence. Use when writing regression coverage for a confirmed defect, correcting a test against established requirements, running standalone acceptance, smoke or end-to-end checks, investigating flaky or order-dependent tests, or conducting a controlled behavioral experiment.
 ---
 
 # Test and Prove
@@ -11,7 +11,7 @@ Establish reproducible evidence that behavior meets approved requirements throug
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
 ## When to Use
 
@@ -123,17 +123,7 @@ Apply the baseline procedure appropriate to the testing objective.
 
 ## Verification
 
-- [ ] Testing objectives and applicable requirements are established.
-- [ ] Cases assert established behavior through observable outcomes.
-- [ ] Test boundaries cover the intended behavior and affected interactions.
-- [ ] Existing coverage and approved expectations are preserved.
-- [ ] Fixtures and execution environments satisfy isolation requirements.
-- [ ] Applicable baseline evidence or its limitations are recorded.
-- [ ] Expected and unexpected failures are distinguished.
-- [ ] Test corrections are supported by requirements or demonstrated setup defects.
-- [ ] Results reproduce, or inconsistent results and their limitations are reported.
-- [ ] Experiments record their conditions, observations and variation where applicable.
-- [ ] Temporary probes are removed.
-- [ ] Acceptance criteria map to actual covering results.
-- [ ] Uncovered criteria, unexecuted checks, blockers and limitations are reported.
-- [ ] Production code remains unchanged.
+- [ ] Map the requested tests, verification results or experimental findings to the established objectives and acceptance criteria. Verify observable behavior at appropriate boundaries, including affected interactions.
+- [ ] Check isolation, existing coverage and approved expectations. Record applicable baseline evidence, distinguish expected failures, and support test corrections with established requirements or demonstrated setup defects.
+- [ ] Record actual covering results, experimental conditions and variation where applicable, and any reproducibility limits. Confirm temporary probes are removed and production code remains unchanged.
+- [ ] Report uncovered criteria, unexecuted checks, limitations and blockers.

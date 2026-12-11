@@ -1,6 +1,6 @@
 ---
 name: code-review-and-quality
-description: Reviews code, tests and verification evidence against strict correctness, maintainability and simplicity standards, and rejects unnecessary or speculative code such as AI-generated slop. Use when a change needs an engineering review verdict, a code, quality or codebase audit is requested, earlier findings need follow-up or shared checks are required.
+description: Issues engineering review verdicts on code and tests and runs shared project checks. Use when a change needs engineering review, a code, diff, proposal or codebase quality audit is requested, previous engineering findings need reassessment, or shared checks are requested or their evidence is missing or stale.
 ---
 
 # Code Review and Quality
@@ -13,7 +13,7 @@ Require every implementation to be correct, necessary, maintainable and proporti
 
 ## Prerequisites
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 - Establish applicable requirements, project conventions, domain standards and verification evidence.
 
 ## When to Use
@@ -133,20 +133,6 @@ For shared-check-only requests, report actual check results without issuing an e
 
 ## Verification
 
-- [ ] Review scope, baseline, requirements and governing standards are established.
-- [ ] The complete affected change or requested source is inspected.
-- [ ] Every applicable Best Practices section is assessed.
-- [ ] Affected responsibilities, dependencies, contracts and consumers are traced.
-- [ ] Added or changed code and supporting artifacts have demonstrated necessity.
-- [ ] Complexity, abstractions and dependencies are justified by established requirements.
-- [ ] Test coverage and verification evidence are assessed.
-- [ ] Findings are supported by current evidence and applicable standards.
-- [ ] Root causes are distinguished from symptoms.
-- [ ] Introduced or worsened violations are distinguished from pre-existing issues.
-- [ ] Confirmed violations are distinguished from potential risks and observations.
-- [ ] Corrective outcomes preserve approved behavior and contracts.
-- [ ] Applicable prior findings are reassessed against current source.
-- [ ] The verdict reflects unresolved confirmed violations and available evidence.
-- [ ] Actual check results are reported separately from the review verdict.
-- [ ] Review coverage, blockers and verification gaps are disclosed.
-- [ ] No unauthorized source or test changes were made.
+- [ ] For a review, inspect the full affected change or requested source against the applicable requirements, standards and baseline. Assess every applicable Best Practices section and trace affected responsibilities, dependencies, contracts and consumers.
+- [ ] Verify the necessity and proportionality of affected code and artifacts, and assess covering evidence. Ground findings and reassessments in current source, distinguish confirmed violations from risks, and identify causes and changes from the baseline. Check that corrective work preserves approved behavior and contracts.
+- [ ] Report the engineering verdict and coverage limits for reviews. For applicable shared checks, report actual results, outstanding checks and blockers independently of the verdict. Confirm authorization for any modifications in the review environment.

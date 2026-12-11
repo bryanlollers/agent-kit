@@ -12,6 +12,7 @@ skills/
     SKILL.md           # Required: The skill definition
     scripts/           # Optional: Runnable helpers used by the skill workflow
     references/        # Optional: Skill-specific reference documentation
+      best-practices.md # Optional: Domain standards
     supporting-file.md # Optional: Reference material loaded on demand
 ```
 
@@ -73,9 +74,9 @@ Code examples, templates, configuration.
 - Things to watch for during review
 
 ## Verification
-After completing the skill's process, confirm:
-- [ ] Checklist of exit criteria
-- [ ] Evidence requirements
+- [ ] Confirm the assigned action delivered the applicable result.
+- [ ] Verify the result against the relevant requirements and record supporting evidence.
+- [ ] Report outstanding requirements, checks and blockers.
 ```
 
 ## Section Purposes
@@ -114,21 +115,20 @@ Think of every time an agent has said "I'll add tests later" or "This is simple 
 Observable signs that the skill is being violated. Useful during code review and self-monitoring.
 
 ### Verification
-The criteria for concluding the skill's applicable action. Confirm its responsibilities and verification requirements are satisfied, or report the blocker and outstanding requirements. Each criterion should be supported by evidence. Skill conclusion does not establish overall request completion.
+Use a concise checklist that applies across the skill's supported tasks. Describe how to confirm the assigned result meets applicable requirements and what evidence establishes completion. Specify when a check applies if it depends on the kind of work or what changed. Account for unmet requirements and missing evidence when the action remains incomplete.
+
+Keep criteria observable and specific to the skill's responsibilities. Refer to established procedures for detailed checks. The governing AGENTS.md owns progression, reporting and overall request completion.
 
 
 ## References
 
-Skill-specific references belong under `skills/<name>/references/`.
+Keep domain standards in `skills/<name>/references/best-practices.md`.
 
 Skills with Best Practices must include the following prerequisite:
 
-- Read applicable guidance from `references/BEST_PRACTICES.md`.
+- Read `references/best-practices.md` in full.
 
-Best Practices follow the progressive reference-loading rules
-established in AGENTS.md.
-
-Do not duplicate reference-loading procedures in SKILL.md. BEST_PRACTICES.md may contain standards directly or index sibling topic files.
+Follow the governing reading rules in AGENTS.md.
 
 Structure Best Practices according to
 [Best Practices Anatomy](best-practices-anatomy.md).
@@ -143,10 +143,9 @@ instructions.
   material into supporting files.
 - **Write specific descriptions.** Establish clear activation
   conditions without duplicating the skill's procedure.
-- **Use progressive reference loading.** Organize Best Practices
-  for applicability-based topic-file retrieval; keep small references together.
+- **Keep Best Practices compact.** Consolidate domain standards in one file and state applicability beside each conditional standard.
 - **Keep references one level deep.** Avoid chains of supporting
-  files. Explicit dependencies between sibling topic files are permitted.
+  files.
 - **Avoid duplication.** Do not repeat universal instructions
   or domain-specific standards in SKILL.md.
 - **Preserve completeness.** Context efficiency must not weaken
