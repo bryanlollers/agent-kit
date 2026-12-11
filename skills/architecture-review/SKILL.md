@@ -114,6 +114,10 @@ The verdict applies only to the assessed architectural scope and available evide
 - Architectural findings dismissed because implementation checks passed.
 - Unrelated restructuring demanded without demonstrated need.
 
+## Verdict dependency
+
+For reviews of changed files, obtain the current engineering verdict before issuing an architecture verdict. Architecture-only audits of existing source can proceed from their own evidence. Inspection can begin as soon as the relevant boundaries are available.
+
 ## Verification
 
 - [ ] Compare the intended and observed architecture across the requested scope, including affected boundaries, responsibilities and dependencies. Apply every relevant Best Practices section and use the prior state where applicable.

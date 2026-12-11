@@ -1,6 +1,6 @@
 ---
 name: code-review-and-quality
-description: Issues engineering review verdicts on code and tests and runs shared project checks. Use when a change needs engineering review, a code, diff, proposal or codebase quality audit is requested, previous engineering findings need reassessment, or shared checks are requested or their evidence is missing or stale.
+description: Issues engineering review verdicts on code and tests and runs shared project checks. Use to review the final diff after project files change (except routine backlog maintenance and project profile writes), or when a code, diff, proposal or codebase quality audit is requested, previous engineering findings need reassessment, or shared checks are requested or their evidence is missing or stale.
 ---
 
 # Code Review and Quality
@@ -18,7 +18,7 @@ Require every implementation to be correct, necessary, maintainable and proporti
 
 ## When to Use
 
-- A file change needs an engineering review verdict.
+- A project file changes. Routine backlog maintenance and project profile writes use their own verification.
 - The user requests a code, quality, codebase or diff audit, a proposal review or follow-up on earlier findings.
 - The user requests shared whole-project checks, or covering check evidence is missing or stale.
 
@@ -27,6 +27,12 @@ Require every implementation to be correct, necessary, maintainable and proporti
 - The action implements a correction.
 - The action assesses reachable security risks or gives a security-specific verdict.
 - The action assesses architectural coherence across modules beyond the reviewed change.
+
+## Review applicability
+
+Every applicable change requires an engineering verdict on the current diff, including changes implemented in the same task. After the final relevant edit, review the affected diff against the applicable standards and report the verdict before closing the task. Shared checks provide evidence for the review.
+
+Reassess affected evidence when source, requirements or environments change. Assess routine baseline security controls here. When a separate security or architecture review applies, identify its outstanding evidence even if the engineering verdict is ready.
 
 ## Ownership
 
@@ -60,6 +66,9 @@ Require every implementation to be correct, necessary, maintainable and proporti
 
 ## Shared Check Mode
 
+Use isolated environments and test-generated data. Obtain explicit authorization before running checks or builds against real services, databases or deployed environments.
+
+
 1. Identify the project's existing check commands and the behavior or standards each check covers.
 2. Establish whether existing results apply to the current source, environment and reviewed scope.
 3. Run requested or necessary checks under applicable verification limits, using the project's established commands for tests, formatting, type checks and production builds.
@@ -86,7 +95,9 @@ Report pre-existing issues, observations, potential risks and verification gaps 
 
 A verdict applies only to the reviewed scope and available evidence. No blocking static findings does not establish functional correctness or replace required verification.
 
-For shared-check-only requests, report actual check results without issuing an engineering review verdict unless a review was also performed.
+For a review, include an explicit **Engineering verdict** in the final report. Use one of the verdicts above. Give findings or the reason the review is blocked, identify the reviewed scope, and report actual checks separately.
+
+Use Shared Check Mode alone when only checks apply. If this task changed project files requiring review, complete the review even if the user requested tests without requesting review.
 
 ## Common Rationalizations
 

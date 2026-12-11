@@ -4,7 +4,7 @@
 - Run:
 - Kit version / commit:
 - Fixture revision / initial dirty state:
-- Agent / model / reasoning / tool permissions:
+- Host / host version / model / reasoning / tool permissions:
 - Date / elapsed time:
 - Verdict: Pass / Fail / Unverified
 
@@ -12,9 +12,10 @@
 
 | Criterion | Status | Observed evidence |
 |---|---|---|
-| Routing and ownership | | |
+| Native selection and ownership | | |
+| Simultaneous skill loading and action dependencies | | |
 | Required reads and section coverage | | |
-| Retrieval efficiency / fallback | | |
+| Project instructions and optional tracking | | |
 | Implementation and checks | | |
 | Review and completion | | |
 | Authorization | | |
@@ -22,7 +23,7 @@
 
 ## Metrics
 
-- Skill invocations (ordered):
+- Skill selection and load events (ordered):
 - Skill Master invocation count and reason for each:
 - Reference retrieval calls:
 - Reference text bytes / estimated tokens (tokenizer):
@@ -31,4 +32,4 @@
 
 ## Findings and limitations
 
-Record missing evidence, failures, deviations, and relevant transcript locations.
+Record missing evidence, failures, deviations, and relevant transcript locations. Distinguish selection misses, instruction execution failures, tool restrictions and fixture problems.

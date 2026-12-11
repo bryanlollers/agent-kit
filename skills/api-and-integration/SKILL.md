@@ -57,6 +57,8 @@ Own shared request and response schemas, wire formats, version compatibility, pr
 
 ## Verification
 
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
+
 - [ ] Confirm the delivered contract or integration satisfies the requested behavior and agrees with the authoritative artifacts and affected producers and consumers, including applicable version requirements and approved breaking changes.
 - [ ] Verify affected adapter paths and applicable success, failure, retry and delivery behavior. Confirm provider assumptions against official version-specific sources.
 - [ ] Record covering check results, test environments and substitutes. Identify outstanding consumer checks and blockers.

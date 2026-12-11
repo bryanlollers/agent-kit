@@ -1,6 +1,6 @@
 ---
 name: specifications-and-requirements
-description: Defines requirements, acceptance criteria, tooling needs and the project profile. Use when writing a specification, reviewing requirements for gaps, turning established decisions into verifiable criteria, determining required tools and capabilities, or creating or refreshing project context.
+description: Defines requirements, acceptance criteria, tooling needs and the project profile. Use when writing a specification, reviewing requirements for gaps, turning established decisions into verifiable criteria, determining required tools and capabilities, or when a project change or actionable investigation needs a missing or stale project profile.
 ---
 
 # Specifications and Requirements
@@ -90,7 +90,13 @@ Own requirements discovery, the tool inventory, project profiling and `.agent-do
 - Project profile facts contradicted by current evidence.
 - Secrets, credentials or environment values recorded in the project profile.
 
+## Profile applicability
+
+For project changes or actionable investigations, check `.agent-docs/PROJECT.md` at its established path. Create it when missing and refresh it when current evidence contradicts it. Use current source for project facts and supply the required facts before dependent work. Write profile changes only as part of this responsibility. Leave the profile alone outside these conditions unless the user requests profile work.
+
 ## Verification
+
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence. Verify routine project profile writes using the profile criteria below.
 
 - [ ] Confirm the deliverable satisfies the requested outcome and scope. Check that applicable requirements and acceptance criteria are complete and observable.
 - [ ] Trace requirements and tooling needs to current evidence or confirmed decisions. Distinguish available capabilities from required setup and verify profile changes against the applicable Best Practices.

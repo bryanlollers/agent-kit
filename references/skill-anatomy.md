@@ -93,8 +93,7 @@ required before performing the skill's applicable actions.
 - Express dependencies as required inputs, evidence or
   established outcomes.
 - Declare Best Practices when the skill has them.
-- Do not duplicate universal prerequisites established in
-  AGENTS.md.
+- Keep prerequisites usable without project instruction files or shared execution state.
 - Do not prescribe other skill invocations.
 
 ### When to Use
@@ -117,7 +116,7 @@ Observable signs that the skill is being violated. Useful during code review and
 ### Verification
 Use a concise checklist that applies across the skill's supported tasks. Describe how to confirm the assigned result meets applicable requirements and what evidence establishes completion. Specify when a check applies if it depends on the kind of work or what changed. Account for unmet requirements and missing evidence when the action remains incomplete.
 
-Keep criteria observable and specific to the skill's responsibilities. Refer to established procedures for detailed checks. The governing AGENTS.md owns progression, reporting and overall request completion.
+Keep criteria observable and specific to the skill's responsibilities. Refer to established procedures for detailed checks. Identify outstanding evidence required for overall completion.
 
 
 ## References
@@ -128,7 +127,7 @@ Skills with Best Practices must include the following prerequisite:
 
 - Read `references/best-practices.md` in full.
 
-Follow the governing reading rules in AGENTS.md.
+Read applicable project instructions and supporting evidence before the affected action.
 
 Structure Best Practices according to
 [Best Practices Anatomy](best-practices-anatomy.md).
@@ -136,8 +135,7 @@ Structure Best Practices according to
 ## Context Efficiency
 
 Skills load on demand. Skill descriptions support discovery,
-while the complete SKILL.md establishes the active skill's
-instructions.
+while the complete SKILL.md defines the skill's responsibilities. Multiple applicable skills can remain loaded. Their actions depend on required inputs and evidence.
 
 - **Keep SKILL.md under 500 lines.** Move detailed reference
   material into supporting files.
@@ -146,8 +144,7 @@ instructions.
 - **Keep Best Practices compact.** Consolidate domain standards in one file and state applicability beside each conditional standard.
 - **Keep references one level deep.** Avoid chains of supporting
   files.
-- **Avoid duplication.** Do not repeat universal instructions
-  or domain-specific standards in SKILL.md.
+- **Avoid duplication.** State standards once with their authoritative owner. Express cross-domain needs as evidence requirements.
 - **Preserve completeness.** Context efficiency must not weaken
   prerequisites, ownership, constraints, procedures or
   verification requirements.

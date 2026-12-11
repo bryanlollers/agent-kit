@@ -86,6 +86,8 @@ Establish the root cause of a failure through reproducible evidence, isolate the
 
 ## Verification
 
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
+
 - [ ] Tie the expected behavior, observed failure and diagnostic attempts to the relevant source revision and environment. Record reproduction steps or limits and distinguish observations from hypotheses.
 - [ ] Support the identified cause and affected boundary with evidence. For a fix, confirm it addresses only the confirmed cause, preserves established requirements and contracts, passes the reproduction and affected checks, and leaves temporary probes removed.
 - [ ] Report how to confirm the fix and whether maintained regression coverage exists, where applicable. Identify unresolved causes, outstanding checks, blockers and return points.

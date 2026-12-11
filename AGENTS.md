@@ -43,7 +43,7 @@ Keep changes consistent with the established orchestration patterns. Update the 
 | Content | Authoritative location |
 |---|---|
 | Repository maintenance policies | Root `AGENTS.md` |
-| Universal routing, conceptual lifecycle, progression, completion, activation, reporting and authorization policies | `templates/AGENTS.md` |
+| Native skill composition and dependency design | references/orchestration-patterns.md |
 | Skill discovery and resolution of routing, prerequisite, progression and completion uncertainty | `skills/skill-master/SKILL.md` and its Best Practices |
 | Specialist ownership, applicability, procedures, constraints and verification | Each skill's `SKILL.md` |
 | Domain-specific standards and engineering practices | Each skill's `references/` Best Practices files |
@@ -56,20 +56,13 @@ Keep changes consistent with the established orchestration patterns. Update the 
 - Update affected references when their authoritative source changes.
 - Do not duplicate authoritative rules across files.
 
-## Governing Template
+## Native Skill Execution
 
-`templates/AGENTS.md` is the always-loaded governing document for installed projects.
-
-- Keep universal policies concise, explicit and enforceable.
-- Keep activation requirements in always-loaded instructions or skill descriptions.
-- Keep universal routing, outcome-driven progression and completion requirements in the governing template. Keep uncertainty resolution and skill discovery with `skill-master`.
-- Treat lifecycle groupings as conceptual, not mandatory execution stages or exit gates.
-- Keep specialist procedures and domain standards outside the governing template.
-- Preserve sequential execution, authorization boundaries, mandatory verification, review and completion requirements.
-- Preserve direct skill handoffs without introducing unnecessary routing calls.
-- Maintain a dedicated Project-Specific Rules section for user-defined instructions and references.
-- Preserve user-defined project rules during installation and updates.
-- Check references to numbered governing sections before changing their numbering or responsibilities.
+- Support native discovery and simultaneous loading of applicable skills.
+- Distinguish activation cues from host-enforced controls.
+- Express dependencies as required inputs, decisions or evidence. Preserve authorization boundaries, applicable verification and reviews.
+- Keep project-wide instructions optional. Preserve existing project instructions and host configuration during installation and upgrades.
+- Keep Skill Master focused on uncertainty. Distribute domain requirements to their specialist owners.
 
 ## Skills and Best Practices
 
@@ -110,7 +103,7 @@ Keep changes consistent with the established orchestration patterns. Update the 
 
 ## Verification
 
-- Check changed instructions against their authoritative references, governing templates and affected installer behavior.
+- Check changed instructions against their authoritative references, applicable skills and affected installer behavior.
 - Verify affected links, anchors, section order, numbering, ownership boundaries, exceptions and authorization gates.
 - For instruction changes under `templates/` or `skills/`, check the diff against the anti-patterns in `references/orchestration-patterns.md`.
 - For installation or compatibility changes, exercise `node bin/agent-kit.js` in a temporary Git repository. Test fresh installations and upgrades where affected.

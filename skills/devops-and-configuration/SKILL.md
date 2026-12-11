@@ -31,7 +31,7 @@ Maintain reproducible builds, reliable checks and consistent project environment
 ## Process
 
 1. Inspect affected setup, configuration, environments, dependencies and consumers.
-2. Confirm applicable requirements, supported versions, compatibility and environmental boundaries. Report missing or conflicting evidence.
+2. Confirm applicable requirements, supported versions, compatibility and environmental boundaries. Apply **Operational authorization** before affected actions. Report missing or conflicting evidence.
 3. Identify affected files, commands, pipeline steps and configuration consumers.
 4. For dependency upgrades, inspect applicable release notes and compatibility requirements. For infrastructure changes, preview the planned changes before applying them.
 5. Implement the change according to Best Practices, including applicable new-project setup.
@@ -73,7 +73,13 @@ Maintain reproducible builds, reliable checks and consistent project environment
 - Missing, duplicated or unused configuration keys.
 - Unrelated dependency upgrades or configuration changes.
 
+## Operational authorization
+
+Obtain explicit authorization before running builds or checks against real services, operating live environments, accessing secret values or modifying agent configuration. For an authorized edit to governing instructions or agent configuration, read the affected instructions in full, preserve unrelated rules, check conflicts and show the diff.
+
 ## Verification
+
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
 - [ ] Verify the requested setup or configuration outcome in the affected environments. Check affected consumers, compatibility, configuration alignment and build and test reproducibility.
 - [ ] Run affected build, pipeline and verification steps. Verify applicable infrastructure plans and rollback paths, and check that authorized controls and secret handling are preserved.

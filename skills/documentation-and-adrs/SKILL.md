@@ -73,7 +73,13 @@ Documentation describes established behavior and decisions. It does not establis
 - Governing files changed without authorization.
 - Code comments added as documentation.
 
+## Governing instruction edits
+
+Obtain explicit authorization to create, edit, move or delete governing instructions or agent configuration. Read the affected instructions in full, preserve unrelated rules, check for conflicts and show the diff. Obtain separate authorization for a complete replacement outside setup.
+
 ## Verification
+
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
 - [ ] Confirm the deliverable serves its intended audience and requested outcome, follows established document ownership and conventions, and justifies any new document.
 - [ ] Verify affected claims, links, anchors, paths, examples and commands against authoritative evidence. Apply release-note or decision-record requirements where relevant and preserve published history and accepted decisions.

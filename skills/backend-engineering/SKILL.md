@@ -36,7 +36,7 @@ Deliver maintainable backend code that preserves authoritative business rules, s
 ## Process
 
 1. Inspect affected entry points, owning layers, authoritative rules, dependencies and consumers.
-2. Confirm applicable contracts, validation, authorization and persistence requirements. Report missing or conflicting evidence.
+2. Confirm applicable contracts, validation, authorization and persistence requirements. Apply **Data operations** before touching a database or live data. Report missing or conflicting evidence.
 3. Identify affected files and consumers. For new projects, establish API resources, routes, feature directories and required authentication endpoints before writing code.
 4. For refactoring, establish the behavioral baseline using **Refactor Mode**.
 5. Write covering tests where needed, then implement the change according to Best Practices.
@@ -130,7 +130,14 @@ Preserve durable recovery paths and verify duplicate delivery.
 - Obsolete compatibility branches or weakened validation.
 - Unauthorized migration or destructive database operations.
 
+## Data operations
+
+Obtain explicit authorization before migrations, seeding, resets or destructive changes involving real databases. Verify isolation, connection and synthetic data before treating a test database as disposable. If the user named or established it, confirm disposability before migration, seeding or reset. Obtain explicit authorization before correcting live data.
+
 ## Verification
+
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
+- [ ] When the change triggers a security review, obtain its assessment of the final affected paths before reporting overall completion. Include the security assessment separately from the engineering verdict. Identify a blocked assessment as outstanding.
 
 - [ ] Confirm the delivered behavior meets the applicable acceptance criteria through affected entry points and respects established layer and feature ownership. Check that planned endpoints exist and affected contracts, consumers and business rules agree.
 - [ ] Verify affected validation, authentication, authorization and failure paths. Check that affected data operations preserve invariants and historical semantics, including migration and rollback where applicable.

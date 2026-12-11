@@ -1,6 +1,6 @@
 ---
 name: backlog-management
-description: Maintains project backlog records and recovery checkpoints. Use when explicitly asked to initialize a backlog, or when registering, splitting, prioritizing, updating, recovering, reconciling or closing tracked tasks, recording blockers and progress, or answering questions about existing backlog entries.
+description: Maintains project backlog records and recovery checkpoints. Use at the start of tracked project changes or actionable investigations when the project root contains BACKLOG.md, when tracked work is blocked or reaches a final review outcome, or when explicitly asked to initialize a backlog, or when registering, splitting, prioritizing, updating, recovering, reconciling or closing tracked tasks, recording blockers and progress, or answering questions about existing backlog entries.
 ---
 
 # Backlog Management
@@ -44,6 +44,12 @@ and their checkpoints.
 Record task requirements, progress, dependencies, evidence,
 blockers and completion outcomes without assuming ownership
 of their execution.
+
+## Tracking boundaries
+
+- Check only the project-root `BACKLOG.md` when the work needs tracking or the user requests a backlog operation. General questions, factual project questions and backlog queries do not require task registration.
+- When tracking is enabled, match, register or recover the task before tracked work begins. Reconcile after a blocker or final review outcome and before reporting overall completion.
+- Continue without tracking when the file is absent. Obtain explicit authorization before creating, restoring or relocating the backlog.
 
 ## Constraints
 

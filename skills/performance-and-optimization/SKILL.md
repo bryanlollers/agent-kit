@@ -68,6 +68,8 @@ Measure performance, identify bottlenecks and achieve measurable improvements wh
 
 ## Verification
 
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
+
 - [ ] Evaluate the requested performance objective using an established workload, metrics, target and comparable evidence. Record the baseline, measurement method, variance and limitations.
 - [ ] Support bottleneck conclusions with applicable profiling evidence. When optimizing, confirm changes address measured bottlenecks, preserve approved behavior and contracts, and pass affected behavioral checks. Record attempts and verify applicable benchmarks, budgets or regression guards.
 - [ ] Report measured results, target attainment, trade-offs, unexecuted checks and blockers.

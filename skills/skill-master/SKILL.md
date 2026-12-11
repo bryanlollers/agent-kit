@@ -1,13 +1,13 @@
 ---
 name: skill-master
-description: Resolves uncertainty about which skill applies, who owns the work, what is ready or next, and whether completion is established. Use when request relevance, applicability, ownership, prerequisites, progression or completion are unclear, or when asked which skill to use or to invoke Skill Master.
+description: Resolves uncertainty about applicable skills, ownership, action dependencies and completion evidence. Use when request relevance, applicability, ownership, prerequisites, progression or completion are unclear, or when asked which skill to use or to invoke Skill Master.
 ---
 
 # Skill Master
 
 ## Overview
 
-Resolve orchestration uncertainty and establish the next applicable action or completion assessment.
+Resolve orchestration uncertainty and identify applicable responsibilities, dependencies or missing completion evidence.
 
 ## Prerequisites
 
@@ -50,11 +50,10 @@ Resolve orchestration uncertainty and establish the next applicable action or co
 
 1. Identify the specific uncertainty requiring resolution.
 2. Examine the request, established outcomes, available evidence and unresolved requirements.
-3. Determine the applicable action and its prerequisite readiness.
-4. Use Skill Discovery when ownership is uncertain. Confirm the candidate against its applicability criteria.
+3. Identify applicable responsibilities and which actions can proceed independently. Identify the inputs or evidence each dependent action still needs.
+4. Use Skill Discovery when ownership is uncertain. Confirm candidates against their applicability criteria.
 5. When completion is uncertain, identify any outstanding applicable responsibilities or missing evidence.
-6. Establish the next applicable action, completion assessment or unresolved blocker.
-7. Report the resolution and conclude the turn.
+6. Report applicable owners, dependencies, completion evidence or unresolved blockers as relevant to the uncertainty.
 
 ## Skill Discovery
 
@@ -78,4 +77,4 @@ The following groups organize skills by their primary engineering responsibiliti
 
 - [ ] Resolve the identified uncertainty using available evidence about applicability, ownership, prerequisites, progression or completion.
 - [ ] Confirm which established outcomes remain supported and identify evidence that needs reassessment.
-- [ ] State the next applicable action or completion assessment and disclose remaining uncertainty, outstanding requirements and blockers.
+- [ ] Report the resolved owners, dependencies or completion assessment. Identify remaining uncertainty, outstanding requirements and blockers.

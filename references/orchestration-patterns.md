@@ -17,49 +17,17 @@ This document guides maintenance of the kit. Governing policies, routing standar
 
 ## 1. Routing Patterns
 
-### 1.1 Adaptive Skill Routing
+### 1.1 Native Discovery
 
-```text
-Request -> Assess applicability and evidence
-    +-- No applicable skill -> Direct answer
-    +-- Clear owner and prerequisites -> Owning skill
-    +-- Uncertainty or explicit request -> skill-master
-```
+The host uses skill descriptions to identify relevant skills. Confirm applicability before performing their actions. Use Skill Master when applicability, ownership, prerequisite readiness or completion is unclear, or when requested.
 
-- **Pattern:** Invoke the owning skill directly when the applicable action, ownership and prerequisites are clear. Invoke `skill-master` when relevance, applicability, ownership, progression or completion is uncertain, or when explicitly requested.
-- **Why:** Avoid unnecessary routing calls while preserving criteria-confirmed ownership.
-- **Owner:** `templates/AGENTS.md` section 6 and `skill-master` applicability.
+### 1.2 Composable Responsibilities
 
-### 1.2 Direct Handoff
+Skills can stay loaded together. Assign each action to the owner of its outcome and reassess applicability when evidence changes.
 
-```text
-Specialist A -> Specialist B
-```
+### 1.3 Dependency-Aware Execution
 
-- **Pattern:** After a skill resolves its applicable action and reports, the next owning skill is invoked directly when the route and prerequisites are established. Invoke `skill-master` when routing or completion is uncertain.
-- **Why:** Direct handoffs reduce unnecessary routing calls while preserving evidence-based execution.
-- **Owner:** `templates/AGENTS.md` section 6.
-
-### 1.3 Sequential Execution
-
-```text
-Invoke owner
-    |
-    v
-Perform applicable action
-    |
-    v
-Resolve and report
-    |
-    v
-Select next applicable action
-```
-
-- **Pattern:** Skills and their applicable actions execute sequentially. Each action is resolved and its outcome recorded before the next begins. A blocked action pauses affected work; independent authorized work may continue.
-- **Why:** Subsequent decisions depend on actual outcomes. Advancing prematurely creates stale assumptions, incomplete work and invalid verification.
-- **Owner:** `templates/AGENTS.md` section 6.
-
-Recording an outcome does not require a persistent execution record, task identifier or checkpoint update.
+Independent authorized actions may overlap where supported. Establish prerequisite contracts, evidence and decisions before affected actions. A blocker pauses dependent actions. Coordinate shared writes and preserve valid evidence.
 
 ### 1.4 Criteria-Confirmed Selection
 
@@ -78,7 +46,7 @@ Confirmed owner
 
 - **Pattern:** Discoverable skill descriptions identify candidate owners; Skill Discovery assists when ownership is uncertain. Each skill's applicability criteria confirm whether it owns the requested action, including when the user names a skill.
 - **Why:** Responsibility mappings identify candidates but cannot replace the owning skill's applicability criteria.
-- **Owner:** `templates/AGENTS.md` section 6 and each skill's When to Use section.
+- **Owner:** each skill's When to Use section.
 
 ### 1.5 Direct Final Response
 
@@ -97,7 +65,7 @@ Request fulfilled and applicable requirements satisfied?
 
 - **Pattern:** A final response does not require a mandatory closing invocation of `skill-master`. Completion may be established directly when the requested outcome and all applicable responsibilities are fulfilled.
 - **Why:** Avoids unnecessary closing calls without weakening completion requirements.
-- **Owner:** `templates/AGENTS.md` section 6.
+- **Owner:** applicable skills and host policy.
 
 ## 2. Lifecycle Patterns
 
@@ -110,7 +78,7 @@ Applicable responsibility -> Action -> Outcome and evidence
 
 - **Pattern:** Conclude each skill action when its applicable responsibilities and verification requirements are satisfied or further progress is blocked. Established outcomes and unresolved requirements determine progression.
 - **Why:** Preserve required engineering outcomes without mandatory phase assessment or unnecessary execution.
-- **Owner:** `templates/AGENTS.md` section 6.
+- **Owner:** applicable skills and host policy.
 
 DEFINE, PLAN, BUILD, VERIFY, REVIEW and FINALIZE are conceptual responsibility groups, not execution stages, exit gates or persistent state.
 
@@ -123,7 +91,7 @@ Unresolved requirement or failure -> Establish cause
 
 - **Pattern:** Resolve failures and unmet requirements according to their cause. Reassess affected outcomes and preserve unaffected evidence. Invoke `skill-master` only when progression is uncertain or explicitly requested.
 - **Why:** Correcting symptoms or repeating valid work wastes effort and leaves causes unresolved.
-- **Owner:** `templates/AGENTS.md` sections 5 and 6, applicable specialist standards and `skill-master` Best Practices for uncertainty.
+- **Owner:** applicable skills and host policy, applicable specialist standards and `skill-master` Best Practices for uncertainty.
 
 ### 2.3 Source Changes Outside BUILD
 
@@ -147,7 +115,7 @@ REVIEW: performance-and-optimization
 
 - **Pattern:** A skill may modify source within its established responsibilities and authorization boundaries, even when assigned outside BUILD. Reassess affected implementation, verification and review outcomes after the change.
 - **Why:** Phase assignments organize responsibilities; they do not prohibit legitimate specialist actions or require another skill to repeat completed implementation work.
-- **Owner:** `templates/AGENTS.md` sections 5 and 6 and the applicable specialist instructions.
+- **Owner:** applicable specialist instructions.
 
 ### 2.4 Separate Engineering Review
 
@@ -157,7 +125,7 @@ Implementation -> Verification -> Engineering review
 
 - **Pattern:** File changes require an engineering review from `code-review-and-quality`, except routine backlog maintenance and project profile writes. Separately applicable reviews remain required.
 - **Why:** Implementation self-checks and passing tests do not establish compliance with engineering quality standards.
-- **Owner:** `templates/AGENTS.md` section 5 and `code-review-and-quality`.
+- **Owner:** `code-review-and-quality`.
 
 Review findings must be grounded in the applicable standards and current evidence. A passing test suite does not excuse confirmed violations.
 
@@ -170,9 +138,9 @@ Engineering verdict
 Applicable architecture review
 ```
 
-- **Pattern:** Obtain the engineering verdict before an applicable architecture review. Determine additional review requirements using each reviewing skill's applicability criteria.
+- **Pattern:** Obtain the engineering verdict before issuing an applicable architecture verdict. Inspection may begin earlier. Determine additional review requirements using each reviewing skill's applicability criteria.
 - **Why:** Engineering quality and architectural coherence have distinct responsibilities. Established ordering allows later reviews to reuse existing findings without duplicating them.
-- **Owner:** `templates/AGENTS.md` section 5 and the applicable reviewing skills.
+- **Owner:** applicable reviewing skills.
 
 Do not duplicate specialist activation criteria in the router or this catalog.
 
@@ -185,9 +153,9 @@ Do not duplicate specialist activation criteria in the router or this catalog.
 | Security weaknesses and security-sensitive changes | **security-and-hardening** |
 | Performance measurements and regressions | **performance-and-optimization** |
 
-- **Pattern:** Route each requested audit concern to its owning specialist. Multi-domain audits may require multiple specialists, invoked sequentially according to applicable responsibilities and review ordering.
+- **Pattern:** Route each requested audit concern to its owning specialist. Multi-domain audits may require multiple specialists, combined according to responsibilities and evidence dependencies.
 - **Why:** Broad audit terminology should not cause overlapping responsibilities, duplicate findings or unnecessary specialist execution.
-- **Owner:** `templates/AGENTS.md` sections 5 and 6 and each reviewing skill's applicability criteria.
+- **Owner:** each reviewing skill's applicability criteria.
 
 Reuse established findings and evidence. Report additional findings only when they establish a distinct violation or consequence within the active skill's responsibility.
 
@@ -205,7 +173,7 @@ Current evidence
 
 - **Pattern:** Establish evidence that the requested outcome satisfies applicable acceptance criteria. Route missing or inadequate behavioral evidence to `test-and-prove` when its responsibilities apply.
 - **Why:** Successful execution alone does not establish that the requested behavior is correct.
-- **Owner:** `templates/AGENTS.md` section 5 and `test-and-prove`.
+- **Owner:** `test-and-prove`.
 
 Acceptance evidence does not require a separate persistent specification or task record. Existing evidence may satisfy the requirement when it remains applicable.
 
@@ -224,7 +192,7 @@ Existing documentation or decision record
 
 - **Pattern:** Establish applicable documentation and decision-record outcomes before completion. Route missing or inaccurate documentation according to the requested scope, project conventions and the owning skill's applicability criteria.
 - **Why:** Documentation should reflect the implemented system without creating unnecessary artifacts.
-- **Owner:** `templates/AGENTS.md` section 6 and `documentation-and-adrs`.
+- **Owner:** `documentation-and-adrs`.
 
 ### 2.9 Evidence-Based Completion
 
@@ -242,7 +210,7 @@ Completion
 
 - **Pattern:** Completion requires the requested outcome, applicable responsibilities, valid supporting evidence and required approvals to be satisfied. A completed skill action does not necessarily establish overall request completion.
 - **Why:** The last action finishing, an output existing or tests passing can leave other requirements unresolved.
-- **Owner:** `templates/AGENTS.md` sections 2, 5 and 6.
+- **Owner:** applicable skills and host policy.
 
 Distinguish successful routing, successful specialist execution and overall request completion. Outstanding requirements must remain visible.
 
@@ -252,8 +220,8 @@ Distinguish successful routing, successful specialist execution and overall requ
 
 | Responsibility | Authoritative location |
 |---|---|
-| Universal governing policies | `templates/AGENTS.md` |
-| Routing, conceptual lifecycle, progression and completion | `templates/AGENTS.md` |
+| Tool permissions and project instructions | Host and user |
+| Applicability, domain verification and evidence | Applicable skills |
 | Uncertainty resolution and skill discovery | `skills/skill-master/SKILL.md` and its Best Practices |
 | Specialist procedures and constraints | Owning `SKILL.md` |
 | Domain standards | Owning Best Practices reference files |
@@ -295,7 +263,7 @@ Established outcome
 
 - **Pattern:** Specialists define their own responsibilities, applicability, prerequisites, procedures, constraints and outcomes. Dependencies are expressed as inputs, evidence or established outcomes rather than mandatory skill invocations.
 - **Why:** Independent specialists remain usable without fixed orchestration chains, backlog records or persistent lifecycle state.
-- **Owner:** `templates/AGENTS.md` section 6 and root `AGENTS.md` Skills and Best Practices.
+- **Owner:** root `AGENTS.md` Skills and Best Practices.
 
 A specialist may consume an outcome produced by another skill without depending on that skill's execution history.
 
@@ -327,7 +295,7 @@ Restricted action -> Explicit authorization -> Execution
 
 - **Pattern:** Authorization must identify the action or scope. Skills, plans, records, checkpoints, tool access and passing checks do not independently grant permission.
 - **Why:** Persistent records and successful execution can otherwise be mistaken for approval of restricted actions.
-- **Owner:** `templates/AGENTS.md` sections 2 and 3.
+- **Owner:** applicable skills and host policy.
 
 ### 3.5 User-Controlled Project Rules
 
@@ -335,7 +303,7 @@ Restricted action -> Explicit authorization -> Execution
 User instructions and project-specific rules
     |
     v
-Kit governing policies
+Host instruction policy
     |
     v
 Project conventions
@@ -344,9 +312,9 @@ Project conventions
 Specialist instructions and standards
 ```
 
-- **Pattern:** Projects may define their own rules directly in the designated Project-Specific Rules section or reference external rule files. Explicit user-defined rules follow the governing instruction priority.
-- **Why:** Agent Kit provides default engineering governance without preventing users from establishing project-specific requirements.
-- **Owner:** `templates/AGENTS.md` sections 2 and 10.
+- **Pattern:** Projects can supply optional rules through their host's supported project instruction files. The host and user establish their precedence.
+- **Why:** Project rules can coexist with installed skills.
+- **Owner:** applicable skills and host policy.
 
 Conflicting user-defined rules may override intended kit behavior. Such conflicts must be handled according to the governing authorization and conflict-resolution policies.
 
@@ -370,7 +338,7 @@ Request requires persistent tracking?
 
 - **Pattern:** Assess tracking applicability before checking for `BACKLOG.md`. Backlog tracking is enabled only when the file exists at its established root path.
 - **Why:** Persistent tracking is a project-level choice, not a prerequisite for engineering work.
-- **Owner:** `templates/AGENTS.md` section 9.
+- **Owner:** applicable skills and host policy.
 
 Backlog queries and explicitly requested backlog operations are handled according to their own applicability.
 
@@ -390,9 +358,9 @@ Applicable engineering work
 Reconciliation before final response
 ```
 
-- **Pattern:** When tracking applies, `backlog-management` registers or recovers the task before tracked work. It is the mandatory next skill call after a blocker or final review outcome. Tracked records are reconciled before the final response.
+- **Pattern:** When tracking applies, `backlog-management` registers or recovers the task before tracked work. Reconcile after blockers or the final review outcome and before the final response.
 - **Why:** Anchoring bookkeeping to specific execution boundaries prevents skipped updates and closure without requiring a backlog write after every skill report.
-- **Owner:** `templates/AGENTS.md` section 9.
+- **Owner:** applicable skills and host policy.
 
 Backlog operations remain independent of engineering responsibilities and do not substitute for their outcomes.
 
@@ -437,7 +405,7 @@ Current evidence
 
 - **Pattern:** `.agent-docs/PROJECT.md` provides reusable project context. Create it when missing and refresh it only when current evidence contradicts it. Current source takes precedence over recorded facts.
 - **Why:** Reusable context reduces repeated project discovery without allowing stale records to override actual implementation.
-- **Owner:** `templates/AGENTS.md` section 1 and `specifications-and-requirements`.
+- **Owner:** `specifications-and-requirements`.
 
 The profile provides context, not permission or a specialist execution dependency.
 
@@ -453,42 +421,17 @@ Without backlog:
 
 - **Pattern:** Backlog availability changes persistent tracking and recovery behavior, not engineering standards, skill execution, verification or completion requirements.
 - **Why:** Optional state must not determine the quality or completeness of specialist work.
-- **Owner:** `templates/AGENTS.md` sections 6 and 9.
+- **Owner:** applicable skills and host policy.
 
 ## 5. Instruction-Writing Patterns
 
 ### 5.1 Activation Before Execution
 
-```text
-Governing policy or skill description
-    |
-    | Whether the responsibility applies
-    v
-SKILL.md
-    |
-    | How the responsibility is performed
-    v
-Execution
-```
+Use discoverable skill descriptions for selection cues. A loaded skill applies its instructions before performing affected work. Host controls are needed for guarantees that must hold before skill selection.
 
-- **Pattern:** Place mandatory activation requirements in always-loaded governing instructions or discoverable skill descriptions. Place applicability confirmation and execution procedures in the owning skill.
-- **Why:** Instructions inside an uninvoked skill cannot reliably cause its activation.
-- **Owner:** Root `AGENTS.md` Governing Template and `references/skill-anatomy.md`.
+### 5.2 Observable Evidence Boundaries
 
-### 5.2 Anchor Mandatory Handoffs
-
-```text
-Skill reports blocker
-    |
-    v
-Next skill call: backlog-management
-```
-
-- **Pattern:** Express mandatory handoffs at observable execution boundaries rather than as loosely timed future obligations.
-- **Why:** Concrete next-action requirements are easier to follow and verify than instructions to perform an operation eventually.
-- **Owner:** `templates/AGENTS.md` sections 6 and 9.
-
-Use mandatory handoffs only where required by governing policy. Do not introduce fixed specialist chains.
+Attach obligations to the action they constrain. Establish required inputs before dependent work and current checks or verdicts before claiming completion. Reconcile tracked work at its prescribed evidence boundaries.
 
 ### 5.3 Mentioning Is Not Performing
 
@@ -500,7 +443,7 @@ Claimed check      != Executed check
 
 - **Pattern:** Required actions must actually occur. Describing an invocation, read, check or review does not establish that it was performed.
 - **Why:** An agent may report its intended execution sequence without completing the corresponding actions.
-- **Owner:** `templates/AGENTS.md` sections 1, 5, 6 and 7.
+- **Owner:** applicable skills and host policy.
 
 ### 5.4 Explicit Prerequisites
 
@@ -516,7 +459,7 @@ Verification
 
 - **Pattern:** Identify required supporting documents and inputs explicitly. Load applicable instructions before execution and reuse unchanged instructions already read.
 - **Why:** Implicit prerequisites are easily missed, while repeated reads consume unnecessary context.
-- **Owner:** `templates/AGENTS.md` section 1 and `references/skill-anatomy.md`.
+- **Owner:** `references/skill-anatomy.md`.
 
 ### 5.5 Route, Do Not Execute
 
@@ -528,28 +471,15 @@ Routing decision -> Owning specialist -> Execution outcome
 - **Why:** Combining routing and execution encourages responsibility overlap and duplicated work.
 - **Owner:** `skill-master` Constraints and root `AGENTS.md` Content Ownership.
 
-### 5.6 Context-Efficient Governance
+### 5.6 Context-Efficient Skills
 
-```text
-Universal policy -> Governing template
-Routing and progression -> templates/AGENTS.md
-Uncertainty resolution -> skill-master
-Execution procedure -> SKILL.md
-Domain standards -> the owning skill's references/best-practices.md
-Technology details -> Official documentation
-```
-
-- **Pattern:** Place instructions at the narrowest authoritative level that can reliably govern their applicability. Keep always-loaded policies concise and defer specialist details to their owning documents.
-- **Why:** Repeated instructions consume context, introduce competing authorities and make maintenance harder.
-- **Owner:** Root `AGENTS.md` Context design principles and Content Ownership.
-
-Follow the applicable anatomy reference rather than duplicating its structural requirements in other documents.
+Keep domain procedures and standards with their owners. Load supporting evidence when applicable. Project-wide policy uses the host's project instruction mechanisms.
 
 ### 5.7 Explicit Applicability and Exceptions
 
 - **Pattern:** State when a rule applies, what it requires and which exceptions are permitted. Distinguish mandatory requirements from defaults and recommendations.
 - **Why:** Ambiguous applicability encourages agents to exempt themselves from required actions or perform unnecessary work.
-- **Owner:** `references/skill-anatomy.md`, `references/best-practices-anatomy.md` and the governing template.
+- **Owner:** `references/skill-anatomy.md`, `references/best-practices-anatomy.md` and applicable skills.
 
 Cover read-only requests, small changes and single-specialist work without forcing unrelated procedures.
 
@@ -574,12 +504,12 @@ Compliance assessment
 
 | Anti-pattern | What goes wrong | Use instead |
 |---|---|---|
-| Skipping applicability assessment | Work starts without establishing applicability or ownership | 1.1 Adaptive Skill Routing |
-| Invoking skills for unrelated questions | Unnecessary specialist execution and context consumption | 1.1 Adaptive Skill Routing |
-| Mandatory initial router call | Unnecessary Skill Master invocation when routing is clear | 1.1 Adaptive Skill Routing |
-| Router round trip after every action | Unnecessary calls and centralized orchestration | 1.2 Direct Handoff |
-| Parallel skills | Conflicting changes and missing dependency outcomes | 1.3 Sequential Execution |
-| Advancing with an unresolved action | Later work depends on incomplete or invalid outcomes | 1.3 Sequential Execution |
+| Skipping applicability assessment | Work starts without establishing applicability or ownership | 1.1 Native Discovery |
+| Invoking skills for unrelated questions | Unnecessary specialist execution and context consumption | 1.1 Native Discovery |
+| Mandatory initial router call | Unnecessary Skill Master invocation when routing is clear | 1.1 Native Discovery |
+| Router round trip after every action | Unnecessary calls and centralized orchestration | 1.2 Composable Responsibilities |
+| Uncoordinated dependent actions | Conflicting changes and missing dependency outcomes | 1.3 Dependency-Aware Execution |
+| Advancing with an unresolved action | Later work depends on incomplete or invalid outcomes | 1.3 Dependency-Aware Execution |
 | Keyword-only skill selection | Responsibilities are assigned without confirming applicability | 1.4 Criteria-Confirmed Selection |
 | Mandatory closing router call | Adds an unnecessary invocation after completion is established | 1.5 Direct Final Response |
 | Mandatory assessment or execution of every phase | Unnecessary planning, implementation or verification | 2.1 Outcome-Driven Progression |
@@ -588,7 +518,7 @@ Compliance assessment
 | Repeating unaffected work after a correction | Valid outcomes and evidence are discarded | 2.2 Cause-Based Recovery |
 | Repeating implementation after specialist corrections | Completed work is duplicated | 2.3 Source Changes Outside BUILD |
 | Implementation self-review | Mandatory engineering review is bypassed | 2.4 Separate Engineering Review |
-| Architecture review before the engineering verdict | Review ordering and evidence reuse are lost | 2.5 Applicable Review Ordering |
+| Architecture verdict before the engineering verdict | Review ordering and evidence reuse are lost | 2.5 Applicable Review Ordering |
 | Duplicated review findings | Responsibilities overlap and reports become inconsistent | 2.6 Responsibility-Based Audits |
 | Unproven acceptance criteria | Successful execution is mistaken for correct behavior | 2.7 Acceptance Evidence |
 | Unnecessary documentation artifacts | Maintenance cost increases without a demonstrated need | 2.8 Documentation and Decision Records |
@@ -613,7 +543,7 @@ Compliance assessment
 | Claiming an action without performing it | Intended execution is mistaken for observed execution | 5.3 Mentioning Is Not Performing |
 | Skipping prerequisites or reading summaries only | Applicable instructions and exceptions are missed | 5.4 Explicit Prerequisites |
 | Mixing routing with specialist procedures | Ownership becomes unclear | 5.5 Route, Do Not Execute |
-| Repeating specialist standards in governing files | Always-loaded context grows unnecessarily | 5.6 Context-Efficient Governance |
-| Duplicating technology documentation | Instructions become outdated as technologies change | 5.6 Context-Efficient Governance |
+| Repeating specialist standards in governing files | Always-loaded context grows unnecessarily | 5.6 Context-Efficient Skills |
+| Duplicating technology documentation | Instructions become outdated as technologies change | 5.6 Context-Efficient Skills |
 | Ambiguous requirements and exceptions | Mandatory actions are skipped or unnecessary work is performed | 5.7 Explicit Applicability and Exceptions |
 | Trusting agent self-reports alone | Compliance claims remain unsupported | 5.8 Evidence-Based Compliance Assessment |

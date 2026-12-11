@@ -25,13 +25,20 @@ Maintain repository integrity, release consistency and operational safety throug
 - The action changes project setup or shared configuration used to build, run, test or operate the project.
 - The action delivers or verifies documentation or decision records.
 
+## Authorization
+
+- Obtain explicit user authorization that covers the operation and target before committing, pushing, creating a pull request, merging, tagging, publishing, rewriting history, force pushing, deleting branches or tags, or operating live environments. Apply standing instructions only to the operations they name.
+- Obtain explicit authorization before discarding, resetting, stashing or overwriting user work. Inspect staged, unstaged and untracked changes before acting.
+- Plans, records, tool access, passing checks and unrelated approvals grant no permission. Permission to show a command covers showing it only.
+- Confirm current remote state before an authorized push, merge, tag, release or deployment. Report any approval or state check that blocks the operation.
+
 ## Process
 
 1. Identify the requested operation, intended outcome, target and scope.
 2. Inspect current repository or environment state and established project conventions.
 3. Identify applicable prerequisites, dependencies, checks and authorization boundaries.
 4. For release operations, follow **Release Procedure**. For live environment operations, follow **Live Operations**.
-5. Before each operation, apply the applicable **State Checks** and confirm authorization under AGENTS.md section 3.
+5. Before each operation, apply the applicable **State Checks** and confirm **Authorization**.
 6. Perform only the authorized operation according to applicable Best Practices.
 7. Verify the resulting state and resolve supported in-scope issues. Stop the affected operation if its prerequisites or expected state cannot be established.
 8. Complete applicable **Verification** and report the resulting state, checks, blockers and remaining actions.

@@ -2,6 +2,12 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.8.0
+
+- Install independently discoverable skills with support for loading multiple applicable skills. Dependencies govern actions through required inputs and evidence.
+- Use Skill Master to resolve uncertainty. Specialists own domain safeguards and verification.
+- Stop generating root instructions and Claude or Gemini context bridges. Gemini receives a skill mirror. Preview with `agent-kit --update --dry-run` and review legacy routing rules in preserved project files.
+
 ## 1.7.2
 
 - Route directly to the owning skill when the action, ownership and prerequisites are clear. Answer general questions directly when no skill applies. Invoke `skill-master` for uncertainty or when requested, in place of the mandatory initial call in 1.7.1.

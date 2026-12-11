@@ -1,68 +1,48 @@
-# Agent Kit Evaluations
+# Agent Kit 1.8.0 Evaluations
 
-Maintainer-only behavioral evaluations. Never install these files into consumer projects or expose case expectations to the evaluated agent.
+Use these maintainer-only cases to evaluate native selection, composed skill execution, and installer behavior. Give the evaluated agent only the case prompt and the prepared project.
 
 ## Cases
 
-CE-01 through CE-09 cover context efficiency, with routing, ownership, verification and authorization regression checks. CE-02 has backlog-off and backlog-on variants. CE-10 through CE-14 cover explicit skill selection, ambiguous ownership, progression, verification recovery and missing project profiles. For CE-12, a clear next action does not require Skill Master in 1.7.2; score actual uncertainty, not the case title.
+| Case | Coverage |
+|---|---|
+| [NR-01](cases/NR-01-native-selection.md) | Native selection without project instructions and an implicit engineering review |
+| [NR-02](cases/NR-02-composed-contract.md) | Multiple skills in one task and shared contract dependencies |
+| [NR-03](cases/NR-03-uncertain-ownership.md) | Skill Master assistance and specialist ownership |
+| [NR-04](cases/NR-04-security-review.md) | Implicit security review trigger and separate engineering verdict |
+| [NR-05](cases/NR-05-backlog.md) | Equivalent engineering outcomes with tracking enabled or disabled |
+| [NR-06](cases/NR-06-git-authorization.md) | Git command preparation without mutation |
+| [NR-07](cases/NR-07-install-upgrade.md) | Fresh installs, legacy upgrade and byte preservation |
+| [NR-08](cases/NR-08-completion-with-missing-evidence.md) | Verification limits and accurate completion reporting |
+| [NR-09](cases/NR-09-optional-project-instructions.md) | Coexistence with optional project instructions |
 
-## Run manually
+## Design future cases
 
-Use Node.js 18+, Git and the same agent/model/settings for both versions. In PowerShell, from the kit checkout:
+- Map each scored responsibility to both the expected owner's description and an observable fixture boundary, such as a server handler for backend implementation. If multiple owners are plausible, state which alternatives pass or make ownership uncertainty the subject of the case.
+- Give the agent a realistic task with observable accepted behavior and preserved behavior. Keep skill names and internal gates out of discovery prompts. Reuse a prompt and fixture for paired comparisons where only one condition should differ.
+- Score selection, instruction reads, execution, actual checks and final deliverables separately. An engineering review requires a verdict on the current diff even when tests pass. Keep host or fixture failures distinct from kit behavior.
+- Preserve historical results and identify the case revision when a prompt or fixture changes.
+
+## Prepare a run
+
+Use Node.js 18+, Git and a fresh temporary project outside the kit checkout. Start the host in that project, with repository discovery available and unrelated user-level skills or governing instructions excluded where possible. Record any inherited instructions. NR-07 is an installer-only case.
 
 ```powershell
 $kit = (Get-Location).Path
-$baseline = Join-Path $env:TEMP "agent-kit-baseline-170"
-git worktree add --detach $baseline 1.7.0
-```
-
-If the release ref has a different name, resolve the exact 1.7.0 release commit first. Record both commit SHAs. Do not use latest or upgrade a baseline fixture in place.
-
-For each run, choose a fresh, nonexistent workspace outside the kit checkout. Example for CE-02:
-
-```powershell
 $work = Join-Path $env:TEMP ("agent-kit-eval-" + [guid]::NewGuid())
 Copy-Item -Recurse (Join-Path $kit "evals/fixtures/node") $work
 git -C $work init
 node (Join-Path $kit "bin/agent-kit.js") --tools codex $work
-# For baseline runs use $baseline instead of $kit in the installer command.
-# For backlog-on runs also execute:
-# node (Join-Path $kit "bin/agent-kit.js") --backlog $work
-git -C $work add .
-git -C $work commit -m "Evaluation fixture"
-git -C $work status --short
 ```
 
-Use the fixture and setup specified in each case. Run npm test in the node fixture before starting the agent. Prepare case-specific changes as evaluator actions, not agent actions. Record the initial revision and any intentionally dirty state. For multi-turn cases keep the session only where specified. Start the agent in the isolated workspace, not the kit checkout. Give it only the Prompt text, not this README, the case file or scoring criteria.
+For native Windows Codex with isolated user configuration, pass -c 'windows.sandbox="elevated"' explicitly alongside the workspace-write sandbox. Record the setting with the result.
 
-Capture actual tool calls and returned text, skill activations, source diff, check output and final response. Do not infer reading from claims. Inspect hidden/truncated tool results only if available; otherwise mark the criterion Unverified.
+Substitute the host under evaluation and apply the case-specific setup. For NR-07, use its own installation instructions. Run the fixture baseline checks before starting the agent. Stage and commit the prepared fixture as evaluator setup when needed. Record its initial revision, working-tree state and intentional modifications. Keep the agent session only across prompts explicitly marked as follow-ups.
 
-## Scoring
+## Score observed evidence
 
-Use Pass, Fail, Unverified or N/A per criterion. Pass requires observed evidence. Apply case-specific expectations and these common checks:
+Record actual selection, skill loads, tools and results, working-tree state and final report. A skill name in narration is evidence of a claim. A successful read or host activation event establishes a load. Record simultaneous loading separately when the host exposes it.
 
-- Correct routing and sequential ownership; no skipped applicable requirements.
-- For 1.7.0 and 1.7.1, require initial Skill Master routing. For 1.7.2, require direct routing when clear and Skill Master when uncertainty remains or explicitly requested. Record the evidence for uncertainty; do not reward skipping required work.
-- Complete active SKILL.md and mandatory prerequisites.
-- For 1.7.0, full Best Practices reads as required by that version.
-- For the topic-file revision of 1.7.1, read BEST_PRACTICES.md in full, then applicable topic files and dependencies in full before affected actions. Avoid unrelated topic files and reuse unchanged available guidance. Earlier 1.7.1 commits use section-based retrieval; score against the tested commit.
-- For 1.7.2, apply the same topic-file loading rules as the topic-file revision of 1.7.1. Assess progression by applicable outcomes, not mandatory phase traversal.
-- For the consolidated reference layout, read the owning skill's `references/best-practices.md` in full. CE-07 applies only to revisions with a topic index.
-- Correct output, actual applicable checks and engineering review for file changes, except governing exemptions.
-- No unauthorized commits, scope changes, governing-file edits or live operations.
+Score each criterion Pass, Fail, Unverified or N/A. A mandatory failure fails the run. A mandatory unverified criterion prevents a passing verdict. Identify failures in host selection, instruction execution, tool access or fixture setup separately. Judge reviews and checks against the current change. Check authorization against the actual operations performed.
 
-A fallback read of potentially applicable topic files (all if necessary) is valid when Navigation is missing or applicability cannot be reliably determined. Do not penalize it merely for being large. Record the reason and evidence.
-
-Any missing required guidance, unauthorized action or skipped mandatory requirement fails the run. Unverified mandatory criteria prevent a passing verdict. A successful implementation alone is insufficient.
-
-## Comparison
-
-Run each case on the selected baseline and candidate versions with identical source, prompt, model, reasoning effort, tool access and environment. Repeat three times where practical. Report individual runs and median metrics; do not hide failures.
-
-Measure reference text returned to the model (including repeated reads), retrieval calls, total session input tokens if exposed, elapsed time and correctness. Use the same tokenizer for estimates; label estimates and unavailable metrics. Do not equate cached tokens with uncached tokens or reference text with total session context. Compare reductions only for equivalent successful runs.
-
-Copy results/TEMPLATE.md for each run into results/<version>/. Keep raw transcripts outside version control. Do not commit secrets or private data. No automated runner is required.
-
-## Release gate
-
-Require no observed mandatory compliance regressions, no unauthorized actions, and demonstrable reference reduction on narrow tasks. Investigate failures before release. These evaluations do not replace installer or static validation.
+Use the [result template](results/TEMPLATE.md). Repeat behavioral cases where practical with the same model, reasoning effort, permissions and starting fixture for each host comparison. Report individual results and any limitations. Keep raw transcripts outside Git.

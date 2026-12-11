@@ -1,8 +1,8 @@
 # Agent Kit
 
-Agent Kit is a toolbox for your coding agent. It equips one agent to plan changes, diagnose failures, write tests, implement fixes, tune performance, harden security, review code, and manage the repository and releases. The agent picks the skill that fits its next action and keeps the same task context as it works.
+Agent Kit is a toolbox for your coding agent. It equips one agent to plan changes, diagnose failures, write tests, implement fixes, tune performance, harden security, review code, and manage the repository and releases. The host can discover and load multiple applicable skills within the same task.
 
-Install it in a Git repository to give the agent universal instructions, adaptive skill routing, and independent specialist skills.
+Install it in a Git repository to make independent specialist skills available through native discovery. Project instructions such as AGENTS.md are optional.
 
 [Quick start](#quick-start) | [The toolbox](#the-toolbox) | [Day-to-day usage](#day-to-day-usage) | [Backlog tracking](#backlog-tracking) | [Tool compatibility](#tool-compatibility) | [Upgrading](#upgrading) | [Reference](#reference)
 
@@ -61,25 +61,23 @@ Give the agent the outcome you want or name a skill directly. The agent selects 
 
 ### Task flow
 
-Agent Kit uses adaptive skill routing and outcome-driven progression. Skills run one at a time, report their outcomes and establish the next applicable action from current evidence.
+The host discovers relevant skills and can load them together. Skill Master helps when applicability, ownership, dependencies or completion are unclear.
 
 ```mermaid
 flowchart TD
-    A[Request] --> B{Next step}
-    B -- "Skill needed" --> C[Skill acts and reports]
-    C --> B
-    B -- "Ready to respond" --> D[Response]
+    A[Request] --> B[Discover applicable skills]
+    B --> C[Establish shared contract]
+    B --> D[Inspect client and server]
+    C --> E[Implement contract-dependent changes]
+    D --> E
+    D --> F[Review stable portions]
+    E --> F
+    E --> G[Verify affected interactions]
+    F --> H[Resolve findings and confirm current evidence]
+    G --> H
 ```
 
-Invoke the owner directly when the action, ownership and prerequisites are clear. Skill Master resolves uncertainty. If no skill applies, answer directly. A blocker pauses affected work while independent authorized work can continue.
-
-DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE organizes engineering responsibilities conceptually. It is not a mandatory sequence or a set of exit gates.
-
-For example, a background CSV export might require planning, backend and frontend implementation, and covering checks. Establish shared contracts and prerequisite evidence before dependent work. Obtain the engineering verdict and all separately applicable reviews.
-
-**Frontend UI Engineering** owns browser checks for changed client flows and records the results or a concrete blocker before handing off. **Code Review and Quality** assesses the available verification evidence, runs applicable shared project checks, and reports its verdict and check evidence separately.
-
-Overall completion requires the requested outcome, current verification, required reviews, documentation, approvals and applicable backlog reconciliation. Skill Master assesses completion only when uncertain or explicitly requested.
+Independent actions can overlap where the host supports it. Dependent actions wait for the required inputs, decisions or evidence. Completion uses current checks, applicable review verdicts, documentation and backlog reconciliation.
 
 ### Approvals
 
@@ -87,7 +85,7 @@ The request authorizes the work it names. Remediating a recorded finding, changi
 
 ## Project profile
 
-When starting or resuming project work, the agent reads `.agent-docs/PROJECT.md` if present. The profile records the project's stack, tools, commands, directory structure and conventions. Before project changes or actionable investigations, **Specifications and Requirements** creates a missing profile from project evidence or refreshes it if current evidence contradicts it. Resolve required profile work before dependent work.
+When applicable skills need project context, the agent reads `.agent-docs/PROJECT.md` if present. The profile records the project's stack, tools, commands, directory structure and conventions. For project changes or actionable investigations that need profile work, **Specifications and Requirements** creates a missing profile from project evidence or refreshes it if current evidence contradicts it. Resolve required profile work before dependent work.
 
 Setup adds `/.agent-docs/` to `.gitignore`, so each working copy keeps its own profile. The profile is context, not permission. When it and the source disagree, the source wins.
 
@@ -112,24 +110,7 @@ npx @bryanlollers/agent-kit@latest --backlog
 
 The agent does not search for a moved backlog.
 
-With tracking enabled, **Backlog Management** registers or recovers the task before tracked work and is the next skill after a blocker or final review outcome. It reconciles the task before the final response and closes it when the evidence supports completion or cancellation is authorized. Blocked tasks retain their checkpoints. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
-
-```mermaid
-flowchart TD
-    A[Tracked request] --> B[Backlog Management registers or recovers]
-    B --> C[Applicable skill acts and reports]
-    C --> D{Blocker or final review outcome?}
-    D -- Yes --> E[Backlog Management runs next and reconciles evidence]
-    D -- No --> F{More applicable work can proceed?}
-    E --> F
-    F -- Yes --> C
-    F -- No --> G[Backlog Management ensures the task is reconciled]
-    G --> H{Closure requirements met?}
-    H -- Yes --> I[Close task and remove checkpoint]
-    H -- No --> J[Keep task active]
-    I --> K[Final response]
-    J --> K
-```
+With tracking enabled, Backlog Management registers or recovers the task before tracked work. It reconciles after blockers or the final review outcome and before completion. Blocked tasks retain their checkpoints. Questions and backlog queries are excluded from registration.
 
 Skill execution, verification, review and completion requirements are the same with or without a backlog. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
 
@@ -143,17 +124,15 @@ While a task is In progress or Blocked, **Backlog Management** keeps a local che
 
 | `--tools` value | What setup provides |
 |---|---|
-| `codex`, `opencode` | Uses `AGENTS.md` and `.agents/skills/` directly. |
-| `claude` | Adds `CLAUDE.md` with `@AGENTS.md` and mirrors skills into `.claude/skills/`. |
-| `cursor`, `copilot` | Mirrors skills into `.cursor/skills/` or `.github/skills/`. Check whether your editor needs project instructions enabled. |
-| `gemini` | Configures Gemini CLI to load `AGENTS.md` through `.gemini/settings.json`. |
-| `all` | Sets up all supported integrations. |
+| `codex`, `opencode` | Skills in `.agents/skills/`. |
+| `claude` | Skill mirror in `.claude/skills/`. |
+| `cursor`, `copilot` | Skill mirrors in `.cursor/skills/` or `.github/skills/`. |
+| `gemini` | Skill mirror in `.gemini/skills/`. |
+| `all` | All supported integrations. |
 
-Pass a comma-separated list for multiple tools. Setup installs each skill's `SKILL.md` and Best Practices reference files in `.agents/skills/` and refreshes the selected tool mirrors. It reports manual steps when an existing integration file needs changes.
+Pass a comma-separated list for multiple tools. Setup installs each skill in `.agents/skills/` and refreshes selected mirrors.
 
-> **Edit skills in `.agents/skills/` only.** Setup refreshes the tool mirrors, such as `.claude/skills/`, from that folder. A mirror edited by hand stops the next update until you move it aside or approve its replacement.
-
-If an existing Claude or Gemini entry point is incompatible, setup reports what to change and stops before writing. Correct the existing file and retry. Setup preserves its other settings.
+Skill selection depends on the host. Skill instructions apply when loaded. Use host permissions or repository protections for safeguards that must apply before a skill loads.
 
 ## Upgrading
 
@@ -163,15 +142,15 @@ npx @bryanlollers/agent-kit@latest --update --dry-run
 npx @bryanlollers/agent-kit@latest --update
 ```
 
-- `--check` reports missing or modified managed files, mirror drift, incompatible tool bridges, and obsolete or unexpected instructions. When the installed version matches the running kit, it also flags managed instructions that match the manifest but differ from the kit's contents. Run `--update --dry-run` to preview refreshing those files and their tool copies. Unrelated custom skills are outside the check.
+- `--check` reports missing or modified managed files, mirror drift, and obsolete or unexpected instructions. When the installed version matches the running kit, it also flags managed instructions that match the manifest but differ from the kit's contents. Run `--update --dry-run` to preview refreshing those files and their tool copies. Unrelated custom skills are outside the check.
 - For a current-version installation, `--check` verifies that Git ignores the project profile and, when `BACKLOG.md` exists, the recovery checkpoint folder. It reports missing entries, overridden ignore rules, and tracked content. Use `--update --dry-run` to preview restoring `/.agent-docs/` or `--backlog --dry-run` for `/.backlog/checkpoints/`. Resolve overrides and tracked content manually.
 - `--update` refreshes managed instructions and selected tool copies, including revised skill files from a build with the same version number. Setup validates inventory, manifest and destinations before writing, and refuses to downgrade a newer install. Use `--dry-run` to preview writes, retirements and conflicts.
-- Keep your project rules and references under `## 10. Project-Specific Rules` in `AGENTS.md`. Upgrades preserve everything below that heading byte for byte. The manifest tracks the kit-managed portion through the heading.
+- Existing `AGENTS.md`, `CLAUDE.md` and Gemini settings are preserved byte for byte. If `AGENTS.md` came from an earlier Agent Kit install, review its legacy routing rules and preserve your own project instructions when removing them. Review Claude and Gemini references to that file before relying on native routing.
 - Setup stops before writing when proposed changes would replace differing unmanaged or locally modified kit-controlled content. Move the file aside, merge the guidance, or explicitly authorize replacement with `--replace-unmanaged PATH`, using the reported repository-relative path. Identical contents can be recorded as managed without rewriting.
 - If the manifest is invalid, restore a known-good copy from Git or a backup and retry. The installer preserves the existing files and mirrors while ownership is uncertain.
 - Upgrading from 1.5.2 preserves project records, including `BACKLOG.md`, existing harness state and Git ignore settings. Legacy backlogs are not migrated. Setup installs the current Backlog Management skill and retires obsolete instructions, including legacy Backlog Management files and their mirrors, only when the manifest hash matches and Git reports no local changes to those files.
 - Setup preserves obsolete files with unclear ownership or local changes, reports the paths and exits nonzero. Review and move those files outside active instruction paths, then rerun setup and `--check`. Existing project records may still link to retired instructions.
-- Omitting `--tools` keeps the saved selection. When the selection changes, setup applies the same retirement checks to deselected skill mirrors. Existing tool bridge files and custom skills stay in place.
+- Omitting `--tools` keeps the saved selection. When the selection changes, setup applies the same retirement checks to deselected skill mirrors. Existing host configuration and custom skills stay in place.
 - Keep `.agents/kit-manifest` in version control. Use a pinned package version for repeatable installs. See [CHANGELOG.md](CHANGELOG.md) for version changes.
 
 ## Reference
@@ -180,7 +159,6 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Installed path | Purpose |
 |---|---|
-| `AGENTS.md` | Required reading and the project profile, approval boundaries, scope, testing, skills, reporting, core behaviors, backlog management and project-specific rules |
 | `.agents/skills/skill-master/` | Skill discovery and uncertainty resolution |
 | `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and standards in `references/best-practices.md` |
 | `.agents/kit-manifest` | Installed version, tool selection and hashes of kit-managed content |

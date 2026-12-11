@@ -50,7 +50,7 @@ Provide evidence-grounded project answers and establish user intent through focu
 4. For interviews, identify and prioritize material information gaps.
 5. Ask the next focused question. Provide options, trade-offs and a recommendation when useful.
 6. Wait for the user's answer. Resolve ambiguity and conflicting decisions before proceeding.
-7. Record decisions as `Confirmed` or `Assumed` with their basis. Preserve constraints and unresolved questions. Keep unanswered blocking choices open under AGENTS.md section 2.
+7. Record decisions as `Confirmed` or `Assumed` with their basis. Preserve constraints and unresolved questions. Keep unanswered blocking choices open until the user resolves them.
 8. Reassess completeness after each answer. Repeat from step 4 until material gaps are resolved or a blocker prevents continuation.
 9. Consolidate established decisions, assumptions, constraints and unresolved questions.
 10. Present the consolidated outcome for user confirmation. Complete applicable **Verification** and report readiness or remaining blockers.

@@ -79,7 +79,7 @@ Add or refine Constraints when:
 - A skill performs an unexpected or undesirable action.
 - Existing instructions permit an unintended interpretation.
 - An action could undermine the skill's purpose or the reliability of its results.
-- The skill requires a stricter boundary than the universal governing policies.
+- The skill requires a boundary specific to the task.
 - Reviews or execution tests reveal recurring violations or procedural bypasses.
 - A credible behavioral risk is identified through static instruction review.
 
@@ -94,7 +94,7 @@ Add or refine Constraints when:
 - Address the underlying behavioral gap rather than a single observed symptom.
 - Keep constraints model-neutral.
 
-Do not repeat universal governing policies unless the skill requires a distinct or stricter boundary.
+Define constraints for the skill?s own actions. Host policies govern tool access and project instructions.
 
 Constraints must not grant permissions, override governing authorization requirements or prevent legitimate actions within the skill's established responsibilities.
 
@@ -128,8 +128,8 @@ Ineffective:
 | Excuses used to justify incorrect behavior | Common Rationalizations |
 | Indicators of incorrect execution | Red Flags |
 | Evidence required to establish successful execution | Verification |
-| Universal authorization and behavioral policies | Governing AGENTS.md |
-| Universal routing, progression and completion requirements | templates/AGENTS.md |
+| Tool permissions and project instruction precedence | Host and user policies |
+| Domain authorization gates and completion evidence | Applicable skills |
 | Uncertain routing, prerequisites, progression or completion | skill-master |
 
 Place each requirement with its authoritative owner.

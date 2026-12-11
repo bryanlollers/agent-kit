@@ -102,6 +102,8 @@ Use the project's available browser tools in an isolated local environment.
 
 ## Verification
 
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
+
 - [ ] Confirm the delivered change meets the applicable acceptance criteria and follows established feature ownership. Compare affected behavior with the baseline for refactors.
 - [ ] Verify affected behavior through the relevant user paths and consumers, including applicable interface structure, layout, accessibility, state, effects, asynchronous behavior and service contracts.
 - [ ] Run applicable covering checks, including those in Browser Verification, and record results and observations. Identify outstanding checks and concrete blockers.

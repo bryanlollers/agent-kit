@@ -1,6 +1,6 @@
 ---
 name: test-and-prove
-description: Delivers standalone tests, fixtures and reproducible behavioral evidence. Use when writing regression coverage for a confirmed defect, correcting a test against established requirements, running standalone acceptance, smoke or end-to-end checks, investigating flaky or order-dependent tests, or conducting a controlled behavioral experiment.
+description: Delivers standalone tests, fixtures and reproducible behavioral evidence. Use when writing regression coverage for a confirmed defect, correcting a test against established requirements, establishing missing standalone acceptance or cross-layer verification evidence, running smoke or end-to-end checks, investigating flaky or order-dependent tests, or conducting a controlled behavioral experiment.
 ---
 
 # Test and Prove
@@ -122,6 +122,8 @@ Apply the baseline procedure appropriate to the testing objective.
 - Production code changed by a task whose deliverable is testing or verification evidence.
 
 ## Verification
+
+- [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
 - [ ] Map the requested tests, verification results or experimental findings to the established objectives and acceptance criteria. Verify observable behavior at appropriate boundaries, including affected interactions.
 - [ ] Check isolation, existing coverage and approved expectations. Record applicable baseline evidence, distinguish expected failures, and support test corrections with established requirements or demonstrated setup defects.

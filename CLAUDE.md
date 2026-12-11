@@ -8,7 +8,7 @@
 
 ## Instruction smoke tests
 
-Use when testing or revising distributable instructions (`templates/AGENTS.md`, skills, Best Practices) by observing real agent runs.
+Use when testing or revising distributable instructions (skill instructions, Best Practices and templates) by observing real agent runs.
 
 ### Procedure
 
