@@ -10,17 +10,18 @@ They define what acceptable work looks like, not the procedure for executing the
 
 ## File Location
 
-Keep the owning skill's standards in one lowercase `references/best-practices.md`.
+Keep the owning skill's shared standards in `references/best-practices.md`. Put distinct conditional standards in separate topic files when their applicability differs enough to justify selective loading.
 
 ```text
 skills/
 └── skill-name/
     ├── SKILL.md
     └── references/
-        └── best-practices.md
+        ├── best-practices.md
+        └── topic-name.md
 ```
 
-Limit the file to 500 lines, including blank lines and examples. Do not add a navigation section or split the standards into topic files.
+Limit each file to 500 lines, including blank lines and examples. Keep related standards and exceptions together. See [Skill Anatomy](skill-anatomy.md#references) for topic links and reading requirements.
 
 Best Practices are optional. Create them only when the skill requires domain-specific standards beyond its execution procedure.
 
@@ -104,9 +105,9 @@ until the next heading of equal or higher level.
 | Skill activation and selection | SKILL.md |
 | Ownership and constraints | SKILL.md |
 | Execution procedure | SKILL.md |
-| Domain-specific standards | best-practices.md |
-| Engineering conventions and patterns | best-practices.md |
-| Domain-specific defaults | best-practices.md |
+| Domain-specific standards | Owning Best Practices reference |
+| Engineering conventions and patterns | Owning Best Practices reference |
+| Domain-specific defaults | Owning Best Practices reference |
 | Common rationalizations | SKILL.md |
 | Red flags | SKILL.md |
 | Completion verification | SKILL.md |
@@ -122,7 +123,7 @@ Best Practices may define technical verification standards, but the skill owns w
 
 - Treat the established `SKILL.md` as authoritative for the skill's responsibilities, applicability, prerequisites, procedures, constraints and verification.
 - Keep `SKILL.md` unchanged when revising standards alone. When migrating the reference layout, update its path and any affected section references as part of that migration.
-- Resolve conflicts by adjusting `best-practices.md` to align with the established `SKILL.md`.
+- Resolve conflicts by adjusting the affected Best Practices reference to align with the established `SKILL.md`.
 - Do not introduce standards that redefine, expand or contradict the skill's established responsibilities or procedures.
 - If a defect originates from `SKILL.md` and cannot be resolved within Best Practices, report it separately without modifying `SKILL.md`.
 
@@ -281,8 +282,8 @@ When updating Best Practices:
 - [ ] No duplicated or version-dependent technical documentation.
 - [ ] Examples clarify rather than prescribe unnecessary implementations.
 - [ ] Applicable exceptions are explicit.
-- [ ] The owning skill has one lowercase `references/best-practices.md` with at most 500 lines.
-- [ ] The reference omits navigation and inline section-number pointers.
+- [ ] The owning skill has a lowercase `references/best-practices.md` and any justified topic files, each at most 500 lines.
+- [ ] References omit navigation and inline section-number pointers.
 - [ ] Content remains proportional and model-neutral.
 - [ ] Best Practices align with the established `SKILL.md`.
 - [ ] The owning skill's responsibilities and procedures are preserved.

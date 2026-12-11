@@ -8,7 +8,7 @@ Native discovery identifies candidate skills through their descriptions. Depende
 | **Project records** | `BACKLOG.md`, plus legacy `VIOLATIONS.md`, `PROJECT.md` and backlog archives. Setup preserves existing records and never creates, migrates or restores them, except `--backlog`, which creates `BACKLOG.md` on request. |
 | **Project profile** | Git-ignored `.agent-docs/PROJECT.md`, which records the project's stack, tools, commands, structure, conventions and confirmed decisions. Before project changes or actionable investigations, Specifications and Requirements creates a missing profile or refreshes it when current evidence contradicts it. Dependent work waits for required profile updates. The profile grants no authorization. |
 | **Specialist** | Any skill other than Skill Master and Backlog Management. It owns one kind of work and performs and reports its own action. |
-| **Skill** | Instructions for one kind of work, in `.agents/skills/<name>/SKILL.md`, with its engineering standards in that skill's `references/best-practices.md`. |
+| **Skill** | Instructions for one kind of work, in `.agents/skills/<name>/SKILL.md`, with its engineering standards in that skill's `references/`. |
 | **Skill Master** | The skill that resolves uncertainty in relevance, applicability, ownership, prerequisites, progression and completion, or acts when explicitly requested. |
 | **Invoke** | Call the selected skill with the relevant scope, constraints, prerequisites and available evidence. The invoked skill follows its Process and reports its outcome. |
 | **Quick Reference (skill map)** | Skill Master's Skill Discovery table groups candidate skills by conceptual responsibility. Confirm selection against each skill's applicability criteria. |

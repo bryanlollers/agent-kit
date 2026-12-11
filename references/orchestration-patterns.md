@@ -457,7 +457,7 @@ Specialist process
 Verification
 ```
 
-- **Pattern:** Identify required supporting documents and inputs explicitly. Load applicable instructions before execution and reuse unchanged instructions already read.
+- **Pattern:** Identify required supporting documents and inputs explicitly. Load applicable instructions before execution. Link optional topic files from the owning skill using explicit read conditions. Reuse references whose full, current contents are in context.
 - **Why:** Implicit prerequisites are easily missed, while repeated reads consume unnecessary context.
 - **Owner:** `references/skill-anatomy.md`.
 
