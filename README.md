@@ -65,15 +65,13 @@ Agent Kit uses adaptive skill routing and outcome-driven progression. Skills run
 
 ```mermaid
 flowchart TD
-    A[Request or skill outcome] --> B{Applicable action clear?}
-    B -- No --> C[Skill Master resolves uncertainty]
+    A[Request] --> B{Next step}
+    B -- "Skill needed" --> C[Skill acts and reports]
     C --> B
-    B -- Yes --> D{Request complete?}
-    D -- Yes --> E[Final response]
-    D -- No --> F[Owning skill acts and reports]
-    F --> A
-    F -. Blocked .-> G[Report blocker and return point]
+    B -- "Ready to respond" --> D[Response]
 ```
+
+Invoke the owner directly when the action, ownership and prerequisites are clear. Skill Master resolves uncertainty. If no skill applies, answer directly. A blocker pauses affected work while independent authorized work can continue.
 
 DEFINE → PLAN → BUILD → VERIFY → REVIEW → FINALIZE organizes engineering responsibilities conceptually. It is not a mandatory sequence or a set of exit gates.
 
@@ -89,7 +87,7 @@ The request authorizes the work it names. Remediating a recorded finding, changi
 
 ## Project profile
 
-When starting or resuming project work the agent reads `.agent-docs/PROJECT.md`: the project's stack, tools, commands, directory structure and conventions. When the file is missing, **Specifications and Requirements** creates it from the project's manifests, configuration and source. It is refreshed only when current evidence contradicts it.
+When starting or resuming project work, the agent reads `.agent-docs/PROJECT.md` if present. The profile records the project's stack, tools, commands, directory structure and conventions. Before project changes or actionable investigations, **Specifications and Requirements** creates a missing profile from project evidence or refreshes it if current evidence contradicts it. Resolve required profile work before dependent work.
 
 Setup adds `/.agent-docs/` to `.gitignore`, so each working copy keeps its own profile. The profile is context, not permission. When it and the source disagree, the source wins.
 
@@ -114,18 +112,23 @@ npx @bryanlollers/agent-kit@latest --backlog
 
 The agent does not search for a moved backlog.
 
-With tracking enabled, the agent registers or identifies a task before tracked work, such as changes and actionable investigations, updates it when work is blocked, and reconciles and closes it before the final response. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
+With tracking enabled, **Backlog Management** registers or recovers the task before tracked work and is the next skill after a blocker or final review outcome. It reconciles the task before the final response and closes it when the evidence supports completion or cancellation is authorized. Blocked tasks retain their checkpoints. Questions and backlog queries are not registered. Specialists do not depend on backlog records.
 
 ```mermaid
 flowchart TD
     A[Tracked request] --> B[Backlog Management registers or recovers]
     B --> C[Applicable skill acts and reports]
     C --> D{Blocker or final review outcome?}
-    D -- Yes --> E[Backlog Management reconciles evidence]
-    D -- No --> F{More applicable work?}
+    D -- Yes --> E[Backlog Management runs next and reconciles evidence]
+    D -- No --> F{More applicable work can proceed?}
     E --> F
     F -- Yes --> C
-    F -- No --> G[Reconcile backlog before final response]
+    F -- No --> G[Backlog Management ensures the task is reconciled]
+    G --> H{Closure requirements met?}
+    H -- Yes --> I[Close task and remove checkpoint]
+    H -- No --> J[Keep task active]
+    I --> K[Final response]
+    J --> K
 ```
 
 Skill execution, verification, review and completion requirements are the same with or without a backlog. A backlog records evidence; closing a task never replaces them. Tasks have a stable ID and one of five statuses: Pending, In progress, Blocked, Completed or Cancelled.
