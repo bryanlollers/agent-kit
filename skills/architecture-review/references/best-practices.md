@@ -13,12 +13,12 @@ Assess structural effects supported by cross-module evidence within the authoriz
 
 ## 2. Structural coherence
 
-- Require a coherent structural approach across comparable responsibilities.
+- Require a coherent structural approach across comparable responsibilities; consistency makes ownership and change paths predictable, not necessarily identical.
 - Identify competing architectural patterns without distinct purposes.
 - Identify features that introduce incompatible organization without justification.
 - Assess whether the project's structure communicates how the system works.
 - Preserve justified differences between domains, platforms and infrastructure.
-- Do not impose uniformity where responsibilities genuinely differ.
+- Do not impose uniformity where responsibilities genuinely differ. Treat architectural patterns as alternatives unless an approved decision or demonstrated requirement makes one mandatory.
 
 ## 3. Responsibility ownership
 
