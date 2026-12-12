@@ -2,7 +2,7 @@
 
 ## 5. Persistence
 
-**Schema.** Migrations only, with correct types, nullability, foreign keys, unique constraints, and indexes for real queries. Protect the data invariants at the database level where possible.
+**Data integrity.** Migrations only, with correct types, nullability, foreign keys, unique constraints, and indexes for real queries. Protect the data invariants at the database level where possible.
 
 **Data conversion.** When a rename or retirement leaves old values in stored data, convert them once in a migration, then delete every runtime translation. Such a migration:
 
@@ -12,9 +12,9 @@
 - records any user-visible loss;
 - needs explicit authorization before it runs against a real database.
 
-**Queries.** Avoid N+1 queries, select needed columns, paginate with stable ordering, and use database-specific features only when they clearly help.
+**Query efficiency.** Avoid N+1 queries, select needed columns, paginate with stable ordering, and use database-specific features only when they clearly help.
 
-**Transactions and locking.**
+**Transactions and locking.** Preserve atomicity and prevent concurrent mutations from violating invariants.
 
 - The coordinating use case owns the transaction, with retries on deadlock.
 - Lock in one consistent order: the aggregate root first, then child rows.

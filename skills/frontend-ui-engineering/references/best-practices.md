@@ -15,6 +15,6 @@ For unspecified or uncertain client behavior, check official framework or web pl
 
 No new state-management, styling or data-fetching libraries without approval, except the listed new-project defaults. Focused components; no behavior-switching boolean props; rendering has no side effects.
 
-Prefer composition over configuration. Let callers pass content and parts as children or named slots, and build variants from small parts that work together. When a component grows props that only pass content, toggle sections or pick one of several layouts, split it into parts that callers combine.
+**Composition default.** Prefer composition over configuration when it keeps component responsibilities clear. Let callers pass content and parts as children or named slots, and build variants from small parts that work together. When a component grows props that only pass content, toggle sections or pick one of several layouts, split it into parts that callers combine.
 
-Use existing dependencies and framework APIs first. Explain the need for any new package and preserve the lockfile without unrelated upgrades. Follow project formatting and lint rules. Use named constants and closed types for component variants and states. Avoid needless casts, inheritance and deprecated APIs.
+**Dependency standard.** Prefer existing dependencies and framework APIs to avoid unnecessary maintenance burden. Explain the need for any new package and preserve the lockfile without unrelated upgrades. Follow project formatting and lint rules. Use named constants and closed types for component variants and states. Avoid needless casts, inheritance and deprecated APIs.

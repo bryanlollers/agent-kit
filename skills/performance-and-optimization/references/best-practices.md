@@ -11,7 +11,7 @@ Use these standards for a defined performance objective and measurements of the 
 - Keep an optimization only when it beats the target or the spread with task checks unchanged. Revert neutral or worse results.
 - Keep each attempt and result in the available evidence, including reverted attempts, so failed ideas are not retried without a relevant change.
 
-For web pages without project budgets, use these Core Web Vitals targets at the 75th percentile.
+**Default web performance targets.** For web pages without project budgets, use these Core Web Vitals targets at the 75th percentile.
 
 | Metric | Maximum |
 |---|---:|
@@ -27,7 +27,7 @@ For web pages without project budgets, use these Core Web Vitals targets at the 
 
 ## 3. Optimization
 
-- Prefer removing work over speeding it up: fetch less, compute once, batch, paginate or index.
+- Prefer eliminating unnecessary work before adding optimization complexity. Fetching less, computing once, batching, pagination and indexing are candidate patterns; select them using workload evidence.
 - Add caching only with a recorded invalidation rule and owner. A cache without invalidation is a correctness risk.
 - Put every input that changes the response in the cache key, including the user or tenant. Never cache data that must be fresh. Guard expensive entries against many requests rebuilding them at once.
 - Size connection pools so that instances times pool size stays below the database's connection limit.

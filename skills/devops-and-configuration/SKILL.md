@@ -5,13 +5,17 @@ description: Changes shared project setup, build and test infrastructure, and op
 
 # DevOps and Configuration
 
-## Overview
+## Goal and Why
 
-Maintain reproducible builds, reliable checks and consistent project environments through maintainable setup and configuration.
+| Goal | Why |
+|---|---|
+| Maintain reproducible builds, reliable checks and consistent project environments through maintainable setup and configuration. | Environment drift can make a change pass locally and fail in CI or deployment. Reproducible setup makes failures easier to diagnose and results easier to trust. |
 
 ## Prerequisites
 
 - Read `references/best-practices.md` in full.
+
+Establish affected environments, configuration consumers, supported versions and compatibility requirements before dependent changes. Report missing or conflicting evidence.
 
 ## When to Use
 
@@ -27,17 +31,6 @@ Maintain reproducible builds, reliable checks and consistent project environment
 - The change affects framework settings that one feature's code depends on, such as authentication, session or CORS settings for sign-in.
 - The change adds logging, metrics or tracing calls inside application code.
 - The action assesses a security risk or measures performance.
-
-## Process
-
-1. Inspect affected setup, configuration, environments, dependencies and consumers.
-2. Confirm applicable requirements, supported versions, compatibility and environmental boundaries. Apply **Operational authorization** before affected actions. Report missing or conflicting evidence.
-3. Identify affected files, commands, pipeline steps and configuration consumers.
-4. For dependency upgrades, inspect applicable release notes and compatibility requirements. For infrastructure changes, preview the planned changes before applying them.
-5. Implement the change according to Best Practices, including applicable new-project setup.
-6. Run affected builds, pipeline steps and checks in an isolated environment.
-7. Correct failures supported by evidence within setup, configuration or CI scope, then rerun affected checks.
-8. Complete **Verification** and report changes, affected consumers, compatibility implications, actual results and remaining gaps.
 
 ## Diagnostic Signals
 
@@ -82,5 +75,5 @@ Obtain explicit authorization before running builds or checks against real servi
 - [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
 - [ ] Verify the requested setup or configuration outcome in the affected environments. Check affected consumers, compatibility, configuration alignment and build and test reproducibility.
-- [ ] Run affected build, pipeline and verification steps. Verify applicable infrastructure plans and rollback paths, and check that authorized controls and secret handling are preserved.
-- [ ] Record actual results, outstanding checks and blockers.
+- [ ] Run affected build, pipeline and verification steps in an isolated environment. Verify applicable infrastructure plans and rollback paths, and check that authorized controls and secret handling are preserved. Refresh affected results after corrections.
+- [ ] Report the final configuration or source revision tested, the environment actually exercised, and each command or pipeline step with its observed result. Identify affected environments and steps that remain unverified and any concrete blocker. Describe local pipeline checks as local evidence.

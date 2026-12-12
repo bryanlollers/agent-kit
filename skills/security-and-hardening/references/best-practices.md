@@ -14,10 +14,10 @@ Assess security-sensitive changes and reachable weaknesses within the authorized
 ## 2. Authentication and authorization
 
 - Check authorization on the server for every protected action and resource, including object-level access. Hidden UI is not a control.
-- Use the framework's authentication and session facilities. Never write custom password hashing, token signing or session handling.
+- Prefer established, vetted authentication and session facilities appropriate to the project's trust boundaries. Never write custom password hashing, token signing or session handling.
 - Deny by default. Grant the least access each role needs.
 - Fail closed: an error during an access check denies access.
-- Rate-limit sign-in, registration and password endpoints per account and per client, such as about 10 attempts per 15 minutes, with a response that doesn't reveal whether the account exists.
+- Rate-limit sign-in, registration and password endpoints per account and per client, with thresholds appropriate to the threat model and legitimate usage. Responses must not reveal whether the account exists.
 
 ## 3. Sensitive data
 
@@ -51,6 +51,8 @@ An audit or a feature that adds an entry point requires a threat model covering 
 - **Trust boundaries.** Identify where data crosses from less trusted to more trusted contexts, such as from a browser to a server or from a third-party callback into the application.
 - **Assets.** Identify what needs protection, such as accounts, personal data, money, secrets and availability.
 - **Threats per boundary.** Describe applicable threats and controls.
+
+The controls below are illustrative; assess their suitability and effectiveness against the actual threat.
 
 | Threat | Question | Typical control |
 |---|---|---|

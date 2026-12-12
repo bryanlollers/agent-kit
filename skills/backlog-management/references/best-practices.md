@@ -66,6 +66,8 @@ Outstanding requirements and conditions for resumption.
 
 ## 2. Record integrity
 
+Record identity and history must remain stable so task evidence and dependencies remain traceable.
+
 - Assign each new task a unique sequential ID.
 - Determine the next ID from all active, completed and cancelled records. Preserve existing IDs permanently.
 - Preserve creation dates for active tasks and update modification
@@ -87,7 +89,7 @@ Use the following task statuses:
 | Completed | All applicable completion requirements are satisfied. |
 | Cancelled | Work has been explicitly withdrawn or superseded. |
 
-Apply status transitions according to actual task conditions:
+The following transitions define permitted record states, not a prescribed execution sequence. Apply them according to actual task conditions:
 
 | Current status | Permitted transition | Condition |
 |---|---|---|

@@ -5,13 +5,17 @@ description: Measures performance, diagnoses bottlenecks and verifies improvemen
 
 # Performance and Optimization
 
-## Overview
+## Goal and Why
 
-Measure performance, identify bottlenecks and achieve measurable improvements while preserving established behavior and contracts.
+| Goal | Why |
+|---|---|
+| Measure performance, identify bottlenecks and achieve measurable improvements while preserving established behavior and contracts. | Normal variation can look like an improvement. Comparable measurements and behavioral checks show whether a change delivers a real gain. |
 
 ## Prerequisites
 
 - Read `references/best-practices.md` in full.
+
+Establish the objective, workload, metrics, target and behavior to preserve. Optimization requires a reliable baseline on the current source and evidence of the bottleneck.
 
 ## When to Use
 
@@ -24,19 +28,6 @@ Measure performance, identify bottlenecks and achieve measurable improvements wh
 
 - The task calls for a behavior change and performance is only a routine acceptance check.
 - The task needs to diagnose a functional failure independent of performance.
-
-## Process
-
-1. Establish the performance objective, affected workload, metrics, target and behavior that must be preserved.
-2. Inspect the affected execution path, available measurement tools, existing benchmarks and environment constraints.
-3. Establish the measurement method and record the baseline on the current source according to Best Practices section 1. Report measurement limitations and stop optimization if a reliable baseline cannot be established.
-4. Profile the affected workload and identify measured bottlenecks according to Best Practices section 2. For measurement or analysis-only requests, complete applicable **Verification** and report the findings without implementing changes.
-5. Select an optimization supported by the measured bottleneck. Identify affected contracts, consumers and relevant trade-offs.
-6. Implement the scoped optimization according to Best Practices section 3.
-7. Repeat the measurement using the baseline method and run the affected behavioral checks. Compare the results and retain or revert the attempt according to Best Practices section 1.
-8. If further optimization is needed, reassess the remaining bottlenecks before repeating steps 5–7. Preserve evidence from previous attempts.
-9. Establish or update applicable regression guards according to Best Practices section 4. Verify that they protect the measured improvement or established performance budget.
-10. Complete applicable **Verification** and report the baseline, final measurements, trade-offs, target attainment and remaining limitations.
 
 ## Common Rationalizations
 
@@ -70,6 +61,6 @@ Measure performance, identify bottlenecks and achieve measurable improvements wh
 
 - [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
-- [ ] Evaluate the requested performance objective using an established workload, metrics, target and comparable evidence. Record the baseline, measurement method, variance and limitations.
-- [ ] Support bottleneck conclusions with applicable profiling evidence. When optimizing, confirm changes address measured bottlenecks, preserve approved behavior and contracts, and pass affected behavioral checks. Record attempts and verify applicable benchmarks, budgets or regression guards.
-- [ ] Report measured results, target attainment, trade-offs, unexecuted checks and blockers.
+- [ ] Report the measured source state, workload, environment, metric and method with the baseline result and spread. For optimization, report the final result and spread under comparable conditions, the measured change and whether it met the target. Disclose differences that limit the comparison.
+- [ ] Support bottleneck conclusions with profiling evidence. For optimization, apply the retention criteria in Best Practices and report actual behavioral check results, trade-offs and applicable regression guards. Preserve prior attempt evidence and reassess remaining bottlenecks before additional optimization.
+- [ ] Identify unexecuted checks, measurement limits and blockers.

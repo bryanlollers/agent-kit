@@ -223,7 +223,7 @@ Distinguish successful routing, successful specialist execution and overall requ
 | Tool permissions and project instructions | Host and user |
 | Applicability, domain verification and evidence | Applicable skills |
 | Uncertainty resolution and skill discovery | `skills/skill-master/SKILL.md` and its Best Practices |
-| Specialist procedures and constraints | Owning `SKILL.md` |
+| Specialist responsibilities, prerequisites, constraints and verification | Owning `SKILL.md` |
 | Domain standards | Owning Best Practices reference files |
 | Technology-specific implementation | Applicable official documentation |
 | Instruction structure and writing standards | Maintainer anatomy references |
@@ -261,7 +261,7 @@ Specialist
 Established outcome
 ```
 
-- **Pattern:** Specialists define their own responsibilities, applicability, prerequisites, procedures, constraints and outcomes. Dependencies are expressed as inputs, evidence or established outcomes rather than mandatory skill invocations.
+- **Pattern:** Specialists define their own responsibilities, applicability, prerequisites, constraints and outcomes. Dependencies are expressed as inputs, evidence or established outcomes rather than mandatory skill invocations.
 - **Why:** Independent specialists remain usable without fixed orchestration chains, backlog records or persistent lifecycle state.
 - **Owner:** root `AGENTS.md` Skills and Best Practices.
 
@@ -283,7 +283,7 @@ Outcome
 
 - **Pattern:** `skill-master` gathers only the context needed to resolve the specific uncertainty in applicability, ownership, prerequisites, progression or completion. Specialists perform the investigation and execution they own.
 - **Why:** Router-led implementation duplicates specialist work, increases context consumption and weakens ownership boundaries.
-- **Owner:** `skill-master` Constraints and Process.
+- **Owner:** `skill-master` and its Best Practices.
 
 ### 3.4 Explicit Authorization
 
@@ -451,7 +451,7 @@ Claimed check      != Executed check
 Applicable instructions and prerequisites
     |
     v
-Specialist process
+Applicable specialist action
     |
     v
 Verification
@@ -467,13 +467,13 @@ Verification
 Routing decision -> Owning specialist -> Execution outcome
 ```
 
-- **Pattern:** Routing instructions establish ownership, applicability and the next action. Execution instructions describe the owning specialist's procedure.
+- **Pattern:** Routing instructions establish ownership, applicability and the next action. The owning specialist defines the requirements and evidence for that action.
 - **Why:** Combining routing and execution encourages responsibility overlap and duplicated work.
 - **Owner:** `skill-master` Constraints and root `AGENTS.md` Content Ownership.
 
 ### 5.6 Context-Efficient Skills
 
-Keep domain procedures and standards with their owners. Load supporting evidence when applicable. Project-wide policy uses the host's project instruction mechanisms.
+Keep domain requirements and standards with their owners. Specify required outcomes and evidence, and leave the execution method to the agent. Load supporting evidence when applicable. Project-wide policy uses the host's project instruction mechanisms.
 
 ### 5.7 Explicit Applicability and Exceptions
 
@@ -517,7 +517,7 @@ Compliance assessment
 | Routing by discovery phase rather than cause | Symptoms are addressed instead of their cause | 2.2 Cause-Based Recovery |
 | Repeating unaffected work after a correction | Valid outcomes and evidence are discarded | 2.2 Cause-Based Recovery |
 | Repeating implementation after specialist corrections | Completed work is duplicated | 2.3 Source Changes Outside BUILD |
-| Implementation self-review | Mandatory engineering review is bypassed | 2.4 Separate Engineering Review |
+| Treating implementation self-checks as the engineering review | Mandatory review of the final diff is bypassed | 2.4 Separate Engineering Review |
 | Architecture verdict before the engineering verdict | Review ordering and evidence reuse are lost | 2.5 Applicable Review Ordering |
 | Duplicated review findings | Responsibilities overlap and reports become inconsistent | 2.6 Responsibility-Based Audits |
 | Unproven acceptance criteria | Successful execution is mistaken for correct behavior | 2.7 Acceptance Evidence |
@@ -539,11 +539,12 @@ Compliance assessment
 | Refreshing the profile on every request | Repeated discovery and unnecessary writes | 4.4 Project Profile as Evidence |
 | Different engineering standards with backlog disabled | Optional tracking weakens engineering quality | 4.5 Standalone Equivalence |
 | Activation requirements hidden in skill bodies | Required skills are never invoked | 5.1 Activation Before Execution |
-| Loosely timed mandatory handoffs | Required operations are skipped | 5.2 Anchor Mandatory Handoffs |
+| Loosely timed mandatory handoffs | Required operations are skipped | 5.2 Observable Evidence Boundaries |
 | Claiming an action without performing it | Intended execution is mistaken for observed execution | 5.3 Mentioning Is Not Performing |
 | Skipping prerequisites or reading summaries only | Applicable instructions and exceptions are missed | 5.4 Explicit Prerequisites |
 | Mixing routing with specialist procedures | Ownership becomes unclear | 5.5 Route, Do Not Execute |
 | Repeating specialist standards in governing files | Always-loaded context grows unnecessarily | 5.6 Context-Efficient Skills |
+| Scripting routine specialist actions | Agents repeat work or perform unnecessary steps | 5.6 Context-Efficient Skills |
 | Duplicating technology documentation | Instructions become outdated as technologies change | 5.6 Context-Efficient Skills |
 | Ambiguous requirements and exceptions | Mandatory actions are skipped or unnecessary work is performed | 5.7 Explicit Applicability and Exceptions |
 | Trusting agent self-reports alone | Compliance claims remain unsupported | 5.8 Evidence-Based Compliance Assessment |

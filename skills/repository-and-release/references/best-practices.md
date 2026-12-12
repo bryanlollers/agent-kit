@@ -32,7 +32,7 @@ Apply these standards to authorized repository operations, release preparation, 
 
 ## 5. Deployment
 
-- **Database changes ship in compatible steps (expand and contract):** add new columns or tables first, deploy code that works with both old and new schema, migrate data, and only in a later release remove what's no longer used. A release whose code needs a migration lists it with the required order (before or after the code).
+- **Database compatibility:** preserve compatibility between deployed code and schema throughout rollout and rollback. For overlapping versions, expand-and-contract is the preferred pattern: add compatible schema, deploy compatible code, migrate data, and remove retired schema only in a later release. A release whose code needs a migration lists it with the required order (before or after the code).
 - **Have a rollback plan before deploying:** which previous version to return to, and whether its migrations can be reversed. A release whose migrations can't be reversed says so in the notes.
 - Deploy through the project's established path only; record what was deployed, where and when.
 - Observe approved live health checks, errors and metrics for the project's defined period. Use read-only checks that avoid collecting customer records, secrets or raw personal data. Report these observations separately from candidate checks.
@@ -52,7 +52,7 @@ Apply these standards to authorized repository operations, release preparation, 
 
 - Name branches in the project's convention and base them on an up-to-date remote branch.
 - Each commit holds one logical change with a message in the project's format. Keep generated files, local configuration and secrets out.
-- Where the project has no message format, use a type prefix such as `feat`, `fix`, `refactor`, `test`, `docs` or `chore`, a short summary, and a body explaining why.
+- **Commit message default.** Where the project has no message format, use a type prefix such as `feat`, `fix`, `refactor`, `test`, `docs` or `chore`, a short summary, and a body explaining why.
 - A staged commit contains no secrets, keys or local environment files.
 - Never commit to the release or default branch directly unless the project's workflow does so.
 

@@ -45,7 +45,7 @@ Keep changes consistent with the established orchestration patterns. Update the 
 | Repository maintenance policies | Root `AGENTS.md` |
 | Native skill composition and dependency design | references/orchestration-patterns.md |
 | Skill discovery and resolution of routing, prerequisite, progression and completion uncertainty | `skills/skill-master/SKILL.md` and its Best Practices |
-| Specialist ownership, applicability, procedures, constraints and verification | Each skill's `SKILL.md` |
+| Specialist ownership, applicability, prerequisites, constraints and verification | Each skill's `SKILL.md` |
 | Domain-specific standards and engineering practices | Each skill's `references/` Best Practices files |
 | Skill structure and writing standards | `references/skill-anatomy.md` |
 | Best Practices structure and writing standards | `references/best-practices-anatomy.md` |

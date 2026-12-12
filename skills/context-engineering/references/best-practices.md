@@ -40,6 +40,8 @@ Avoid unnecessary intermediary files, indexes and abstraction layers.
 
 ## 3. Instruction Design
 
+Define required outcomes and observable constraints independently of the agent's chosen method. Distinguish mandatory dependencies from illustrative execution patterns; retain ordering only where authority, evidence or correctness depends on it.
+
 Write instructions that are direct, explicit and actionable.
 
 - Use consistent terminology.
@@ -67,7 +69,7 @@ Establish which context source owns each instruction and decision.
 
 - Respect the environment's actual instruction hierarchy.
 - Keep universal constraints within their authoritative context.
-- Keep domain-specific procedures within their owning context.
+- Keep domain-specific standards and necessary procedures within their owning context.
 - Define responsibility boundaries explicitly.
 - Resolve conflicting instructions at their authoritative source.
 - Reference existing requirements instead of duplicating them.
@@ -76,7 +78,7 @@ When multiple components cooperate, define their inputs, outputs, responsibiliti
 
 Keep independently usable components free from assumptions about external orchestration, execution stages or persistent state unless those dependencies are explicitly part of their design.
 
-Ensure that procedures do not implicitly assign responsibilities that contradict established ownership boundaries.
+Ensure that standards, patterns and procedures do not implicitly assign responsibilities that contradict established ownership boundaries.
 
 ## 5. Context Visibility and Delivery
 
@@ -256,7 +258,7 @@ Further refinement requires a demonstrated benefit once the agreed requirements 
 
 ## 14. Common Failure Modes
 
-Check for these patterns when designing context and when analyzing observed failures.
+Use these diagnostic patterns where applicable when designing context or analyzing observed failures. Treat the corrections as candidate remedies, not universal requirements; establish the actual cause before changing instructions.
 
 | Failure mode | Observed symptom | Correction |
 |---|---|---|

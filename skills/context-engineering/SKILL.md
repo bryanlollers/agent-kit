@@ -5,9 +5,11 @@ description: Designs and evaluates the context AI agents consume, including inst
 
 # Context Engineering
 
-## Overview
+## Goal and Why
 
-Design and maintain relevant, reliable and context-efficient information that supports intended agent behavior.
+| Goal | Why |
+|---|---|
+| Design and maintain relevant, reliable and context-efficient information that supports intended agent behavior. | Stale, conflicting or excessive context can obscure applicable instructions and cause agents to repeat work or act on outdated assumptions. |
 
 ## Prerequisites
 
