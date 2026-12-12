@@ -73,7 +73,7 @@ Establish applicable contracts, validation, authorization and persistence requir
 
 ## Implementation Patterns
 
-- Give each feature one service with one public method per workflow.
+- Keep each workflow under one authoritative owner. A feature service with one public method per workflow is a suitable pattern when it fits the established architecture.
 - Use dedicated request or DTO types that reject unknown fields.
 - Build responses from explicit fields, not raw ORM entities.
 - Give queued jobs stable identities.

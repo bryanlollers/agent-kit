@@ -48,7 +48,7 @@ Perform a distinct review of the final diff. The implementing agent can perform 
 
 Reassess affected evidence when source, requirements or environments change. Assess routine baseline security controls here. When a separate security or architecture review applies, identify its outstanding evidence even if the engineering verdict is ready.
 
-Use the assessment order in the foundational standards. Apply Shared Check Mode when requested or when covering evidence is missing or stale.
+Cover every applicable assessment concern in the foundational standards, ordering the review according to the change and its risks. Apply Shared Check Mode when requested or when covering evidence is missing or stale.
 
 ## Ownership
 
