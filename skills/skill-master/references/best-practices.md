@@ -1,8 +1,10 @@
 # Skill Master Best Practices
 
-Assess uncertainty using established decisions, prerequisites and available evidence. The outcome identifies an applicable owner or the evidence needed to resolve the uncertainty. Specialist execution and procedure remain with the applicable owner.
+Assess uncertainty using established decisions, prerequisites and available evidence. The outcome identifies an applicable owner or the evidence needed to resolve the uncertainty. Specialist execution and domain decisions remain with the applicable owner.
 
 ## 1. Matching
+
+Ownership follows the required outcome, not a predetermined route.
 
 - Identify the narrowest applicable owner based on the requested outcome, scope, evidence and unresolved responsibility.
 - Distinguish overlapping skill applicability from overlapping ownership. Multiple applicable skills do not necessarily indicate routing uncertainty.
