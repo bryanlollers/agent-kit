@@ -4,7 +4,7 @@ Plan against established outcomes and acceptance criteria. Describe dependencies
 
 ## 1. Scope and evidence
 
-- Trace the normal entry point and affected consumers before proposing changes. Preserve approved behavior and name any contract, data or authorization impact.
+- Ground proposed changes in evidence of normal entry points and affected consumers. Preserve approved behavior and name any contract, data or authorization impact.
 - Prefer framework-native or existing project mechanisms. Add an abstraction only for a demonstrated need. Document alternatives when their differences affect the outcome or implementation risk.
 - Identify breaking contracts and distinguish server-owned, local, derived and historical data when a plan changes data behavior.
 - Keep plans proportional to the work. Mark assumptions and revise the affected steps when source evidence changes.
@@ -17,7 +17,7 @@ Plan against established outcomes and acceptance criteria. Describe dependencies
 - For each step, record its deliverable, applicable established acceptance criteria, expected check command, prerequisites and likely affected files.
 - Split work by independently verifiable outcomes, distinct prerequisites or scheduling needs. Keep related changes together when they serve one coherent outcome. Specify individual and combined verification where applicable.
 
-Example plan step:
+Illustrative plan step (adapt the presentation to the work):
 
 ```text
 Deliverable: Display an empty state when the report list has no results.

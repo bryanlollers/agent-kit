@@ -18,7 +18,7 @@ Apply these standards to standalone test deliverables and independently scoped v
 | Critical flow that depends on the complete path | End-to-end |
 
 - Exercise normal entry points. Mock external boundaries and preserve the internal behavior the case is meant to prove.
-- Prefer real collaborators, then in-memory fakes, then stubs; use mocks that assert calls only when the call itself is the outcome.
+- Prefer real collaborators when they provide reliable, isolated evidence. In-memory fakes and stubs are alternatives when they preserve the behavior under test; use mocks that assert calls only when the call itself is the outcome.
 - When implementation is divided into slices, verify affected interactions across slices. Passing individual slice checks does not establish integrated behavior.
 
 ## 3. Determinism
@@ -51,7 +51,7 @@ Apply these standards to standalone test deliverables and independently scoped v
 
 Map each acceptance criterion to its covering test or result and the actual outcome. Mark a criterion unverified when no covering result exists, including when a test was written but never run. Separate observed results from inferences.
 
-Example evidence summary:
+Illustrative evidence summary:
 
 ```text
 Criterion: A draft report opens without changing its status.

@@ -7,11 +7,11 @@ Use these standards to isolate an unexplained failure, make the minimal correcti
 - Compare observed behavior with an approved requirement or current contract. Record the exact source, relevant environment, command, inputs and observable failure.
 - Use isolated environments and synthetic data. Capture only the output needed to diagnose the issue and redact sensitive values.
 - For intermittent symptoms, record the conditions and frequency of each run. A passing retry is evidence of variability, not resolution.
-- When a failure won't reproduce, check the usual sources in turn: timing and ordering, environment and versions, leftover state or data, and unseeded randomness. If it still won't reproduce locally, use approved log or trace evidence and record the uncertainty.
+- When a failure won't reproduce, consider the relevant sources: timing and ordering, environment and versions, leftover state or data, and unseeded randomness. If it still won't reproduce locally, use approved log or trace evidence and record the uncertainty.
 
 ## 2. Isolation
 
-- Localize by layer first: client, network, server, database, build tooling or configuration. Then shrink the reproduction to the smallest input that still fails.
+- Localize the failure to the affected boundary (client, network, server, database, build tooling or configuration) and establish the smallest useful failing reproduction. Choose the isolation technique according to the available evidence.
 - For revision comparisons, keep the reproduction and its environment consistent. A known good revision can establish one end of the comparison.
 - Trace the earliest boundary where actual state or output diverges. Check the source loaded by the process and the data, configuration and timing that influenced the run.
 - Use focused comparisons and change one condition at a time where practical. Distinguish a defective expectation, a setup or environment failure and an application defect before fixing.
@@ -46,7 +46,7 @@ For blocked investigations, record the applicable attempt limit or scope boundar
 
 ## 5. Failure types
 
-| Failure | Check first |
+| Failure | Diagnostic considerations |
 |---|---|
 | Test failure | Whether the failure is the assertion, setup or environment; the test's expectation against requirements; recent changes to the code under test; order dependence and shared state |
 | Build failure | The first error in the output, not the last; changed dependencies, lockfiles and tool versions; configuration and environment differences from a passing build; generated or cached artifacts |
