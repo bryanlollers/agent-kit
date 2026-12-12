@@ -2,6 +2,11 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.8.1
+
+- Split the longer Best Practices references for `architecture-review`, `backend-engineering`, `backlog-management`, `code-review-and-quality` and `frontend-ui-engineering`. Each skill links directly to topic files and states when to read them. Read the foundations and applicable topics in full, and reuse references whose full, current contents are already in context.
+- Install and track topic files in the managed skill directories and selected tool mirrors. Preview the upgrade with `agent-kit --update --dry-run`, apply it with `agent-kit --update`, and verify it with `agent-kit --check` using version 1.8.1.
+
 ## 1.8.0
 
 - Install independently discoverable skills with support for loading multiple applicable skills. Dependencies govern actions through required inputs and evidence.

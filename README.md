@@ -162,7 +162,7 @@ npx @bryanlollers/agent-kit@latest --update
 | Installed path | Purpose |
 |---|---|
 | `.agents/skills/skill-master/` | Skill discovery and uncertainty resolution |
-| `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and standards in `references/best-practices.md` |
+| `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and foundational and topic standards in `references/` |
 | `.agents/kit-manifest` | Installed version, tool selection and hashes of kit-managed content |
 | `BACKLOG.md` | Optional task records, created only by `--backlog` |
 | `.backlog/checkpoints/` | Local, Git-ignored recovery checkpoints, used only when backlog tracking is on |
@@ -172,10 +172,10 @@ npx @bryanlollers/agent-kit@latest --update
 
 | Project type | Rules |
 |---|---|
-| Libraries and SDKs | [Backend A1](skills/backend-engineering/references/best-practices.md#a1-libraries-and-sdks) |
-| Command-line tools | [Backend A2](skills/backend-engineering/references/best-practices.md#a2-command-line-tools) |
-| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/references/best-practices.md#a3-data-pipelines-and-batch-jobs) |
-| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/references/best-practices.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/references/best-practices.md#a4-backends-for-mobile-apps) |
+| Libraries and SDKs | [Backend A1](skills/backend-engineering/references/libraries-and-sdks.md#a1-libraries-and-sdks) |
+| Command-line tools | [Backend A2](skills/backend-engineering/references/command-line-tools.md#a2-command-line-tools) |
+| Data pipelines and batch jobs | [Backend A3](skills/backend-engineering/references/data-pipelines-and-batch-jobs.md#a3-data-pipelines-and-batch-jobs) |
+| Mobile apps | [Frontend A4](skills/frontend-ui-engineering/references/mobile-apps.md#a4-mobile-apps) and [Backend A4](skills/backend-engineering/references/mobile-backends.md#a4-backends-for-mobile-apps) |
 
 Each matching add-on applies alongside the numbered rules. For other project types, start with the applicable skill standards.
 

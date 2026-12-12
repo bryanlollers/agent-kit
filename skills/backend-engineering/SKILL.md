@@ -11,7 +11,25 @@ Deliver maintainable backend code that preserves authoritative business rules, s
 
 ## Prerequisites
 
-- Read `references/best-practices.md` in full.
+Read [the foundational standards](references/best-practices.md) in full.
+
+Read the applicable topics in full before the affected action. Reassess applicability when scope or evidence changes. Reuse any reference whose full, current contents are already in context.
+
+- [When changing entry points, validation, handlers, domain logic or write paths](references/server-layers.md)
+- [When handling untrusted input or changing access to routes, data or production tools, including authentication and authorization](references/authorization-and-security.md)
+- [When changing database access, models, transactions or migrations](references/persistence.md)
+- [When changing jobs, queues or scheduling, including retries and completion](references/queues-and-scheduling.md)
+- [When changing API endpoints or contracts](references/api.md)
+- [When changing containers or application-owned server configuration](references/containers-and-configuration.md)
+- [When refactoring existing backend code](references/refactoring.md)
+- [When writing or running backend checks](references/testing.md)
+- [When working with caches or sessions](references/caching-and-sessions.md)
+- [When creating a server in a new project](references/new-project-defaults.md)
+- [When adding endpoints, jobs or external calls, or changing instrumentation](references/observability.md)
+- [When building or changing a library or SDK](references/libraries-and-sdks.md)
+- [When building or changing a command-line tool](references/command-line-tools.md)
+- [When building or changing a data pipeline or batch job](references/data-pipelines-and-batch-jobs.md)
+- [When building or changing a backend for a mobile app](references/mobile-backends.md)
 
 ## When to Use
 

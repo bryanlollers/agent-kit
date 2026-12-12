@@ -121,11 +121,9 @@ Keep criteria observable and specific to the skill's responsibilities. Refer to 
 
 ## References
 
-Keep domain standards in `skills/<name>/references/best-practices.md`.
+Keep domain standards under `skills/<name>/references/`.
 
-Skills with Best Practices must include the following prerequisite:
-
-- Read `references/best-practices.md` in full.
+Require a full read of `references/best-practices.md` when the skill applies. If the standards use topic files, link each topic directly from Prerequisites and use the condition for reading it as the link label. Require a full read of applicable topics before the affected action and reassess applicability when scope or evidence changes. Allow reuse when the full, current reference is already in context.
 
 Read applicable project instructions and supporting evidence before the affected action.
 
@@ -141,7 +139,7 @@ while the complete SKILL.md defines the skill's responsibilities. Multiple appli
   material into supporting files.
 - **Write specific descriptions.** Establish clear activation
   conditions without duplicating the skill's procedure.
-- **Keep Best Practices compact.** Consolidate domain standards in one file and state applicability beside each conditional standard.
+- **Keep Best Practices compact.** Group standards that apply together. Use topic files when applicability differs enough to save a meaningful read.
 - **Keep references one level deep.** Avoid chains of supporting
   files.
 - **Avoid duplication.** State standards once with their authoritative owner. Express cross-domain needs as evidence requirements.

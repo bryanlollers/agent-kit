@@ -13,8 +13,15 @@ Identify structural degradation that obscures responsibility ownership, increase
 
 ## Prerequisites
 
-- Read `references/best-practices.md` in full.
+- Read [the foundational standards](references/best-practices.md) in full.
 - Establish approved architecture, project conventions and applicable requirements.
+
+Read the applicable topics in full before the affected action. Reassess applicability when scope or evidence changes. Reuse any reference whose full, current contents are already in context.
+
+- [When assessing project layout or module discoverability](references/project-organization.md)
+- [When assessing shared infrastructure, test architecture or configuration](references/supporting-structures.md)
+- [When assessing complexity, change propagation, structural drift or debt](references/maintainability.md)
+- [When assessing contracts, communication, state or data ownership across boundaries](references/system-interactions.md)
 
 ## When to Use
 
@@ -47,15 +54,15 @@ Identify structural degradation that obscures responsibility ownership, increase
 ## Process
 
 1. Establish the assessment scope, applicable requirements, approved architectural decisions and project conventions.
-2. Establish the intended and actual architecture according to Best Practices section 1. Identify missing decisions or evidence that affect the assessment.
+2. Establish the intended and actual architecture according to the architectural baseline standards. Identify missing decisions or evidence that affect the assessment.
 3. Inspect affected modules, entry points, shared infrastructure, runtime composition and relevant configuration.
 4. Trace responsibility ownership, dependency direction, contracts, state ownership and cross-module interactions.
 5. For change assessments, compare affected architectural relationships before and after the change. Identify introduced, removed or altered boundaries, dependencies and responsibilities.
-6. Assess the architecture against every applicable Best Practices section. Evaluate structural coherence, organization, complexity and long-term maintainability.
+6. Assess the architecture against every applicable standard. Evaluate structural coherence, organization, complexity and long-term maintainability.
 7. Trace representative change paths through affected modules, consumers and tests. Establish the structural consequences of identified weaknesses.
-8. Record confirmed architectural findings according to Best Practices section 16. Distinguish introduced or worsened degradation, pre-existing problems, approved exceptions, potential risks and observations. Reuse current assessment evidence without duplicating findings.
+8. Record confirmed architectural findings according to the architectural findings standards. Distinguish introduced or worsened degradation, pre-existing problems, approved exceptions, potential risks and observations. Reuse current assessment evidence without duplicating findings.
 9. Reassess applicable prior findings against current architectural relationships. Preserve unresolved findings and identify remaining evidence gaps.
-10. Determine the applicable **Assessment Verdict** according to current findings and Best Practices section 17.
+10. Determine the applicable **Assessment Verdict** according to current findings and the assessment acceptance standards.
 11. Complete applicable **Verification** and report findings, assessment coverage, corrective outcomes, maintenance consequences, blockers and outstanding evidence.
 
 ## Assessment Verdict
@@ -120,6 +127,6 @@ For reviews of changed files, obtain the current engineering verdict before issu
 
 ## Verification
 
-- [ ] Compare the intended and observed architecture across the requested scope, including affected boundaries, responsibilities and dependencies. Apply every relevant Best Practices section and use the prior state where applicable.
+- [ ] Compare the intended and observed architecture across the requested scope, including affected boundaries, responsibilities and dependencies. Apply every applicable standard and use the prior state where applicable.
 - [ ] Ground findings and reassessments in current source and trace their consequences. Distinguish structural causes, local defects, pre-existing issues and potential risks. Check affected decisions, exceptions, behavior and contracts.
 - [ ] Issue a verdict supported by the assessed scope, evidence and unresolved findings. Disclose coverage limits and blockers. Confirm the review left project source, configuration and tests untouched.

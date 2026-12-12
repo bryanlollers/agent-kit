@@ -13,8 +13,20 @@ Require every implementation to be correct, necessary, maintainable and proporti
 
 ## Prerequisites
 
-- Read `references/best-practices.md` in full.
-- Establish applicable requirements, project conventions, domain standards and verification evidence.
+Read [the foundational standards](references/best-practices.md) in full.
+
+Establish applicable requirements, project conventions, domain standards and verification evidence.
+
+Read the applicable topics in full before the affected action. Reassess applicability when scope or evidence changes. Reuse any reference whose full, current contents are already in context.
+
+- [When assessing verification evidence or running shared checks](references/verification.md)
+- [When reviewing changed tests or assessing coverage of changed behavior](references/tests-under-review.md)
+- [When classifying severity or writing a finding](references/finding-format.md)
+- [When reassessing earlier findings](references/finding-follow-up.md)
+- [When assessing ownership, coupling, complexity or duplication](references/responsibility-and-simplicity.md)
+- [When assessing contracts, state, data integrity, error handling or defensive code](references/contracts-and-errors.md)
+- [When assessing readability, framework or dependency use, or performance](references/readability-and-performance.md)
+- [When assessing comments, documentation or technical debt](references/documentation-and-debt.md)
 
 ## When to Use
 
@@ -55,14 +67,14 @@ Reassess affected evidence when source, requirements or environments change. Ass
 1. Establish the requested review scope, approved requirements, applicable standards and review baseline.
 2. Inspect the complete affected change or requested source, existing verification evidence and relevant prior findings. Identify missing or stale evidence.
 3. Trace affected responsibilities, authoritative sources, dependencies, contracts, consumers and execution paths across applicable boundaries.
-4. Assess the reviewed source against every applicable Best Practices section in the order established by section 2. Apply the relevant project and domain standards.
+4. Assess the reviewed source against every applicable standard in the order established by the foundational standards. Apply the relevant project and domain standards.
 5. Evaluate the necessity of added or changed code, abstractions, dependencies, configuration, tests and supporting artifacts. Identify unnecessary complexity, duplicated responsibilities, speculative behavior and incomplete replacements.
-6. Assess test coverage and verification evidence against established requirements according to Best Practices sections 4–6.
-7. Record confirmed violations according to Best Practices sections 3, 7 and 8. Distinguish introduced or worsened violations, pre-existing issues, potential risks and observations. Reuse current assessment evidence without duplicating findings.
-8. Reassess applicable prior findings against current source according to Best Practices section 9. Preserve unresolved findings and identify any remaining verification gaps.
+6. Assess test coverage and verification evidence against established requirements using the verification, test coverage and evidence standards.
+7. Record confirmed violations using the findings, severity and finding format standards. Distinguish introduced or worsened violations, pre-existing issues, potential risks and observations. Reuse current assessment evidence without duplicating findings.
+8. Reassess applicable prior findings against current source using the finding follow-up standards. Preserve unresolved findings and identify any remaining verification gaps.
 9. When shared checks are requested or covering evidence is missing or stale, apply **Shared Check Mode**. Assess the resulting evidence and update affected findings.
 10. Determine the applicable **Review Verdict** from the current findings and available evidence.
-11. Complete applicable **Verification** and report findings, verdict, actual check results, review coverage, blockers and outstanding evidence according to Best Practices section 10.
+11. Complete applicable **Verification** and report findings, verdict, actual check results, review coverage, blockers and outstanding evidence using the reporting standards.
 
 ## Shared Check Mode
 
@@ -73,7 +85,7 @@ Use isolated environments and test-generated data. Obtain explicit authorization
 2. Establish whether existing results apply to the current source, environment and reviewed scope.
 3. Run requested or necessary checks under applicable verification limits, using the project's established commands for tests, formatting, type checks and production builds.
 4. Assess failed, inconsistent or blocked results without modifying implementation or tests.
-5. Record actual results, coverage and outstanding verification gaps according to Best Practices sections 4 and 10.
+5. Record actual results, coverage and outstanding verification gaps using the verification and reporting standards.
 
 Run affected tests before broader test suites where supported.
 
@@ -144,6 +156,6 @@ Use Shared Check Mode alone when only checks apply. If this task changed project
 
 ## Verification
 
-- [ ] For a review, inspect the full affected change or requested source against the applicable requirements, standards and baseline. Assess every applicable Best Practices section and trace affected responsibilities, dependencies, contracts and consumers.
+- [ ] For a review, inspect the full affected change or requested source against the applicable requirements, standards and baseline. Assess every applicable standard and trace affected responsibilities, dependencies, contracts and consumers.
 - [ ] Verify the necessity and proportionality of affected code and artifacts, and assess covering evidence. Ground findings and reassessments in current source, distinguish confirmed violations from risks, and identify causes and changes from the baseline. Check that corrective work preserves approved behavior and contracts.
 - [ ] Report the engineering verdict and coverage limits for reviews. For applicable shared checks, report actual results, outstanding checks and blockers independently of the verdict. Confirm authorization for any modifications in the review environment.
