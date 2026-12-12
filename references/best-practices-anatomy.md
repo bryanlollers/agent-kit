@@ -23,7 +23,7 @@ skills/
 
 Limit each file to 500 lines, including blank lines and examples. Keep related standards and exceptions together. See [Skill Anatomy](skill-anatomy.md#references) for topic links and reading requirements.
 
-Best Practices are optional. Create them only when the skill requires domain-specific standards beyond its execution procedure.
+Best Practices are optional. Create them only when the skill requires domain-specific standards beyond its established responsibilities and requirements.
 
 ## Standard Structure
 
@@ -50,6 +50,25 @@ A short description of the standards covered by this reference.
 
 The section layout is a recommended pattern, not a rigid template.
 Include only sections that serve the skill's responsibilities.
+
+## Domain Guidance Types
+
+| Type | Purpose |
+|---|---|
+| Principle | Guides engineering judgment. |
+| Requirement | Defines a mandatory, observable condition. |
+| Default | Applies when the request and established project conventions leave a choice open. |
+| Pattern | Illustrates a proven way to satisfy standards without excluding valid alternatives. |
+
+Distinguish these through wording or headings; do not require a label on every statement. Organize guidance by engineering concern, not execution order.
+
+## Standard and Why
+
+State the engineering standard and explain its rationale when that rationale helps the agent evaluate alternatives or trade-offs. Use concise bullets for self-explanatory standards and a Standard / Why table when comparison improves clarity. Related standards may share a rationale.
+
+Preserve mandatory safeguards, applicable exceptions and evidence requirements. Respect established project architecture unless it violates a requirement or an authorized change replaces it. Do not turn implementation preferences into universal requirements. Keep necessary technical ordering where correctness depends on it.
+
+Include scope, principles, standards, patterns, exceptions and anti-patterns only where useful. Examples are illustrative unless an established requirement makes a particular approach mandatory.
 
 ## Section Purposes
 
@@ -104,7 +123,7 @@ until the next heading of equal or higher level.
 | Universal project rules | AGENTS.md |
 | Skill activation and selection | SKILL.md |
 | Ownership and constraints | SKILL.md |
-| Execution procedure | SKILL.md |
+| Required outcomes, prerequisites and completion evidence | SKILL.md |
 | Domain-specific standards | Owning Best Practices reference |
 | Engineering conventions and patterns | Owning Best Practices reference |
 | Domain-specific defaults | Owning Best Practices reference |
@@ -275,7 +294,9 @@ When updating Best Practices:
 - [ ] Standards belong to the owning skill's domain.
 - [ ] Standards are clear, actionable and verifiable.
 - [ ] Mandatory requirements, defaults and recommendations are distinguishable.
-- [ ] Execution procedures remain in SKILL.md.
+- [ ] Required outcomes, prerequisites and completion evidence remain in SKILL.md.
+- [ ] Principles, requirements, defaults and patterns are distinguishable.
+- [ ] Rationale adds decision value without duplicating obvious standards.
 - [ ] Universal rules remain in AGENTS.md.
 - [ ] No unnecessary duplication or arbitrary constraints.
 - [ ] Technology-specific guidance relies on applicable official documentation.
