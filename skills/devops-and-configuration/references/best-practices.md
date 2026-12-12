@@ -38,8 +38,8 @@ Apply these standards to shared build, test, CI, infrastructure and environment 
 
 ## 6. Dependency upgrades
 
-- Read the release notes; upgrade one dependency or coupled group at a time.
-- Security fixes first; major versions as their own tasks.
+- Ground upgrades in applicable release notes and compatibility evidence. Keep each upgrade independently attributable where practical; coupled dependencies may be upgraded together.
+- Prioritize security fixes according to exposure and urgency. Isolate major-version upgrades when their compatibility risks warrant separate work.
 
 ## 7. Application configuration
 
@@ -61,7 +61,7 @@ A new-project setup provides the following foundation before feature code:
 - A `.gitignore` covering dependency folders, build output, local environment files, logs and key files such as `*.pem`.
 - A committed example environment file listing every key with a safe placeholder, and no real values.
 - One documented command each to install, run, test and build, used the same way locally and in CI.
-- A CI pipeline that runs, in order: format and lint, type checks, tests, then the production build. Each step blocks the next. Use the CI provider the user states; otherwise the repository host's own CI, and GitHub Actions when no host is known. Record the provider as an assumption.
+- A CI pipeline covering applicable format and lint checks, type checks, tests and the production build. Required checks block acceptance; order or parallelize checks according to their actual dependencies. Use the CI provider the user states; otherwise the repository host's own CI, and GitHub Actions when no host is known. Record the provider as an assumption.
 - Containers for services the app needs locally, such as the database, with pinned image versions, named volumes and health checks.
 - A separate test database for migrations and tests, holding only generated data: a second database that the test configuration creates and resets on the same server, or a database service in CI. Never point tests at the database the user named. Confirm the test connection settings before the first migration.
 - When the request puts only some services in containers, such as "MySQL inside Docker", containerize exactly those and run the rest on the host. When it says the app runs in Docker, or names no split, containerize every service with one compose file, so one command starts the whole stack. Record the choice as an assumption.

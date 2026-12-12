@@ -6,9 +6,11 @@ Establish requirements, acceptance criteria, tooling needs and evidence-backed p
 
 - Describe observable outcomes for the users and consumers in scope. Cover relevant error cases, access rules and data constraints. Keep implementation choices in the specification only when they constrain the outcome.
 - When a request bundles independently verifiable capabilities, identify each capability, its users or consumers, and its observable outcome. Record those groups as input for planning and verification.
-- Check which tools the project already supports before proposing additions. Record why each required addition is needed and distinguish an available command from one that still needs setup.
+- Base proposed tooling additions on evidence of existing project capabilities. Record why each required addition is needed and distinguish an available command from one that still needs setup.
 
 ## 2. Profile evidence
+
+Project facts require traceable evidence so plans do not depend on guessed capabilities or stale conventions.
 
 | Profile fact | Evidence |
 |---|---|

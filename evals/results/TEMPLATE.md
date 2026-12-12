@@ -2,7 +2,7 @@
 
 - Case / variant:
 - Run:
-- Kit version / commit / Skill Master file hash:
+- Kit version / source revision / installed manifest hash:
 - Fixture revision / initial dirty state:
 - Host / host version / model / reasoning / tool permissions:
 - Date / elapsed time:
@@ -12,10 +12,8 @@
 
 | Criterion | Status | Observed evidence |
 |---|---|---|
-| Startup activation and timing | | |
-| Native selection and ownership | | |
-| Simultaneous skill loading and action dependencies | | |
-| Required reads and section coverage | | |
+| Selection and ownership | | |
+| Required reads and action dependencies | | |
 | Project instructions and optional tracking | | |
 | Implementation and checks | | |
 | Review and completion | | |
@@ -25,7 +23,9 @@
 ## Metrics
 
 - Skill selection and load events (ordered):
-- Skill Master invocation count and reason for each:
+- Assistant turns:
+- Tool calls:
+- Repeated reads, setup and checks, with reasons:
 - Reference retrieval calls:
 - Reference text bytes / estimated tokens (tokenizer):
 - Total session input tokens (reported, if available):

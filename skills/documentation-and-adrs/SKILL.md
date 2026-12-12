@@ -5,15 +5,17 @@ description: Writes and verifies project documentation and architecture decision
 
 # Documentation and ADRs
 
-## Overview
+## Goal and Why
 
-Maintain accurate project documentation and preserve the reasoning behind significant architecture and design decisions.
-
-Documentation describes established behavior and decisions. It does not establish new requirements or change behavior.
+| Goal | Why |
+|---|---|
+| Maintain accurate documentation about established behavior and preserve the reasoning behind significant architecture and design decisions. | Readers use documentation to act on project behavior. Recording the evidence and rationale helps them apply current decisions and revisit them when conditions change. |
 
 ## Prerequisites
 
 - Read `references/best-practices.md` in full.
+
+Use authoritative sources, established decisions and document conventions. Do not establish new requirements or change behavior through documentation. Report material discrepancies that lack a supported resolution.
 
 ## When to Use
 
@@ -29,17 +31,6 @@ Documentation describes established behavior and decisions. It does not establis
 - The action operates on repository state, cuts a release or changes a live environment.
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 
-## Process
-
-1. Identify the requested deliverable, intended readers and affected documentation.
-2. Inspect authoritative sources, established decisions and existing documentation conventions.
-3. Identify inaccurate, missing, obsolete or conflicting information. Report unresolved discrepancies without silently choosing an interpretation.
-4. Identify the documents that own the affected information and their dependent references. Update existing documents rather than creating new ones unless requested or required for a decision record.
-5. Write or update the requested material according to applicable Best Practices. For documentation reviews, report findings without modifying files unless requested.
-6. For release notes, follow **Release Notes**. For architecture decision records, follow Best Practices section 8.
-7. Verify changed claims, paths, links, anchors, examples and commands against their authoritative sources. Correct supported documentation defects within scope and repeat affected checks.
-8. Complete applicable **Verification** and report the documents, supporting evidence, discrepancies and outstanding limitations.
-
 ## Release Notes
 
 1. Identify the previous release tag and intended release scope.
@@ -52,7 +43,6 @@ Documentation describes established behavior and decisions. It does not establis
 
 | Rationalization | Reality |
 |---|---|
-| I remember how this works | Verify claims against authoritative sources |
 | A new page is cleaner than editing the old one | Update the document that owns the information |
 | The existing documentation must be correct | Reconcile its claims with current evidence |
 | The example is probably still valid | Verify examples and commands or disclose limitations |
@@ -82,5 +72,7 @@ Obtain explicit authorization to create, edit, move or delete governing instruct
 - [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
 - [ ] Confirm the deliverable serves its intended audience and requested outcome, follows established document ownership and conventions, and justifies any new document.
-- [ ] Verify affected claims, links, anchors, paths, examples and commands against authoritative evidence. Apply release-note or decision-record requirements where relevant and preserve published history and accepted decisions.
-- [ ] Confirm authorization for any governing file changes. Report discrepancies, unverified claims and outstanding limitations.
+- [ ] Verify changed claims against current authoritative sources or confirmed decisions. Report which sources established the corrections and identify discrepancies, unverified claims and outstanding decisions that affect the documentation.
+- [ ] Check affected links, anchors, paths, examples and commands. Apply release-note or decision-record requirements where relevant and preserve published history and accepted decisions. Confirm authorization for any governing file changes.
+
+- [ ] For documentation reviews, report findings and leave files untouched unless edits were requested.

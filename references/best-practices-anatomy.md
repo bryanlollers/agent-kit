@@ -23,7 +23,7 @@ skills/
 
 Limit each file to 500 lines, including blank lines and examples. Keep related standards and exceptions together. See [Skill Anatomy](skill-anatomy.md#references) for topic links and reading requirements.
 
-Best Practices are optional. Create them only when the skill requires domain-specific standards beyond its execution procedure.
+Best Practices are optional. Create them only when the skill requires domain-specific standards beyond its established responsibilities and requirements.
 
 ## Standard Structure
 
@@ -50,6 +50,12 @@ A short description of the standards covered by this reference.
 
 The section layout is a recommended pattern, not a rigid template.
 Include only sections that serve the skill's responsibilities.
+
+## Standard and Why
+
+State the engineering standard and explain its rationale when that rationale helps the agent evaluate alternatives or trade-offs. Use concise bullets for self-explanatory standards and a Standard / Why table when comparison improves clarity. Related standards may share a rationale.
+
+Preserve mandatory safeguards and evidence requirements. Respect established project architecture unless it violates a requirement or an authorized change replaces it.
 
 ## Section Purposes
 
@@ -104,7 +110,7 @@ until the next heading of equal or higher level.
 | Universal project rules | AGENTS.md |
 | Skill activation and selection | SKILL.md |
 | Ownership and constraints | SKILL.md |
-| Execution procedure | SKILL.md |
+| Required outcomes, prerequisites and completion evidence | SKILL.md |
 | Domain-specific standards | Owning Best Practices reference |
 | Engineering conventions and patterns | Owning Best Practices reference |
 | Domain-specific defaults | Owning Best Practices reference |
@@ -234,11 +240,13 @@ Use examples when they clarify a standard that prose alone may leave ambiguous.
 
 ## Defaults and Exceptions
 
-Distinguish mandatory standards from defaults and recommendations.
+Distinguish guidance types through wording or headings; labels on every statement are unnecessary.
 
-- Mandatory standards establish required conditions.
+- Principles guide engineering judgment.
+- Mandatory standards establish observable required conditions.
 - Defaults apply when the request and project conventions leave a choice open.
 - Recommendations identify preferred approaches without excluding valid alternatives.
+- Patterns illustrate proven approaches without excluding valid alternatives.
 - Exceptions state the conditions under which a standard does not apply.
 
 Do not silently override established project decisions.
@@ -274,8 +282,9 @@ When updating Best Practices:
 
 - [ ] Standards belong to the owning skill's domain.
 - [ ] Standards are clear, actionable and verifiable.
-- [ ] Mandatory requirements, defaults and recommendations are distinguishable.
-- [ ] Execution procedures remain in SKILL.md.
+- [ ] Required outcomes, prerequisites and completion evidence remain in SKILL.md.
+- [ ] Principles, requirements, defaults, recommendations and patterns are distinguishable.
+- [ ] Rationale adds decision value without duplicating obvious standards.
 - [ ] Universal rules remain in AGENTS.md.
 - [ ] No unnecessary duplication or arbitrary constraints.
 - [ ] Technology-specific guidance relies on applicable official documentation.

@@ -6,9 +6,9 @@ Set standards for shared wire contracts, compatibility and provider adapters. Fi
 
 An agreed contract defines methods, paths, request and response shapes, errors, authentication and access requirements. Resolve conflicts in those expectations before dependent implementation.
 
-When a separate client, such as a single-page app or mobile app, consumes the server, the server is a REST API: JSON requests and responses, including errors, under a versioned prefix such as `/api/v1`, with no server-rendered pages.
+**API architecture default.** When a separate client consumes a new server and no API architecture is established, prefer a REST API with JSON requests, responses and errors under a versioned prefix such as `/api/v1`. Preserve approved alternative contracts and rendering boundaries.
 
-Use resource-oriented, versioned paths with correct verbs and status codes (`409` for state conflicts, `422` for validation). Use UTC ISO-8601 timestamps and expose server time where the client shows countdowns. Keep maintained API documentation aligned with the verified contract.
+For REST contracts, use resource-oriented, versioned paths with correct verbs and status codes (`409` for state conflicts, `422` for validation). Use UTC ISO-8601 timestamps and expose server time where the client shows countdowns. Keep maintained API documentation aligned with the verified contract.
 
 Account for supported client versions when changing the wire format. Follow the project's approved versioning and deprecation policy.
 

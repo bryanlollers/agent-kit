@@ -5,11 +5,11 @@ description: Issues engineering review verdicts on code and tests and runs share
 
 # Code Review and Quality
 
-## Overview
+## Goal and Why
 
-Evaluate code, tests and verification evidence against approved requirements and strict engineering standards.
-
-Require every implementation to be correct, necessary, maintainable and proportionate to its intended responsibility. Reject confirmed violations regardless of their immediate functional impact.
+| Goal | Why |
+|---|---|
+| Assess code, tests and evidence against approved requirements and applicable engineering standards. Verify that changes are correct, necessary, maintainable and proportionate. | Passing checks can coexist with confirmed violations, unnecessary complexity or incomplete evidence. An explicit verdict makes those issues visible before completion. |
 
 ## Prerequisites
 
@@ -44,7 +44,11 @@ Read the applicable topics in full before the affected action. Reassess applicab
 
 Every applicable change requires an engineering verdict on the current diff, including changes implemented in the same task. After the final relevant edit, review the affected diff against the applicable standards and report the verdict before closing the task. Shared checks provide evidence for the review.
 
+Perform a distinct review of the final diff. The implementing agent can perform this review unless the user or project requires an independent reviewer. When independence is required, use an independent verdict covering the current diff. If that evidence is unavailable, report the independent review as blocked and keep it outstanding. Use the verdict precedence below for any confirmed findings.
+
 Reassess affected evidence when source, requirements or environments change. Assess routine baseline security controls here. When a separate security or architecture review applies, identify its outstanding evidence even if the engineering verdict is ready.
+
+Cover every applicable assessment concern in the foundational standards, ordering the review according to the change and its risks. Apply Shared Check Mode when requested or when covering evidence is missing or stale.
 
 ## Ownership
 
@@ -61,20 +65,6 @@ Reassess affected evidence when source, requirements or environments change. Ass
 - Do not demand abstractions without demonstrated need.
 - Do not expand beyond the authorized review scope.
 - Do not use Shared Check Mode to take over domain-specific verification. Assess the available evidence and report any gaps that limit the verdict.
-
-## Process
-
-1. Establish the requested review scope, approved requirements, applicable standards and review baseline.
-2. Inspect the complete affected change or requested source, existing verification evidence and relevant prior findings. Identify missing or stale evidence.
-3. Trace affected responsibilities, authoritative sources, dependencies, contracts, consumers and execution paths across applicable boundaries.
-4. Assess the reviewed source against every applicable standard in the order established by the foundational standards. Apply the relevant project and domain standards.
-5. Evaluate the necessity of added or changed code, abstractions, dependencies, configuration, tests and supporting artifacts. Identify unnecessary complexity, duplicated responsibilities, speculative behavior and incomplete replacements.
-6. Assess test coverage and verification evidence against established requirements using the verification, test coverage and evidence standards.
-7. Record confirmed violations using the findings, severity and finding format standards. Distinguish introduced or worsened violations, pre-existing issues, potential risks and observations. Reuse current assessment evidence without duplicating findings.
-8. Reassess applicable prior findings against current source using the finding follow-up standards. Preserve unresolved findings and identify any remaining verification gaps.
-9. When shared checks are requested or covering evidence is missing or stale, apply **Shared Check Mode**. Assess the resulting evidence and update affected findings.
-10. Determine the applicable **Review Verdict** from the current findings and available evidence.
-11. Complete applicable **Verification** and report findings, verdict, actual check results, review coverage, blockers and outstanding evidence using the reporting standards.
 
 ## Shared Check Mode
 
@@ -115,7 +105,7 @@ Use Shared Check Mode alone when only checks apply. If this task changed project
 
 | Rationalization | Reality |
 |---|---|
-| The implementation report says it works | Independently inspect the evidence |
+| The implementation report says it works | Inspect the final diff and supporting evidence during the review |
 | It works, or the tests passed | Functional correctness does not excuse engineering violations |
 | Existing code does the same thing | Existing violations do not justify new ones |
 | It is only a small change or minor violation | Confirmed violations remain findings regardless of size or severity |
@@ -158,4 +148,4 @@ Use Shared Check Mode alone when only checks apply. If this task changed project
 
 - [ ] For a review, inspect the full affected change or requested source against the applicable requirements, standards and baseline. Assess every applicable standard and trace affected responsibilities, dependencies, contracts and consumers.
 - [ ] Verify the necessity and proportionality of affected code and artifacts, and assess covering evidence. Ground findings and reassessments in current source, distinguish confirmed violations from risks, and identify causes and changes from the baseline. Check that corrective work preserves approved behavior and contracts.
-- [ ] Report the engineering verdict and coverage limits for reviews. For applicable shared checks, report actual results, outstanding checks and blockers independently of the verdict. Confirm authorization for any modifications in the review environment.
+- [ ] Identify the reviewed revision or working-tree diff, scope, evidence and coverage limits. Report the engineering verdict and any required independent verdict or blocker. Report check results and outstanding checks separately. Confirm authorization for any modifications in the review environment.

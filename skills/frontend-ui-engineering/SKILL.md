@@ -5,9 +5,11 @@ description: Implements and refactors client application code and user interface
 
 # Frontend UI Engineering
 
-## Overview
+## Goal and Why
 
-Deliver maintainable client code and accessible interfaces that preserve feature ownership, visual integrity and service contracts.
+| Goal | Why |
+|---|---|
+| Make the requested behavior work through the affected interface, including its accessible interactions and states. Preserve feature ownership and service contracts. | Users encounter regressions in rendered layouts, keyboard interactions and asynchronous states that source checks alone can miss. |
 
 ## Prerequisites
 
@@ -24,6 +26,8 @@ Read the applicable topics in full before the affected action. Reassess applicab
 - [When changing layouts, styling, accessibility or interface states](references/interface-and-design.md)
 - [When creating a client in a new project](references/new-project-defaults.md)
 - [When building or changing an installed mobile app](references/mobile-apps.md)
+
+Establish the applicable service contract, including validation, authorization and response shapes, before dependent changes. Report missing or conflicting evidence. For new projects, establish feature directories before implementation.
 
 ## When to Use
 
@@ -44,18 +48,7 @@ Read the applicable topics in full before the affected action. Reassess applicab
 
 ## Constraints
 
-- Do not conclude work on a changed browser flow until applicable browser checks have current results or a concrete blocker is recorded with the checks still outstanding.
-
-## Process
-
-1. Inspect affected features, components, interactions, dependencies and state ownership.
-2. Confirm applicable service contracts, including validation, authorization and response shapes. Report missing or conflicting evidence.
-3. Identify affected files and consumers. For new projects, establish feature directories before writing code.
-4. For refactoring, establish the behavioral baseline using **Refactor Mode**.
-5. Write covering tests where needed, then implement the change according to Best Practices.
-6. Run covering checks and apply **Browser Verification** for changed browser flows.
-7. Correct supported in-scope defects and rerun affected checks.
-8. Complete **Verification** and report changes, observed behavior, actual results and remaining gaps.
+- Do not report verification as complete while applicable browser checks are outstanding.
 
 ## Diagnostic Signals
 
@@ -75,12 +68,9 @@ Read the applicable topics in full before the affected action. Reassess applicab
 
 Use the project's available browser tools in an isolated local environment.
 
-1. Open the affected route with representative test data.
-2. Perform the changed interaction and compare the resulting state with acceptance criteria.
-3. Inspect relevant requests, responses and console output.
-4. Check affected layouts at supported viewport sizes.
-5. For accessibility-sensitive changes, verify keyboard interaction, focus order and focus management.
-6. Record the route, starting state, actions and observed results. Report unexecuted checks as outstanding.
+- Exercise the changed interactions on affected routes with representative test data. Compare observed states with the acceptance criteria and inspect relevant requests, responses and console output.
+- Check affected layouts at supported viewport sizes. For accessibility-sensitive changes, verify keyboard interaction, focus order and focus management.
+- Report the routes, starting states, interactions performed and observed results. Include viewport or input method where relevant. For unexecuted checks, report what remains outstanding and identify any concrete blocker.
 
 ## Refactor Mode
 
@@ -117,5 +107,4 @@ Use the project's available browser tools in an isolated local environment.
 - [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
 - [ ] Confirm the delivered change meets the applicable acceptance criteria and follows established feature ownership. Compare affected behavior with the baseline for refactors.
-- [ ] Verify affected behavior through the relevant user paths and consumers, including applicable interface structure, layout, accessibility, state, effects, asynchronous behavior and service contracts.
-- [ ] Run applicable covering checks, including those in Browser Verification, and record results and observations. Identify outstanding checks and concrete blockers.
+- [ ] Verify affected behavior through the relevant user paths and consumers, including applicable interface structure, layout, accessibility, state, effects, asynchronous behavior and service contracts. Report covering check results and apply the Browser Verification evidence requirements to changed browser flows.

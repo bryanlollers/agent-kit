@@ -10,7 +10,7 @@ Every skill lives in its own directory under `skills/`:
 skills/
   skill-name/
     SKILL.md           # Required: The skill definition
-    scripts/           # Optional: Runnable helpers used by the skill workflow
+    scripts/           # Optional: Runnable helpers for skill actions
     references/        # Optional: Skill-specific reference documentation
       best-practices.md # Optional: Domain standards
     supporting-file.md # Optional: Reference material loaded on demand
@@ -25,7 +25,7 @@ skills/
 ```yaml
 ---
 name: skill-name-with-hyphens
-description: Guides agents through [task/workflow]. Use when [specific trigger conditions].
+description: Provides [responsibility or outcome]. Use when [specific trigger conditions].
 ---
 ```
 
@@ -44,8 +44,11 @@ The frontmatter contract above is required. The section layout below is a recomm
 ```markdown
 # Skill Title
 
-## Overview
-One-two sentences explaining what this skill does and why it matters.
+## Goal and Why
+
+| Goal | Why |
+|---|---|
+| The result the skill aims to deliver. | The practical reason the result matters. |
 
 ## Prerequisites
 - Required inputs, evidence or established outcomes.
@@ -55,11 +58,6 @@ One-two sentences explaining what this skill does and why it matters.
 - Bullet list of triggering conditions (symptoms, task types)
 - When NOT to use (exclusions)
 
-## [Core Process / The Workflow / Steps]
-The main workflow, broken into numbered steps or phases.
-Include code examples where they help.
-Use flowcharts (ASCII) where decision points exist.
-
 ## [Specific Techniques / Patterns]
 Detailed guidance for specific scenarios.
 Code examples, templates, configuration.
@@ -67,7 +65,7 @@ Code examples, templates, configuration.
 ## Common Rationalizations
 | Rationalization | Reality |
 |---|---|
-| Excuse agents use to skip steps | Why the excuse is wrong |
+| Shortcut that bypasses a requirement | Requirement at risk |
 
 ## Red Flags
 - Behavioral patterns indicating the skill is being violated
@@ -81,8 +79,9 @@ Code examples, templates, configuration.
 
 ## Section Purposes
 
-### Overview
-The "elevator pitch" for the skill. Should answer: What does this skill do, and why should an agent follow it?
+### Goal and Why
+
+Place this section immediately after the skill title and before Prerequisites. Use one row with a Goal column for the intended outcome and a Why column for the practical consequence or trade-off that makes it matter. Keep applicability, prerequisites, constraints and verification with their authoritative sections. Remove purpose or rationale repeated elsewhere in the skill.
 
 ### Prerequisites
 
@@ -99,16 +98,8 @@ required before performing the skill's applicable actions.
 ### When to Use
 Helps agents and humans decide if this skill applies to the current task. Include both positive triggers ("Use when X") and negative exclusions ("NOT for Y").
 
-### Core Process
-The heart of the skill. This is the step-by-step workflow the agent follows. Must be specific and actionable — not vague advice.
-
-**Good:** "Run `npm test` and verify all tests pass"
-**Bad:** "Make sure the tests work"
-
 ### Common Rationalizations
-The most distinctive feature of well-crafted skills. These are excuses agents use to skip important steps, paired with rebuttals. They prevent the agent from rationalizing its way out of following the process.
-
-Think of every time an agent has said "I'll add tests later" or "This is simple enough to skip the spec" — those go here with a factual counter-argument.
+Use this section when a recurring shortcut merits a concrete explanation. Reference the applicable requirement.
 
 ### Red Flags
 Observable signs that the skill is being violated. Useful during code review and self-monitoring.
@@ -138,26 +129,25 @@ while the complete SKILL.md defines the skill's responsibilities. Multiple appli
 - **Keep SKILL.md under 500 lines.** Move detailed reference
   material into supporting files.
 - **Write specific descriptions.** Establish clear activation
-  conditions without duplicating the skill's procedure.
+  conditions without duplicating the skill body.
 - **Keep Best Practices compact.** Group standards that apply together. Use topic files when applicability differs enough to save a meaningful read.
 - **Keep references one level deep.** Avoid chains of supporting
   files.
 - **Avoid duplication.** State standards once with their authoritative owner. Express cross-domain needs as evidence requirements.
 - **Preserve completeness.** Context efficiency must not weaken
-  prerequisites, ownership, constraints, procedures or
+  prerequisites, ownership, constraints, authorization or
   verification requirements.
 
 ## Writing Principles
 
-1. **Process over knowledge.** Skills are workflows, not reference docs. Steps, not facts.
-2. **Specific over general.** "Run `npm test`" beats "verify the tests".
+1. **Outcome-driven.** State required outcomes, prerequisites, constraints and completion evidence. Omit scripted workflows and let the agent choose its method. Express necessary ordering through the approval, decision or evidence required before the affected action.
+2. **Specific over general.** Name the behavior the checks must cover and the evidence that establishes success.
 3. **Evidence over assumption.** Every verification checkbox requires proof.
-4. **Anti-rationalization.** Every skip-worthy step needs a counter-argument in the rationalizations table.
-5. **Progressive disclosure.** Main SKILL.md is the entry point. Supporting files are loaded only when needed.
-6. **Token-conscious.** Every section must justify its inclusion. If removing it wouldn't change agent behavior, remove it.
-7. **Model-neutral.** Write the procedure, not the workaround. See [Write the Procedure, Not the Workaround](#write-the-procedure-not-the-workaround).
+4. **Progressive disclosure.** Main SKILL.md is the entry point. Supporting files are loaded only when needed.
+5. **Token-conscious.** Every section must justify its inclusion. If removing it wouldn't change agent behavior, remove it.
+6. **Model-neutral.** See [Avoid Model-Specific Workarounds](#avoid-model-specific-workarounds).
 
-## Write the Procedure, Not the Workaround
+## Avoid Model-Specific Workarounds
 
 Skills in this pack run on many agents and model generations. A step that exists because one model gets a specific call wrong is a liability on every other model: it constrains agents that would have solved the task directly, and it spends turns that stronger models need for the actual work. Cross-model transfer measurements ([WikiSkill, arXiv:2608.27454](https://arxiv.org/abs/2608.27454)) show skills authored against one model's execution failures can leave a stronger model performing *worse than with no skill at all*.
 
@@ -187,7 +177,6 @@ Required:
 Recommended:
 
 - The standard section flow shown above
-- Equivalent headings such as `How It Works`, `Core Process`, or `Workflow` when they read more naturally for the skill
 - Supporting files only when they keep the main `SKILL.md` focused
 
 ## Optional Sections

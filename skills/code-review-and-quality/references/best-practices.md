@@ -10,17 +10,19 @@ Standards for assessing correctness, maintainability, simplicity and verificatio
 
 ## 2. Order and depth
 
-1. **Correctness.** Trace approved behavior through success, failure, retries, concurrency and boundary cases.
-2. **Security and data integrity.** Check the reviewed change against established requirements for authorization, validation, ownership, transactions, secrets and destructive operations. Assess conformance to those requirements only. Standalone assessments of reachable security risks and security-specific verdicts are outside the review scope.
-3. **Contracts and consumers.** Check affected callers, responses, types, routes and documentation.
-4. **Scope.** Reject unrequested work and behavior changes hidden in refactoring. Check that superseded code was removed.
-5. **Design and necessity.** Check ownership, responsibilities, dependencies and added complexity.
-6. **Performance.** Check work per request, query patterns, bounds and pagination.
-7. **Readability and conventions.** Check naming, structure, comments and project style.
+Assess the following concerns in an order appropriate to the change; the list defines coverage, not a scripted sequence.
+
+- **Correctness.** Trace approved behavior through success, failure, retries, concurrency and boundary cases.
+- **Security and data integrity.** Check the reviewed change against established requirements for authorization, validation, ownership, transactions, secrets and destructive operations. Assess conformance to those requirements only. Standalone assessments of reachable security risks and security-specific verdicts are outside the review scope.
+- **Contracts and consumers.** Check affected callers, responses, types, routes and documentation.
+- **Scope.** Reject unrequested work and behavior changes hidden in refactoring. Check that superseded code was removed.
+- **Design and necessity.** Check ownership, responsibilities, dependencies and added complexity.
+- **Performance.** Check work per request, query patterns, bounds and pagination.
+- **Readability and conventions.** Check naming, structure, comments and project style.
 
 Match depth to risk. Fully trace migrations, authorization, money, concurrency and deletions. For a text change, inspect the text. Assess every applicable standard in scope and state what was examined.
 
-Use roughly 100 changed lines as a comfortably reviewable size, 300 as acceptable and 1,000 as a signal to split. Record size as a finding when it obscures defects or mixes outcomes.
+Assess reviewability through cohesion, risk and the ability to trace affected behavior. Change size is a signal, not a mandatory threshold. Record size as a finding when it obscures defects or mixes outcomes.
 
 ## 3. Findings
 

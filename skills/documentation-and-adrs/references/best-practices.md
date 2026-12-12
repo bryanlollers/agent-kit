@@ -4,7 +4,7 @@ Document current behavior and established decisions for the intended audience. A
 
 ## 1. Accuracy
 
-- Every number, limit, name, path, command and flow is checked against the current source before it is written, and quoted from code, not memory or older docs.
+- Ground every number, limit, name, path, command and flow in current authoritative evidence. Preserve exact identifiers and distinguish verified facts from illustrative material.
 - Commands and code examples are copied from working usage and kept runnable: correct paths, flags, prerequisites and expected output. Mark anything illustrative as such.
 - Dates are absolute ("since 2.3.0", "as of March 2026"), never "recently" or "new".
 - Where docs and code disagree, report it; never pick one silently.
@@ -13,7 +13,7 @@ Document current behavior and established decisions for the intended audience. A
 ## 2. Structure
 
 - One topic per page or section; one fact in one place, linked from elsewhere. Don't copy tables or rules between documents, and don't restate governing rules in non-governing documents.
-- Lead with what the reader needs most: what this is, then how to use it, then details and edge cases.
+- Prioritize the reader's information needs. A typical user guide introduces the subject, usage, details and edge cases; adapt the structure to the audience.
 - Headings describe their content and stay stable; other documents and the application may link to them. When a rename is needed, update every link to it in the same change.
 - Use relative links inside the repository; check that every link and anchor resolves.
 
@@ -28,7 +28,7 @@ Write for the named reader.
 
 - Use plain language and active voice. Keep sentences short and limit each paragraph to one idea.
 - Use the same term for the same thing everywhere, matching the names in code and UI. Define terms the reader may not know on first use.
-- Steps are numbered, one action each, with the expected result where it helps.
+- Use numbered steps for genuinely sequential procedures, with one action per step and expected results where useful.
 - Use lists and tables for parallel items; prose for reasoning.
 
 ## 4. Examples and visuals

@@ -5,9 +5,11 @@ description: Defines requirements, acceptance criteria, tooling needs and the pr
 
 # Specifications and Requirements
 
-## Overview
+## Goal and Why
 
-Establish verifiable requirements, tooling needs and project context from confirmed decisions and current evidence.
+| Goal | Why |
+|---|---|
+| Establish verifiable requirements, tooling needs and project context from confirmed decisions and current evidence. | Clear acceptance criteria give implementation and verification a shared target. Current evidence keeps assumptions about the project from becoming requirements. |
 
 ## Prerequisites
 
@@ -30,17 +32,6 @@ Establish verifiable requirements, tooling needs and project context from confir
 ## Ownership
 
 Own requirements discovery, the tool inventory, project profiling and `.agent-docs/PROJECT.md`.
-
-## Process
-
-1. Identify the intended deliverable, scope and established decisions.
-2. Inspect relevant project evidence using Best Practices section 2. Reuse prior evidence when it remains current.
-3. Identify missing information, contradictions and blocking decisions. Report what each unresolved decision prevents.
-4. For specifications or requirements reviews, apply **Requirements and Acceptance Criteria**.
-5. For tooling requirements, apply **Tool Inventory**.
-6. For project profile creation or refresh, apply **Project Profile**.
-7. Reconcile the applicable results with confirmed decisions and current evidence.
-8. Complete applicable **Verification** and report the deliverable, evidence, assumptions, blockers and next action.
 
 ## Requirements and Acceptance Criteria
 
@@ -74,7 +65,6 @@ Own requirements discovery, the tool inventory, project profiling and `.agent-do
 | The request is clear enough to build from | Establish observable outcomes, constraints and exclusions |
 | Works correctly is an acceptance criterion | Criteria must be observable and checkable |
 | The usual stack is probably fine | Establish tooling from evidence or confirmed decisions |
-| Asking will slow things down | Keep material unresolved decisions open |
 | Refresh the profile every session | Refresh only when current evidence contradicts it |
 | The specification should include every implementation detail | Include only choices that constrain the outcome |
 | The documentation says so | Reconcile recorded information with current evidence |
@@ -98,6 +88,6 @@ For project changes or actionable investigations, check `.agent-docs/PROJECT.md`
 
 - [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence. Verify routine project profile writes using the profile criteria below.
 
-- [ ] Confirm the deliverable satisfies the requested outcome and scope. Check that applicable requirements and acceptance criteria are complete and observable.
+- [ ] Confirm the deliverable covers the requested scope. For requirements work, tie each acceptance criterion to a confirmed decision or current project evidence. State the observable result and identify any criterion that remains conditional.
 - [ ] Trace requirements and tooling needs to current evidence or confirmed decisions. Distinguish available capabilities from required setup and verify profile changes against the applicable Best Practices.
-- [ ] Preserve confirmed decisions and report contradictions, assumptions, unresolved decisions and blockers. Identify the next action.
+- [ ] Preserve confirmed decisions. Report contradictions, assumptions, and unresolved decisions. For each unresolved decision, name the requirement, criterion or dependent action it blocks and identify what can proceed.

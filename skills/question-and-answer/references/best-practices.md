@@ -4,7 +4,7 @@ Answer factual questions from evidence and record decisions from user interviews
 
 ## 1. Research
 
-- Inspect relevant source, configuration, tests and recorded decisions before answering project questions.
+- Ground factual project answers in relevant source, configuration, tests and recorded decisions.
 - Follow actual execution paths, dependencies and consumers when investigating behavior.
 - Establish what existing evidence already resolves before interviewing the user.
 - Report discrepancies between source behavior and documented intent.
@@ -29,6 +29,8 @@ Answer factual questions from evidence and record decisions from user interviews
 - Adapt discovery depth to the complexity and consequences of the request.
 
 ## 4. Questions
+
+Question quality is measured by the material uncertainty resolved, not the number of questions asked.
 
 - Ask one focused question at a time.
 - Prioritize questions that resolve the most consequential information gaps.
