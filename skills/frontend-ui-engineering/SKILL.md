@@ -11,7 +11,19 @@ Deliver maintainable client code and accessible interfaces that preserve feature
 
 ## Prerequisites
 
-- Read `references/best-practices.md` in full.
+Read [the foundational standards](references/best-practices.md) in full.
+
+Read the applicable topics in full before the affected action. Reassess applicability when scope or evidence changes. Reuse any reference whose full, current contents are already in context.
+
+- [When changing features, components or module boundaries](references/client-structure.md)
+- [When changing client state, data fetching or effects](references/state-and-effects.md)
+- [When changing routing, build behavior or UI rendering](references/routing-build-and-ui.md)
+- [When consuming APIs or handling client security](references/api-contracts-and-security.md)
+- [When refactoring existing frontend code](references/refactoring.md)
+- [When writing or running frontend checks](references/testing.md)
+- [When changing layouts, styling, accessibility or interface states](references/interface-and-design.md)
+- [When creating a client in a new project](references/new-project-defaults.md)
+- [When building or changing an installed mobile app](references/mobile-apps.md)
 
 ## When to Use
 
