@@ -51,24 +51,11 @@ A short description of the standards covered by this reference.
 The section layout is a recommended pattern, not a rigid template.
 Include only sections that serve the skill's responsibilities.
 
-## Domain Guidance Types
-
-| Type | Purpose |
-|---|---|
-| Principle | Guides engineering judgment. |
-| Requirement | Defines a mandatory, observable condition. |
-| Default | Applies when the request and established project conventions leave a choice open. |
-| Pattern | Illustrates a proven way to satisfy standards without excluding valid alternatives. |
-
-Distinguish these through wording or headings; do not require a label on every statement. Organize guidance by engineering concern, not execution order.
-
 ## Standard and Why
 
 State the engineering standard and explain its rationale when that rationale helps the agent evaluate alternatives or trade-offs. Use concise bullets for self-explanatory standards and a Standard / Why table when comparison improves clarity. Related standards may share a rationale.
 
-Preserve mandatory safeguards, applicable exceptions and evidence requirements. Respect established project architecture unless it violates a requirement or an authorized change replaces it. Do not turn implementation preferences into universal requirements. Keep necessary technical ordering where correctness depends on it.
-
-Include scope, principles, standards, patterns, exceptions and anti-patterns only where useful. Examples are illustrative unless an established requirement makes a particular approach mandatory.
+Preserve mandatory safeguards and evidence requirements. Respect established project architecture unless it violates a requirement or an authorized change replaces it.
 
 ## Section Purposes
 
@@ -253,11 +240,13 @@ Use examples when they clarify a standard that prose alone may leave ambiguous.
 
 ## Defaults and Exceptions
 
-Distinguish mandatory standards from defaults and recommendations.
+Distinguish guidance types through wording or headings; labels on every statement are unnecessary.
 
-- Mandatory standards establish required conditions.
+- Principles guide engineering judgment.
+- Mandatory standards establish observable required conditions.
 - Defaults apply when the request and project conventions leave a choice open.
 - Recommendations identify preferred approaches without excluding valid alternatives.
+- Patterns illustrate proven approaches without excluding valid alternatives.
 - Exceptions state the conditions under which a standard does not apply.
 
 Do not silently override established project decisions.
@@ -293,9 +282,8 @@ When updating Best Practices:
 
 - [ ] Standards belong to the owning skill's domain.
 - [ ] Standards are clear, actionable and verifiable.
-- [ ] Mandatory requirements, defaults and recommendations are distinguishable.
 - [ ] Required outcomes, prerequisites and completion evidence remain in SKILL.md.
-- [ ] Principles, requirements, defaults and patterns are distinguishable.
+- [ ] Principles, requirements, defaults, recommendations and patterns are distinguishable.
 - [ ] Rationale adds decision value without duplicating obvious standards.
 - [ ] Universal rules remain in AGENTS.md.
 - [ ] No unnecessary duplication or arbitrary constraints.
