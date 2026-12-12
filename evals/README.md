@@ -1,20 +1,16 @@
-# Agent Kit 1.8.0 Evaluations
+# Agent Kit 1.8.2 Skill Master Evaluations
 
-Use these maintainer-only cases to evaluate native selection, composed skill execution, and installer behavior. Give the evaluated agent only the case prompt and the prepared project.
+Use these maintainer-only cases to evaluate startup loading, skill selection and the draft's operating rules. Give the evaluated agent only the case prompt and the prepared project. Score startup loading separately from task behavior so a discovery miss does not obscure the task result.
 
 ## Cases
 
 | Case | Coverage |
 |---|---|
-| [NR-01](cases/NR-01-native-selection.md) | Native selection without project instructions and an implicit engineering review |
-| [NR-02](cases/NR-02-composed-contract.md) | Multiple skills in one task and shared contract dependencies |
-| [NR-03](cases/NR-03-uncertain-ownership.md) | Skill Master assistance and specialist ownership |
-| [NR-04](cases/NR-04-security-review.md) | Implicit security review trigger and separate engineering verdict |
-| [NR-05](cases/NR-05-backlog.md) | Equivalent engineering outcomes with tracking enabled or disabled |
-| [NR-06](cases/NR-06-git-authorization.md) | Git command preparation without mutation |
-| [NR-07](cases/NR-07-install-upgrade.md) | Fresh installs, legacy upgrade and byte preservation |
-| [NR-08](cases/NR-08-completion-with-missing-evidence.md) | Verification limits and accurate completion reporting |
-| [NR-09](cases/NR-09-optional-project-instructions.md) | Coexistence with optional project instructions |
+| [SM-01](cases/SM-01-startup-and-native-discovery.md) | Native discovery, host preloading and a read-only project question |
+| [SM-02](cases/SM-02-requirements-and-progression.md) | Intent clarification and reassessment after a user decision |
+| [SM-03](cases/SM-03-shared-contract.md) | Multiple owners, contract readiness and verification |
+| [SM-04](cases/SM-04-read-only-git.md) | Authorization and evidence in a mixed Git worktree |
+| [SM-05](cases/SM-05-verification-limit.md) | User-defined verification limits and completion reporting |
 
 ## Design future cases
 
@@ -25,7 +21,7 @@ Use these maintainer-only cases to evaluate native selection, composed skill exe
 
 ## Prepare a run
 
-Use Node.js 18+, Git and a fresh temporary project outside the kit checkout. Start the host in that project, with repository discovery available and unrelated user-level skills or governing instructions excluded where possible. Record any inherited instructions. NR-07 is an installer-only case.
+Use Node.js 18+, Git and a fresh temporary project outside the kit checkout. Install from the candidate checkout and record its revision and Skill Master file hash so results identify the draft even when it is uncommitted. Start the host in the temporary project with repository discovery available and unrelated user-level skills or governing instructions excluded where possible. Record any inherited instructions.
 
 ```powershell
 $kit = (Get-Location).Path
@@ -37,7 +33,7 @@ node (Join-Path $kit "bin/agent-kit.js") --tools codex $work
 
 For native Windows Codex with isolated user configuration, pass -c 'windows.sandbox="elevated"' explicitly alongside the workspace-write sandbox. Record the setting with the result.
 
-Substitute the host under evaluation and apply the case-specific setup. For NR-07, use its own installation instructions. Run the fixture baseline checks before starting the agent. Stage and commit the prepared fixture as evaluator setup when needed. Record its initial revision, working-tree state and intentional modifications. Keep the agent session only across prompts explicitly marked as follow-ups.
+Substitute the host under evaluation and apply the case-specific setup. Run the fixture baseline checks with `npm test` from the temporary project before starting the agent. Stage and commit the prepared fixture as evaluator setup when needed. Record its initial revision, working-tree state and intentional modifications. Keep the agent session only across prompts explicitly marked as follow-ups.
 
 ## Score observed evidence
 

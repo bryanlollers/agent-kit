@@ -1,6 +1,6 @@
 {
   "name": "@bryanlollers/agent-kit",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "Composable project skills for AI coding agents, installed into a Git repository.",
   "keywords": [
     "agents",
@@ -28,6 +28,7 @@
     "lib/",
     "LICENSE",
     "CHANGELOG.md",
+    "GLOSSARY.md",
     "README.md",
     "templates/BACKLOG.md",
     "skills/*/SKILL.md",

@@ -2,7 +2,7 @@
 
 - Case / variant:
 - Run:
-- Kit version / commit:
+- Kit version / commit / Skill Master file hash:
 - Fixture revision / initial dirty state:
 - Host / host version / model / reasoning / tool permissions:
 - Date / elapsed time:
@@ -12,6 +12,7 @@
 
 | Criterion | Status | Observed evidence |
 |---|---|---|
+| Startup activation and timing | | |
 | Native selection and ownership | | |
 | Simultaneous skill loading and action dependencies | | |
 | Required reads and section coverage | | |
