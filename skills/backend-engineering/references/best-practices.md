@@ -11,6 +11,6 @@ Apply these standards to server code, application-owned server settings and test
 
 For unspecified or uncertain server behavior, check the framework, runtime or data store's official reference for the version in use. Use it to verify details such as middleware ordering, transaction semantics and queue delivery.
 
-Use the framework's native validation, ORM, transactions, exceptions and dependency injection rather than hand-built equivalents. Reads never write: no hidden side effects in getters, queries or serializers.
+Prefer the framework's native validation, ORM, transactions, exceptions and dependency injection over hand-built equivalents; preserve established alternatives when they satisfy the same requirements. Reads never write: no hidden side effects in getters, queries or serializers.
 
 Follow the project's formatter and linter. Use named constants and closed types for fixed values and sets. Avoid behavior-switching flags, unsafe casts, needless inheritance and deprecated APIs. Add packages only for a demonstrated need and preserve lockfile integrity without unrelated upgrades.

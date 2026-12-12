@@ -4,7 +4,7 @@
 
 Programs people run in terminals and scripts.
 
-- **Predictable interface:** conventional flags (`--help`, `--version`, long options with short forms for common ones), consistent naming, and `--help` output that shows usage and examples. Treat flags, arguments, output formats and exit codes as a public API (see A1 on breaking changes).
+- **Predictable interface:** conventional flags (`--help`, `--version`, long options with short forms for common ones), consistent naming, and `--help` output that shows usage and examples. Treat flags, arguments, output formats and exit codes as a public API (see [Libraries and SDKs](libraries-and-sdks.md#a1-libraries-and-sdks) on breaking changes).
 - **Exit codes mean something:** 0 for success, non-zero for failure, distinct codes for distinct failure kinds where callers need them; document them.
 - **Streams:** results to standard output, diagnostics and errors to standard error, so output can be piped. Offer a machine-readable format (e.g. `--json`) for output that scripts consume, and keep it stable.
 - **Safe by default:** destructive operations ask for confirmation in interactive use and support `--yes` / `--force` for scripts; offer `--dry-run` where changes are significant. Never prompt when input isn't a terminal; fail with a clear message instead.
