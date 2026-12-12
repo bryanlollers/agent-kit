@@ -5,9 +5,11 @@ description: Resolves uncertainty about skill applicability, ownership, prerequi
 
 # Skill Master
 
-## Overview
+## Goal and Why
 
-Resolve uncertainty about the applicable owner, prerequisite readiness or completion evidence. Use native discovery to select specialists directly when their applicability and prerequisites are clear.
+| Goal | Why |
+|---|---|
+| Resolve uncertainty about the applicable owner, prerequisite readiness, progression or completion evidence. | Unclear ownership or missing evidence can stall work or lead to premature completion. Resolving the specific uncertainty lets the owning specialist proceed. |
 
 ## Prerequisites
 
@@ -20,14 +22,9 @@ Resolve uncertainty about the applicable owner, prerequisite readiness or comple
 - Do not perform specialist work or prescribe specialist procedures.
 - Do not introduce dependencies without a required input, decision or evidence.
 
-## Process
-
-1. Identify the specific uncertainty. Inspect the relevant request, decisions, outcomes and evidence.
-2. Identify candidate skills and confirm ownership against their applicability criteria. Use the discovery table when helpful.
-3. Determine which actions can proceed and which inputs, decisions or evidence blocked actions still require. When completion is unclear, identify outstanding responsibilities and evidence that needs reassessment.
-4. Report the applicable owner, unresolved prerequisite or missing completion evidence. Leave execution and verification to the owning specialist.
-
 ## Skill Discovery
+
+Use native discovery to select specialists directly when their applicability and prerequisites are clear.
 
 Use the table to find candidate specialists by their primary responsibility. The groups do not prescribe an execution sequence.
 
@@ -52,5 +49,5 @@ Use the table to find candidate specialists by their primary responsibility. The
 
 ## Verification
 
-- [ ] Support the routing or completion assessment with current evidence.
-- [ ] Identify any remaining uncertainty, outstanding requirements and blockers.
+- [ ] State the unresolved action or outcome, identify its applicable owner, and cite the current evidence that supports the choice. If ownership remains unclear, name the missing evidence that would resolve it.
+- [ ] Identify which actions can proceed within scope and which remain blocked. Name the decision, input or completion evidence needed for each blocked action and its owner where established.

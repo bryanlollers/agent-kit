@@ -5,13 +5,16 @@ description: Defines shared API contracts and implements third-party integration
 
 # API and Integration
 
-## Overview
+## Goal and Why
 
-Keep service contracts consistent across producers and consumers. Keep provider-specific payloads, credentials and failure handling at the integration boundary.
+| Goal | Why |
+|---|---|
+| Keep shared API contracts compatible across producers, consumers and supported versions. Handle provider-specific payloads, credentials and failures at the integration boundary. | Producers and consumers can deploy on different schedules. A response change can break a client even when server checks pass. Keeping provider behavior in the adapter limits the impact of provider changes. |
 
 ## Prerequisites
 
 - Read `references/best-practices.md` in full.
+- Before dependent implementation, establish the affected contract, supported versions and compatibility requirements. Resolve blocking contract decisions and confirm applicable provider assumptions against official documentation for the version in use.
 
 ## When to Use
 
@@ -26,25 +29,13 @@ Keep service contracts consistent across producers and consumers. Keep provider-
 
 ## Ownership
 
-Own shared request and response schemas, wire formats, version compatibility, provider clients, and inbound webhook adapters. Keep business decisions with the owning application feature.
-
-## Process
-
-1. Inspect affected contracts, producers, consumers, adapters and supported versions.
-2. Confirm interface requirements and compatibility expectations. Resolve blocking contract decisions before implementation.
-3. For third-party integrations, verify applicable behavior against official provider documentation for the version in use.
-4. Identify affected contract artifacts, adapters and consumers.
-5. Write covering tests where needed, then implement the contract or integration changes according to Best Practices.
-6. Run covering checks through the affected boundaries. Exercise applicable success, failure, retry, duplicate delivery and invalid-signature cases.
-7. Correct supported in-scope defects and rerun affected checks.
-8. Complete **Verification** and report authoritative contract and adapter locations, compatibility implications, provider sources, test environments, actual results and remaining gaps.
+Own shared request and response schemas, wire formats, version compatibility, provider clients, and inbound webhook adapters. Business decisions belong to the owning application feature.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
 | Consumers will adapt to the new field | Producers, consumers and supported versions must agree before the contract changes |
-| The provider works the way I remember | Use the provider's official reference for the version in use |
 | Webhooks arrive once and in order | Providers retry and reorder deliveries; handle duplicates and invalid signatures |
 | The business decision is simpler inside the adapter | Business rules stay with the owning feature |
 
@@ -52,7 +43,6 @@ Own shared request and response schemas, wire formats, version compatibility, pr
 
 - A contract changed without tracing producers, consumers and supported versions.
 - Provider payloads or credentials leaking past the integration boundary.
-- No evidence for failure, retry, duplicate or invalid-signature cases.
 - A breaking change made without approval or a version strategy.
 
 ## Verification
@@ -60,5 +50,5 @@ Own shared request and response schemas, wire formats, version compatibility, pr
 - [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
 - [ ] Confirm the delivered contract or integration satisfies the requested behavior and agrees with the authoritative artifacts and affected producers and consumers, including applicable version requirements and approved breaking changes.
-- [ ] Verify affected adapter paths and applicable success, failure, retry and delivery behavior. Confirm provider assumptions against official version-specific sources.
-- [ ] Record covering check results, test environments and substitutes. Identify outstanding consumer checks and blockers.
+- [ ] Use current checks through affected boundaries, adding tests where coverage is missing. Cover applicable success, failure, retry, duplicate delivery and invalid-signature cases. Resolve confirmed in-scope defects and refresh affected evidence after corrections.
+- [ ] Report the authoritative contract or adapter, affected producers and consumers, and compatibility implications for supported versions. Tie actual results to the affected boundaries, including the tested environment, applicable provider sources, any substitutes, and outstanding consumer checks or blockers.

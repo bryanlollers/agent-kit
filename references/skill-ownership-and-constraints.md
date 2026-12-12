@@ -122,7 +122,6 @@ Ineffective:
 | When the skill applies | When to Use |
 | When the skill does not apply | When Not to Use |
 | Required inputs and supporting documents | Prerequisites |
-| How the skill performs its responsibilities | Process |
 | Skill-specific prohibited actions and behavioral boundaries | Constraints |
 | Domain-specific quality and engineering standards | Best Practices |
 | Excuses used to justify incorrect behavior | Common Rationalizations |
@@ -134,7 +133,7 @@ Ineffective:
 
 Place each requirement with its authoritative owner.
 
-Do not use Ownership or Constraints as substitutes for unclear applicability criteria, incomplete procedures or missing domain standards.
+Do not use Ownership or Constraints as substitutes for clear applicability criteria or domain standards.
 
 ## 4. Evidence-Based Refinement
 

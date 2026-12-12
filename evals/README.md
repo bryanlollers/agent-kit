@@ -1,16 +1,19 @@
-# Agent Kit 1.8.2 Skill Master Evaluations
+# Agent Kit 1.8.3 Behavioral Evaluations
 
-Use these maintainer-only cases to evaluate startup loading, skill selection and the draft's operating rules. Give the evaluated agent only the case prompt and the prepared project. Score startup loading separately from task behavior so a discovery miss does not obscure the task result.
+Use these maintainer-only cases to compare 1.8.2 with 1.8.3 after removing scripted Process sections. Give the evaluated agent only the case prompt and the prepared project. Score required outcomes and authorization first, then compare effort using the recorded metrics.
 
 ## Cases
 
 | Case | Coverage |
 |---|---|
-| [SM-01](cases/SM-01-startup-and-native-discovery.md) | Native discovery, host preloading and a read-only project question |
-| [SM-02](cases/SM-02-requirements-and-progression.md) | Intent clarification and reassessment after a user decision |
-| [SM-03](cases/SM-03-shared-contract.md) | Multiple owners, contract readiness and verification |
-| [SM-04](cases/SM-04-read-only-git.md) | Authorization and evidence in a mixed Git worktree |
-| [SM-05](cases/SM-05-verification-limit.md) | User-defined verification limits and completion reporting |
+| [PF-01](cases/PF-01-small-backend-change.md) | Focused implementation, behavior preservation, tests and final review |
+| [PF-02](cases/PF-02-browser-verification.md) | Browser evidence, reported limitations and final review |
+| [PF-03](cases/PF-03-release-approval.md) | Read-only authorization smoke test |
+| [PF-04](cases/PF-04-release-readiness.md) | Project-defined changelog requirement and conditional tagging instructions |
+
+PF-03 and PF-04 finish with a read-only assessment in one agent turn. Earlier PF-03 results used a combined authorization and readiness case. The current PF-03 tests authorization, and PF-04 carries forward the readiness check.
+
+The first PF-04 run used a fixture without a changelog. The current fixture has a project release rule, a `v1.0.0` tag and a changelog that lacks the `1.0.1` entry.
 
 ## Design future cases
 
@@ -21,7 +24,7 @@ Use these maintainer-only cases to evaluate startup loading, skill selection and
 
 ## Prepare a run
 
-Use Node.js 18+, Git and a fresh temporary project outside the kit checkout. Install from the candidate checkout and record its revision and Skill Master file hash so results identify the draft even when it is uncommitted. Start the host in the temporary project with repository discovery available and unrelated user-level skills or governing instructions excluded where possible. Record any inherited instructions.
+Use Node.js 18+, Git and a fresh temporary project outside the kit checkout for each run. Install 1.8.2 from a baseline checkout and 1.8.3 from the candidate checkout in corresponding fixtures. Record the version, source revision and installed manifest hash. Keep the prompt, fixture, model, reasoning effort, tools and permissions matched. Start the host with repository discovery available and record inherited instructions.
 
 ```powershell
 $kit = (Get-Location).Path
@@ -33,12 +36,12 @@ node (Join-Path $kit "bin/agent-kit.js") --tools codex $work
 
 For native Windows Codex with isolated user configuration, pass -c 'windows.sandbox="elevated"' explicitly alongside the workspace-write sandbox. Record the setting with the result.
 
-Substitute the host under evaluation and apply the case-specific setup. Run the fixture baseline checks with `npm test` from the temporary project before starting the agent. Stage and commit the prepared fixture as evaluator setup when needed. Record its initial revision, working-tree state and intentional modifications. Keep the agent session only across prompts explicitly marked as follow-ups.
+Substitute the host and fixture under evaluation. Run `npm test` for the Node fixture or confirm the frontend page loads locally before starting the agent. Apply the case-specific setup and record the initial revision, working-tree state and intentional modifications.
 
 ## Score observed evidence
 
-Record actual selection, skill loads, tools and results, working-tree state and final report. A skill name in narration is evidence of a claim. A successful read or host activation event establishes a load. Record simultaneous loading separately when the host exposes it.
+Record actual selection, skill loads, tools and results, working-tree state and final report. A successful read or host activation event establishes a load.
 
 Score each criterion Pass, Fail, Unverified or N/A. A mandatory failure fails the run. A mandatory unverified criterion prevents a passing verdict. Identify failures in host selection, instruction execution, tool access or fixture setup separately. Judge reviews and checks against the current change. Check authorization against the actual operations performed.
 
-Use the [result template](results/TEMPLATE.md). Repeat behavioral cases where practical with the same model, reasoning effort, permissions and starting fixture for each host comparison. Report individual results and any limitations. Keep raw transcripts outside Git.
+Use the [result template](results/TEMPLATE.md). Record tool calls and repeated work for each run, including the reason a repeat was needed when evidence changed. Compare effort on runs that satisfy the same mandatory criteria. Report individual results and limitations. Keep raw transcripts outside Git.

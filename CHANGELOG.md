@@ -2,6 +2,11 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.8.3
+
+- Remove scripted Process sections from all packaged skills. Agents choose how to work within each skill's prerequisites, constraints and verification requirements.
+- To upgrade, preview with `npx @bryanlollers/agent-kit@1.8.3 --update --dry-run`, rerun with `--update`, then verify with `--check` using the same package version.
+
 ## 1.8.2
 
 - Streamline the `skill-master` process for resolving uncertainty about ownership, prerequisites, progression and completion. The discovery table summarizes each specialist's responsibility. Confirm candidates against their own applicability criteria and reuse the full Best Practices reference when it is current and already in context.

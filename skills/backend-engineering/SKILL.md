@@ -5,9 +5,11 @@ description: Implements and refactors server-side and shared client-server appli
 
 # Backend Engineering
 
-## Overview
+## Goal and Why
 
-Deliver maintainable backend code that preserves authoritative business rules, service contracts and data integrity.
+| Goal | Why |
+|---|---|
+| Deliver maintainable backend code that preserves authoritative business rules, service contracts and data integrity. | Backend rules govern persisted state and shared behavior. Inconsistent enforcement can affect every caller or leave data inconsistent. |
 
 ## Prerequisites
 
@@ -31,6 +33,8 @@ Read the applicable topics in full before the affected action. Reassess applicab
 - [When building or changing a data pipeline or batch job](references/data-pipelines-and-batch-jobs.md)
 - [When building or changing a backend for a mobile app](references/mobile-backends.md)
 
+Establish applicable contracts, validation, authorization and persistence requirements before dependent changes. For new projects, establish API resources, routes, feature directories and required authentication endpoints before implementation.
+
 ## When to Use
 
 - Implementing or changing non-client application code.
@@ -50,17 +54,6 @@ Read the applicable topics in full before the affected action. Reassess applicab
 ## Ownership
 
 - Backend changes and their covering tests, including writing and running those tests and recording results or blockers.
-
-## Process
-
-1. Inspect affected entry points, owning layers, authoritative rules, dependencies and consumers.
-2. Confirm applicable contracts, validation, authorization and persistence requirements. Apply **Data operations** before touching a database or live data. Report missing or conflicting evidence.
-3. Identify affected files and consumers. For new projects, establish API resources, routes, feature directories and required authentication endpoints before writing code.
-4. For refactoring, establish the behavioral baseline using **Refactor Mode**.
-5. Write covering tests where needed, then implement the change according to Best Practices.
-6. Run covering checks and apply **Backend Verification**.
-7. Correct supported in-scope defects and rerun affected checks.
-8. Complete **Verification** and report changes, authoritative rule and contract locations, affected consumers, actual results and remaining gaps.
 
 ## Diagnostic Signals
 
@@ -160,4 +153,4 @@ Obtain explicit authorization before migrations, seeding, resets or destructive 
 - [ ] Confirm the delivered behavior meets the applicable acceptance criteria through affected entry points and respects established layer and feature ownership. Check that planned endpoints exist and affected contracts, consumers and business rules agree.
 - [ ] Verify affected validation, authentication, authorization and failure paths. Check that affected data operations preserve invariants and historical semantics, including migration and rollback where applicable.
 - [ ] Confirm superseded implementations within scope are removed and affected callers use the intended implementation.
-- [ ] Run the applicable covering checks and record their results, outstanding checks and blockers.
+- [ ] Run applicable covering checks on the final change. Report the authoritative rule and contract locations, affected consumers, the entry points or state changes exercised, actual results, and outstanding checks or blockers.

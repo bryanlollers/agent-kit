@@ -5,9 +5,11 @@ description: Delivers standalone tests, fixtures and reproducible behavioral evi
 
 # Test and Prove
 
-## Overview
+## Goal and Why
 
-Establish reproducible evidence that behavior meets approved requirements through observable outcomes, appropriate test boundaries and traceable results.
+| Goal | Why |
+|---|---|
+| Establish reproducible evidence that behavior meets approved requirements through observable outcomes, appropriate test boundaries and traceable results. | Passing checks only support the behavior they exercise. Traceable results show which requirements are covered and where uncertainty remains. |
 
 ## Prerequisites
 
@@ -46,20 +48,6 @@ Establish reproducible evidence that behavior meets approved requirements throug
 - Do not change an expectation without an approved behavior change or evidence that the test contradicts established requirements.
 - Do not weaken, skip or remove tests to make a check pass.
 - Use isolated environments with synthetic or test-generated data. Do not run checks against real services or data without authorization.
-
-## Process
-
-1. Establish the requested testing objective, applicable requirements, acceptance criteria and observable outcomes.
-2. Inspect the affected source, contracts, existing coverage, fixtures, test commands and execution environment.
-3. Identify coverage gaps and select the appropriate test boundaries according to Best Practices sections 1 and 2.
-4. Establish the applicable cases, inputs, starting conditions and expected outcomes. For controlled experiments or simulations, establish the hypothesis and measurement conditions according to Best Practices section 6.
-5. Write, correct or select the tests, fixtures or scenarios. Apply Best Practices section 5 when correcting existing tests.
-6. Establish applicable baseline evidence according to **Baseline Verification** and Best Practices section 4.
-7. Execute the selected checks or experiments through the project's normal entry points. Record actual results and distinguish expected failures from unexpected failures.
-8. For inconsistent or order-dependent results, investigate the source of variation according to Best Practices section 3. Correct supported test or fixture defects within scope.
-9. Rerun affected checks after test corrections and establish reproducibility. Report unexpected failures, production defects and unresolved causes without changing production behavior.
-10. Map each acceptance criterion to its covering test or result according to Best Practices section 7.
-11. Complete applicable **Verification** and report actual results, coverage, uncovered criteria, limitations and outstanding work.
 
 ## Baseline Verification
 
@@ -101,7 +89,6 @@ Apply the baseline procedure appropriate to the testing objective.
 | The unit tests pass, so the feature works | Verify behavior at the appropriate acceptance boundary |
 | It passed once, so it is proven | Establish reproducibility appropriate to the check |
 | This test is flaky, skip it | Investigate the source of variation |
-| The test was written, so the criterion is covered | Unexecuted tests do not establish verification evidence |
 | The regression test fails, so the task failed | An intended failing baseline can satisfy a test-writing objective |
 | Fix the production code while testing | Keep changes within the authorized testing scope |
 | It is only a prototype | Apply verification proportional to the intended behavior |
@@ -116,7 +103,6 @@ Apply the baseline procedure appropriate to the testing objective.
 - Repeated retries used to obtain passing results.
 - Tests weakened, skipped or removed to make checks pass.
 - Expected failures reported as passing checks.
-- Acceptance criteria reported as verified without covering results.
 - Experiments without a stated hypothesis, controlled conditions or reproducible evidence.
 - Temporary test probes left in the source.
 - Production code changed by a task whose deliverable is testing or verification evidence.
@@ -127,5 +113,5 @@ Apply the baseline procedure appropriate to the testing objective.
 
 - [ ] Map the requested tests, verification results or experimental findings to the established objectives and acceptance criteria. Verify observable behavior at appropriate boundaries, including affected interactions.
 - [ ] Check isolation, existing coverage and approved expectations. Record applicable baseline evidence, distinguish expected failures, and support test corrections with established requirements or demonstrated setup defects.
-- [ ] Record actual covering results, experimental conditions and variation where applicable, and any reproducibility limits. Confirm temporary probes are removed and production code remains unchanged.
-- [ ] Report uncovered criteria, unexecuted checks, limitations and blockers.
+- [ ] Report which executed check supports each applicable criterion, the actual result and the tested revision or state. Report uncovered criteria and unexecuted or blocked checks. For experiments or inconsistent results, record applicable conditions, variation, and any unresolved cause or reproducibility limit.
+- [ ] Refresh affected results after in-scope test or fixture corrections. Confirm temporary probes are removed and production code remains unchanged.

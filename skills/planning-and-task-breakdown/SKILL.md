@@ -5,9 +5,11 @@ description: Turns a defined outcome into an implementation approach with ordere
 
 # Planning and Task Breakdown
 
-## Overview
+## Goal and Why
 
-Produce proportional, source-grounded plans with clear implementation steps, dependencies and verification criteria.
+| Goal | Why |
+|---|---|
+| Produce a plan proportional to the task, grounded in current sources, with observable implementation outcomes, dependencies and verification criteria. | Explicit dependencies and checks help implementers spot blockers early and verify the result without repeating discovery. |
 
 ## Prerequisites
 
@@ -24,19 +26,6 @@ Produce proportional, source-grounded plans with clear implementation steps, dep
 - The action establishes requirements, identifies required tools or creates or refreshes the project profile.
 - The current plan still covers the approved outcome, prerequisites and checks.
 - The applicable actions, approach and dependency order are already established and no plan is requested.
-
-## Process
-
-1. Confirm the defined outcome, acceptance criteria, scope and applicable constraints.
-2. Inspect affected entry points, authoritative sources, contracts, dependencies and consumers.
-3. Select the simplest supported approach. Compare alternatives when their differences materially affect the outcome or implementation risk.
-4. For new applications or independently testable features, establish the feature map before ordering implementation steps.
-5. Break down the work into observable results using **Plan Shape**. Order authoritative changes before dependent consumers.
-6. Map acceptance criteria to covering checks. Identify prerequisites, blockers, approval boundaries and return points.
-7. Record assumptions, deferred work and the first authorized action.
-8. Complete **Verification** and report the plan, supporting evidence and outstanding decisions.
-
-When new evidence invalidates the plan, reassess affected steps and dependencies. Preserve unaffected steps and verification evidence.
 
 ## Plan Shape
 
@@ -58,6 +47,8 @@ Keep the plan proportional to the work.
 
 Include applicable assumptions, blockers, approval boundaries and out-of-scope work.
 
+Choose the simplest supported approach. Compare alternatives when they materially affect the outcome or implementation risk. Reassess affected steps and dependencies when new evidence invalidates the plan, preserving unaffected steps and evidence.
+
 ## Common Rationalizations
 
 | Rationalization | Reality |
@@ -73,7 +64,6 @@ Include applicable assumptions, blockers, approval boundaries and out-of-scope w
 ## Red Flags
 
 - Plans based on assumptions rather than inspected evidence.
-- Steps without observable results or covering checks.
 - Cyclic dependencies or unmet prerequisites.
 - Missing features, contracts or resources implied by the request.
 - Unrecorded assumptions or deferred work.
@@ -83,5 +73,6 @@ Include applicable assumptions, blockers, approval boundaries and out-of-scope w
 ## Verification
 
 - [ ] Check that the plan covers the defined outcome within authorized scope and reflects current sources, affected features and consumers.
-- [ ] Confirm each step has an observable result and valid dependency order, and each applicable acceptance criterion has a covering check.
-- [ ] Identify the first authorized action, prerequisites, assumptions, exclusions, blockers, approval boundaries and applicable return points.
+- [ ] Give each step an observable result and a valid dependency order. Map each applicable acceptance criterion to a planned check at the affected boundary and state what result would satisfy it.
+- [ ] Identify the first authorized action. Put each blocking decision or approval beside the work it governs and state what allows that work to start or resume. Record applicable assumptions and exclusions.
+- [ ] For a planning-only request, state what can proceed within the current scope. Label the first implementation action as contingent on authorization to proceed, even if its technical prerequisites are met.

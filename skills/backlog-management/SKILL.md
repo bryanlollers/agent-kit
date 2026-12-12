@@ -5,11 +5,11 @@ description: Maintains project backlog records and recovery checkpoints. Use at 
 
 # Backlog Management
 
-## Overview
+## Goal and Why
 
-Maintain accurate task records and recovery checkpoints that support project continuity, prioritization and completion tracking.
-
-Preserve established requirements, decisions and evidence across sessions without assuming ownership of task execution.
+| Goal | Why |
+|---|---|
+| Maintain accurate task records and recovery checkpoints for prioritization, continuity and closure. Preserve requirements, decisions and evidence across sessions. | Interrupted work can leave records stale. Current evidence helps the next session resume from the right point and avoids repeating work or closing it prematurely. |
 
 ## Prerequisites
 
@@ -61,7 +61,7 @@ of their execution.
 
 ## Constraints
 
-- Do not create a backlog without explicit authorization.
+- Use the standard backlog structure for authorized initialization.
 - Do not search for backlog files outside the project root.
 - Do not overwrite an existing backlog during initialization.
 - Do not register duplicate tasks.
@@ -74,18 +74,6 @@ of their execution.
 - Do not close tasks with outstanding mandatory requirements.
 - Do not delete task records or modify unrelated entries.
 - Do not perform work outside backlog management responsibilities.
-
-## Process
-
-1. Establish the requested backlog operation, affected task records and applicable authorization.
-2. Inspect existing records, relevant checkpoints and available evidence.
-3. For initialization, create the standard backlog structure only when explicitly authorized, using the backlog structure standards.
-4. For registration or task identification, follow **Task Registration**.
-5. For scope, priority, dependency, status, progress, blocker or task-splitting operations, follow **Task Updates**.
-6. For resumption, reconciliation or interrupted work, follow **Task Recovery**.
-7. For completion or cancellation, follow **Task Closure**.
-8. For questions about recorded tasks, report the requested information from existing records. Distinguish recorded evidence from current verified outcomes.
-9. Complete applicable **Verification** and report the resulting record state, outstanding requirements and limitations.
 
 ## Task Registration
 
@@ -118,7 +106,6 @@ Do not update records or checkpoints after every specialist report. Record mater
 4. Reconcile recorded work and verification evidence against the current repository state. Preserve changes of uncertain ownership and report discrepancies.
 5. Identify completed work, outstanding requirements, stale evidence and the recorded return point.
 6. Write the reconciled state to the backlog record and applicable checkpoint before reporting.
-7. Report the recovered task, reconciled state, remaining requirements and next recorded action.
 
 A recovery report without the required reconciled checkpoint write is incomplete.
 
@@ -149,7 +136,6 @@ Do not perform missing engineering verification or review to establish closure e
 | Renumbering keeps the backlog tidy | Task identities must remain stable |
 | Splitting every step improves tracking | Track independently meaningful outcomes |
 | Every action needs a progress entry | Record material outcomes, not activity logs |
-| The checkpoint says it was done | Reconcile recorded evidence against the repository |
 | Update the record after every skill report | Update at applicable tracking points |
 | The blocker has been documented | Documentation does not resolve a blocker |
 | Close the task and finish the rest later | Mandatory outstanding requirements prevent completion |
@@ -180,4 +166,5 @@ Do not perform missing engineering verification or review to establish closure e
 
 - [ ] Check the answer or operation against the relevant saved records and checkpoints. For changes, confirm the persisted result follows the established structure and preserves IDs, unrelated entries, approved scope and decisions.
 - [ ] Verify the evidence that supports each affected status, priority and dependency. Apply the record matching, recovery, checkpoint and closure checks relevant to the operation, including authorization for cancellation and distinguishing current evidence from history.
+- [ ] For recovery, report the task ID and current revision, what Git confirms, and any discrepancy with the checkpoint. Identify stale or missing verification, the next recorded action, and what remains before closure.
 - [ ] Report the verified result, outstanding requirements and any blocker with its resumption condition. Confirm the work stayed within backlog ownership.

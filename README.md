@@ -162,7 +162,7 @@ npx @bryanlollers/agent-kit@latest --update
 | Installed path | Purpose |
 |---|---|
 | `.agents/skills/skill-master/` | Skill discovery and uncertainty resolution |
-| `.agents/skills/<name>/` | Skill selection and Process in `SKILL.md`, and foundational and topic standards in `references/` |
+| `.agents/skills/<name>/` | Applicability, responsibilities, prerequisites, constraints and verification in `SKILL.md`. Foundational and topic standards in `references/`. |
 | `.agents/kit-manifest` | Installed version, tool selection and hashes of kit-managed content |
 | `BACKLOG.md` | Optional task records, created only by `--backlog` |
 | `.backlog/checkpoints/` | Local, Git-ignored recovery checkpoints, used only when backlog tracking is on |

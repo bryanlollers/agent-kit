@@ -5,9 +5,11 @@ description: Answers factual project questions and interviews users to clarify i
 
 # Question and Answer
 
-## Overview
+## Goal and Why
 
-Provide evidence-grounded project answers and establish user intent through focused, adaptive interviews.
+| Goal | Why |
+|---|---|
+| Answer project questions using evidence and establish user intent through focused, adaptive interviews. | Unresolved assumptions can drive the wrong implementation. Focused questions surface decisions that materially affect the outcome. |
 
 ## Prerequisites
 
@@ -39,21 +41,10 @@ Provide evidence-grounded project answers and establish user intent through focu
 - Do not modify project source or tests.
 - Do not present assumptions as confirmed decisions.
 - Do not ask questions already answered by the user or established evidence.
-- Do not report completion while material decisions remain unresolved.
+- Do not report an interview or dependent outcome complete while its material decisions remain unresolved.
 - Do not treat interview completion as implementation authorization.
 
-## Process
-
-1. Establish the user's objective and intended outcome.
-2. Inspect relevant project evidence and established decisions.
-3. For factual questions, provide the supported answer, cite its source and disclose unknowns. Complete applicable **Verification** and conclude.
-4. For interviews, identify and prioritize material information gaps.
-5. Ask the next focused question. Provide options, trade-offs and a recommendation when useful.
-6. Wait for the user's answer. Resolve ambiguity and conflicting decisions before proceeding.
-7. Record decisions as `Confirmed` or `Assumed` with their basis. Preserve constraints and unresolved questions. Keep unanswered blocking choices open until the user resolves them.
-8. Reassess completeness after each answer. Repeat from step 4 until material gaps are resolved or a blocker prevents continuation.
-9. Consolidate established decisions, assumptions, constraints and unresolved questions.
-10. Present the consolidated outcome for user confirmation. Complete applicable **Verification** and report readiness or remaining blockers.
+- Keep unanswered blocking choices open until the user resolves them. In interviews, allow the user to answer a focused question before proceeding to dependent questions or decisions.
 
 ## Common Rationalizations
 
@@ -65,7 +56,6 @@ Provide evidence-grounded project answers and establish user intent through focu
 | More questions make a better interview | Ask only questions that affect the outcome |
 | Agreement on one option resolves the rest | Preserve unrelated open decisions |
 | The interview is taking too long | Do not skip material decisions |
-| Confirmed requirements authorize implementation | Confirmation establishes intent, not additional authorization |
 
 ## Red Flags
 
@@ -81,6 +71,6 @@ Provide evidence-grounded project answers and establish user intent through focu
 
 ## Verification
 
-- [ ] Confirm the answer addresses the user’s intended outcome and grounds factual claims in cited sources, relevant project evidence and established decisions. Identify unknowns.
+- [ ] Answer the factual question from current project evidence. Cite the source or confirmed decision for each material claim and distinguish observed behavior from inference or proposed behavior.
 - [ ] For interviews, assess material gaps, resolve applicable contradictions and distinguish assumptions from confirmed decisions. Obtain user confirmation of consolidated decisions before concluding a completed interview.
-- [ ] Report remaining questions, limitations and blockers. Confirm the inquiry left project files untouched and stayed within its authorization.
+- [ ] For an open decision, state what it blocks and ask the focused question needed to resolve it when clarification is in scope. Report remaining limitations and confirm the inquiry itself left project files untouched.

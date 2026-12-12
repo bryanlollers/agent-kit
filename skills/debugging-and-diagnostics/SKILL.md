@@ -5,9 +5,11 @@ description: Diagnoses functional failures with an unconfirmed cause and verifie
 
 # Debugging and Diagnostics
 
-## Overview
+## Goal and Why
 
-Establish the root cause of a failure through reproducible evidence, isolate the affected boundary and verify the smallest corrective change.
+| Goal | Why |
+|---|---|
+| Establish the root cause with reproducible evidence, isolate the affected boundary and verify the smallest corrective change. | A symptom can have several causes. A focused reproduction helps confirm that the fix addresses the actual failure and preserves surrounding behavior. |
 
 ## Prerequisites
 
@@ -43,25 +45,12 @@ Establish the root cause of a failure through reproducible evidence, isolate the
 - Keep the fix minimal: no refactoring, cleanup or unrelated corrections in the same change.
 - Follow the affected domain's standards and project conventions for the fix.
 
-## Process
-
-1. Establish expected and observed behavior, the affected source revision and the relevant execution environment.
-2. Inspect existing failure evidence and reproduce the failure according to Best Practices section 1. Record reproduction steps or limitations.
-3. Narrow the affected boundary and reduce the reproduction to the smallest useful failing case according to Best Practices section 2.
-4. Form a hypothesis supported by available evidence. Identify a focused observation that can confirm or reject it.
-5. Perform the diagnostic check within the applicable attempt limits. Record the result and confirm or discard the hypothesis before investigating another.
-6. Repeat isolation and hypothesis testing until the cause is established or further investigation is blocked. Record diagnostic evidence according to Best Practices section 3.
-7. For diagnostic-only requests, complete applicable **Verification** and report the findings without implementing changes. If the cause remains unconfirmed, report the evidence, uncertainty and return point.
-8. If the confirmed cause requires changed requirements, a revised approach, changed approved behavior or a restricted action, stop and report the decision or authorization needed.
-9. Apply the minimal authorized fix at the confirmed cause according to Best Practices section 4.
-10. Rerun the reproduction and affected checks. Confirm that the failure is resolved for the established reason. Remove temporary diagnostic probes.
-11. Complete applicable **Verification** and report the cause, supporting evidence, fix, check results, regression coverage and remaining limitations.
+- Keep diagnostic-only work read-only. When a fix requires changed requirements, a revised approach, changed approved behavior or a restricted action, pause that fix and report the decision or authorization needed.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| I know what it is, skip the reproduction | Establish evidence before changing the source |
 | The stack trace identifies the cause | A failure location does not necessarily establish its cause |
 | Try several changes and see what works | Isolate the effect of each diagnostic change |
 | Catch the error so it stops failing | Error suppression does not establish or resolve the cause |
@@ -73,8 +62,6 @@ Establish the root cause of a failure through reproducible evidence, isolate the
 
 ## Red Flags
 
-- A root cause stated without supporting observations.
-- Code changed before reproduction or its limitations are recorded.
 - Multiple hypotheses tested through indistinguishable changes.
 - Repeated diagnostic attempts without new evidence or a changed condition.
 - Guards, retries, catches or fallbacks that suppress unexplained failures.
@@ -88,6 +75,6 @@ Establish the root cause of a failure through reproducible evidence, isolate the
 
 - [ ] For changed project files, obtain an explicit engineering verdict on the final diff and any separately applicable review evidence before reporting overall completion. Include the verdict in the final report separately from check results. Report outstanding evidence.
 
-- [ ] Tie the expected behavior, observed failure and diagnostic attempts to the relevant source revision and environment. Record reproduction steps or limits and distinguish observations from hypotheses.
+- [ ] Report the expected behavior, observed failure and smallest useful reproduction or its limits. Tie observations to the relevant source revision and environment. Name the observation that confirms the cause, or identify the cause as unresolved.
 - [ ] Support the identified cause and affected boundary with evidence. For a fix, confirm it addresses only the confirmed cause, preserves established requirements and contracts, passes the reproduction and affected checks, and leaves temporary probes removed.
-- [ ] Report how to confirm the fix and whether maintained regression coverage exists, where applicable. Identify unresolved causes, outstanding checks, blockers and return points.
+- [ ] For a fix, report the original reproduction result on the corrected revision, the affected check results and any maintained regression coverage. For blocked work, report outstanding checks, blockers and the evidence or condition needed to resume.

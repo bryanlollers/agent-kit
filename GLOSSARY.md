@@ -10,10 +10,9 @@ Native discovery identifies candidate skills through their descriptions. Depende
 | **Specialist** | Any skill other than Skill Master and Backlog Management. It owns one kind of work and performs and reports its own action. |
 | **Skill** | Instructions for one kind of work, in `.agents/skills/<name>/SKILL.md`, with its engineering standards in that skill's `references/`. |
 | **Skill Master** | The skill that resolves uncertainty in relevance, applicability, ownership, prerequisites, progression and completion, or acts when explicitly requested. |
-| **Invoke** | Call the selected skill with the relevant scope, constraints, prerequisites and available evidence. The invoked skill follows its Process and reports its outcome. |
+| **Invoke** | Call the selected skill with the relevant scope, constraints, prerequisites and available evidence. |
 | **Quick Reference (skill map)** | Skill Master's Skill Discovery table groups candidate skills by conceptual responsibility. Confirm selection against each skill's applicability criteria. |
 | **When to Use** | The section that defines when a skill applies. Its **When Not to Use** subsection lists exclusions. |
-| **Process** | The numbered steps a skill follows for its applicable action. Select the owner by applicability and prerequisite readiness. |
 | **Adaptive skill routing** | Select the owning skill directly when applicability and prerequisites are clear; invoke Skill Master when uncertain or explicitly requested. |
 | **Outcome-driven progression** | Select the next action from established outcomes, current evidence and unresolved requirements rather than mandatory lifecycle stages. |
 | **Skill conclusion** | The active skill's applicable responsibilities and verification are satisfied, or progress is blocked. Report its outcome, evidence and outstanding requirements; this does not establish overall completion. |
