@@ -61,7 +61,7 @@ Give the agent the outcome you want or name a skill directly. The agent selects 
 
 ### Task flow
 
-The host discovers relevant skills and can load them together. Skill Master helps when applicability, ownership, dependencies or completion are unclear.
+The host discovers relevant skills and can load them together. When applicability, ownership, dependencies or completion are unclear, Skill Master uses its discovery table to find candidates and checks them against each specialist's applicability criteria.
 
 ```mermaid
 flowchart TD
@@ -134,7 +134,7 @@ Pass a comma-separated list for multiple tools. Setup installs each skill in `.a
 
 Skill selection depends on the host. Skill instructions apply when loaded. Use host permissions or repository protections for safeguards that must apply before a skill loads.
 
-The 1.8.0 installer and skill mirrors were checked with all tool options. Behavioral evaluations were run on Codex CLI 0.172.0 on Windows. The evaluations observed multiple skills contributing to one task. Retention of multiple skills in later model context and agent behavior on other hosts remain unverified.
+The 1.8.2 behavioral evaluations ran on Codex CLI 0.172.0 on Windows. They observed direct specialist selection for clear tasks and multiple skills contributing to a shared contract change. Retention of multiple skills in later model context and agent behavior on other hosts remain unverified.
 
 ## Upgrading
 
