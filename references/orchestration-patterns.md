@@ -283,7 +283,7 @@ Outcome
 
 - **Pattern:** `skill-master` gathers only the context needed to resolve the specific uncertainty in applicability, ownership, prerequisites, progression or completion. Specialists perform the investigation and execution they own.
 - **Why:** Router-led implementation duplicates specialist work, increases context consumption and weakens ownership boundaries.
-- **Owner:** `skill-master` Ownership and Constraints.
+- **Owner:** `skill-master` Constraints and Process.
 
 ### 3.4 Explicit Authorization
 

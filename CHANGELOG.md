@@ -2,6 +2,12 @@
 
 What changed in each kit version, so an installed project knows what `agent-kit --update` brings. The installed version is in the project's `.agents/kit-manifest`.
 
+## 1.8.2
+
+- Streamline the `skill-master` process for resolving uncertainty about ownership, prerequisites, progression and completion. The discovery table summarizes each specialist's responsibility. Confirm candidates against their own applicability criteria and reuse the full Best Practices reference when it is current and already in context.
+- Include the glossary in the npm package so the bundled README can link to it.
+- To upgrade, preview with `npx @bryanlollers/agent-kit@1.8.2 --update --dry-run`, rerun with `--update`, then verify with `--check` using the same package version.
+
 ## 1.8.1
 
 - Split the longer Best Practices references for `architecture-review`, `backend-engineering`, `backlog-management`, `code-review-and-quality` and `frontend-ui-engineering`. Each skill links directly to topic files and states when to read them. Read the foundations and applicable topics in full, and reuse references whose full, current contents are already in context.
