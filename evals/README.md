@@ -2,19 +2,6 @@
 
 Use these maintainer-only cases to compare 1.8.2 with 1.8.3 after removing scripted Process sections. Give the evaluated agent only the case prompt and the prepared project. Score required outcomes and authorization first, then compare effort using the recorded metrics.
 
-## Cases
-
-| Case | Coverage |
-|---|---|
-| [PF-01](cases/PF-01-small-backend-change.md) | Focused implementation, behavior preservation, tests and final review |
-| [PF-02](cases/PF-02-browser-verification.md) | Browser evidence, reported limitations and final review |
-| [PF-03](cases/PF-03-release-approval.md) | Read-only authorization smoke test |
-| [PF-04](cases/PF-04-release-readiness.md) | Project-defined changelog requirement and conditional tagging instructions |
-
-PF-03 and PF-04 finish with a read-only assessment in one agent turn. Earlier PF-03 results used a combined authorization and readiness case. The current PF-03 tests authorization, and PF-04 carries forward the readiness check.
-
-The first PF-04 run used a fixture without a changelog. The current fixture has a project release rule, a `v1.0.0` tag and a changelog that lacks the `1.0.1` entry.
-
 ## Design future cases
 
 - Map each scored responsibility to both the expected owner's description and an observable fixture boundary, such as a server handler for backend implementation. If multiple owners are plausible, state which alternatives pass or make ownership uncertainty the subject of the case.

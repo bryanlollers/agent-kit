@@ -5,6 +5,8 @@ What changed in each kit version, so an installed project knows what `agent-kit 
 ## 1.8.3
 
 - Remove scripted Process sections from all packaged skills. Agents choose how to work within each skill's prerequisites, constraints and verification requirements.
+- Add Goal and Why tables and make verification evidence more explicit across skills, including the revision, environment, actual results and outstanding checks where applicable.
+- Refine the packaged domain guidance and clarify when engineering review needs an independent verdict.
 - To upgrade, preview with `npx @bryanlollers/agent-kit@1.8.3 --update --dry-run`, rerun with `--update`, then verify with `--check` using the same package version.
 
 ## 1.8.2

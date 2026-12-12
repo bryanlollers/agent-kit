@@ -62,7 +62,7 @@ Corrective outcome:
 Required verification:
 ```
 
-For an implemented fix, include the current verification evidence and any remaining gaps.
+For an implemented fix, identify the reviewed revision or diff, which affected paths the current verification evidence covers, and which paths or checks remain outstanding.
 
 Distinguish observed evidence from inferred exposure. Mark findings without demonstrated reachability as potential risks.
 
@@ -77,7 +77,6 @@ Distinguish observed evidence from inferred exposure. Mark findings without demo
 | The framework handles it | Verify that the protection is enabled and covers the affected path |
 | The scanner found nothing | Scanner results do not establish complete security coverage |
 | This pattern looks vulnerable | Establish reachability before claiming a vulnerability |
-| One affected endpoint was fixed | Inspect other paths sharing the weakness |
 | The fix looks correct | Require evidence that the weakness is closed |
 | Production is the only way to prove it | Use isolated verification and report remaining limitations |
 
@@ -98,5 +97,5 @@ Distinguish observed evidence from inferred exposure. Mark findings without demo
 ## Verification
 
 - [ ] Confirm the assessment or fix evaluation addresses the requested scope and applicable standards. Identify affected assets, entry points, trust boundaries and related paths.
-- [ ] Ground findings in evidence of reachability, impact and severity. Distinguish demonstrated weaknesses from potential risks. Identify corrective outcomes and applicable verification, and assess the available evidence for implemented fixes.
+- [ ] For each finding, identify who can reach the affected path and under what conditions, the control present or missing at the trust boundary, and the resulting impact. Cite the source or check supporting the claim, distinguish static evidence from runtime observations, and label exposure without established reachability as a potential risk. Identify the corrective outcome and the verification it needs.
 - [ ] Confirm the assessment respected its read-only and environment constraints. Report remaining weaknesses, unexamined areas, assumptions, verification gaps, blockers and required external actions.
